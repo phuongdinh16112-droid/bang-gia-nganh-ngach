@@ -39,7 +39,7 @@ jobs:
         run: |
           H=$(date -u +%H)
           if [ "${{ github.event_name }}" != "schedule" ] || [ "$H" = "01" ]; then
-            python3 scripts/base.py data/base.json && (python3 scripts/backtest.py data/backtest.json || echo "::warning::Backtest lỗi") && (python3 scripts/research.py data/research.json || echo "::warning::Backtest 12 năm lỗi") && python3 scripts/build_page.py || echo "::warning::Không tính được mức tham khảo"
+            python3 scripts/base.py data/base.json && (python3 scripts/backtest.py data/backtest.json || echo "::warning::Backtest lỗi") && (python3 scripts/research.py data/research.json || echo "::warning::Backtest 12 năm lỗi") && (python3 scripts/screen.py data/screen.json || echo "::warning::Lọc trường phái lỗi") && python3 scripts/build_page.py || echo "::warning::Không tính được mức tham khảo"
           fi
 
       - name: Lưu dữ liệu

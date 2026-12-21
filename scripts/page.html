@@ -22,11 +22,12 @@ h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-
 .bd.cc{background:#12351f;color:var(--up)}
 #rs .hm td{min-width:64px;text-align:center;font-size:13px}#rs .hm td b{display:block;font-size:14px}#rs .key{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
 #rs .key div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 12px}#rs .key b{display:block;margin-bottom:2px}
-#rs,#bt{padding:8px max(16px,3vw) 32px}#rs h2,#bt h2{font-size:20px;margin:24px 0 4px}#rs h3,#bt h3{font-size:16px;margin:20px 0 6px}
-#rs .scroll,#bt .scroll{overflow-x:auto}#rs table,#bt table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;min-width:100%}
-#rs th,#rs td,#bt th,#bt td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#rs th:first-child,#rs td:first-child,#bt th:first-child,#bt td:first-child{text-align:left;white-space:normal}
-#rs th,#bt th{color:var(--mut);font-weight:500}#bt tr.d td{background:#1a2430}#rs .rule,#bt .rule{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-width:820px}
-#rs .rule p,#bt .rule p{margin:4px 0}#rs details summary,#bt details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--mut)}
+#sc .fl{display:inline-block;background:#3a1518;color:var(--dn);border-radius:6px;padding:0 6px;margin:2px 4px 0 0;font-size:12px}#sc .ok{color:var(--up)}#sc .no{color:var(--dn)}#sc .rl{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:14px}#sc tr.lag td{background:#13261b}
+#sc,#rs,#bt{padding:8px max(16px,3vw) 32px}#sc h2,#rs h2,#bt h2{font-size:20px;margin:24px 0 4px}#sc h3,#rs h3,#bt h3{font-size:16px;margin:20px 0 6px}
+#sc .scroll,#rs .scroll,#bt .scroll{overflow-x:auto}#sc table,#rs table,#bt table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;min-width:100%}
+#sc th,#sc td,#sc th,#rs th,#rs td,#bt th,#bt td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#sc th:first-child,#sc td:first-child,#rs th:first-child,#rs td:first-child,#bt th:first-child,#bt td:first-child{text-align:left;white-space:normal}
+#rs th,#bt th{color:var(--mut);font-weight:500}#bt tr.d td{background:#1a2430}#sc .rule,#rs .rule,#bt .rule{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-width:820px}
+#sc .rule p,#rs .rule p,#bt .rule p{margin:4px 0}#sc details summary,#rs details summary,#bt details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--mut)}
 .hint{color:var(--mut);font-size:13px;margin:8px 0 0}
 #st{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
 #dot{width:10px;height:10px;border-radius:50%;background:var(--mut)}
@@ -125,6 +126,7 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
   </section>
   </div>
   </div>
+  <section id="sc" aria-label="Lọc theo trường phái"></section>
   <section id="rs" aria-label="Backtest 12 năm"></section>
   <section id="bt" aria-label="Kiểm chứng chiến lược"></section>
 </main>
@@ -381,6 +383,41 @@ async function load() {
 }
 
 
+
+// ---------- Lọc theo trường phái + soi sổ sách + ngành hưởng lợi (data/screen.json) ----------
+const SC = {d: null, k: 'graham', all: false};
+const n0 = (v, d = 1) => v == null ? '—' : fmtN(v, d);
+function flagsHtml(fl, d) { return fl == null ? '<span class="sub">Tài chính: chưa soi</span>' : fl.length ? fl.map((k) => `<span class="fl" title="${esc(d.flagn[k])}">${esc(d.flagn[k])}</span>`).join('') : '<span class="ok">Sạch</span>'; }
+function qHtml(q, d) { if (!q) return ''; const last = q[7], yo = q[3]; return `<span class="sub">Q gần nhất ${n0(last, 0)} tỷ · cùng kỳ ${n0(yo, 0)}</span>`; }
+function drawSC() {
+  const d = SC.d; if (!d) return;
+  const sc = d.schools.find((x) => x.id === SC.k) || d.schools[0];
+  const rows = sc.picks.filter((p) => SC.all || (p.ok.every(Boolean) && (p.fl || []).length <= 1));
+  $('#sc').innerHTML = `<h2>Lọc toàn thị trường theo trường phái nhà đầu tư</h2>
+  <p class="hint">${fmtN(d.universe, 0)} mã vốn hóa ≥ 300 tỷ trên HOSE, HNX, UPCoM. Số liệu: báo cáo năm 6 năm và 8 quý gần nhất (FireAnt). Mã có trên bảng ngách được đánh dấu ★.</p>
+  <div class="rule"><p><b>Soi sổ sách trước khi tin con số.</b> Mỗi mã được kiểm 8 cờ đỏ: lãi dựa vào tài chính hoặc thu nhập khác, lãi không ra tiền, phải thu hoặc tồn kho phình nhanh hơn doanh thu, doanh thu giảm mà lãi tăng, quý gần nhất tụt so với cùng kỳ, lãi dồn vào một quý, pha loãng. Mã có từ 2 cờ trở lên không được tính là đạt.</p></div>
+  <div class="bar" id="scs" role="group" aria-label="Trường phái">${d.schools.map((x) => `<button data-k="${x.id}" aria-pressed="${x.id === sc.id}">${esc(x.name)} (${x.full})</button>`).join('')}</div>
+  <p><b>${esc(sc.name)}</b>: ${esc(sc.style)}</p>
+  <ol class="rl">${sc.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>
+  <div class="bar"><button id="scall" aria-pressed="${SC.all}">${SC.all ? 'Đang xem cả mã thiếu 1 tiêu chí' : 'Xem cả mã thiếu 1 tiêu chí'}</button></div>
+  <div class="scroll"><table><thead><tr><th>Mã</th><th>Tiêu chí</th><th>Vốn hóa (tỷ)</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Cổ tức</th><th>Tăng LN 3 năm</th>${sc.id === 'greenblatt' ? '<th>Hạng</th>' : ''}${sc.id === 'piotroski' ? '<th>Điểm F</th>' : ''}<th>Soi sổ sách</th></tr></thead><tbody>
+  ${rows.map((p) => `<tr><td>${p.board ? '★ ' : ''}<b>${esc(p.s)}</b> <span class="sub">${esc(p.name)} · ${esc(p.floor)}</span></td>
+    <td>${p.ok.map((o, i) => `<span class="${o ? 'ok' : 'no'}" title="${esc(sc.rules[i])}">${o ? '✓' : '✗'}</span>`).join('')}</td>
+    <td>${n0(p.mcap, 0)}</td><td>${n0(p.pe)}</td><td>${n0(p.pb, 2)}</td><td>${p.roe == null ? '—' : n0(p.roe) + '%'}</td><td>${p.dy ? n0(p.dy) + '%' : '—'}</td>${pc2(p.g3)}
+    ${sc.id === 'greenblatt' ? `<td>${p.mr ?? '—'}</td>` : ''}${sc.id === 'piotroski' ? `<td>${p.f ?? '—'}/9</td>` : ''}
+    <td style="white-space:normal;min-width:220px">${flagsHtml(p.fl, d)}<br>${qHtml(p.q, d)}</td></tr>`).join('') || '<tr><td colspan="9">Không có mã đạt</td></tr>'}</tbody></table></div>
+  <h3>Mã đạt nhiều trường phái cùng lúc (tối đa 1 cờ đỏ)</h3>
+  <div class="scroll"><table><thead><tr><th>Mã</th><th>Số trường phái</th><th>Trường phái</th></tr></thead><tbody>
+  ${d.multi.slice(0, 25).map((m) => `<tr><td>${m.board ? '★ ' : ''}<b>${esc(m.s)}</b> <span class="sub">${esc(m.name)}</span></td><td>${m.by.length}</td><td style="text-align:left;white-space:normal">${esc(m.by.join(', '))}</td></tr>`).join('')}</tbody></table></div>
+  <h3>Ngành đang hưởng lợi và mã ăn theo</h3>
+  <p class="hint">Ngành có lãi quý gần nhất của mã ở giữa tăng ≥ 20% so cùng kỳ và hơn nửa số mã tăng lãi. Dòng tô xanh là <b>mã ăn theo chưa chạy</b>: lãi quý tăng > 20%, giá 3 tháng thấp hơn mức giữa của ngành, thanh khoản ≥ 1 tỷ/phiên, tối đa 1 cờ đỏ. Lãi tăng mạnh có thể do nền thấp cùng kỳ, cần đọc lý do.</p>
+  ${d.hot.map((h) => `<details${h.m.some((x) => x.lag) ? ' open' : ''}><summary><b>${esc(h.ind)}</b>&nbsp;· lãi quý giữa ngành ${pc1(h.med)} · ${h.breadth}% mã tăng lãi · giá 3T giữa ngành ${pc1(h.r3med)}</summary>
+    <div class="scroll"><table><thead><tr><th>Mã</th><th>Lãi quý so cùng kỳ</th><th>Lãi 4 quý</th><th>Giá 1T</th><th>Giá 3T</th><th>P/E</th><th>GTGD (tỷ)</th><th>Soi sổ sách</th></tr></thead><tbody>
+    ${h.m.map((x) => `<tr${x.lag ? ' class="lag"' : ''}><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b> <span class="sub">${esc(x.name)}</span></td>${pc2(x.gq)}${pc2(x.gt)}${pc2(x.r1)}${pc2(x.r3)}<td>${n0(x.pe)}</td><td>${n0(x.val, 1)}</td><td style="white-space:normal;min-width:200px">${flagsHtml(x.fl, d)}</td></tr>`).join('')}</tbody></table></div></details>`).join('')}
+  <p class="hint">Lọc theo số liệu chỉ là bước đầu: cần đọc báo cáo, thuyết minh, ý kiến kiểm toán và lý do lãi tăng hoặc giảm. Không phải khuyến nghị đầu tư. Cập nhật ${hhmm(d.at)}.</p>`;
+}
+$('#sc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) SC.k = b.dataset.k; if (b.id === 'scall') SC.all = !SC.all; drawSC(); });
+async function loadSC() { try { const d = await getJSON('screen.json'); if (d && d.schools && d.at !== (SC.d && SC.d.at)) { SC.d = d; drawSC(); } } catch (e) { console.error('SC', e); } }
 // ---------- Backtest 12 năm (data/research.json) ----------
 function hmColor(v, m) { if (v == null) return ''; const a = Math.min(1, Math.abs(v) / (m === 'avg' ? 3 : 2)); return v >= 0 ? `background:rgba(47,210,122,${(a * 0.55).toFixed(2)})` : `background:rgba(255,90,95,${(a * 0.55).toFixed(2)})`; }
 const XN = {'-1': 'Trước GDKHQ 1 phiên', '0': 'Phiên GDKHQ', '1': 'Sau 1 phiên', '3': 'Sau 3', '5': 'Sau 5', '10': 'Sau 10', '20': 'Sau 20'};
@@ -493,7 +530,7 @@ async function vps() {
 }
 const _status = status;
 status = function () { if (Date.now() - liveAt > 30000) _status(); };
-load().then(vps); loadBT(); loadRS(); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); } }, 600000);
+load().then(vps); loadBT(); loadRS(); loadSC(); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); loadSC(); } }, 600000);
 setInterval(() => { if (!document.hidden) load(); }, 60000);
 setInterval(() => { if (!document.hidden && inSession()) vps(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) vps(); });
