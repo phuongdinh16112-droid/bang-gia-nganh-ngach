@@ -241,6 +241,7 @@ for sc in out["schools"]:
         if all(p["ok"]) and len(p["fl"] or []) <= 1: cnt.setdefault(p["s"], []).append(sc["name"])
 out["multi"] = sorted([{"s": s, "name": NAME.get(s, ""), "by": v, "board": s in SYMS} for s, v in cnt.items() if len(v) >= 2], key=lambda x: -len(x["by"]))
 out["flagn"] = FLAGN
+out["flags"] = {s: f["flags"] for s, f in F.items() if f.get("flags") is not None}
 out["qp"] = next((f["qp"] for f in F.values() if f.get("qp")), None)
 # ---- 4. Ngành đang hưởng lợi và mã ăn theo ----
 ind = get("https://api-finfo.vndirect.com.vn/v4/industry_classification?q=industryLevel:4&size=300", "ind4")["data"]

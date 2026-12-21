@@ -22,6 +22,12 @@ h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-
 .bd.cc{background:#12351f;color:var(--up)}
 #rs .hm td{min-width:64px;text-align:center;font-size:13px}#rs .hm td b{display:block;font-size:14px}#rs .key{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
 #rs .key div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 12px}#rs .key b{display:block;margin-bottom:2px}
+#tin{margin:12px max(16px,3vw) 0;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+#tin h2{font-size:17px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}#tin h2 span{font-size:13px;color:var(--mut);font-weight:400}
+#tin table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}#tin td,#tin th{padding:6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+#tin th{color:var(--mut);font-weight:500;border-top:0}#tin td:first-child,#tin th:first-child,#tin td.l,#tin th.l{text-align:left}
+@media (max-width:560px){#tin th:nth-child(3),#tin td:nth-child(3),#tin th:nth-child(6),#tin td:nth-child(6),#tin td .sub{display:none}}
+#tin .b{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:600;font-size:13px}#tin .b.buy{background:#12351f;color:var(--up)}#tin .b.sell{background:#3a1518;color:var(--dn)}#tin .b.hold{background:#33290c;color:var(--ref)}#tin .b.wait{background:#1d2633;color:var(--mut)}
 #sc .fl{display:inline-block;background:#3a1518;color:var(--dn);border-radius:6px;padding:0 6px;margin:2px 4px 0 0;font-size:12px}#sc .ok{color:var(--up)}#sc .no{color:var(--dn)}#sc .rl{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:14px}#sc tr.lag td{background:#13261b}
 #sc,#rs,#bt{padding:8px max(16px,3vw) 32px}#sc h2,#rs h2,#bt h2{font-size:20px;margin:24px 0 4px}#sc h3,#rs h3,#bt h3{font-size:16px;margin:20px 0 6px}
 #sc .scroll,#rs .scroll,#bt .scroll{overflow-x:auto}#sc table,#rs table,#bt table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;min-width:100%}
@@ -101,6 +107,7 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
 </header>
 <main>
   <div id="note" hidden></div>
+  <section id="tin" aria-label="Tín hiệu cổ tức" hidden></section>
   <div id="ex"></div>
   <div id="lay">
   <section id="tiles" aria-label="Các nhóm ngành"></section>
@@ -383,6 +390,45 @@ async function load() {
 
 
 
+
+// ---------- Tín hiệu theo cách đã chọn (data/signals.json): cổ tức ≥ 5%, mua từ 10 phiên trước GDKHQ, bán phiên GDKHQ ----------
+const TIN = {d: null, px: {}};
+const vnToday = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
+function sessions(a, b) { // số phiên (ngày thường) từ a tới b, a < b
+  let n = 0, d = new Date(a + 'T00:00:00Z'); const e = new Date(b + 'T00:00:00Z'), s = d <= e ? 1 : -1;
+  while (d.toISOString().slice(0, 10) !== b) { d = new Date(+d + s * 864e5); const w = d.getUTCDay(); if (w && w !== 6) n += s; }
+  return n;
+}
+function addSess(a, k) { let d = new Date(a + 'T00:00:00Z'), n = 0; const s = k < 0 ? -1 : 1; while (n !== k) { d = new Date(+d + s * 864e5); const w = d.getUTCDay(); if (w && w !== 6) n += s; } return d.toISOString().slice(0, 10); }
+function drawTin() {
+  const d = TIN.d; if (!d) return;
+  const r = d.rule, today = vnToday(), L = [];
+  for (const e of d.ev) {
+    const px = TIN.px[e.s] || e.px, dy = e.d / px * 100;
+    if (dy < r.dy || e.val < r.val || (e.fl && e.fl.length > r.flags)) continue;
+    const n = sessions(today, e.ex);
+    let st;
+    if (n < 0) continue;
+    else if (n === 0) st = ['sell', 'BÁN hôm nay', 'ATC phiên GDKHQ, vẫn nhận cổ tức'];
+    else if (n === 1) st = ['hold', 'GIỮ', `Bán phiên mai ${dmy(e.ex)}, không mua mới`];
+    else if (n <= r.win) st = ['buy', 'MUA', `Hạn mua ${dmy(addSess(e.ex, -2))} · bán ${dmy(e.ex)}`];
+    else st = ['wait', 'CHỜ', `Mua từ ${dmy(addSess(e.ex, -r.win))}`];
+    L.push({...e, px, dy, n, st});
+  }
+  const ord = {sell: 0, hold: 1, buy: 2, wait: 3};
+  L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || a.ex.localeCompare(b.ex));
+  const el = $('#tin'); el.hidden = false;
+  el.innerHTML = `<h2>Tín hiệu cổ tức <span>Cổ tức ≥ ${r.dy}% giá · mua khi có lịch (≤ ${r.win} phiên trước GDKHQ) · bán phiên GDKHQ</span></h2>
+  ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th>Cổ tức</th><th>GDKHQ</th><th>Còn</th><th class="l">Việc cần làm</th></tr></thead><tbody>
+  ${L.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b></td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td>${dmy(x.ex)}</td><td>${x.n ? x.n + ' phiên' : 'hôm nay'}</td><td class="l">${x.st[2]}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
+}
+async function loadTin() {
+  try { const d = await getJSON('signals.json'); if (d && d.ev) { TIN.d = d; drawTin(); } } catch {}
+  if (TIN.d && inSession()) {
+    const cs = [...new Set(TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s))];
+    if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); for (const q of a) if (q.lastPrice > 0) TIN.px[q.sym] = q.lastPrice * 1000; drawTin(); } catch {}
+  }
+}
 // ---------- Lọc theo trường phái + soi sổ sách + ngành hưởng lợi (data/screen.json) ----------
 const SC = {d: null, k: 'graham', all: false};
 const n0 = (v, d = 1) => v == null ? '—' : fmtN(v, d);
@@ -481,7 +527,7 @@ async function vps() {
 }
 const _status = status;
 status = function () { if (Date.now() - liveAt > 30000) _status(); };
-load().then(vps); loadBT(); loadRS(); loadSC(); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); loadSC(); } }, 600000);
+load().then(vps); loadBT(); loadRS(); loadSC(); loadTin(); setInterval(() => { if (!document.hidden) loadTin(); }, 60000); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); loadSC(); } }, 600000);
 setInterval(() => { if (!document.hidden) load(); }, 60000);
 setInterval(() => { if (!document.hidden && inSession()) vps(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) vps(); });
