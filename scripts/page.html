@@ -20,6 +20,11 @@ header>*{app-region:no-drag}
 h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-region:drag}
 #vni{font-weight:600;font-variant-numeric:tabular-nums;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
 .bd.cc{background:#12351f;color:var(--up)}
+#bt{padding:8px max(16px,3vw) 32px}#bt h2{font-size:20px;margin:24px 0 4px}#bt h3{font-size:16px;margin:20px 0 6px}
+#bt .scroll{overflow-x:auto}#bt table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;min-width:100%}
+#bt th,#bt td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#bt th:first-child,#bt td:first-child{text-align:left;white-space:normal}
+#bt th{color:var(--mut);font-weight:500}#bt tr.d td{background:#1a2430}#bt .rule{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-width:820px}
+#bt .rule p{margin:4px 0}#bt details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--mut)}
 .hint{color:var(--mut);font-size:13px;margin:8px 0 0}
 #st{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
 #dot{width:10px;height:10px;border-radius:50%;background:var(--mut)}
@@ -118,6 +123,7 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
   </section>
   </div>
   </div>
+  <section id="bt" aria-label="Kiểm chứng chiến lược"></section>
 </main>
 <script id="base" type="application/json">__BASE__</script>
 <script id="news0" type="application/json">__NEWS__</script>
@@ -183,14 +189,16 @@ function sectors() {
 const DF = (s) => (B.dfn && B.dfn[s]) || {};
 const pc1 = (v) => v == null ? '—' : (v > 0 ? '+' : '') + fmtN(v, 1) + '%';
 const dmy = (d) => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
-// Gợi ý vào/ra quanh GDKHQ từ thống kê 3 năm
+// Gợi ý vào/ra theo quy tắc đã kiểm chứng (cách D): chỉ đánh trước GDKHQ khi thị trường yếu và cổ tức ≥ 3% giá
+const BT = {d: null};
 function divTip(s) {
-  const t = DF(s).dt; if (!t) return ['', 'Chưa có lần chia tiền để thống kê'];
-  const few = t.n < 3 ? ' (ít mẫu)' : '';
-  if (t.p10 > 1 && t.p10 >= t.h && t.w >= 60) return ['up', `Mua ~10 phiên trước, bán trước GDKHQ${few}`];
-  if (t.h > 1 && t.h > t.p10) return ['up', `Giữ qua GDKHQ để nhận cổ tức${few}`];
-  if (t.a10 > 1) return ['ref', `Đợi sau GDKHQ rồi mua${few}`];
-  return ['', `Không có lợi thế rõ${few}`];
+  const n = DF(s).nx, px = S.rows && S.rows[s] ? S.rows[s].px : B.base[s][7];
+  if (!n) return ['', 'Chưa có lịch GDKHQ'];
+  const y = n[1] && px ? n[1] / (px < 1000 ? px * 1000 : px) * 100 : null, min = BT.d ? BT.d.rules.d_dy : 3, weak = BT.d && BT.d.now ? BT.d.now.weak : null;
+  if (y == null) return ['', 'Cổ tức không phải tiền mặt'];
+  if (y < min) return ['', `Cổ tức ${fmtN(y, 1)}% giá: dưới ${min}%, không có lợi thế`];
+  if (weak === false) return ['ref', `Cổ tức ${fmtN(y, 1)}% nhưng thị trường đang mạnh: lợi thế nhỏ`];
+  return ['up', `Đủ điều kiện: cổ tức ${fmtN(y, 1)}%, thị trường yếu → mua ~10 phiên trước, bán phiên trước GDKHQ`];
 }
 function nextEx(s) {
   const n = DF(s).nx; if (!n) return null;
@@ -221,7 +229,7 @@ const COLS = [
   {k: 'nx', h: 'GDKHQ tới', v: 'vr', f: (r) => { const n = nextEx(r.sym); return ['ref', n ? `${dmy(n.ex)}${n.amt ? ' · ' + fmtN(n.amt, 0) + 'đ' : ''}` : '—']; }},
   {k: 'p10', h: '10 phiên trước GDKHQ', v: 'vr', f: (r) => { const t = DF(r.sym).dt; return [t ? (t.p10 > 0 ? 'up' : 'dn') : '', t ? `${pc1(t.p10)} · ${Math.round(t.w * t.n / 100)}/${t.n} lần lãi` : '—']; }},
   {k: 'hh', h: 'Giữ qua', v: 'vr', o: 1, f: (r) => { const t = DF(r.sym).dt; return [t ? (t.h > 0 ? 'up' : 'dn') : '', t ? pc1(t.h) : '—']; }},
-  {k: 'tip', h: 'Gợi ý vào/ra', v: 'vr', f: (r) => { const [c, s] = divTip(r.sym); const n = nextEx(r.sym); return ['l ' + c, esc(s) + (n && DF(r.sym).dt ? `<br><span class="sub">Lần tới: vào từ ${dmy(n.vao)}, ${/bán trước/.test(s) ? 'bán trước ' + dmy(n.ex) : 'GDKHQ ' + dmy(n.ex)}</span>` : '')]; }},
+  {k: 'tip', h: 'Gợi ý vào/ra', v: 'vr', f: (r) => { const [c, s] = divTip(r.sym); const n = nextEx(r.sym); return ['l ' + c, esc(s) + (n && c === 'up' ? `<br><span class="sub">Vào từ ${dmy(n.vao)}, bán trước ${dmy(n.ex)}</span>` : '')]; }},
 ];function draw() {
   const L = sectors().sort((a, b) => S.sort === 'flow' ? (b.ratio ?? 0) - (a.ratio ?? 0) : S.sort === 'def' ? (b.def ?? 0) - (a.def ?? 0) : b.avg - a.avg);
   if (!S.picked || !B.groups[S.sec]) S.sec = L[0].name;
@@ -233,7 +241,7 @@ const COLS = [
   </button>`).join('');
   const g = L.find((x) => x.name === S.sec);
   $('#dt').textContent = g.name;
-  $('#hint').textContent = S.view === 'pt' ? 'Beta < 0,5 và “Giảm theo VNI” thấp: ít bị kéo theo thị trường. Cổ tức 12T tính trên giá hiện tại (* là có cổ tức đặc biệt). Điểm PT 0–100 càng cao càng phòng thủ.' : S.view === 'vr' ? 'Thống kê các lần chia cổ tức tiền 3 năm qua: lãi TB nếu mua 10 phiên trước và bán ngay trước GDKHQ, so với giữ qua GDKHQ thêm 10 phiên. Mẫu ít, chỉ để tham khảo.' : '';
+  $('#hint').textContent = S.view === 'pt' ? 'Beta < 0,5 và “Giảm theo VNI” thấp: ít bị kéo theo thị trường. Cổ tức 12T tính trên giá hiện tại (* là có cổ tức đặc biệt). Điểm PT 0–100 càng cao càng phòng thủ.' : S.view === 'vr' ? 'Hai cột giữa là lịch sử riêng của từng mã (kiểm chứng cho thấy lịch sử riêng không dự báo được lần sau). Cột Gợi ý dùng quy tắc đã kiểm chứng trên 267 lệnh, xem mục Kiểm chứng chiến lược ở cuối trang.' : '';
   $('#sig').textContent = `${g.P.sym} dẫn đầu ${sgn(g.P.chg)}${cls(g.P) === 'ce' ? ' (trần)' : ''} · ${g.fu}/${g.fn} mã còn lại tăng` + (g.signal ? ` · ${g.signal}` : '');
   const exs = Object.fromEntries(B.ex.map((e) => [e[0], e[1]]));
   const val = (r, k) => ({sym: r.sym, px: r.px, chg: r.chg, val: r.val, ratio: B.base[r.sym][1] ? r.val / B.base[r.sym][1] : null, ab: r.ab, nn: r.nn,
@@ -354,6 +362,38 @@ async function load() {
   } catch { if (!shownAt) $('#stx').textContent = 'Chưa tải được giá mới'; }
   status();
 }
+
+// ---------- Kiểm chứng chiến lược (data/backtest.json) ----------
+const NM = {A: 'A · Bán trước GDKHQ', B: 'B · Giữ nhận cổ tức, bán sau 10 phiên', C: 'C · Lãi ≥3% thì bán như A, không thì giữ như B', D: 'D · Kết hợp: chỉ đánh A khi thị trường yếu + cổ tức ≥ 3%'};
+const cl = (v) => v == null ? '' : v > 0 ? 'up' : v < 0 ? 'dn' : '';
+const pc2 = (v) => `<td class="${cl(v)}">${v == null ? '—' : pc1(v)}</td>`;
+function drawBT() {
+  const d = BT.d; if (!d) return;
+  const K = ['A', 'B', 'C', 'D'].filter((k) => d.all[k]);
+  const row = (k, s, extra = '') => `<tr${k === 'D' ? ' class="d"' : ''}><td>${NM[k]}</td><td>${s.n}</td>${pc2(s.avg)}<td>${s.win}%</td>${pc2(s.ex)}<td>${fmtN(s.days, 1)}</td>${extra}</tr>`;
+  const nw = d.now;
+  $('#bt').innerHTML = `<h2>Kiểm chứng chiến lược cổ tức</h2>
+  <p class="hint">Chạy lại trên mọi lần chia cổ tức tiền của 94 mã trong 3 năm, từ ${dmy(d.vni.from)}/${d.vni.from.slice(0, 4)}. Đã trừ phí mua ${fmtN(d.rules.fee_buy * 100, 2)}%, phí bán ${fmtN(d.rules.fee_sell * 100, 2)}% và thuế cổ tức ${fmtN(d.rules.div_tax * 100, 0)}%. Vào lệnh ở giá đóng cửa phiên đầu sau ngày công bố, sớm nhất 10 phiên trước GDKHQ.</p>
+  <div class="rule"><p><b>Thị trường hiện tại: ${nw ? (nw.weak ? '<span class="dn">YẾU</span>' : '<span class="up">MẠNH</span>') : '—'}</b>${nw ? ` · VN-Index ${fmtN(nw.vni, 2)}, MA20 ${fmtN(nw.m20, 0)}, MA50 ${fmtN(nw.m50, 0)} (phiên ${dmy(nw.date)})` : ''}</p>
+  <p>${nw && nw.weak ? 'Đang trong điều kiện của cách D: ưu tiên mã sắp GDKHQ có cổ tức ≥ 3% giá, mua ~10 phiên trước và bán phiên liền trước GDKHQ.' : 'Thị trường mạnh: lệnh cổ tức chỉ lãi rất mỏng (~0,2%/lệnh) và thua giữ VN-Index. Không cần ép đánh.'}</p></div>
+  <h3>Kết quả từng cách</h3>
+  <div class="scroll"><table><thead><tr><th>Cách</th><th>Số lệnh</th><th>Lãi TB/lệnh</th><th>Tỷ lệ thắng</th><th>Hơn VNI TB</th><th>Ngày giữ</th><th>Vốn 5 phần, lãi kép</th></tr></thead><tbody>
+  ${K.map((k) => row(k, d.all[k], pc2(d.port[k].total))).join('')}
+  <tr><td>Giữ VN-Index cùng kỳ</td><td></td><td></td><td></td><td></td><td></td>${pc2(d.vni.total)}</tr></tbody></table></div>
+  <h3>Khi VN-Index giảm thì sao? (cách A)</h3>
+  <div class="scroll"><table><thead><tr><th>Diễn biến VNI trong lúc giữ</th><th>Số lệnh</th><th>Lệnh lãi TB</th><th>VNI TB</th><th>Hơn VNI</th></tr></thead><tbody>
+  ${d.regime.map((r) => `<tr><td>${esc(r.name)}</td><td>${r.n}</td>${pc2(r.A)}${pc2(r.v)}<td>${r.beat}% số lệnh</td></tr>`).join('')}</tbody></table></div>
+  <h3>Lọc lệnh theo điều kiện lúc vào</h3>
+  <div class="scroll"><table><thead><tr><th>Nhóm lệnh</th><th>Số lệnh</th><th>A lãi TB</th><th>A thắng</th><th>B lãi TB</th><th>C lãi TB</th></tr></thead><tbody>
+  ${d.groups.map((g) => `<tr><td>${esc(g.name)}</td><td>${g.A ? g.A.n : 0}</td>${pc2(g.A && g.A.avg)}<td>${g.A ? g.A.win + '%' : '—'}</td>${pc2(g.B && g.B.avg)}${pc2(g.C && g.C.avg)}</tr>`).join('')}</tbody></table></div>
+  <h3>Theo năm</h3>
+  <div class="scroll"><table><thead><tr><th>Năm</th>${K.map((k) => `<th>${k} lãi TB</th>`).join('')}<th>Số lệnh</th></tr></thead><tbody>
+  ${Object.entries(d.years).map(([y, o]) => `<tr><td>${y}</td>${K.map((k) => pc2(o[k] && o[k].avg)).join('')}<td>${o.A.n}</td></tr>`).join('')}</tbody></table></div>
+  <details><summary>40 lệnh gần nhất</summary><div class="scroll"><table><thead><tr><th>Mã</th><th>Vào</th><th>GDKHQ</th><th>Cổ tức</th><th>TT yếu?</th><th>A</th><th>B</th><th>C</th><th>VNI (A)</th></tr></thead><tbody>
+  ${d.recent.map((r) => `<tr><td>${esc(r.s)}</td><td>${dmy(r.in)}/${r.in.slice(2, 4)}</td><td>${dmy(r.ex)}/${r.ex.slice(2, 4)}</td><td>${fmtN(r.dy, 1)}%</td><td>${r.weak ? 'Có' : 'Không'}</td>${pc2(r.A)}${pc2(r.B)}${pc2(r.C)}${pc2(r.vA)}</tr>`).join('')}</tbody></table></div></details>
+  <p class="hint">Kết quả quá khứ, mẫu nhỏ, không phải khuyến nghị đầu tư. Cập nhật lúc ${hhmm(d.at)}.</p>`;
+}
+async function loadBT() { try { const d = await getJSON('backtest.json'); if (d && d.all && d.at !== (BT.d && BT.d.at)) { BT.d = d; drawBT(); draw(); } } catch {} }
 // ---------- Giá trực tiếp từ bảng giá VPS (gọi thẳng từ trình duyệt) ----------
 const VPS = 'https://bgapidatafeed.vps.com.vn/getliststockdata/' + syms.join(',');
 let liveAt = 0, vBusy = false;
@@ -384,7 +424,7 @@ async function vps() {
 }
 const _status = status;
 status = function () { if (Date.now() - liveAt > 30000) _status(); };
-load().then(vps);
+load().then(vps); loadBT(); setInterval(() => { if (!document.hidden) loadBT(); }, 600000);
 setInterval(() => { if (!document.hidden) load(); }, 60000);
 setInterval(() => { if (!document.hidden && inSession()) vps(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) vps(); });
