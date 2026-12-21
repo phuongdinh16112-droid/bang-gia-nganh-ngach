@@ -275,7 +275,7 @@ function apply(list) {
     if (px !== r.px) flashSet.add(q.Symbol);
     Object.assign(r, {px, ref, ceil: q.PriceCeiling, floor: q.PriceFloor, vol: q.TotalVolume || 0,
       chg: ref ? (px / ref - 1) * 100 : 0, val: (q.TotalValue || 0) / 1e9,
-      ab: (q.TotalActiveBuyVolume + q.TotalActiveSellVolume) > 0 ? q.TotalActiveBuyVolume / (q.TotalActiveBuyVolume + q.TotalActiveSellVolume) * 100 : null,
+      ab: q.TotalActiveBuyVolume == null ? r.ab : (q.TotalActiveBuyVolume + q.TotalActiveSellVolume) > 0 ? q.TotalActiveBuyVolume / (q.TotalActiveBuyVolume + q.TotalActiveSellVolume) * 100 : null,
       nn: ((q.BuyForeignValue || 0) - (q.SellForeignValue || 0)) / 1e9});
   }
 }
@@ -312,8 +312,34 @@ async function load() {
   } catch { if (!shownAt) $('#stx').textContent = 'Chưa tải được giá mới'; }
   status();
 }
-load();
+// ---------- Giá trực tiếp từ bảng giá VPS (gọi thẳng từ trình duyệt) ----------
+const VPS = 'https://bgapidatafeed.vps.com.vn/getliststockdata/' + syms.join(',');
+let liveAt = 0, vBusy = false;
+async function vps() {
+  if (vBusy) return; vBusy = true;
+  try {
+    const r = await fetch(VPS, {cache: 'no-store'});
+    const L = await r.json();
+    if (!Array.isArray(L) || L.length < 50) throw new Error('VPS');
+    const n = (x) => Number(x) || 0;
+    apply(L.map((x) => ({Symbol: x.sym, PriceBasic: n(x.r) * 1000, PriceCeiling: n(x.c) * 1000, PriceFloor: n(x.f) * 1000,
+      PriceCurrent: Math.round(n(x.lastPrice) * 1000), TotalVolume: n(x.lot) * 10, TotalValue: n(x.lot) * 10 * n(x.avePrice) * 1000,
+      BuyForeignValue: n(x.fBValue) * 1000, SellForeignValue: n(x.fSValue) * 1000})));
+    draw();
+    for (const tr of document.querySelectorAll('#tb tbody tr')) if (flashSet.has(tr.dataset.sym)) tr.classList.add('flash');
+    flashSet.clear();
+    liveAt = Date.now();
+    $('#dot').className = 'on';
+    $('#stx').textContent = `${inSession() ? 'Trực tiếp' : 'Giá cuối'} · ${new Date().toLocaleTimeString('vi-VN', {timeZone: 'Asia/Ho_Chi_Minh'})} · VPS`;
+  } catch { if (!liveAt) status(); }
+  finally { vBusy = false; }
+}
+const _status = status;
+status = function () { if (Date.now() - liveAt > 30000) _status(); };
+load().then(vps);
 setInterval(() => { if (!document.hidden) load(); }, 60000);
+setInterval(() => { if (!document.hidden && inSession()) vps(); }, 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) vps(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 $('#rf').hidden = false;
 $('#rf').onclick = () => load();
