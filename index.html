@@ -27,7 +27,7 @@ h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-
 #tin table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}#tin td,#tin th{padding:6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 #tin th{color:var(--mut);font-weight:500;border-top:0}#tin td:first-child,#tin th:first-child,#tin td.l,#tin th.l{text-align:left}
 @media (max-width:560px){#tin th:nth-child(3),#tin td:nth-child(3),#tin th:nth-child(6),#tin td:nth-child(6),#tin td .sub{display:none}}
-#tin .b{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:600;font-size:13px}#tin .b.buy{background:#12351f;color:var(--up)}#tin .b.sell{background:#3a1518;color:var(--dn)}#tin .b.hold{background:#33290c;color:var(--ref)}#tin .b.wait{background:#1d2633;color:var(--mut)}
+#tin .b,#sc .b{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:600;font-size:13px}#tin .b.buy,#sc .b.buy{background:#12351f;color:var(--up)}#tin .b.sell,#sc .b.sell{background:#3a1518;color:var(--dn)}#tin .b.hold,#sc .b.hold{background:#33290c;color:var(--ref)}#tin .b.wait,#sc .b.wait{background:#1d2633;color:var(--mut)}
 #sc .fl{display:inline-block;background:#3a1518;color:var(--dn);border-radius:6px;padding:0 6px;margin:2px 4px 0 0;font-size:12px}#sc .ok{color:var(--up)}#sc .no{color:var(--dn)}#sc .rl{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:14px}#sc tr.lag td{background:#13261b}
 #sc,#rs,#bt{padding:8px max(16px,3vw) 32px}#sc h2,#rs h2,#bt h2{font-size:20px;margin:24px 0 4px}#sc h3,#rs h3,#bt h3{font-size:16px;margin:20px 0 6px}
 #sc .scroll,#rs .scroll,#bt .scroll{overflow-x:auto}#sc table,#rs table,#bt table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;min-width:100%}
@@ -425,8 +425,8 @@ function drawTin() {
 async function loadTin() {
   try { const d = await getJSON('signals.json'); if (d && d.ev) { TIN.d = d; drawTin(); } } catch {}
   if (TIN.d && inSession()) {
-    const cs = [...new Set(TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s))];
-    if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); for (const q of a) if (q.lastPrice > 0) TIN.px[q.sym] = q.lastPrice * 1000; drawTin(); } catch {}
+    const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(SC.d ? SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)) : [])])];
+    if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); for (const q of a) if (q.lastPrice > 0) TIN.px[q.sym] = q.lastPrice * 1000; drawTin(); drawSC(); } catch {}
   }
 }
 // ---------- Lọc theo trường phái + soi sổ sách + ngành hưởng lợi (data/screen.json) ----------
@@ -447,9 +447,25 @@ function drawSC() {
   <h3>Mã đạt nhiều trường phái nhất</h3>
   <div class="scroll"><table><thead><tr><th>Mã</th><th>Đạt</th><th style="text-align:left">Trường phái đạt</th></tr></thead><tbody>
   ${d.multi.slice(0, 10).map((m) => `<tr><td><b>${esc(m.s)}</b> <span class="sub">${esc(m.name)}</span></td><td>${m.by.length}/${d.schools.length}</td><td style="text-align:left;white-space:normal">${esc(m.by.map((x) => x.replace(' (kiểu thu nhập)', '').split(' ').slice(-1)[0] === 'bền' ? 'Cổ tức bền' : x.split(' ').slice(-1)[0]).join(', '))}</td></tr>`).join('')}</tbody></table></div>
-  <h3>Ngành lãi tăng mạnh · mã cùng ngành giá chưa chạy</h3>
-  <div class="scroll"><table><thead><tr><th>Ngành</th><th>Mã</th><th>Lãi ${qa} (tỷ)</th><th>Lãi ${qb} (tỷ)</th><th>Tăng</th><th>Giá 3 tháng</th></tr></thead><tbody>
-  ${lag.slice(0, 8).flatMap(([ind, m]) => m.slice(0, 2).map((x) => `<tr><td>${esc(ind)}</td><td><b>${esc(x.s)}</b></td><td>${n0(x.qn, 0)}</td><td>${n0(x.qo, 0)}</td>${pc2(x.gq)}${pc2(x.r3)}</tr>`)).join('')}</tbody></table></div>`;
+  <h3>Ngành lãi tăng mạnh · mã ăn theo · điểm vào/ra</h3>
+  <div class="scroll" id="tin2"><table><thead><tr><th>Ngành</th><th>Mã</th><th>Giá</th><th>Xu hướng</th><th>Mua khi</th><th>Cắt lỗ</th><th>Chốt lời 1</th><th>Chốt lời 2</th><th class="l">Tín hiệu</th></tr></thead><tbody>
+  ${lag.slice(0, 8).flatMap(([ind, m]) => m.filter((x) => x.plan).slice(0, 2).map((x) => { const pl = x.plan, px = TIN.px[x.s] || pl.px, g = timing(px, pl);
+    return `<tr><td>${esc(ind)}</td><td><b>${esc(x.s)}</b></td><td>${fmtP(px)}</td><td class="${pl.tr === 'Tăng' ? 'up' : pl.tr === 'Giảm' ? 'dn' : 'ref'}">${pl.tr}</td><td>${pl.tr === 'Tăng' ? 'về ' : 'vượt '}${fmtP(pl.buy)}</td><td class="dn">${fmtP(pl.sl)}</td><td class="up">${fmtP(pl.tp1)}</td><td class="up">${fmtP(pl.tp2)}</td><td class="l"><span class="b ${g[0]}">${g[1]}</span></td></tr>`; })).join('')}</tbody></table></div>`;
+}
+// Tín hiệu vào/ra theo giá hiện tại (cùng cách với bảng chính)
+function timing(p, pl) {
+  if (pl.tr === 'Tăng') {
+    if (p <= pl.sl) return ['sell', 'CẮT LỖ / ĐỨNG NGOÀI'];
+    if (p >= pl.tp2) return ['sell', 'CHỐT LỜI 2'];
+    if (p >= pl.tp1) return ['hold', 'CHỐT LỜI 1'];
+    if (p >= pl.buy * 0.98 && p <= pl.buy * 1.02) return ['buy', 'MUA'];
+    return ['wait', 'CHỜ VỀ ĐIỂM MUA'];
+  }
+  if (p < pl.buy) return ['wait', 'CHỜ VƯỢT'];
+  if (p <= pl.buy * 1.03) return ['buy', 'MUA'];
+  if (p >= pl.tp2) return ['sell', 'CHỐT LỜI 2'];
+  if (p >= pl.tp1) return ['hold', 'CHỐT LỜI 1'];
+  return ['wait', 'ĐÃ CHẠY XA'];
 }
 $('#sc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.k) { SC.k = b.dataset.k; drawSC(); } });
 async function loadSC() { try { const d = await getJSON('screen.json'); if (d && d.schools && d.at !== (SC.d && SC.d.at)) { SC.d = d; drawSC(); } } catch (e) { console.error('SC', e); } }

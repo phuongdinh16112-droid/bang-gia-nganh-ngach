@@ -252,7 +252,19 @@ for x in ind:
 def hist(s):
     st = (today - datetime.timedelta(days=200)).isoformat()
     d = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={s}&startDate={st}&endDate={today.isoformat()}", f"h_{s}_{today}")
-    return s, sorted((r["Date"][:10], r["Close"], r.get("Volume") or 0) for r in d) if isinstance(d, list) else None
+    return s, sorted((r["Date"][:10], r["Close"], r.get("Volume") or 0, r.get("High") or r["Close"], r.get("Low") or r["Close"]) for r in d if r["Date"][:10] < today.isoformat()) if isinstance(d, list) else None
+def tick(p, ex): return 100 if ex != "HOSE" else 10 if p < 10000 else 50 if p < 50000 else 100
+def plan(s, q):  # cùng cách với bảng chính (base.py): xu hướng, điểm mua, cắt lỗ, chốt lời
+    c = [x[1] for x in q]; hi = [x[3] for x in q]; lo = [x[4] for x in q]
+    ma20 = sum(c[-20:]) / 20; ma50 = sum(c[-50:]) / 50
+    atr = sum(max(hi[i] - lo[i], abs(hi[i] - c[i - 1]), abs(lo[i] - c[i - 1])) for i in range(len(c) - 14, len(c))) / 14
+    trend = "Tăng" if ma20 > ma50 and c[-1] > ma50 else "Giảm" if ma20 < ma50 and c[-1] < ma50 else "Đi ngang"
+    tk = tick(c[-1], FLOOR.get(s)); rd = lambda x: int(round(x / tk) * tk)
+    buy = rd(ma20) if trend == "Tăng" else rd(max(hi[-20:]))
+    sl = rd(max(buy - 2 * atr, buy * 0.92))
+    if sl >= buy: sl = buy - tk
+    r = buy - sl
+    return {"tr": trend, "px": round(c[-1]), "buy": buy, "sl": sl, "tp1": rd(buy + 1.5 * r), "tp2": rd(buy + 3 * r)}
 groups = {}
 for s, v in info.items():
     if v["MarketCapitalization"] < 300e9 or s not in IND: continue
@@ -277,7 +289,8 @@ for h in hot:
         q = H.get(x["s"])
         if q and len(q) > 65:
             x["r3"] = round((q[-1][1] / q[-64][1] - 1) * 100, 1); x["r1"] = round((q[-1][1] / q[-22][1] - 1) * 100, 1)
-            x["val"] = round(statistics.mean(c * vol for _, c, vol in q[-20:]) / 1e9, 2)
+            x["val"] = round(statistics.mean(r[1] * r[2] for r in q[-20:]) / 1e9, 2)
+            x["plan"] = plan(x["s"], q)
     rs = sorted(x["r3"] for x in h["m"] if x.get("r3") is not None)
     h["r3med"] = rs[len(rs) // 2] if rs else None
     for x in h["m"]:
