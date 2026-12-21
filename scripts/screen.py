@@ -283,8 +283,11 @@ for h in hot:
     for x in h["m"]:
         x["gq"] = round(x["gq"] * 100, 1); x["gt"] = x["gt"] is not None and round(x["gt"] * 100, 1) or None; x["mcap"] = round(x["mcap"])
         x["pe"] = x["pe"] and round(x["pe"], 1)
+        q = F.get(x["s"], {}).get("q")
+        if q:
+            x["qn"], x["qo"] = q[-1], q[-5]
         # mã ăn theo chưa chạy: lãi quý tăng, giá 3 tháng thấp hơn trung vị ngành, có thanh khoản, không nhiều cờ đỏ
-        x["lag"] = bool(x["gq"] > 20 and x.get("r3") is not None and h["r3med"] is not None and x["r3"] < h["r3med"] and (x.get("val") or 0) >= 1 and len(x["fl"] or []) <= 1)
+        x["lag"] = bool(x["gq"] > 20 and x.get("r3") is not None and h["r3med"] is not None and x["r3"] < h["r3med"] and (x.get("val") or 0) >= 1 and len(x["fl"] or []) <= 1 and (x.get("qn") is None or x["qn"] > 0))
     h["m"].sort(key=lambda x: (not x["lag"], -x["gq"]))
 out["hot"] = hot[:15]
 for sc in out["schools"]: print(sc["name"], "đạt đủ:", sc["full"], [(p["s"], p["fl"]) for p in sc["picks"] if all(p["ok"])][:25])
