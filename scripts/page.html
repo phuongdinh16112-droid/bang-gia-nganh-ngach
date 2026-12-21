@@ -20,11 +20,13 @@ header>*{app-region:no-drag}
 h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-region:drag}
 #vni{font-weight:600;font-variant-numeric:tabular-nums;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
 .bd.cc{background:#12351f;color:var(--up)}
-#bt{padding:8px max(16px,3vw) 32px}#bt h2{font-size:20px;margin:24px 0 4px}#bt h3{font-size:16px;margin:20px 0 6px}
-#bt .scroll{overflow-x:auto}#bt table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;min-width:100%}
-#bt th,#bt td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#bt th:first-child,#bt td:first-child{text-align:left;white-space:normal}
-#bt th{color:var(--mut);font-weight:500}#bt tr.d td{background:#1a2430}#bt .rule{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-width:820px}
-#bt .rule p{margin:4px 0}#bt details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--mut)}
+#rs .hm td{min-width:64px;text-align:center;font-size:13px}#rs .hm td b{display:block;font-size:14px}#rs .key{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
+#rs .key div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 12px}#rs .key b{display:block;margin-bottom:2px}
+#rs,#bt{padding:8px max(16px,3vw) 32px}#rs h2,#bt h2{font-size:20px;margin:24px 0 4px}#rs h3,#bt h3{font-size:16px;margin:20px 0 6px}
+#rs .scroll,#bt .scroll{overflow-x:auto}#rs table,#bt table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;min-width:100%}
+#rs th,#rs td,#bt th,#bt td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#rs th:first-child,#rs td:first-child,#bt th:first-child,#bt td:first-child{text-align:left;white-space:normal}
+#rs th,#bt th{color:var(--mut);font-weight:500}#bt tr.d td{background:#1a2430}#rs .rule,#bt .rule{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-width:820px}
+#rs .rule p,#bt .rule p{margin:4px 0}#rs details summary,#bt details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--mut)}
 .hint{color:var(--mut);font-size:13px;margin:8px 0 0}
 #st{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
 #dot{width:10px;height:10px;border-radius:50%;background:var(--mut)}
@@ -123,6 +125,7 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
   </section>
   </div>
   </div>
+  <section id="rs" aria-label="Backtest 12 năm"></section>
   <section id="bt" aria-label="Kiểm chứng chiến lược"></section>
 </main>
 <script id="base" type="application/json">__BASE__</script>
@@ -189,16 +192,30 @@ function sectors() {
 const DF = (s) => (B.dfn && B.dfn[s]) || {};
 const pc1 = (v) => v == null ? '—' : (v > 0 ? '+' : '') + fmtN(v, 1) + '%';
 const dmy = (d) => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
-// Gợi ý vào/ra theo quy tắc đã kiểm chứng (cách D): chỉ đánh trước GDKHQ khi thị trường yếu và cổ tức ≥ 3% giá
-const BT = {d: null};
+// Gợi ý vào/ra theo kết quả backtest 12 năm: lợi thế rõ nhất ở mã cổ tức ≥ 5% giá, vào sớm, bán ngay phiên GDKHQ (vẫn nhận cổ tức)
+const BT = {d: null}, RS = {d: null, f: 'dy5', m: 'eb'};
+function guessEx(s) {  // đoán lần GDKHQ tới theo lịch năm ngoái
+  const c = RS.d && RS.d.cal && RS.d.cal[s]; if (!c) return null;
+  const now = Date.now();
+  for (const [d, amt, dy] of c) {
+    const g = new Date(Date.parse(d + 'T00:00:00Z') + 364 * 864e5);
+    const days = (g - now) / 864e5;
+    if (days > 3 && days < 50) return {date: g.toISOString().slice(0, 10), amt, dy, days: Math.round(days)};
+  }
+  return null;
+}
 function divTip(s) {
   const n = DF(s).nx, px = S.rows && S.rows[s] ? S.rows[s].px : B.base[s][7];
-  if (!n) return ['', 'Chưa có lịch GDKHQ'];
-  const y = n[1] && px ? n[1] / (px < 1000 ? px * 1000 : px) * 100 : null, min = BT.d ? BT.d.rules.d_dy : 3, weak = BT.d && BT.d.now ? BT.d.now.weak : null;
+  if (!n) {
+    const g = guessEx(s);
+    if (g && g.dy >= 5) return ['ref', `Năm ngoái chia ${fmtN(g.dy, 1)}% quanh ${dmy(g.date)}: có thể vào sớm (đoán lịch, rủi ro trượt)`];
+    return ['', 'Chưa có lịch GDKHQ'];
+  }
+  const y = n[1] && px ? n[1] / (px < 1000 ? px * 1000 : px) * 100 : null;
   if (y == null) return ['', 'Cổ tức không phải tiền mặt'];
-  if (y < min) return ['', `Cổ tức ${fmtN(y, 1)}% giá: dưới ${min}%, không có lợi thế`];
-  if (weak === false) return ['ref', `Cổ tức ${fmtN(y, 1)}% nhưng thị trường đang mạnh: lợi thế nhỏ`];
-  return ['up', `Đủ điều kiện: cổ tức ${fmtN(y, 1)}%, thị trường yếu → mua ~10 phiên trước, bán phiên trước GDKHQ`];
+  if (y >= 5) return ['up', `Cổ tức ${fmtN(y, 1)}% giá: vào ngay khi có lịch, bán phiên GDKHQ (vẫn nhận cổ tức)`];
+  if (y >= 3) return ['ref', `Cổ tức ${fmtN(y, 1)}%: lợi thế nhỏ`];
+  return ['', `Cổ tức ${fmtN(y, 1)}%: không có lợi thế`];
 }
 function nextEx(s) {
   const n = DF(s).nx; if (!n) return null;
@@ -229,7 +246,7 @@ const COLS = [
   {k: 'nx', h: 'GDKHQ tới', v: 'vr', f: (r) => { const n = nextEx(r.sym); return ['ref', n ? `${dmy(n.ex)}${n.amt ? ' · ' + fmtN(n.amt, 0) + 'đ' : ''}` : '—']; }},
   {k: 'p10', h: '10 phiên trước GDKHQ', v: 'vr', f: (r) => { const t = DF(r.sym).dt; return [t ? (t.p10 > 0 ? 'up' : 'dn') : '', t ? `${pc1(t.p10)} · ${Math.round(t.w * t.n / 100)}/${t.n} lần lãi` : '—']; }},
   {k: 'hh', h: 'Giữ qua', v: 'vr', o: 1, f: (r) => { const t = DF(r.sym).dt; return [t ? (t.h > 0 ? 'up' : 'dn') : '', t ? pc1(t.h) : '—']; }},
-  {k: 'tip', h: 'Gợi ý vào/ra', v: 'vr', f: (r) => { const [c, s] = divTip(r.sym); const n = nextEx(r.sym); return ['l ' + c, esc(s) + (n && c === 'up' ? `<br><span class="sub">Vào từ ${dmy(n.vao)}, bán trước ${dmy(n.ex)}</span>` : '')]; }},
+  {k: 'tip', h: 'Gợi ý vào/ra', v: 'vr', f: (r) => { const [c, s] = divTip(r.sym); const n = nextEx(r.sym); return ['l ' + c, esc(s) + (n && c === 'up' ? `<br><span class="sub">Bán phiên ${dmy(n.ex)} (GDKHQ)</span>` : '')]; }},
 ];function draw() {
   const L = sectors().sort((a, b) => S.sort === 'flow' ? (b.ratio ?? 0) - (a.ratio ?? 0) : S.sort === 'def' ? (b.def ?? 0) - (a.def ?? 0) : b.avg - a.avg);
   if (!S.picked || !B.groups[S.sec]) S.sec = L[0].name;
@@ -241,7 +258,7 @@ const COLS = [
   </button>`).join('');
   const g = L.find((x) => x.name === S.sec);
   $('#dt').textContent = g.name;
-  $('#hint').textContent = S.view === 'pt' ? 'Beta < 0,5 và “Giảm theo VNI” thấp: ít bị kéo theo thị trường. Cổ tức 12T tính trên giá hiện tại (* là có cổ tức đặc biệt). Điểm PT 0–100 càng cao càng phòng thủ.' : S.view === 'vr' ? 'Hai cột giữa là lịch sử riêng của từng mã (kiểm chứng cho thấy lịch sử riêng không dự báo được lần sau). Cột Gợi ý dùng quy tắc đã kiểm chứng trên 267 lệnh, xem mục Kiểm chứng chiến lược ở cuối trang.' : '';
+  $('#hint').textContent = S.view === 'pt' ? 'Beta < 0,5 và “Giảm theo VNI” thấp: ít bị kéo theo thị trường. Cổ tức 12T tính trên giá hiện tại (* là có cổ tức đặc biệt). Điểm PT 0–100 càng cao càng phòng thủ.' : S.view === 'vr' ? 'Hai cột giữa là lịch sử riêng của từng mã (không dự báo được lần sau). Cột Gợi ý theo backtest 12 năm, 1.058 lần chia cổ tức: xem cuối trang.' : '';
   $('#sig').textContent = `${g.P.sym} dẫn đầu ${sgn(g.P.chg)}${cls(g.P) === 'ce' ? ' (trần)' : ''} · ${g.fu}/${g.fn} mã còn lại tăng` + (g.signal ? ` · ${g.signal}` : '');
   const exs = Object.fromEntries(B.ex.map((e) => [e[0], e[1]]));
   const val = (r, k) => ({sym: r.sym, px: r.px, chg: r.chg, val: r.val, ratio: B.base[r.sym][1] ? r.val / B.base[r.sym][1] : null, ab: r.ab, nn: r.nn,
@@ -363,6 +380,58 @@ async function load() {
   status();
 }
 
+
+// ---------- Backtest 12 năm (data/research.json) ----------
+function hmColor(v, m) { if (v == null) return ''; const a = Math.min(1, Math.abs(v) / (m === 'avg' ? 3 : 2)); return v >= 0 ? `background:rgba(47,210,122,${(a * 0.55).toFixed(2)})` : `background:rgba(255,90,95,${(a * 0.55).toFixed(2)})`; }
+const XN = {'-1': 'Trước GDKHQ 1 phiên', '0': 'Phiên GDKHQ', '1': 'Sau 1 phiên', '3': 'Sau 3', '5': 'Sau 5', '10': 'Sau 10', '20': 'Sau 20'};
+const MN = {avg: 'Lãi TB/lệnh', ex: 'Hơn VN-Index', eb: 'Hơn rổ 94 mã'};
+const st = (o, k = 'avg') => o ? pc1(o[k]) : '—';
+function drawRS() {
+  const d = RS.d; if (!d) return;
+  const g = d.grid[RS.f], E = d.E, X = d.X, A = d.grid.all['10,0'], A5 = d.grid.dy5['10,0'], S5 = d.seas.rows.find((r) => /≥ 5%/.test(r.name));
+  const P = d.port;
+  $('#rs').innerHTML = `<h2>Backtest 12 năm: mua bán quanh ngày GDKHQ</h2>
+  <p class="hint">${fmtN(d.n, 0)} lần chia cổ tức tiền của 94 mã từ ${d.from.slice(0, 4)} tới nay (suy từ giá điều chỉnh VNDirect). Đã trừ phí ${fmtN((d.rules.fee_buy + d.rules.fee_sell) * 100, 1)}% và thuế cổ tức 5%. “Hơn rổ 94 mã” = so với giữ đều cả 94 mã cùng thời gian: đây là lợi thế thật của cách đánh, đã bỏ phần lãi chỉ do các mã này tốt.</p>
+  <div class="key">
+    <div><b>1. Bán ngay phiên GDKHQ tốt hơn bán trước</b>Vẫn nhận cổ tức, giá hôm GDKHQ thường giảm ít hơn số cổ tức. Giữ lâu sau GDKHQ thì kém dần.</div>
+    <div><b>2. Cổ tức ≥ 5% giá mới có lợi thế rõ</b>Mua 10 phiên trước, bán phiên GDKHQ: ${st(A5)}/lệnh, thắng ${A5.win}%, hơn rổ ${st(A5, 'eb')} (mọi mã: ${st(A)}, hơn rổ ${st(A, 'eb')}).</div>
+    <div><b>3. Vào càng sớm càng lãi</b>Tiền vào từ 15–20 phiên trước GDKHQ, trước cả khi công bố (thường chỉ công bố trước ~9 phiên). Muốn ăn đoạn này phải đoán theo lịch năm ngoái: cổ tức ≥ 5% được ${st(S5 && S5.A0)}/lệnh, hơn rổ ${st(S5 && S5.A0, 'eb')}.</div>
+    <div><b>4. Không nên</b>Mua sau GDKHQ để bắt đáy (${st(d.post['10'])}/lệnh), đặt cắt lỗ 5% (làm giảm lãi), chọn mã chỉ vì lần trước có lãi. Lọc “thị trường yếu” không còn giúp khi xét 12 năm.</div>
+  </div>
+  <h3>Lãi theo ngày mua (hàng) và ngày bán (cột)</h3>
+  <div class="bar" id="rsf" role="group" aria-label="Nhóm lệnh">${Object.entries(d.filters).map(([k, v]) => `<button data-f="${k}" aria-pressed="${k === RS.f}">${esc(v)}</button>`).join('')}</div>
+  <div class="bar" id="rsm" role="group" aria-label="Chỉ số">${Object.entries(MN).map(([k, v]) => `<button data-m="${k}" aria-pressed="${k === RS.m}">${v}</button>`).join('')}</div>
+  <div class="scroll"><table class="hm"><thead><tr><th>Mua trước GDKHQ</th>${X.map((x) => `<th>${XN[x]}</th>`).join('')}</tr></thead><tbody>
+  ${E.map((e) => `<tr><td>${e} phiên</td>${X.map((x) => { const c = g[e + ',' + x]; return c ? `<td style="${hmColor(c[RS.m], RS.m)}" title="${c.n} lệnh, thắng ${c.win}%"><b>${pc1(c[RS.m])}</b>${c.win}% thắng</td>` : '<td>—</td>'; }).join('')}</tr>`).join('')}
+  </tbody></table></div>
+  <p class="hint">${g['10,0'] ? g['10,0'].n : 0} lệnh mỗi ô. Thực tế chỉ ~50% sự kiện đã công bố ở mốc 10 phiên, ~84% ở mốc 7 phiên; các hàng 15–20 phiên chỉ làm được bằng cách đoán theo lịch năm ngoái.</p>
+  <h3>Theo mức cổ tức (mua 10 phiên trước)</h3>
+  <div class="scroll"><table><thead><tr><th>Cổ tức / giá</th><th>Số lệnh</th><th>Bán trước GDKHQ</th><th>Bán sau GDKHQ 5 phiên</th><th>Hơn rổ (bán trước)</th><th>Thắng</th></tr></thead><tbody>
+  ${d.dybins.map((b) => `<tr><td>${esc(b.name)}</td><td>${b.A.n}</td>${pc2(b.A.avg)}${pc2(b.H.avg)}${pc2(b.A.eb)}<td>${b.A.win}%</td></tr>`).join('')}</tbody></table></div>
+  <h3>Đoán trước theo lịch năm ngoái (mua ~30 ngày trước, bán phiên GDKHQ)</h3>
+  <p class="hint">${d.seas.n} lệnh, ${d.seas.hit}% năm đó chia đúng hẹn; không chia thì bán sau ngày dự đoán 30 ngày. Giữ trung bình ${fmtN(d.seas.days, 0)} phiên.</p>
+  <div class="scroll"><table><thead><tr><th>Nhóm</th><th>Số lệnh</th><th>Lãi TB</th><th>Thắng</th><th>Hơn VNI</th><th>Hơn rổ 94 mã</th></tr></thead><tbody>
+  ${d.seas.rows.map((r) => `<tr><td>${esc(r.name)}</td><td>${r.A0.n}</td>${pc2(r.A0.avg)}<td>${r.A0.win}%</td>${pc2(r.A0.ex)}${pc2(r.A0.eb)}</tr>`).join('')}</tbody></table></div>
+  <h3>Theo năm (mua 10 phiên trước, bán trước GDKHQ)</h3>
+  <div class="scroll"><table><thead><tr><th>Năm</th><th>Số lệnh</th><th>Lãi TB</th><th>Thắng</th><th>Hơn rổ</th><th>VN-Index cả năm</th></tr></thead><tbody>
+  ${d.byyear.map((y) => `<tr><td>${y.y}</td><td>${y.A.n}</td>${pc2(y.A.avg)}<td>${y.A.win}%</td>${pc2(y.A.eb)}${pc2(y.vni)}</tr>`).join('')}</tbody></table></div>
+  <h3>Theo ngành</h3>
+  <div class="scroll"><table><thead><tr><th>Ngành</th><th>Số lệnh</th><th>Lãi TB</th><th>Thắng</th><th>Hơn rổ</th></tr></thead><tbody>
+  ${d.bysec.filter((x) => x.A && x.A.n >= 10).map((x) => `<tr><td>${esc(x.sec)}</td><td>${x.A.n}</td>${pc2(x.A.avg)}<td>${x.A.win}%</td>${pc2(x.A.eb)}</tr>`).join('')}</tbody></table></div>
+  <h3>Cắt lỗ và mua sau GDKHQ</h3>
+  <div class="scroll"><table><thead><tr><th>Cách</th><th>Số lệnh</th><th>Lãi TB</th><th>Thắng</th></tr></thead><tbody>
+  ${[['Mua 10 phiên trước, bán trước GDKHQ', d.stops['10,-1']], ['Như trên + cắt lỗ 5%', d.stops['10,-1,sl5']], ['Như trên + cắt lỗ 7%', d.stops['10,-1,sl7']], ['Mua phiên GDKHQ, giữ 5 phiên', d.post['5']], ['Mua phiên GDKHQ, giữ 10 phiên', d.post['10']], ['Mua phiên GDKHQ, giữ 20 phiên', d.post['20']]].map(([n, o]) => `<tr><td>${n}</td><td>${o.n}</td>${pc2(o.avg)}<td>${o.win}%</td></tr>`).join('')}</tbody></table></div>
+  <h3>Kiểm tra ngoài mẫu: chọn cách tốt nhất trên 2014–2020, thử trên 2021–nay</h3>
+  <div class="scroll"><table><thead><tr><th>Nhóm</th><th>Cách chọn được</th><th>2014–2020</th><th>2021–nay</th><th>Hơn rổ (2021–nay)</th></tr></thead><tbody>
+  ${d.wf.map((w) => `<tr><td>${esc(w.name)}</td><td>Mua ${w.E} phiên trước, bán ${XN[w.X].toLowerCase()}</td>${pc2(w.train.avg)}${pc2(w.test.avg)}${pc2(w.test.eb)}</tr>`).join('')}</tbody></table></div>
+  <h3>Danh mục 5 phần vốn, lãi kép (từ ${d.from.slice(0, 4)})</h3>
+  <div class="scroll"><table><thead><tr><th>Cách</th><th>Chỉ đánh cổ tức, lúc rảnh để tiền mặt</th><th>Lúc rảnh giữ VN-Index</th></tr></thead><tbody>
+  ${Object.values(P).map((p) => `<tr><td>${esc(p.name)}</td>${pc2(p.only)}${pc2(p.mix)}</tr>`).join('')}
+  <tr><td>Giữ VN-Index</td>${pc2(Object.values(P)[0].vni)}<td></td></tr><tr><td>Giữ đều rổ 94 mã</td>${pc2(Object.values(P)[0].basket)}<td></td></tr></tbody></table></div>
+  <p class="hint">Rổ 94 mã tăng mạnh hơn hẳn VN-Index một phần vì đây là các mã được chọn hôm nay (đã biết là tốt), nên lãi tuyệt đối ở trên bị phóng đại. Kết quả quá khứ, không phải khuyến nghị đầu tư. Cập nhật ${hhmm(d.at)}.</p>`;
+}
+$('#rs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.f) RS.f = b.dataset.f; if (b.dataset.m) RS.m = b.dataset.m; drawRS(); });
+async function loadRS() { try { const d = await getJSON('research.json'); if (d && d.grid && d.at !== (RS.d && RS.d.at)) { RS.d = d; drawRS(); draw(); } } catch {} }
 // ---------- Kiểm chứng chiến lược (data/backtest.json) ----------
 const NM = {A: 'A · Bán trước GDKHQ', B: 'B · Giữ nhận cổ tức, bán sau 10 phiên', C: 'C · Lãi ≥3% thì bán như A, không thì giữ như B', D: 'D · Kết hợp: chỉ đánh A khi thị trường yếu + cổ tức ≥ 3%'};
 const cl = (v) => v == null ? '' : v > 0 ? 'up' : v < 0 ? 'dn' : '';
@@ -372,10 +441,10 @@ function drawBT() {
   const K = ['A', 'B', 'C', 'D'].filter((k) => d.all[k]);
   const row = (k, s, extra = '') => `<tr${k === 'D' ? ' class="d"' : ''}><td>${NM[k]}</td><td>${s.n}</td>${pc2(s.avg)}<td>${s.win}%</td>${pc2(s.ex)}<td>${fmtN(s.days, 1)}</td>${extra}</tr>`;
   const nw = d.now;
-  $('#bt').innerHTML = `<h2>Kiểm chứng chiến lược cổ tức</h2>
+  $('#bt').innerHTML = `<h2>Kiểm chứng 3 năm gần đây (theo ngày công bố thật)</h2>
   <p class="hint">Chạy lại trên mọi lần chia cổ tức tiền của 94 mã trong 3 năm, từ ${dmy(d.vni.from)}/${d.vni.from.slice(0, 4)}. Đã trừ phí mua ${fmtN(d.rules.fee_buy * 100, 2)}%, phí bán ${fmtN(d.rules.fee_sell * 100, 2)}% và thuế cổ tức ${fmtN(d.rules.div_tax * 100, 0)}%. Vào lệnh ở giá đóng cửa phiên đầu sau ngày công bố, sớm nhất 10 phiên trước GDKHQ.</p>
   <div class="rule"><p><b>Thị trường hiện tại: ${nw ? (nw.weak ? '<span class="dn">YẾU</span>' : '<span class="up">MẠNH</span>') : '—'}</b>${nw ? ` · VN-Index ${fmtN(nw.vni, 2)}, MA20 ${fmtN(nw.m20, 0)}, MA50 ${fmtN(nw.m50, 0)} (phiên ${dmy(nw.date)})` : ''}</p>
-  <p>${nw && nw.weak ? 'Đang trong điều kiện của cách D: ưu tiên mã sắp GDKHQ có cổ tức ≥ 3% giá, mua ~10 phiên trước và bán phiên liền trước GDKHQ.' : 'Thị trường mạnh: lệnh cổ tức chỉ lãi rất mỏng (~0,2%/lệnh) và thua giữ VN-Index. Không cần ép đánh.'}</p></div>
+  <p>Trong 3 năm gần đây lệnh cổ tức lãi hơn khi thị trường yếu, nhưng xét 12 năm thì điều này không còn đúng (xem bảng 12 năm ở trên).</p></div>
   <h3>Kết quả từng cách</h3>
   <div class="scroll"><table><thead><tr><th>Cách</th><th>Số lệnh</th><th>Lãi TB/lệnh</th><th>Tỷ lệ thắng</th><th>Hơn VNI TB</th><th>Ngày giữ</th><th>Vốn 5 phần, lãi kép</th></tr></thead><tbody>
   ${K.map((k) => row(k, d.all[k], pc2(d.port[k].total))).join('')}
@@ -424,7 +493,7 @@ async function vps() {
 }
 const _status = status;
 status = function () { if (Date.now() - liveAt > 30000) _status(); };
-load().then(vps); loadBT(); setInterval(() => { if (!document.hidden) loadBT(); }, 600000);
+load().then(vps); loadBT(); loadRS(); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); } }, 600000);
 setInterval(() => { if (!document.hidden) load(); }, 60000);
 setInterval(() => { if (!document.hidden && inSession()) vps(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) vps(); });
