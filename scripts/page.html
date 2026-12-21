@@ -18,6 +18,9 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px
 header>*{app-region:no-drag}
 .app header{padding-left:86px}
 h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-region:drag}
+#vni{font-weight:600;font-variant-numeric:tabular-nums;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.bd.cc{background:#12351f;color:var(--up)}
+.hint{color:var(--mut);font-size:13px;margin:8px 0 0}
 #st{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
 #dot{width:10px;height:10px;border-radius:50%;background:var(--mut)}
 #dot.on{background:var(--up);box-shadow:0 0 0 4px #2fd27a33}
@@ -29,7 +32,7 @@ main{padding:16px max(16px,3vw) 40px;display:grid;gap:14px;max-width:1500px;marg
 @media(min-width:560px){#lay{grid-template-columns:minmax(0,1fr) clamp(230px,32%,330px)}#tiles{order:2;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;padding-right:2px}}
 #det{container-type:inline-size}
 @container (max-width:480px){#tb .o{display:none}}
-.vt{display:flex;gap:6px;margin:0 0 10px}.vt button{min-height:34px;padding:0 12px;font-size:14px}
+.vt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.vt button{min-height:34px;padding:0 12px;font-size:14px}
 #note{background:#1c2530;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #note[hidden]{display:none}
 #ex{display:flex;flex-wrap:wrap;gap:8px}
@@ -55,8 +58,9 @@ main{padding:16px max(16px,3vw) 40px;display:grid;gap:14px;max-width:1500px;marg
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px}
 th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{color:var(--mut);font-weight:500;font-size:13px;cursor:pointer;user-select:none}
-th:first-child,td:first-child,th[data-k=st],td.l{text-align:left}
+th:first-child,td:first-child,th[data-k=st],th[data-k=tip],td.l{text-align:left}
 td:first-child{font-weight:700}
+#tb td.l{white-space:normal;min-width:12em}
 .tag{font-size:11px;background:#2a2410;color:var(--ref);border-radius:4px;padding:0 5px;margin-left:5px;font-weight:600}
 .flash{animation:f 1s}
 @keyframes f{from{background:#f2c23040}to{background:transparent}}
@@ -78,10 +82,12 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
 <header>
   <h1>Bảng giá ngành ngách</h1>
   <div id="st"><span id="dot"></span><span id="stx">Ảnh chụp dữ liệu</span></div>
+  <div id="vni" hidden></div>
   <div class="sp"></div>
   <div id="sort" role="group" aria-label="Sắp xếp">
     <button data-s="chg" aria-pressed="true">% hôm nay</button>
     <button data-s="flow" aria-pressed="false">Dòng tiền</button>
+    <button data-s="def" aria-pressed="false">Phòng thủ</button>
   </div>
   <button id="rf" hidden>Cập nhật</button>
 </header>
@@ -94,7 +100,8 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
   <section id="det">
     <h2 id="dt"></h2>
     <p id="sig"></p>
-    <div class="vt" id="vt" role="group" aria-label="Kiểu bảng"><button data-v="gia" aria-pressed="true">Giá &amp; dòng tiền</button><button data-v="kh" aria-pressed="false">Điểm mua · SL/TP</button></div>
+    <p id="hint" class="hint"></p>
+    <div class="vt" id="vt" role="group" aria-label="Kiểu bảng"><button data-v="gia" aria-pressed="true">Giá &amp; dòng tiền</button><button data-v="kh" aria-pressed="false">Điểm mua · SL/TP</button><button data-v="pt" aria-pressed="false">Phòng thủ</button><button data-v="vr" aria-pressed="false">Vào/ra quanh cổ tức</button></div>
     <div class="scroll"><table id="tb">
       <thead><tr></tr></thead><tbody></tbody>
     </table></div>
@@ -127,7 +134,7 @@ const sgn = (v) => v == null ? '—' : (v > 0 ? '+' : '') + fmtN(v, 2) + '%';
 let store = {};
 try { store = JSON.parse(localStorage.getItem('nganh-live') || '{}'); } catch {}
 const save = () => { try { localStorage.setItem('nganh-live', JSON.stringify({sec: S.sec, sort: S.sort, alert: S.alert, view: S.view, nscope: N.scope, ncat: N.cat})); } catch {} };
-const S = {picked: !!store.sec, sec: store.sec || null, sort: store.sort || 'chg', alert: !!store.alert, view: store.view === 'kh' ? 'kh' : 'gia', k: 'chg', dir: -1, live: false, rows: {}, prev: null};
+const S = {picked: !!store.sec, sec: store.sec || null, sort: store.sort || 'chg', alert: !!store.alert, view: ['kh', 'pt', 'vr'].includes(store.view) ? store.view : 'gia', vni: null, vniV: null, k: 'chg', dir: -1, live: false, rows: {}, prev: null};
 
 // Snapshot rows from the embedded baseline
 for (const s of syms) {
@@ -166,14 +173,36 @@ function sectors() {
     const lim = P.ceil && P.ref ? (P.ceil / P.ref - 1) * 100 : 7;
     const strong = cls(P) === 'ce' || P.chg >= lim - 1.5 || P.chg >= 5;
     const signal = strong && F.length && name !== 'Danh mục theo dõi' ? (fu / F.length >= 0.5 ? 'Lan tỏa' : 'Đơn lẻ') : '';
-    return {name, rs, avg, val, a20, ratio: a20 ? val / a20 : null, P, fu, fn: F.length, signal,
+    const ds = list.map((s) => DF(s).s).filter((x) => x != null);
+    const def = ds.length ? ds.reduce((a, x) => a + x, 0) / ds.length : null;
+    const hold = S.vni != null && S.vni <= -0.5 && avg - S.vni >= 1 && avg > -0.5;
+    return {name, rs, avg, val, a20, ratio: a20 ? val / a20 : null, P, fu, fn: F.length, signal, def, hold,
       up: rs.filter((r) => r.chg > 0).length, dn: rs.filter((r) => r.chg < 0).length};
   });
 }
+const DF = (s) => (B.dfn && B.dfn[s]) || {};
+const pc1 = (v) => v == null ? '—' : (v > 0 ? '+' : '') + fmtN(v, 1) + '%';
+const dmy = (d) => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
+// Gợi ý vào/ra quanh GDKHQ từ thống kê 3 năm
+function divTip(s) {
+  const t = DF(s).dt; if (!t) return ['', 'Chưa có lần chia tiền để thống kê'];
+  const few = t.n < 3 ? ' (ít mẫu)' : '';
+  if (t.p10 > 1 && t.p10 >= t.h && t.w >= 60) return ['up', `Mua ~10 phiên trước, bán trước GDKHQ${few}`];
+  if (t.h > 1 && t.h > t.p10) return ['up', `Giữ qua GDKHQ để nhận cổ tức${few}`];
+  if (t.a10 > 1) return ['ref', `Đợi sau GDKHQ rồi mua${few}`];
+  return ['', `Không có lợi thế rõ${few}`];
+}
+function nextEx(s) {
+  const n = DF(s).nx; if (!n) return null;
+  const ex = new Date(n[0] + 'T00:00:00Z'), vao = new Date(ex - 14 * 864e5), ra = new Date(ex - 864e5);
+  while (ra.getUTCDay() === 0 || ra.getUTCDay() === 6) ra.setTime(ra - 864e5);
+  const f = (d) => d.toISOString().slice(0, 10);
+  return {ex: n[0], amt: n[1], note: n[2], vao: f(vao), ra: f(ra)};
+}
 const COLS = [
-  {k: 'sym', h: 'Mã', v: 'gia kh', f: (r, x) => [x.c, esc(r.sym) + (x.ex ? `<span class="tag">GDKHQ ${esc(x.ex.slice(8, 10) + '/' + x.ex.slice(5, 7))}</span>` : '')]},
-  {k: 'px', h: 'Giá', v: 'gia kh', f: (r, x) => [x.c, fmtP(r.px)]},
-  {k: 'chg', h: '±%', v: 'gia kh', f: (r, x) => [x.c, sgn(r.chg)]},
+  {k: 'sym', h: 'Mã', v: 'gia kh pt vr', f: (r, x) => [x.c, esc(r.sym) + (x.ex ? `<span class="tag">GDKHQ ${esc(x.ex.slice(8, 10) + '/' + x.ex.slice(5, 7))}</span>` : '')]},
+  {k: 'px', h: 'Giá', v: 'gia kh pt vr', f: (r, x) => [x.c, fmtP(r.px)]},
+  {k: 'chg', h: '±%', v: 'gia kh pt', f: (r, x) => [x.c, sgn(r.chg)]},
   {k: 'val', h: 'GTGD (tỷ)', v: 'gia', o: 1, f: (r) => ['', fmtN(r.val, 2)]},
   {k: 'ratio', h: '× TB20', v: 'gia', f: (r, x) => [x.ratio >= 1.5 ? 'ref' : '', x.ratio == null ? '—' : fmtN(x.ratio, 2) + '×']},
   {k: 'ab', h: 'Mua CĐ', v: 'gia', f: (r) => [r.ab == null ? '' : r.ab >= 55 ? 'up' : r.ab <= 45 ? 'dn' : '', r.ab == null ? '—' : fmtN(r.ab, 0) + '%']},
@@ -183,22 +212,34 @@ const COLS = [
   {k: 'tp1', h: 'TP1', v: 'kh', f: (r) => ['up', fmtP(B.base[r.sym][5])]},
   {k: 'tp2', h: 'TP2', v: 'kh', o: 1, f: (r) => ['up', fmtP(B.base[r.sym][6])]},
   {k: 'st', h: 'Trạng thái', v: 'kh', f: (r, x) => ['l ' + (/vùng mua|vào được/.test(x.st) ? 'up' : /Gãy/.test(x.st) ? 'dn' : /TP/.test(x.st) ? 'ce' : ''), esc(x.st)]},
-];
-function draw() {
-  const L = sectors().sort((a, b) => S.sort === 'flow' ? (b.ratio ?? 0) - (a.ratio ?? 0) : b.avg - a.avg);
+  {k: 'rel', h: 'So VNI', v: 'pt', f: (r) => { const d = S.vni == null ? null : r.chg - S.vni; return [d == null ? '' : d > 0 ? 'up' : d < 0 ? 'dn' : '', d == null ? '—' : sgn(d)]; }},
+  {k: 'beta', h: 'Beta', v: 'pt', f: (r) => { const b = DF(r.sym).b; return [b != null && b < 0.5 ? 'up' : b > 1 ? 'dn' : '', b == null ? '—' : fmtN(b, 2)]; }},
+  {k: 'dc', h: 'Giảm theo VNI', v: 'pt', o: 1, f: (r) => { const v = DF(r.sym).dc; return [v != null && v < 30 ? 'up' : v > 80 ? 'dn' : '', v == null ? '—' : v + '%']; }},
+  {k: 'upd', h: 'Tăng khi VNI giảm', v: 'pt', o: 1, f: (r) => { const v = DF(r.sym).up; return [v >= 40 ? 'up' : '', v == null ? '—' : v + '% phiên']; }},
+  {k: 'dy', h: 'Cổ tức 12T', v: 'pt', f: (r) => { const d = DF(r.sym); return [d.dy >= 6 ? 'up' : '', d.dy ? fmtN(d.dy, 1) + '%' + (d.dy > 20 ? ' *' : '') : '—']; }},
+  {k: 'sc', h: 'Điểm PT', v: 'pt', f: (r) => { const v = DF(r.sym).s; return [v >= 70 ? 'up' : v < 35 ? 'dn' : '', v == null ? '—' : String(v)]; }},
+  {k: 'nx', h: 'GDKHQ tới', v: 'vr', f: (r) => { const n = nextEx(r.sym); return ['ref', n ? `${dmy(n.ex)}${n.amt ? ' · ' + fmtN(n.amt, 0) + 'đ' : ''}` : '—']; }},
+  {k: 'p10', h: '10 phiên trước GDKHQ', v: 'vr', f: (r) => { const t = DF(r.sym).dt; return [t ? (t.p10 > 0 ? 'up' : 'dn') : '', t ? `${pc1(t.p10)} · ${Math.round(t.w * t.n / 100)}/${t.n} lần lãi` : '—']; }},
+  {k: 'hh', h: 'Giữ qua', v: 'vr', o: 1, f: (r) => { const t = DF(r.sym).dt; return [t ? (t.h > 0 ? 'up' : 'dn') : '', t ? pc1(t.h) : '—']; }},
+  {k: 'tip', h: 'Gợi ý vào/ra', v: 'vr', f: (r) => { const [c, s] = divTip(r.sym); const n = nextEx(r.sym); return ['l ' + c, esc(s) + (n && DF(r.sym).dt ? `<br><span class="sub">Lần tới: vào từ ${dmy(n.vao)}, ${/bán trước/.test(s) ? 'bán trước ' + dmy(n.ex) : 'GDKHQ ' + dmy(n.ex)}</span>` : '')]; }},
+];function draw() {
+  const L = sectors().sort((a, b) => S.sort === 'flow' ? (b.ratio ?? 0) - (a.ratio ?? 0) : S.sort === 'def' ? (b.def ?? 0) - (a.def ?? 0) : b.avg - a.avg);
   if (!S.picked || !B.groups[S.sec]) S.sec = L[0].name;
   $('#tiles').innerHTML = L.map((g) => `<button class="t${g.name === S.sec ? ' sel' : ''}" data-sec="${esc(g.name)}">
-    <h3><span>${esc(g.name)}</span>${g.signal ? `<span class="bd ${g.signal === 'Lan tỏa' ? 'lt' : 'dl'}">${g.signal}</span>` : ''}</h3>
+    <h3><span>${esc(g.name)}</span>${g.signal ? `<span class="bd ${g.signal === 'Lan tỏa' ? 'lt' : 'dl'}">${g.signal}</span>` : g.hold ? '<span class="bd cc">Chống chịu</span>' : ''}</h3>
     <div class="big ${g.avg > 0.001 ? 'up' : g.avg < -0.001 ? 'dn' : 'ref'}">${sgn(g.avg)}</div>
-    <div class="sub">${g.ratio == null ? '—' : fmtN(g.ratio, 2) + '× TB20'} · ${g.up}↑ ${g.dn}↓</div>
+    <div class="sub">${S.sort === 'def' && g.def != null ? 'Điểm PT ' + Math.round(g.def) + ' · ' : ''}${S.vni != null ? 'so VNI ' + sgn(g.avg - S.vni) + ' · ' : ''}${g.ratio == null ? '—' : fmtN(g.ratio, 2) + '× TB20'} · ${g.up}↑ ${g.dn}↓</div>
     <div class="chips">${g.rs.slice().sort((a, b) => b.chg - a.chg).map((r) => `<i class="${cls(r)}">${esc(r.sym)} ${sgn(r.chg).replace('%', '')}</i>`).join('')}</div>
   </button>`).join('');
   const g = L.find((x) => x.name === S.sec);
   $('#dt').textContent = g.name;
+  $('#hint').textContent = S.view === 'pt' ? 'Beta < 0,5 và “Giảm theo VNI” thấp: ít bị kéo theo thị trường. Cổ tức 12T tính trên giá hiện tại (* là có cổ tức đặc biệt). Điểm PT 0–100 càng cao càng phòng thủ.' : S.view === 'vr' ? 'Thống kê các lần chia cổ tức tiền 3 năm qua: lãi TB nếu mua 10 phiên trước và bán ngay trước GDKHQ, so với giữ qua GDKHQ thêm 10 phiên. Mẫu ít, chỉ để tham khảo.' : '';
   $('#sig').textContent = `${g.P.sym} dẫn đầu ${sgn(g.P.chg)}${cls(g.P) === 'ce' ? ' (trần)' : ''} · ${g.fu}/${g.fn} mã còn lại tăng` + (g.signal ? ` · ${g.signal}` : '');
   const exs = Object.fromEntries(B.ex.map((e) => [e[0], e[1]]));
   const val = (r, k) => ({sym: r.sym, px: r.px, chg: r.chg, val: r.val, ratio: B.base[r.sym][1] ? r.val / B.base[r.sym][1] : null, ab: r.ab, nn: r.nn,
-    buy: B.base[r.sym][3], sl: B.base[r.sym][4], tp1: B.base[r.sym][5], tp2: B.base[r.sym][6], st: plan(r)})[k];
+    buy: B.base[r.sym][3], sl: B.base[r.sym][4], tp1: B.base[r.sym][5], tp2: B.base[r.sym][6], st: plan(r),
+    rel: S.vni == null ? null : r.chg - S.vni, beta: DF(r.sym).b, dc: DF(r.sym).dc, upd: DF(r.sym).up, dy: DF(r.sym).dy, sc: DF(r.sym).s,
+    nx: nextEx(r.sym)?.ex || '9999', p10: DF(r.sym).dt?.p10, hh: DF(r.sym).dt?.h, tip: divTip(r.sym)[1]})[k];
   const rows = g.rs.slice().sort((a, b) => {
     const x = val(a, S.k), y = val(b, S.k);
     if (typeof x === 'string') return S.dir * x.localeCompare(y, 'vi');
@@ -241,6 +282,7 @@ const todayVN = () => vnNow().toISOString().slice(0, 10);
 function drawEx() {
   const t = todayVN(), seen = new Set(), ex = [];
   for (const n of N.items) { const d = exOf(n.t); if (d && d >= t && n.t.toUpperCase().startsWith(n.s + ":") && !seen.has(n.s + d)) { seen.add(n.s + d); ex.push([n.s, d, n.t]); } }
+  for (const [s, d] of Object.entries(B.dfn || {})) if (d.nx && d.nx[0] >= t && !seen.has(s + d.nx[0])) { seen.add(s + d.nx[0]); ex.push([s, d.nx[0], d.nx[2]]); }
   ex.sort((a, b) => a[1].localeCompare(b[1]));
   B.ex = ex;
   $('#ex').innerHTML = ex.map((e) => `<span title="${esc(e[2])}">${esc(e[0])} GDKHQ ${esc(e[1].slice(8, 10) + '/' + e[1].slice(5, 7))}</span>`).join('');
@@ -296,7 +338,7 @@ function status() {
 async function load() {
   try {
     const b = await getJSON('base.json');
-    if (b.asof !== seen.b && b.base) { seen.b = b.asof; for (const [k, v] of Object.entries(b.base)) if (B.base[k] && Array.isArray(v)) B.base[k] = v; }
+    if (b.asof !== seen.b && b.base) { seen.b = b.asof; for (const [k, v] of Object.entries(b.base)) if (B.base[k] && Array.isArray(v)) B.base[k] = v; if (b.dfn) B.dfn = b.dfn; drawEx(); }
   } catch {}
   try {
     const d = await getJSON('news.json');
@@ -320,6 +362,12 @@ async function vps() {
   try {
     const r = await fetch(VPS, {cache: 'no-store'});
     const L = await r.json();
+    fetch('https://bgapidatafeed.vps.com.vn/getlistindexdetail/10', {cache: 'no-store'}).then((x) => x.json()).then((a) => {
+      const v = a && a[0]; if (!v || !v.cIndex || !v.oIndex) return;
+      S.vni = (v.cIndex / v.oIndex - 1) * 100; S.vniV = v.cIndex;
+      const el = $('#vni'); el.hidden = false; el.className = S.vni > 0 ? 'up' : S.vni < 0 ? 'dn' : 'ref';
+      el.textContent = `VN-Index ${fmtN(v.cIndex, 2)} ${sgn(S.vni)}`;
+    }).catch(() => {});
     if (!Array.isArray(L) || L.length < 50) throw new Error('VPS');
     const n = (x) => Number(x) || 0;
     apply(L.map((x) => ({Symbol: x.sym, PriceBasic: n(x.r) * 1000, PriceCeiling: n(x.c) * 1000, PriceFloor: n(x.f) * 1000,
