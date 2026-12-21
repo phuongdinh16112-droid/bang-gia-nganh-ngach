@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng giá ngành ngách</title>
+<meta name="claude:search" content="Bảng giá trực tiếp cho 94 cổ phiếu ngành ngách Việt Nam, chia thành 18 nhóm ngành. Mỗi ô ngành cho biết % thay đổi trung bình, giá trị giao dịch so với trung bình 20 phiên và tín hiệu lan tỏa khi mã dẫn sóng kéo cả nhóm. Bảng chi tiết có giá, mua chủ động, khối ngoại, điểm mua, cắt lỗ và chốt lời. Giao diện tối như bảng điện chứng khoán, giá tự cập nhật vài phút một lần trong phiên.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--pan:#131a22;--line:#223040;--ink:#e8edf2;--mut:#8b9bab;--ce:#c77dff;--up:#2fd27a;--ref:#f2c230;--dn:#ff5a5f;--fl:#38c6e8;--acc:#f2c230}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:var(--pan);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--mut)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px max(16px,3vw);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;app-region:drag}
+header>*{app-region:no-drag}
+.app header{padding-left:86px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-region:drag}
+#st{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+#dot{width:10px;height:10px;border-radius:50%;background:var(--mut)}
+#dot.on{background:var(--up);box-shadow:0 0 0 4px #2fd27a33}
+#dot.err{background:var(--dn)}
+.sp{flex:1}
+main{padding:16px max(16px,3vw) 40px;display:grid;gap:14px;max-width:1500px;margin:0 auto}
+#lay{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+#right{display:grid;gap:14px}
+@media(min-width:560px){#lay{grid-template-columns:minmax(0,1fr) clamp(230px,32%,330px)}#tiles{order:2;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;padding-right:2px}}
+#det{container-type:inline-size}
+@container (max-width:480px){#tb .o{display:none}}
+.vt{display:flex;gap:6px;margin:0 0 10px}.vt button{min-height:34px;padding:0 12px;font-size:14px}
+#note{background:#1c2530;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#note[hidden]{display:none}
+#ex{display:flex;flex-wrap:wrap;gap:8px}
+#ex span{background:#2a2410;color:var(--ref);border-radius:6px;padding:4px 10px;font-size:13px}
+#tiles{display:grid;gap:6px;align-content:start}
+.t{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;cursor:pointer;text-align:left;align-content:start;min-height:0}
+.t.sel{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
+.t h3{margin:0;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.t .big{grid-row:span 2;align-self:center;font-size:18px}
+.t .chips{grid-column:1/-1;margin-top:4px}
+.big{font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.sub{color:var(--mut);font-size:13px}
+.bd{font-size:12px;border-radius:5px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.bd.lt{background:var(--ce);color:#160624}.bd.dl{background:#3a2f12;color:var(--ref)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips i{font-style:normal;font-size:12px;font-weight:600;padding:0 4px;border-radius:4px;background:#0e141b}
+.ce{color:var(--ce)}.up{color:var(--up)}.ref{color:var(--ref)}.dn{color:var(--dn)}.fl{color:var(--fl)}
+.chips i.ce{background:#2b1640}.chips i.fl{background:#0d2c36}
+#det{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px}
+#det h2{margin:0 0 4px;font-size:22px}
+#sig{color:var(--mut);margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mut);font-weight:500;font-size:13px;cursor:pointer;user-select:none}
+th:first-child,td:first-child,th[data-k=st],td.l{text-align:left}
+td:first-child{font-weight:700}
+.tag{font-size:11px;background:#2a2410;color:var(--ref);border-radius:4px;padding:0 5px;margin-left:5px;font-weight:600}
+.flash{animation:f 1s}
+@keyframes f{from{background:#f2c23040}to{background:transparent}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+#news{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+#news h2{margin:0;font-size:22px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#nl{list-style:none;margin:0;padding:0}
+#nl li{display:grid;grid-template-columns:4.2em 7.5em minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+#nl b{color:var(--acc)}#nl time{color:var(--mut);font-size:13px}
+#nl a{color:var(--ink);text-decoration:none}#nl a:hover{text-decoration:underline}
+#nl .nw{font-size:11px;background:var(--up);color:#04130a;border-radius:4px;padding:0 5px;margin-right:6px;font-weight:700}
+@media(max-width:600px){#nl li{grid-template-columns:4.2em minmax(0,1fr)}#nl li span{grid-column:1/-1}}
+@media(max-width:600px){header{position:static}.app header{padding-left:16px}}
+footer{color:var(--mut);font-size:13px;max-width:900px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bảng giá ngành ngách</h1>
+  <div id="st"><span id="dot"></span><span id="stx">Ảnh chụp dữ liệu</span></div>
+  <div class="sp"></div>
+  <div id="sort" role="group" aria-label="Sắp xếp">
+    <button data-s="chg" aria-pressed="true">% hôm nay</button>
+    <button data-s="flow" aria-pressed="false">Dòng tiền</button>
+  </div>
+  <button id="rf" hidden>Cập nhật</button>
+</header>
+<main>
+  <div id="note" hidden></div>
+  <div id="ex"></div>
+  <div id="lay">
+  <section id="tiles" aria-label="Các nhóm ngành"></section>
+  <div id="right">
+  <section id="det">
+    <h2 id="dt"></h2>
+    <p id="sig"></p>
+    <div class="vt" id="vt" role="group" aria-label="Kiểu bảng"><button data-v="gia" aria-pressed="true">Giá &amp; dòng tiền</button><button data-v="kh" aria-pressed="false">Điểm mua · SL/TP</button></div>
+    <div class="scroll"><table id="tb">
+      <thead><tr></tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+  <section id="news">
+    <h2>Tin tức &amp; sự kiện</h2>
+    <div class="bar" id="nsc" role="group" aria-label="Phạm vi">
+      <button data-v="sector" aria-pressed="true">Ngành đang chọn</button><button data-v="all" aria-pressed="false">Tất cả 94 mã</button>
+      <span class="sub" id="nst"></span>
+    </div>
+    <div class="bar" id="nca" role="group" aria-label="Loại tin"></div>
+    <ul id="nl"></ul>
+    <div class="bar"><button id="nmore">Xem thêm</button></div>
+  </section>
+  </div>
+  </div>
+</main>
+<script id="base" type="application/json">{"asof": "2026-12-21", "newsAt": "", "groups": {"Than": ["TVD", "NBC", "THT", "HLC", "MDC", "CST", "TMB", "CLM"], "Cao su tự nhiên": ["GVR", "PHR", "DPR", "DRI", "TRC", "TNC"], "Cảng biển": ["GMD", "VSC", "PHP", "SGP", "CDN", "DVP", "VGR"], "Vận tải biển": ["HAH", "VOS", "PVT", "VTO", "VIP", "GSP"], "Phân bón & hóa chất": ["DPM", "DCM", "BFC", "LAS", "DGC", "CSV"], "Thủy sản": ["VHC", "ANV", "IDI", "FMC", "MPC", "ACL"], "Dệt may & sợi": ["TCM", "MSH", "STK", "TNG", "GIL", "ADS"], "Đường mía": ["SBT", "LSS", "QNS", "SLS"], "Nhựa": ["BMP", "NTP", "AAA"], "Khu công nghiệp": ["KBC", "IDC", "SZC", "BCM", "LHG", "SIP"], "Điện tái tạo & thủy điện": ["GEG", "HDG", "REE", "VSH", "SBA", "PC1", "VCP"], "Dầu khí thượng nguồn": ["PVS", "PVD", "BSR", "PVC", "PVB"], "Gỗ": ["PTB", "GDT", "TTF", "ACG"], "Dịch vụ hàng không": ["ACV", "SCS", "AST", "NCT", "SGN"], "Chăn nuôi": ["DBC", "BAF", "HAG", "MML"], "Dược phẩm": ["DHG", "IMP", "DBD", "DMC", "TRA"], "Đá & VLXD": ["KSB", "DHA", "VLB"], "Danh mục theo dõi": ["PCB", "VEC", "AMS"]}, "base": {"TVD": ["Than", 0.2, "Giảm", 9300, 9000, 9800, 10200, 9000, 0.0, 0.22, 9000], "NBC": ["Than", 0.29, "Giảm", 8300, 7800, 9000, 9800, 8000, 0.0, 0.31, 8000], "THT": ["Than", 0.23, "Tăng", 7200, 6600, 8100, 9000, 7300, 1.39, 0.09, 7200], "HLC": ["Than", 0.02, "Giảm", 10000, 9600, 10600, 11200, 9900, 1.02, 0.1, 9800], "MDC": ["Than", 0.01, "Giảm", 9200, 8500, 10200, 11300, 7900, 3.95, 0.0, 7600], "CST": ["Than", 1.41, "Tăng", 14600, 13500, 16200, 17900, 14700, -3.29, 0.62, 15200], "TMB": ["Than", 2.09, "Tăng", 74300, 69100, 82100, 89900, 77600, 0.78, 5.67, 77000], "CLM": ["Than", 0.07, "Tăng", 20950, 19250, 23500, 26050, 25700, 9.83, 0.04, 23400], "GVR": ["Cao su tự nhiên", 33.28, "Giảm", 29700, 28000, 32250, 34800, 28150, 0.9, 45.19, 27900], "PHR": ["Cao su tự nhiên", 10.97, "Giảm", 28700, 27600, 30350, 32000, 28150, 1.62, 8.97, 27700], "DPR": ["Cao su tự nhiên", 4.29, "Giảm", 17500, 16650, 18800, 20050, 16900, 0.6, 4.83, 16800], "DRI": ["Cao su tự nhiên", 6.17, "Giảm", 13400, 12700, 14400, 15500, 13300, 3.91, 13.16, 12800], "TRC": ["Cao su tự nhiên", 4.59, "Giảm", 19600, 18300, 21550, 23500, 19000, 0.26, 4.12, 18950], "TNC": ["Cao su tự nhiên", 4.46, "Tăng", 43800, 40300, 49000, 54300, 55300, 0.0, 0.0, 55300], "GMD": ["Cảng biển", 86.4, "Giảm", 52700, 50450, 56100, 59450, 48800, -1.71, 43.83, 49650], "VSC": ["Cảng biển", 57.02, "Giảm", 13350, 12600, 14500, 15600, 12200, -1.21, 64.85, 12350], "PHP": ["Cảng biển", 7.83, "Giảm", 45800, 44200, 48200, 50600, 41400, 0.0, 9.29, 41400], "SGP": ["Cảng biển", 0.23, "Giảm", 18400, 17400, 19900, 21400, 16800, -0.59, 0.13, 16900], "CDN": ["Cảng biển", 0.13, "Đi ngang", 29300, 28300, 30800, 32300, 27700, 0.0, 0.04, 27700], "DVP": ["Cảng biển", 0.75, "Đi ngang", 75500, 74300, 77300, 79100, 74400, 0.0, 1.09, 74400], "VGR": ["Cảng biển", 1.33, "Đi ngang", 163000, 151700, 180000, 196900, 134600, -11.27, 4.09, 151700], "HAH": ["Vận tải biển", 11.5, "Đi ngang", 48450, 46450, 51450, 54450, 47550, -0.94, 16.14, 48000], "VOS": ["Vận tải biển", 3.77, "Giảm", 10600, 10150, 11300, 11950, 10300, 2.49, 10.17, 10050], "PVT": ["Vận tải biển", 51.35, "Giảm", 19500, 18450, 21100, 22650, 19500, 6.85, 180.76, 18250], "VTO": ["Vận tải biển", 0.93, "Giảm", 10450, 10200, 10800, 11200, 10250, 0.99, 1.42, 10150], "VIP": ["Vận tải biển", 0.22, "Đi ngang", 10000, 9740, 10390, 10780, 9760, 1.56, 0.21, 9610], "GSP": ["Vận tải biển", 0.34, "Giảm", 10000, 9600, 10600, 11200, 9750, 1.35, 0.21, 9620], "DPM": ["Phân bón & hóa chất", 32.51, "Giảm", 18900, 18100, 20100, 21300, 17450, 0.0, 45.93, 17450], "DCM": ["Phân bón & hóa chất", 33.27, "Giảm", 31200, 29950, 33100, 34950, 28200, -0.88, 41.74, 28450], "BFC": ["Phân bón & hóa chất", 7.25, "Tăng", 65900, 60600, 73800, 81800, 71000, -1.11, 5.12, 71800], "LAS": ["Phân bón & hóa chất", 1.74, "Giảm", 10900, 10200, 12000, 13000, 10300, -2.83, 3.0, 10600], "DGC": ["Phân bón & hóa chất", 23.82, "Đi ngang", 35800, 33300, 39550, 43300, 34500, -2.27, 27.33, 35300], "CSV": ["Phân bón & hóa chất", 10.68, "Đi ngang", 23800, 22100, 26350, 28900, 23250, -0.85, 21.39, 23450], "VHC": ["Thủy sản", 9.8, "Giảm", 47950, 45750, 51250, 54550, 45450, -1.84, 13.24, 46300], "ANV": ["Thủy sản", 16.33, "Đi ngang", 18400, 17100, 20350, 22300, 17250, -2.82, 26.06, 17750], "IDI": ["Thủy sản", 0.96, "Giảm", 4660, 4350, 5120, 5590, 4250, -2.75, 1.26, 4370], "FMC": ["Thủy sản", 0.52, "Giảm", 34100, 33000, 35750, 37400, 33750, 0.45, 0.49, 33600], "MPC": ["Thủy sản", 0.26, "Giảm", 12600, 11900, 13600, 14700, 11700, -2.5, 0.15, 12000], "ACL": ["Thủy sản", 0.14, "Giảm", 11250, 10350, 12600, 13950, 10100, -2.88, 0.07, 10400], "TCM": ["Dệt may & sợi", 11.7, "Giảm", 14950, 13950, 16450, 17950, 13550, -1.45, 11.22, 13750], "MSH": ["Dệt may & sợi", 4.05, "Giảm", 31100, 29450, 33600, 36050, 28700, -0.69, 4.31, 28900], "STK": ["Dệt may & sợi", 0.47, "Đi ngang", 7810, 7190, 8740, 9670, 7650, 4.79, 0.45, 7300], "TNG": ["Dệt may & sợi", 8.95, "Giảm", 17400, 16400, 18900, 20400, 16400, -1.2, 11.6, 16600], "GIL": ["Dệt may & sợi", 0.47, "Đi ngang", 8990, 8490, 9740, 10490, 8710, 1.63, 0.73, 8570], "ADS": ["Dệt may & sợi", 0.27, "Giảm", 7620, 7200, 8250, 8880, 7250, 1.54, 0.19, 7140], "SBT": ["Đường mía", 24.33, "Tăng", 21450, 20950, 22200, 22950, 21800, 1.87, 38.52, 21400], "LSS": ["Đường mía", 0.23, "Giảm", 7540, 7260, 7960, 8380, 7390, 0.0, 0.24, 7390], "QNS": ["Đường mía", 6.88, "Đi ngang", 50100, 49000, 51800, 53400, 49900, 0.6, 7.67, 49600], "SLS": ["Đường mía", 0.1, "Giảm", 125000, 120600, 131600, 138200, 117300, -0.68, 0.08, 118100], "BMP": ["Nhựa", 7.49, "Giảm", 134500, 131700, 138700, 142900, 128400, -0.39, 3.36, 128900], "NTP": ["Nhựa", 6.87, "Tăng", 53800, 51400, 57400, 61000, 55100, -0.18, 4.01, 55200], "AAA": ["Nhựa", 3.86, "Giảm", 6680, 6490, 6960, 7250, 6190, -0.48, 2.99, 6220], "KBC": ["Khu công nghiệp", 27.95, "Giảm", 27000, 26100, 28350, 29700, 26000, -1.7, 23.11, 26450], "IDC": ["Khu công nghiệp", 41.2, "Tăng", 35400, 33100, 38800, 42300, 35500, 0.0, 48.72, 35500], "SZC": ["Khu công nghiệp", 10.93, "Giảm", 19750, 18400, 21800, 23800, 18850, -1.57, 8.07, 19150], "BCM": ["Khu công nghiệp", 11.94, "Giảm", 36600, 34400, 39900, 43200, 31500, -0.32, 8.29, 31600], "LHG": ["Khu công nghiệp", 0.63, "Giảm", 26300, 25650, 27300, 28250, 25900, 0.19, 0.57, 25850], "SIP": ["Khu công nghiệp", 3.86, "Giảm", 43500, 42450, 45100, 46650, 42500, -1.51, 3.97, 43150], "GEG": ["Điện tái tạo & thủy điện", 1.72, "Giảm", 11550, 11100, 12200, 12900, 11000, -1.35, 1.19, 11150], "HDG": ["Điện tái tạo & thủy điện", 32.1, "Tăng", 16100, 14900, 17900, 19700, 15950, -3.04, 39.32, 16450], "REE": ["Điện tái tạo & thủy điện", 26.09, "Giảm", 48100, 46400, 50650, 53200, 44600, -1.65, 13.01, 45350], "VSH": ["Điện tái tạo & thủy điện", 0.28, "Giảm", 40000, 39050, 41400, 42850, 39700, -0.5, 0.42, 39900], "SBA": ["Điện tái tạo & thủy điện", 0.25, "Giảm", 23450, 21600, 26200, 29000, 21900, -0.45, 0.39, 22000], "PC1": ["Điện tái tạo & thủy điện", 25.08, "Tăng", 16900, 15850, 18500, 20050, 17500, 0.29, 15.59, 17450], "VCP": ["Điện tái tạo & thủy điện", 10.54, "Tăng", 32850, 30200, 36800, 40800, 34800, 0.0, 6.45, 34800], "PVS": ["Dầu khí thượng nguồn", 78.61, "Giảm", 28100, 26200, 31000, 33800, 27100, 2.26, 153.34, 26500], "PVD": ["Dầu khí thượng nguồn", 70.43, "Giảm", 17500, 16350, 19200, 20950, 16250, 3.83, 114.51, 15650], "BSR": ["Dầu khí thượng nguồn", 176.14, "Giảm", 24700, 23100, 27100, 29500, 22000, 5.52, 446.22, 20850], "PVC": ["Dầu khí thượng nguồn", 4.5, "Giảm", 10400, 9800, 11300, 12200, 9600, 2.13, 4.43, 9400], "PVB": ["Dầu khí thượng nguồn", 0.86, "Giảm", 17800, 16500, 19800, 21700, 15200, 1.33, 2.14, 15000], "PTB": ["Gỗ", 1.46, "Giảm", 30000, 28900, 31650, 33300, 28700, -0.17, 0.59, 28750], "GDT": ["Gỗ", 0.14, "Tăng", 15150, 14850, 15600, 16050, 15200, -0.65, 0.16, 15300], "TTF": ["Gỗ", 0.36, "Giảm", 1200, 1120, 1320, 1440, 1030, -0.96, 0.26, 1040], "ACG": ["Gỗ", 0.04, "Giảm", 30200, 28200, 33200, 36200, 28000, 0.0, 0.13, 28000], "ACV": ["Dịch vụ hàng không", 13.94, "Giảm", 37600, 36150, 39800, 41950, 35100, 0.29, 8.9, 35000], "SCS": ["Dịch vụ hàng không", 3.24, "Giảm", 39450, 38700, 40600, 41700, 38500, -0.39, 2.46, 38650], "AST": ["Dịch vụ hàng không", 0.07, "Giảm", 59000, 55900, 63600, 68300, 56500, 0.0, 0.05, 56500], "NCT": ["Dịch vụ hàng không", 1.03, "Giảm", 77100, 76100, 78600, 80100, 76400, 0.13, 0.2, 76300], "SGN": ["Dịch vụ hàng không", 0.42, "Đi ngang", 57000, 54900, 60200, 63300, 54900, 1.1, 0.25, 54300], "DBC": ["Chăn nuôi", 24.92, "Giảm", 16800, 16150, 17800, 18750, 15200, -1.3, 14.55, 15400], "BAF": ["Chăn nuôi", 27.66, "Tăng", 30650, 29900, 31800, 32900, 30700, 0.16, 23.85, 30650], "HAG": ["Chăn nuôi", 36.27, "Giảm", 14000, 13550, 14700, 15350, 13650, 0.0, 40.77, 13650], "MML": ["Chăn nuôi", 0.81, "Giảm", 24100, 23200, 25400, 26800, 21600, -0.46, 0.22, 21700], "DHG": ["Dược phẩm", 0.94, "Giảm", 85900, 83900, 88900, 91900, 85700, 0.23, 0.57, 85500], "IMP": ["Dược phẩm", 0.25, "Giảm", 33800, 32700, 35450, 37100, 26700, -0.93, 0.52, 26950], "DBD": ["Dược phẩm", 1.3, "Giảm", 44000, 42150, 46800, 49550, 41500, 0.12, 0.09, 41450], "DMC": ["Dược phẩm", 0.04, "Giảm", 54200, 52200, 57200, 60200, 50000, -0.99, 0.06, 50500], "TRA": ["Dược phẩm", 0.14, "Giảm", 33600, 31000, 37500, 41400, 31500, 1.88, 0.02, 30920], "KSB": ["Đá & VLXD", 5.81, "Giảm", 11950, 11400, 12800, 13600, 11450, -2.14, 4.39, 11700], "DHA": ["Đá & VLXD", 1.99, "Tăng", 60500, 58200, 64000, 67400, 60100, -0.99, 0.73, 60700], "VLB": ["Đá & VLXD", 1.36, "Giảm", 50000, 48900, 51600, 53300, 48400, -0.62, 1.56, 48700], "PCB": ["Danh mục theo dõi", 10.96, "Tăng", 10750, 9900, 12000, 13300, 11600, -4.13, 13.5, 12100], "VEC": ["Danh mục theo dõi", 0.18, "Tăng", 27200, 25000, 30500, 33800, 29200, -2.67, 0.44, 30000], "AMS": ["Danh mục theo dõi", 2.63, "Tăng", 9200, 8460, 10310, 11420, 9300, 1.09, 0.96, 9200]}, "ex": []}</script>
+<script id="news0" type="application/json">[]</script>
+<script>
+{
+const B = JSON.parse(document.getElementById('base').textContent);
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const syms = Object.keys(B.base);
+const URL_Q = 'https://www.fireant.vn/api/Data/Markets/Quotes?symbols=' + syms.join(',');
+const fmtP = (v) => v == null ? '—' : (v / 1000).toLocaleString('vi-VN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fmtN = (v, d = 1) => v == null || isNaN(v) ? '—' : v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const sgn = (v) => v == null ? '—' : (v > 0 ? '+' : '') + fmtN(v, 2) + '%';
+let store = {};
+try { store = JSON.parse(localStorage.getItem('nganh-live') || '{}'); } catch {}
+const save = () => { try { localStorage.setItem('nganh-live', JSON.stringify({sec: S.sec, sort: S.sort, alert: S.alert, view: S.view, nscope: N.scope, ncat: N.cat})); } catch {} };
+const S = {picked: !!store.sec, sec: store.sec || null, sort: store.sort || 'chg', alert: !!store.alert, view: store.view === 'kh' ? 'kh' : 'gia', k: 'chg', dir: -1, live: false, rows: {}, prev: null};
+
+// Snapshot rows from the embedded baseline
+for (const s of syms) {
+  const b = B.base[s];
+  S.rows[s] = {sym: s, sec: b[0], px: b[7], ref: b[10], ceil: null, floor: null, chg: b[8], val: b[9], ab: null, nn: null, vol: 1};
+}
+
+function cls(r) {
+  if (r.vol > 0 && r.ceil && r.px >= r.ceil) return 'ce';
+  if (r.vol > 0 && r.floor && r.px <= r.floor) return 'fl';
+  return r.chg > 0.001 ? 'up' : r.chg < -0.001 ? 'dn' : 'ref';
+}
+function plan(r) {
+  const b = B.base[r.sym], [trend, buy, sl, tp1, tp2] = [b[2], b[3], b[4], b[5], b[6]], p = r.px;
+  if (trend === 'Tăng') {
+    if (p <= sl) return 'Gãy hỗ trợ, đứng ngoài';
+    if (p >= buy * 0.98 && p <= buy * 1.02) return 'Trong vùng mua';
+    if (p < buy * 0.98) return 'Dưới MA20, theo dõi';
+    if (p >= tp2) return 'Đã đạt TP2';
+    if (p >= tp1) return 'Đã đạt TP1';
+    return 'Chờ chỉnh về vùng mua';
+  }
+  if (p < buy) return 'Chờ vượt';
+  if (p <= buy * 1.03) return 'Vừa vượt, vào được';
+  if (p >= tp2) return 'Đã đạt TP2';
+  if (p >= tp1) return 'Đã đạt TP1';
+  return 'Đã chạy xa điểm mua';
+}
+function sectors() {
+  return Object.entries(B.groups).map(([name, list]) => {
+    const rs = list.map((s) => S.rows[s]);
+    const avg = rs.reduce((a, r) => a + r.chg, 0) / rs.length;
+    const val = rs.reduce((a, r) => a + r.val, 0), a20 = list.reduce((a, s) => a + B.base[s][1], 0);
+    const P = rs.reduce((m, r) => (r.chg > m.chg || (r.chg === m.chg && r.val > m.val)) ? r : m, rs[0]);
+    const F = rs.filter((r) => r !== P), fu = F.filter((r) => r.chg > 0).length;
+    const lim = P.ceil && P.ref ? (P.ceil / P.ref - 1) * 100 : 7;
+    const strong = cls(P) === 'ce' || P.chg >= lim - 1.5 || P.chg >= 5;
+    const signal = strong && F.length && name !== 'Danh mục theo dõi' ? (fu / F.length >= 0.5 ? 'Lan tỏa' : 'Đơn lẻ') : '';
+    return {name, rs, avg, val, a20, ratio: a20 ? val / a20 : null, P, fu, fn: F.length, signal,
+      up: rs.filter((r) => r.chg > 0).length, dn: rs.filter((r) => r.chg < 0).length};
+  });
+}
+const COLS = [
+  {k: 'sym', h: 'Mã', v: 'gia kh', f: (r, x) => [x.c, esc(r.sym) + (x.ex ? `<span class="tag">GDKHQ ${esc(x.ex.slice(8, 10) + '/' + x.ex.slice(5, 7))}</span>` : '')]},
+  {k: 'px', h: 'Giá', v: 'gia kh', f: (r, x) => [x.c, fmtP(r.px)]},
+  {k: 'chg', h: '±%', v: 'gia kh', f: (r, x) => [x.c, sgn(r.chg)]},
+  {k: 'val', h: 'GTGD (tỷ)', v: 'gia', o: 1, f: (r) => ['', fmtN(r.val, 2)]},
+  {k: 'ratio', h: '× TB20', v: 'gia', f: (r, x) => [x.ratio >= 1.5 ? 'ref' : '', x.ratio == null ? '—' : fmtN(x.ratio, 2) + '×']},
+  {k: 'ab', h: 'Mua CĐ', v: 'gia', f: (r) => [r.ab == null ? '' : r.ab >= 55 ? 'up' : r.ab <= 45 ? 'dn' : '', r.ab == null ? '—' : fmtN(r.ab, 0) + '%']},
+  {k: 'nn', h: 'NN ròng (tỷ)', v: 'gia', o: 1, f: (r) => [r.nn > 0 ? 'up' : r.nn < 0 ? 'dn' : '', r.nn == null ? '—' : fmtN(r.nn, 2)]},
+  {k: 'buy', h: 'Điểm mua', v: 'kh', f: (r) => ['', fmtP(B.base[r.sym][3])]},
+  {k: 'sl', h: 'Cắt lỗ', v: 'kh', f: (r) => ['dn', fmtP(B.base[r.sym][4])]},
+  {k: 'tp1', h: 'TP1', v: 'kh', f: (r) => ['up', fmtP(B.base[r.sym][5])]},
+  {k: 'tp2', h: 'TP2', v: 'kh', o: 1, f: (r) => ['up', fmtP(B.base[r.sym][6])]},
+  {k: 'st', h: 'Trạng thái', v: 'kh', f: (r, x) => ['l ' + (/vùng mua|vào được/.test(x.st) ? 'up' : /Gãy/.test(x.st) ? 'dn' : /TP/.test(x.st) ? 'ce' : ''), esc(x.st)]},
+];
+function draw() {
+  const L = sectors().sort((a, b) => S.sort === 'flow' ? (b.ratio ?? 0) - (a.ratio ?? 0) : b.avg - a.avg);
+  if (!S.picked || !B.groups[S.sec]) S.sec = L[0].name;
+  $('#tiles').innerHTML = L.map((g) => `<button class="t${g.name === S.sec ? ' sel' : ''}" data-sec="${esc(g.name)}">
+    <h3><span>${esc(g.name)}</span>${g.signal ? `<span class="bd ${g.signal === 'Lan tỏa' ? 'lt' : 'dl'}">${g.signal}</span>` : ''}</h3>
+    <div class="big ${g.avg > 0.001 ? 'up' : g.avg < -0.001 ? 'dn' : 'ref'}">${sgn(g.avg)}</div>
+    <div class="sub">${g.ratio == null ? '—' : fmtN(g.ratio, 2) + '× TB20'} · ${g.up}↑ ${g.dn}↓</div>
+    <div class="chips">${g.rs.slice().sort((a, b) => b.chg - a.chg).map((r) => `<i class="${cls(r)}">${esc(r.sym)} ${sgn(r.chg).replace('%', '')}</i>`).join('')}</div>
+  </button>`).join('');
+  const g = L.find((x) => x.name === S.sec);
+  $('#dt').textContent = g.name;
+  $('#sig').textContent = `${g.P.sym} dẫn đầu ${sgn(g.P.chg)}${cls(g.P) === 'ce' ? ' (trần)' : ''} · ${g.fu}/${g.fn} mã còn lại tăng` + (g.signal ? ` · ${g.signal}` : '');
+  const exs = Object.fromEntries(B.ex.map((e) => [e[0], e[1]]));
+  const val = (r, k) => ({sym: r.sym, px: r.px, chg: r.chg, val: r.val, ratio: B.base[r.sym][1] ? r.val / B.base[r.sym][1] : null, ab: r.ab, nn: r.nn,
+    buy: B.base[r.sym][3], sl: B.base[r.sym][4], tp1: B.base[r.sym][5], tp2: B.base[r.sym][6], st: plan(r)})[k];
+  const rows = g.rs.slice().sort((a, b) => {
+    const x = val(a, S.k), y = val(b, S.k);
+    if (typeof x === 'string') return S.dir * x.localeCompare(y, 'vi');
+    return S.dir * ((x ?? -1e15) - (y ?? -1e15));
+  });
+  const C = COLS.filter((c) => c.v.includes(S.view));
+  $('#tb thead tr').innerHTML = C.map((c) => `<th data-k="${c.k}"${c.o ? ' class="o"' : ''}>${c.h}${S.k === c.k ? (S.dir > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('');
+  $('#tb tbody').innerHTML = rows.map((r) => {
+    const ctx = {c: cls(r), st: plan(r), ratio: val(r, 'ratio'), ex: exs[r.sym]};
+    return `<tr data-sym="${esc(r.sym)}">` + C.map((c) => { const [cl, h] = c.f(r, ctx); return `<td class="${cl}${c.o ? ' o' : ''}">${h}</td>`; }).join('') + '</tr>';
+  }).join('');
+  for (const b of document.querySelectorAll('#vt button')) b.setAttribute('aria-pressed', String(b.dataset.v === S.view));
+  for (const b of document.querySelectorAll('#sort button')) b.setAttribute('aria-pressed', String(b.dataset.s === S.sort));
+  return L;
+}
+$('#tiles').addEventListener('click', (e) => { const t = e.target.closest('.t'); if (t) { S.sec = t.dataset.sec; S.picked = true; save(); draw(); drawNews(); if (innerWidth < 560) $('#det').scrollIntoView({block: 'start'}); } });
+$('#vt').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.view = b.dataset.v; save(); draw(); } });
+$('#sort').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.sort = b.dataset.s; save(); draw(); } });
+$('#tb thead').addEventListener('click', (e) => { const th = e.target.closest('th'); if (!th) return; const k = th.dataset.k; S.dir = S.k === k ? -S.dir : (k === 'sym' || k === 'st' ? 1 : -1); S.k = k; draw(); });
+addEventListener('claude:export', (e) => e.detail.setRows('#tb', Object.values(S.rows).map((r) => ({Mã: r.sym, Ngành: r.sec, Giá: r.px, '±%': r.chg, 'GTGD (tỷ)': r.val, 'Trạng thái': plan(r)}))));
+draw();
+$('#stx').textContent = `Ảnh chụp lúc ${B.asof} (giờ VN)`;
+
+// ---------- Live mode (installed desktop app) ----------
+const vnNow = () => new Date(Date.now() + 7 * 3600e3);
+const inSession = () => { const d = vnNow(), w = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); return w >= 1 && w <= 5 && m >= 535 && m <= 905; };
+let flashSet = new Set();
+
+// ---------- News ----------
+const CATS = [
+  ['Cổ tức & quyền', /cổ tức|gdkhq|không hưởng quyền|đăng ký cuối cùng|chốt quyền|tạm ứng|cổ phiếu thưởng|thưởng cổ phiếu|tăng vốn|phát hành cổ phiếu|quyền mua|hoàn nhập|quỹ đầu tư phát triển/],
+  ['Đại hội & nghị quyết', /đại hội|đhđcđ|nghị quyết|tài liệu họp|biên bản/],
+  ['Kết quả kinh doanh', /lợi nhuận|kết quả kinh doanh|báo cáo tài chính|bctc|doanh thu|lãi |lỗ /],
+  ['Cổ đông & nội bộ', /đăng ký mua|đăng ký bán|giao dịch cổ phiếu|cổ đông lớn|người nội bộ|thoái vốn|mua vào|bán ra/],
+];
+const catOf = (t) => { const l = t.toLowerCase(); for (const [n, rx] of CATS) if (rx.test(l)) return n; return 'Khác'; };
+const exOf = (t) => { const m = /(\d{1,2})\.(\d{1,2})\.(\d{4}),?\s*ngày GDKHQ/i.exec(t); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null; };
+const N = {items: JSON.parse(document.getElementById('news0').textContent), scope: store.nscope || 'sector', cat: store.ncat || 'Cổ tức & quyền', limit: 20, at: B.newsAt};
+const todayVN = () => vnNow().toISOString().slice(0, 10);
+function drawEx() {
+  const t = todayVN(), seen = new Set(), ex = [];
+  for (const n of N.items) { const d = exOf(n.t); if (d && d >= t && n.t.toUpperCase().startsWith(n.s + ":") && !seen.has(n.s + d)) { seen.add(n.s + d); ex.push([n.s, d, n.t]); } }
+  ex.sort((a, b) => a[1].localeCompare(b[1]));
+  B.ex = ex;
+  $('#ex').innerHTML = ex.map((e) => `<span title="${esc(e[2])}">${esc(e[0])} GDKHQ ${esc(e[1].slice(8, 10) + '/' + e[1].slice(5, 7))}</span>`).join('');
+}
+function drawNews() {
+  const inSec = new Set(B.groups[S.sec] || []);
+  const pool = N.items.filter((n) => N.scope === 'all' || inSec.has(n.s));
+  const cats = ['Tất cả', ...CATS.map((c) => c[0]), 'Khác'];
+  const cnt = (c) => c === 'Tất cả' ? pool.length : pool.filter((n) => catOf(n.t) === c).length;
+  $('#nca').innerHTML = cats.map((c) => `<button data-c="${esc(c)}" aria-pressed="${c === N.cat}">${esc(c)} (${cnt(c)})</button>`).join('');
+  for (const b of document.querySelectorAll('#nsc button')) b.setAttribute('aria-pressed', String(b.dataset.v === N.scope));
+  const list = pool.filter((n) => N.cat === 'Tất cả' || catOf(n.t) === N.cat);
+  const now = Date.now();
+  $('#nl').innerHTML = list.slice(0, N.limit).map((n) => {
+    const d = new Date(n.p), fresh = now - d < 3 * 864e5;
+    const when = n.p.slice(8, 10) + '/' + n.p.slice(5, 7) + ' ' + n.p.slice(11, 16);
+    const title = esc(n.t), link = /^https:\/\//.test(n.u) ? `<a href="${esc(n.u)}" target="_blank" rel="noopener">${title}</a>` : title;
+    return `<li><b>${esc(n.s)}</b><time>${esc(when)}</time><span>${fresh ? '<i class="nw">Mới</i>' : ''}${link}</span></li>`;
+  }).join('') || '<li><span class="sub">Không có tin trong 45 ngày qua.</span></li>';
+  $('#nmore').hidden = list.length <= N.limit;
+  $('#nst').textContent = `· tin lấy lúc ${N.at}`;
+}
+$('#nsc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { N.scope = b.dataset.v; N.limit = 20; save(); drawNews(); } });
+$('#nca').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { N.cat = b.dataset.c; N.limit = 20; save(); drawNews(); } });
+$('#nmore').onclick = () => { N.limit += 20; drawNews(); };
+drawEx(); drawNews();
+
+function apply(list) {
+  for (const q of list) {
+    const r = S.rows[q.Symbol]; if (!r) continue;
+    const ref = q.PriceBasic || r.ref, px = q.PriceCurrent || q.PriceLast || ref;
+    if (px !== r.px) flashSet.add(q.Symbol);
+    Object.assign(r, {px, ref, ceil: q.PriceCeiling, floor: q.PriceFloor, vol: q.TotalVolume || 0,
+      chg: ref ? (px / ref - 1) * 100 : 0, val: (q.TotalValue || 0) / 1e9,
+      ab: (q.TotalActiveBuyVolume + q.TotalActiveSellVolume) > 0 ? q.TotalActiveBuyVolume / (q.TotalActiveBuyVolume + q.TotalActiveSellVolume) * 100 : null,
+      nn: ((q.BuyForeignValue || 0) - (q.SellForeignValue || 0)) / 1e9});
+  }
+}
+
+
+// ---------- Data files refreshed by GitHub Actions ----------
+const toQ = (o) => Object.entries(o || {}).map(([s, a]) => Array.isArray(a) ? {Symbol: s, PriceBasic: a[0], PriceCeiling: a[1], PriceFloor: a[2], PriceCurrent: a[3], TotalVolume: a[4], TotalValue: a[5],
+  TotalActiveBuyVolume: a[6] || 0, TotalActiveSellVolume: a[7] || 0, BuyForeignValue: a[8] || 0, SellForeignValue: a[9] || 0} : null).filter(Boolean);
+const hhmm = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('vi-VN', {timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'}); };
+const getJSON = async (f) => { const r = await fetch(`data/${f}?t=${Date.now()}`, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return r.json(); };
+let seen = {q: '', n: '', b: ''}, shownAt = null;
+function status() {
+  if (!shownAt) return;
+  const age = (Date.now() - new Date(shownAt)) / 60000;
+  $('#dot').className = age < 15 ? 'on' : '';
+  $('#stx').textContent = `Giá lúc ${hhmm(shownAt)}` + (age >= 15 && inSession() ? ` · trễ ${Math.round(age)} phút` : '');
+}
+async function load() {
+  try {
+    const b = await getJSON('base.json');
+    if (b.asof !== seen.b && b.base) { seen.b = b.asof; for (const [k, v] of Object.entries(b.base)) if (B.base[k] && Array.isArray(v)) B.base[k] = v; }
+  } catch {}
+  try {
+    const d = await getJSON('news.json');
+    if (d.at !== seen.n && Array.isArray(d.items) && d.items.length) { seen.n = d.at; N.items = d.items.filter((n) => n && n.s && n.t && n.p); N.at = hhmm(d.at); drawEx(); drawNews(); }
+  } catch {}
+  try {
+    const d = await getJSON('quotes.json');
+    if (d.at !== seen.q && d.q) {
+      seen.q = d.at; apply(toQ(d.q)); draw(); drawNews();
+      for (const tr of document.querySelectorAll('#tb tbody tr')) if (flashSet.has(tr.dataset.sym)) tr.classList.add('flash');
+      flashSet.clear(); shownAt = d.at;
+    }
+  } catch { if (!shownAt) $('#stx').textContent = 'Chưa tải được giá mới'; }
+  status();
+}
+load();
+setInterval(() => { if (!document.hidden) load(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+$('#rf').hidden = false;
+$('#rf').onclick = () => load();
+}
+</script>
+</body>
+</html>

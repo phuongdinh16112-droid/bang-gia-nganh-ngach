@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng giá ngành ngách</title>
+<meta name="claude:search" content="Bảng giá trực tiếp cho 94 cổ phiếu ngành ngách Việt Nam, chia thành 18 nhóm ngành. Mỗi ô ngành cho biết % thay đổi trung bình, giá trị giao dịch so với trung bình 20 phiên và tín hiệu lan tỏa khi mã dẫn sóng kéo cả nhóm. Bảng chi tiết có giá, mua chủ động, khối ngoại, điểm mua, cắt lỗ và chốt lời. Giao diện tối như bảng điện chứng khoán, giá tự cập nhật vài phút một lần trong phiên.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--pan:#131a22;--line:#223040;--ink:#e8edf2;--mut:#8b9bab;--ce:#c77dff;--up:#2fd27a;--ref:#f2c230;--dn:#ff5a5f;--fl:#38c6e8;--acc:#f2c230}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:var(--pan);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--mut)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px max(16px,3vw);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;app-region:drag}
+header>*{app-region:no-drag}
+.app header{padding-left:86px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-region:drag}
+#st{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+#dot{width:10px;height:10px;border-radius:50%;background:var(--mut)}
+#dot.on{background:var(--up);box-shadow:0 0 0 4px #2fd27a33}
+#dot.err{background:var(--dn)}
+.sp{flex:1}
+main{padding:16px max(16px,3vw) 40px;display:grid;gap:14px;max-width:1500px;margin:0 auto}
+#lay{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+#right{display:grid;gap:14px}
+@media(min-width:560px){#lay{grid-template-columns:minmax(0,1fr) clamp(230px,32%,330px)}#tiles{order:2;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;padding-right:2px}}
+#det{container-type:inline-size}
+@container (max-width:480px){#tb .o{display:none}}
+.vt{display:flex;gap:6px;margin:0 0 10px}.vt button{min-height:34px;padding:0 12px;font-size:14px}
+#note{background:#1c2530;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#note[hidden]{display:none}
+#ex{display:flex;flex-wrap:wrap;gap:8px}
+#ex span{background:#2a2410;color:var(--ref);border-radius:6px;padding:4px 10px;font-size:13px}
+#tiles{display:grid;gap:6px;align-content:start}
+.t{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;cursor:pointer;text-align:left;align-content:start;min-height:0}
+.t.sel{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
+.t h3{margin:0;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.t .big{grid-row:span 2;align-self:center;font-size:18px}
+.t .chips{grid-column:1/-1;margin-top:4px}
+.big{font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.sub{color:var(--mut);font-size:13px}
+.bd{font-size:12px;border-radius:5px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.bd.lt{background:var(--ce);color:#160624}.bd.dl{background:#3a2f12;color:var(--ref)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips i{font-style:normal;font-size:12px;font-weight:600;padding:0 4px;border-radius:4px;background:#0e141b}
+.ce{color:var(--ce)}.up{color:var(--up)}.ref{color:var(--ref)}.dn{color:var(--dn)}.fl{color:var(--fl)}
+.chips i.ce{background:#2b1640}.chips i.fl{background:#0d2c36}
+#det{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px}
+#det h2{margin:0 0 4px;font-size:22px}
+#sig{color:var(--mut);margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mut);font-weight:500;font-size:13px;cursor:pointer;user-select:none}
+th:first-child,td:first-child,th[data-k=st],td.l{text-align:left}
+td:first-child{font-weight:700}
+.tag{font-size:11px;background:#2a2410;color:var(--ref);border-radius:4px;padding:0 5px;margin-left:5px;font-weight:600}
+.flash{animation:f 1s}
+@keyframes f{from{background:#f2c23040}to{background:transparent}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+#news{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+#news h2{margin:0;font-size:22px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#nl{list-style:none;margin:0;padding:0}
+#nl li{display:grid;grid-template-columns:4.2em 7.5em minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+#nl b{color:var(--acc)}#nl time{color:var(--mut);font-size:13px}
+#nl a{color:var(--ink);text-decoration:none}#nl a:hover{text-decoration:underline}
+#nl .nw{font-size:11px;background:var(--up);color:#04130a;border-radius:4px;padding:0 5px;margin-right:6px;font-weight:700}
+@media(max-width:600px){#nl li{grid-template-columns:4.2em minmax(0,1fr)}#nl li span{grid-column:1/-1}}
+@media(max-width:600px){header{position:static}.app header{padding-left:16px}}
+footer{color:var(--mut);font-size:13px;max-width:900px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bảng giá ngành ngách</h1>
+  <div id="st"><span id="dot"></span><span id="stx">Ảnh chụp dữ liệu</span></div>
+  <div class="sp"></div>
+  <div id="sort" role="group" aria-label="Sắp xếp">
+    <button data-s="chg" aria-pressed="true">% hôm nay</button>
+    <button data-s="flow" aria-pressed="false">Dòng tiền</button>
+  </div>
+  <button id="rf" hidden>Cập nhật</button>
+</header>
+<main>
+  <div id="note" hidden></div>
+  <div id="ex"></div>
+  <div id="lay">
+  <section id="tiles" aria-label="Các nhóm ngành"></section>
+  <div id="right">
+  <section id="det">
+    <h2 id="dt"></h2>
+    <p id="sig"></p>
+    <div class="vt" id="vt" role="group" aria-label="Kiểu bảng"><button data-v="gia" aria-pressed="true">Giá &amp; dòng tiền</button><button data-v="kh" aria-pressed="false">Điểm mua · SL/TP</button></div>
+    <div class="scroll"><table id="tb">
+      <thead><tr></tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+  <section id="news">
+    <h2>Tin tức &amp; sự kiện</h2>
+    <div class="bar" id="nsc" role="group" aria-label="Phạm vi">
+      <button data-v="sector" aria-pressed="true">Ngành đang chọn</button><button data-v="all" aria-pressed="false">Tất cả 94 mã</button>
+      <span class="sub" id="nst"></span>
+    </div>
+    <div class="bar" id="nca" role="group" aria-label="Loại tin"></div>
+    <ul id="nl"></ul>
+    <div class="bar"><button id="nmore">Xem thêm</button></div>
+  </section>
+  </div>
+  </div>
+</main>
+<script id="base" type="application/json">__BASE__</script>
+<script id="news0" type="application/json">__NEWS__</script>
+<script>
+{
+const B = JSON.parse(document.getElementById('base').textContent);
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const syms = Object.keys(B.base);
+const URL_Q = 'https://www.fireant.vn/api/Data/Markets/Quotes?symbols=' + syms.join(',');
+const fmtP = (v) => v == null ? '—' : (v / 1000).toLocaleString('vi-VN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fmtN = (v, d = 1) => v == null || isNaN(v) ? '—' : v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const sgn = (v) => v == null ? '—' : (v > 0 ? '+' : '') + fmtN(v, 2) + '%';
+let store = {};
+try { store = JSON.parse(localStorage.getItem('nganh-live') || '{}'); } catch {}
+const save = () => { try { localStorage.setItem('nganh-live', JSON.stringify({sec: S.sec, sort: S.sort, alert: S.alert, view: S.view, nscope: N.scope, ncat: N.cat})); } catch {} };
+const S = {picked: !!store.sec, sec: store.sec || null, sort: store.sort || 'chg', alert: !!store.alert, view: store.view === 'kh' ? 'kh' : 'gia', k: 'chg', dir: -1, live: false, rows: {}, prev: null};
+
+// Snapshot rows from the embedded baseline
+for (const s of syms) {
+  const b = B.base[s];
+  S.rows[s] = {sym: s, sec: b[0], px: b[7], ref: b[10], ceil: null, floor: null, chg: b[8], val: b[9], ab: null, nn: null, vol: 1};
+}
+
+function cls(r) {
+  if (r.vol > 0 && r.ceil && r.px >= r.ceil) return 'ce';
+  if (r.vol > 0 && r.floor && r.px <= r.floor) return 'fl';
+  return r.chg > 0.001 ? 'up' : r.chg < -0.001 ? 'dn' : 'ref';
+}
+function plan(r) {
+  const b = B.base[r.sym], [trend, buy, sl, tp1, tp2] = [b[2], b[3], b[4], b[5], b[6]], p = r.px;
+  if (trend === 'Tăng') {
+    if (p <= sl) return 'Gãy hỗ trợ, đứng ngoài';
+    if (p >= buy * 0.98 && p <= buy * 1.02) return 'Trong vùng mua';
+    if (p < buy * 0.98) return 'Dưới MA20, theo dõi';
+    if (p >= tp2) return 'Đã đạt TP2';
+    if (p >= tp1) return 'Đã đạt TP1';
+    return 'Chờ chỉnh về vùng mua';
+  }
+  if (p < buy) return 'Chờ vượt';
+  if (p <= buy * 1.03) return 'Vừa vượt, vào được';
+  if (p >= tp2) return 'Đã đạt TP2';
+  if (p >= tp1) return 'Đã đạt TP1';
+  return 'Đã chạy xa điểm mua';
+}
+function sectors() {
+  return Object.entries(B.groups).map(([name, list]) => {
+    const rs = list.map((s) => S.rows[s]);
+    const avg = rs.reduce((a, r) => a + r.chg, 0) / rs.length;
+    const val = rs.reduce((a, r) => a + r.val, 0), a20 = list.reduce((a, s) => a + B.base[s][1], 0);
+    const P = rs.reduce((m, r) => (r.chg > m.chg || (r.chg === m.chg && r.val > m.val)) ? r : m, rs[0]);
+    const F = rs.filter((r) => r !== P), fu = F.filter((r) => r.chg > 0).length;
+    const lim = P.ceil && P.ref ? (P.ceil / P.ref - 1) * 100 : 7;
+    const strong = cls(P) === 'ce' || P.chg >= lim - 1.5 || P.chg >= 5;
+    const signal = strong && F.length && name !== 'Danh mục theo dõi' ? (fu / F.length >= 0.5 ? 'Lan tỏa' : 'Đơn lẻ') : '';
+    return {name, rs, avg, val, a20, ratio: a20 ? val / a20 : null, P, fu, fn: F.length, signal,
+      up: rs.filter((r) => r.chg > 0).length, dn: rs.filter((r) => r.chg < 0).length};
+  });
+}
+const COLS = [
+  {k: 'sym', h: 'Mã', v: 'gia kh', f: (r, x) => [x.c, esc(r.sym) + (x.ex ? `<span class="tag">GDKHQ ${esc(x.ex.slice(8, 10) + '/' + x.ex.slice(5, 7))}</span>` : '')]},
+  {k: 'px', h: 'Giá', v: 'gia kh', f: (r, x) => [x.c, fmtP(r.px)]},
+  {k: 'chg', h: '±%', v: 'gia kh', f: (r, x) => [x.c, sgn(r.chg)]},
+  {k: 'val', h: 'GTGD (tỷ)', v: 'gia', o: 1, f: (r) => ['', fmtN(r.val, 2)]},
+  {k: 'ratio', h: '× TB20', v: 'gia', f: (r, x) => [x.ratio >= 1.5 ? 'ref' : '', x.ratio == null ? '—' : fmtN(x.ratio, 2) + '×']},
+  {k: 'ab', h: 'Mua CĐ', v: 'gia', f: (r) => [r.ab == null ? '' : r.ab >= 55 ? 'up' : r.ab <= 45 ? 'dn' : '', r.ab == null ? '—' : fmtN(r.ab, 0) + '%']},
+  {k: 'nn', h: 'NN ròng (tỷ)', v: 'gia', o: 1, f: (r) => [r.nn > 0 ? 'up' : r.nn < 0 ? 'dn' : '', r.nn == null ? '—' : fmtN(r.nn, 2)]},
+  {k: 'buy', h: 'Điểm mua', v: 'kh', f: (r) => ['', fmtP(B.base[r.sym][3])]},
+  {k: 'sl', h: 'Cắt lỗ', v: 'kh', f: (r) => ['dn', fmtP(B.base[r.sym][4])]},
+  {k: 'tp1', h: 'TP1', v: 'kh', f: (r) => ['up', fmtP(B.base[r.sym][5])]},
+  {k: 'tp2', h: 'TP2', v: 'kh', o: 1, f: (r) => ['up', fmtP(B.base[r.sym][6])]},
+  {k: 'st', h: 'Trạng thái', v: 'kh', f: (r, x) => ['l ' + (/vùng mua|vào được/.test(x.st) ? 'up' : /Gãy/.test(x.st) ? 'dn' : /TP/.test(x.st) ? 'ce' : ''), esc(x.st)]},
+];
+function draw() {
+  const L = sectors().sort((a, b) => S.sort === 'flow' ? (b.ratio ?? 0) - (a.ratio ?? 0) : b.avg - a.avg);
+  if (!S.picked || !B.groups[S.sec]) S.sec = L[0].name;
+  $('#tiles').innerHTML = L.map((g) => `<button class="t${g.name === S.sec ? ' sel' : ''}" data-sec="${esc(g.name)}">
+    <h3><span>${esc(g.name)}</span>${g.signal ? `<span class="bd ${g.signal === 'Lan tỏa' ? 'lt' : 'dl'}">${g.signal}</span>` : ''}</h3>
+    <div class="big ${g.avg > 0.001 ? 'up' : g.avg < -0.001 ? 'dn' : 'ref'}">${sgn(g.avg)}</div>
+    <div class="sub">${g.ratio == null ? '—' : fmtN(g.ratio, 2) + '× TB20'} · ${g.up}↑ ${g.dn}↓</div>
+    <div class="chips">${g.rs.slice().sort((a, b) => b.chg - a.chg).map((r) => `<i class="${cls(r)}">${esc(r.sym)} ${sgn(r.chg).replace('%', '')}</i>`).join('')}</div>
+  </button>`).join('');
+  const g = L.find((x) => x.name === S.sec);
+  $('#dt').textContent = g.name;
+  $('#sig').textContent = `${g.P.sym} dẫn đầu ${sgn(g.P.chg)}${cls(g.P) === 'ce' ? ' (trần)' : ''} · ${g.fu}/${g.fn} mã còn lại tăng` + (g.signal ? ` · ${g.signal}` : '');
+  const exs = Object.fromEntries(B.ex.map((e) => [e[0], e[1]]));
+  const val = (r, k) => ({sym: r.sym, px: r.px, chg: r.chg, val: r.val, ratio: B.base[r.sym][1] ? r.val / B.base[r.sym][1] : null, ab: r.ab, nn: r.nn,
+    buy: B.base[r.sym][3], sl: B.base[r.sym][4], tp1: B.base[r.sym][5], tp2: B.base[r.sym][6], st: plan(r)})[k];
+  const rows = g.rs.slice().sort((a, b) => {
+    const x = val(a, S.k), y = val(b, S.k);
+    if (typeof x === 'string') return S.dir * x.localeCompare(y, 'vi');
+    return S.dir * ((x ?? -1e15) - (y ?? -1e15));
+  });
+  const C = COLS.filter((c) => c.v.includes(S.view));
+  $('#tb thead tr').innerHTML = C.map((c) => `<th data-k="${c.k}"${c.o ? ' class="o"' : ''}>${c.h}${S.k === c.k ? (S.dir > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('');
+  $('#tb tbody').innerHTML = rows.map((r) => {
+    const ctx = {c: cls(r), st: plan(r), ratio: val(r, 'ratio'), ex: exs[r.sym]};
+    return `<tr data-sym="${esc(r.sym)}">` + C.map((c) => { const [cl, h] = c.f(r, ctx); return `<td class="${cl}${c.o ? ' o' : ''}">${h}</td>`; }).join('') + '</tr>';
+  }).join('');
+  for (const b of document.querySelectorAll('#vt button')) b.setAttribute('aria-pressed', String(b.dataset.v === S.view));
+  for (const b of document.querySelectorAll('#sort button')) b.setAttribute('aria-pressed', String(b.dataset.s === S.sort));
+  return L;
+}
+$('#tiles').addEventListener('click', (e) => { const t = e.target.closest('.t'); if (t) { S.sec = t.dataset.sec; S.picked = true; save(); draw(); drawNews(); if (innerWidth < 560) $('#det').scrollIntoView({block: 'start'}); } });
+$('#vt').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.view = b.dataset.v; save(); draw(); } });
+$('#sort').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.sort = b.dataset.s; save(); draw(); } });
+$('#tb thead').addEventListener('click', (e) => { const th = e.target.closest('th'); if (!th) return; const k = th.dataset.k; S.dir = S.k === k ? -S.dir : (k === 'sym' || k === 'st' ? 1 : -1); S.k = k; draw(); });
+addEventListener('claude:export', (e) => e.detail.setRows('#tb', Object.values(S.rows).map((r) => ({Mã: r.sym, Ngành: r.sec, Giá: r.px, '±%': r.chg, 'GTGD (tỷ)': r.val, 'Trạng thái': plan(r)}))));
+draw();
+$('#stx').textContent = `Ảnh chụp lúc ${B.asof} (giờ VN)`;
+
+// ---------- Live mode (installed desktop app) ----------
+const vnNow = () => new Date(Date.now() + 7 * 3600e3);
+const inSession = () => { const d = vnNow(), w = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); return w >= 1 && w <= 5 && m >= 535 && m <= 905; };
+let flashSet = new Set();
+
+// ---------- News ----------
+const CATS = [
+  ['Cổ tức & quyền', /cổ tức|gdkhq|không hưởng quyền|đăng ký cuối cùng|chốt quyền|tạm ứng|cổ phiếu thưởng|thưởng cổ phiếu|tăng vốn|phát hành cổ phiếu|quyền mua|hoàn nhập|quỹ đầu tư phát triển/],
+  ['Đại hội & nghị quyết', /đại hội|đhđcđ|nghị quyết|tài liệu họp|biên bản/],
+  ['Kết quả kinh doanh', /lợi nhuận|kết quả kinh doanh|báo cáo tài chính|bctc|doanh thu|lãi |lỗ /],
+  ['Cổ đông & nội bộ', /đăng ký mua|đăng ký bán|giao dịch cổ phiếu|cổ đông lớn|người nội bộ|thoái vốn|mua vào|bán ra/],
+];
+const catOf = (t) => { const l = t.toLowerCase(); for (const [n, rx] of CATS) if (rx.test(l)) return n; return 'Khác'; };
+const exOf = (t) => { const m = /(\d{1,2})\.(\d{1,2})\.(\d{4}),?\s*ngày GDKHQ/i.exec(t); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null; };
+const N = {items: JSON.parse(document.getElementById('news0').textContent), scope: store.nscope || 'sector', cat: store.ncat || 'Cổ tức & quyền', limit: 20, at: B.newsAt};
+const todayVN = () => vnNow().toISOString().slice(0, 10);
+function drawEx() {
+  const t = todayVN(), seen = new Set(), ex = [];
+  for (const n of N.items) { const d = exOf(n.t); if (d && d >= t && n.t.toUpperCase().startsWith(n.s + ":") && !seen.has(n.s + d)) { seen.add(n.s + d); ex.push([n.s, d, n.t]); } }
+  ex.sort((a, b) => a[1].localeCompare(b[1]));
+  B.ex = ex;
+  $('#ex').innerHTML = ex.map((e) => `<span title="${esc(e[2])}">${esc(e[0])} GDKHQ ${esc(e[1].slice(8, 10) + '/' + e[1].slice(5, 7))}</span>`).join('');
+}
+function drawNews() {
+  const inSec = new Set(B.groups[S.sec] || []);
+  const pool = N.items.filter((n) => N.scope === 'all' || inSec.has(n.s));
+  const cats = ['Tất cả', ...CATS.map((c) => c[0]), 'Khác'];
+  const cnt = (c) => c === 'Tất cả' ? pool.length : pool.filter((n) => catOf(n.t) === c).length;
+  $('#nca').innerHTML = cats.map((c) => `<button data-c="${esc(c)}" aria-pressed="${c === N.cat}">${esc(c)} (${cnt(c)})</button>`).join('');
+  for (const b of document.querySelectorAll('#nsc button')) b.setAttribute('aria-pressed', String(b.dataset.v === N.scope));
+  const list = pool.filter((n) => N.cat === 'Tất cả' || catOf(n.t) === N.cat);
+  const now = Date.now();
+  $('#nl').innerHTML = list.slice(0, N.limit).map((n) => {
+    const d = new Date(n.p), fresh = now - d < 3 * 864e5;
+    const when = n.p.slice(8, 10) + '/' + n.p.slice(5, 7) + ' ' + n.p.slice(11, 16);
+    const title = esc(n.t), link = /^https:\/\//.test(n.u) ? `<a href="${esc(n.u)}" target="_blank" rel="noopener">${title}</a>` : title;
+    return `<li><b>${esc(n.s)}</b><time>${esc(when)}</time><span>${fresh ? '<i class="nw">Mới</i>' : ''}${link}</span></li>`;
+  }).join('') || '<li><span class="sub">Không có tin trong 45 ngày qua.</span></li>';
+  $('#nmore').hidden = list.length <= N.limit;
+  $('#nst').textContent = `· tin lấy lúc ${N.at}`;
+}
+$('#nsc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { N.scope = b.dataset.v; N.limit = 20; save(); drawNews(); } });
+$('#nca').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { N.cat = b.dataset.c; N.limit = 20; save(); drawNews(); } });
+$('#nmore').onclick = () => { N.limit += 20; drawNews(); };
+drawEx(); drawNews();
+
+function apply(list) {
+  for (const q of list) {
+    const r = S.rows[q.Symbol]; if (!r) continue;
+    const ref = q.PriceBasic || r.ref, px = q.PriceCurrent || q.PriceLast || ref;
+    if (px !== r.px) flashSet.add(q.Symbol);
+    Object.assign(r, {px, ref, ceil: q.PriceCeiling, floor: q.PriceFloor, vol: q.TotalVolume || 0,
+      chg: ref ? (px / ref - 1) * 100 : 0, val: (q.TotalValue || 0) / 1e9,
+      ab: (q.TotalActiveBuyVolume + q.TotalActiveSellVolume) > 0 ? q.TotalActiveBuyVolume / (q.TotalActiveBuyVolume + q.TotalActiveSellVolume) * 100 : null,
+      nn: ((q.BuyForeignValue || 0) - (q.SellForeignValue || 0)) / 1e9});
+  }
+}
+
+
+// ---------- Data files refreshed by GitHub Actions ----------
+const toQ = (o) => Object.entries(o || {}).map(([s, a]) => Array.isArray(a) ? {Symbol: s, PriceBasic: a[0], PriceCeiling: a[1], PriceFloor: a[2], PriceCurrent: a[3], TotalVolume: a[4], TotalValue: a[5],
+  TotalActiveBuyVolume: a[6] || 0, TotalActiveSellVolume: a[7] || 0, BuyForeignValue: a[8] || 0, SellForeignValue: a[9] || 0} : null).filter(Boolean);
+const hhmm = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('vi-VN', {timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'}); };
+const getJSON = async (f) => { const r = await fetch(`data/${f}?t=${Date.now()}`, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return r.json(); };
+let seen = {q: '', n: '', b: ''}, shownAt = null;
+function status() {
+  if (!shownAt) return;
+  const age = (Date.now() - new Date(shownAt)) / 60000;
+  $('#dot').className = age < 15 ? 'on' : '';
+  $('#stx').textContent = `Giá lúc ${hhmm(shownAt)}` + (age >= 15 && inSession() ? ` · trễ ${Math.round(age)} phút` : '');
+}
+async function load() {
+  try {
+    const b = await getJSON('base.json');
+    if (b.asof !== seen.b && b.base) { seen.b = b.asof; for (const [k, v] of Object.entries(b.base)) if (B.base[k] && Array.isArray(v)) B.base[k] = v; }
+  } catch {}
+  try {
+    const d = await getJSON('news.json');
+    if (d.at !== seen.n && Array.isArray(d.items) && d.items.length) { seen.n = d.at; N.items = d.items.filter((n) => n && n.s && n.t && n.p); N.at = hhmm(d.at); drawEx(); drawNews(); }
+  } catch {}
+  try {
+    const d = await getJSON('quotes.json');
+    if (d.at !== seen.q && d.q) {
+      seen.q = d.at; apply(toQ(d.q)); draw(); drawNews();
+      for (const tr of document.querySelectorAll('#tb tbody tr')) if (flashSet.has(tr.dataset.sym)) tr.classList.add('flash');
+      flashSet.clear(); shownAt = d.at;
+    }
+  } catch { if (!shownAt) $('#stx').textContent = 'Chưa tải được giá mới'; }
+  status();
+}
+load();
+setInterval(() => { if (!document.hidden) load(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+$('#rf').hidden = false;
+$('#rf').onclick = () => load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+name: Cập nhật giá và tin
+
+on:
+  schedule:
+    - cron: "*/5 2-7 * * 1-5"   # 9:00–14:55 giờ VN, mỗi 5 phút
+    - cron: "0,30 8 * * 1-5"     # 15:00 và 15:30 giờ VN (sau đóng cửa)
+    - cron: "30 1 * * 1-5"       # 8:30 giờ VN: mức tham khảo + tin buổi sáng
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Giá trực tiếp
+        run: python3 scripts/quotes.py data/quotes.json || echo "::warning::Không lấy được giá"
+
+      - name: Tin tức (mỗi 30 phút, và khi chạy tay)
+        run: |
+          M=$(date -u +%M)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ $((10#$M % 30)) -lt 5 ]; then
+            python3 scripts/news.py data/news.json || echo "::warning::Không lấy được tin"
+          fi
+
+      - name: Mức tham khảo (8:30 sáng, và khi chạy tay)
+        run: |
+          H=$(date -u +%H)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$H" = "01" ]; then
+            python3 scripts/base.py data/base.json && python3 scripts/build_page.py || echo "::warning::Không tính được mức tham khảo"
+          fi
+
+      - name: Lưu dữ liệu
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data index.html
+          if git diff --cached --quiet; then echo "Không có thay đổi"; else
+            git commit -m "Cập nhật dữ liệu $(TZ=Asia/Ho_Chi_Minh date '+%d/%m %H:%M')"
+            git push || (git pull --rebase -X ours && git push)
+          fi
+
+      - name: Gom trang
+        run: mkdir -p _site && cp -r index.html data _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
