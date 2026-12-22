@@ -397,7 +397,9 @@ function addSess(a, k) { let d = new Date(a + 'T00:00:00Z'), n = 0; const s = k 
 function drawTin() {
   const d = TIN.d; if (!d) return;
   const r = {min: 5, run: 5, ...d.rule}, today = vnToday(), L = [];
-  for (const e of d.ev) {
+  const have = new Set(d.ev.map((e) => e.s));
+  const extra = (TIN.e || []).filter((x) => x.ex && !have.has(x.s)).map((x) => ({s: x.s, ex: x.ex, d: x.amt, px: x.px, val: 1, fl: null, board: false, nq: true}));
+  for (const e of [...d.ev, ...extra]) {
     const px = TIN.px[e.s] || e.px, dy = e.d / px * 100;
     if (dy < r.dy || e.val < r.val || (e.fl && e.fl.length > r.flags)) continue;
     const n = sessions(today, e.ex), sd = dmy(addSess(e.ex, -1)), ran = e.run != null && e.run >= r.run;
@@ -415,11 +417,12 @@ function drawTin() {
   const el = $('#tin'); el.hidden = false;
   el.innerHTML = `<h2>Tín hiệu cổ tức <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th>Cổ tức</th><th>GDKHQ</th><th>Còn</th><th class="l">Việc cần làm</th></tr></thead><tbody>
-  ${L.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b></td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td>${dmy(x.ex)}</td><td>${x.n} phiên</td><td class="l">${x.st[2]}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}
+  ${L.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub">theo nghị quyết</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td>${dmy(x.ex)}</td><td>${x.n} phiên</td><td class="l">${x.st[2]}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}
   ${(TIN.e || []).length ? `<h3 style="font-size:14px;margin:12px 0 4px">Văn bản sớm <span class="sub" style="font-weight:400">đã có tin/nghị quyết về cổ tức tiền, chưa có lịch GDKHQ · theo dõi, chưa mua</span></h3>
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Văn bản</th><th>Giá</th><th>Cổ tức</th><th>Ngày</th></tr></thead><tbody>
   ${TIN.e.map((x) => { const px = TIN.px[x.s] || x.px, dy = x.amt / px * 100, k = x.docs[x.docs.length - 1];
-    return `<tr><td><b>${esc(x.s)}</b></td><td class="l sub" style="white-space:normal">${esc(k.t)} <span>(${esc(k.src)})</span></td><td>${fmtP(px)}</td><td class="${dy >= r.dy ? 'up' : 'ref'}">${fmtN(dy, 1)}% <span class="sub">${fmtN(x.amt, 0)}đ</span></td><td>${dmy(x.last)}</td></tr>`; }).join('')}</tbody></table></div>` : ''}
+    const pd = x.docs.filter((z) => z.src === 'PDF').pop(), q = pd || k;
+    return `<tr><td><b>${esc(x.s)}</b></td><td class="l sub" style="white-space:normal">${q.u ? `<a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.t)}</a>` : esc(q.t)} <span>(${q.src === 'PDF' ? 'văn bản gốc' : esc(q.src)})</span>${q.snip ? `<br><i>“…${esc(q.snip)}…”</i>` : ''}${q.when ? `<br>${esc(q.when)}` : ''}</td><td>${fmtP(px)}</td><td class="${dy >= r.dy ? 'up' : 'ref'}">${fmtN(dy, 1)}% <span class="sub">${fmtN(x.amt, 0)}đ</span></td><td>${dmy(q.d)}${x.ex ? `<br><span class="sub">GDKHQ ~${dmy(x.ex)}</span>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : ''}
   ${(d.fc || []).length ? `<h3 style="font-size:14px;margin:12px 0 4px">Lịch dự kiến <span class="sub" style="font-weight:400">chưa công bố, đoán theo các năm trước · chỉ mua khi đã công bố</span></h3>
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Dự kiến GDKHQ</th><th>Giá</th><th>Cổ tức</th><th class="l">Các năm trước</th></tr></thead><tbody>
   ${d.fc.map((f) => { const px = TIN.px[f.s] || f.px, dy = f.d / px * 100;

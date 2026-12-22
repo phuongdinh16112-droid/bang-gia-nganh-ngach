@@ -2,7 +2,7 @@
 # Nguồn: tin công bố + toàn văn VNDirect (nghị quyết, lấy ý kiến cổ đông, ĐHĐCĐ, tin DN) và tiêu đề tin CafeF.
 # Mã quét: mã từng chia cổ tức tiền >= 3% giá từ 2024. Chỉ giữ văn bản sau đợt GDKHQ gần nhất của mã, có số tiền/tỷ lệ cạnh cụm "cổ tức".
 # Backtest (scripts/div_bt.py + thử nghiệm): mua sớm theo văn bản không hơn mua theo lịch chính thức, nên đây là phần THEO DÕI, không phải lệnh mua.
-import json, re, sys, html, time, datetime, urllib.request
+import json, re, sys, os, html, time, datetime, urllib.request, subprocess, shutil, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
 today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date()
@@ -33,7 +33,8 @@ for i in range(0, len(codes), 80):
             v = q.get("lastPrice") or q.get("r")
             if v: px[q["sym"]] = v * 1000
     except Exception: pass
-big = {x["code"] for x in past if x["code"] in px and x["dividend"] / px[x["code"]] >= 0.03}
+big = {x["code"] for x in past if x["code"] in px and x["dividend"] / px[x["code"]] >= 0.05}
+if os.environ.get("ONLY"): big = set(os.environ["ONLY"].split(","))
 DIVW = re.compile(r"cổ tức")
 AMT = re.compile(r"(\d{1,3}(?:[.,]\d{3})+|\d{3,5})\s*(?:đồng|đ)\b|(\d{1,3}(?:[.,]\d{1,2})?)\s*%")
 OFFICIAL = re.compile(r"ngày giao dịch không hưởng quyền|ngày đăng ký cuối cùng|gdkhq|chốt danh sách|chốt ds|chốt ngày|chốt cổ tức|thời gian thanh toán|tài liệu trả cổ tức|"
@@ -49,10 +50,63 @@ def amounts(t):
             else: v = float(a.group(2).replace(",", ".")) * 100   # % mệnh giá 10.000đ
             if 100 <= v <= 30000 and v % 50 == 0: out.append(int(v))
     return out
+# ---- Đọc PDF văn bản gốc (nghị quyết, biên bản, tài liệu ĐHĐCĐ/HĐQT) trên CafeF; PDF ảnh quét thì OCR tiếng Việt ----
+CACHE_F = "data/pdfcache.json"
+try: PC = json.load(open(CACHE_F))
+except Exception: PC = {}
+HAVE = all(shutil.which(x) for x in ("pdftotext", "pdftoppm", "tesseract"))
+DOCT = re.compile(r"nghị quyết|biên bản|lấy ý kiến|tạm ứng cổ tức", re.I)
+def pdf_text(url):
+    with tempfile.TemporaryDirectory() as td:
+        f = os.path.join(td, "a.pdf")
+        try:
+            b = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+            if len(b) > 15e6: return ""
+            open(f, "wb").write(b)
+            t = subprocess.run(["pdftotext", "-l", "40", "-layout", f, "-"], capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
+        except Exception: return ""
+        # chữ đọc được (có dấu tiếng Việt chuẩn) thì dùng luôn, không thì OCR 6 trang đầu
+        if len(re.findall(r"của|được|cổ|đồng|công ty", t.lower())) >= 5: return t
+        try:
+            subprocess.run(["pdftoppm", "-r", "200", "-gray", "-f", "1", "-l", "3", f, os.path.join(td, "p")], timeout=120, check=True)
+            out = []
+            for img in sorted(x for x in os.listdir(td) if x.startswith("p")):
+                out.append(subprocess.run(["tesseract", os.path.join(td, img), "-", "-l", "vie"], capture_output=True, timeout=120, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout.decode("utf-8", "replace"))
+            return "\n".join(out)
+        except Exception: return t
+WHEN = re.compile(r"((?:thời gian|thời điểm|ngày) (?:thực hiện|chi trả|chỉ trả|thanh toán|dự kiến)[^\n]{0,90})", re.I)
+RD = re.compile(r"(?:ngày đăng ký cuối cùng|last (?:day of )?registration|record date)(?:(?!\d{1,2}/\d{1,2}/\d{4}).){0,110}?(\d{1,2}/\d{1,2}/\d{4})", re.I)
+def read_doc(page_url, d):
+    if page_url in PC: return PC[page_url]
+    res = {"d": d, "amt": [], "snip": "", "when": "", "rd": ""}
+    p = get(page_url, raw=True) or ""
+    for u in list(dict.fromkeys("https://" + x for x in re.findall(r"(?:https?:)?//(cafefnew\.mediacdn\.vn/download/[^\"'\s<>?]+?\.(?:pdf|PDF))", p)))[:3]:
+        t = " ".join(pdf_text(u).split())
+        tl = t.lower()
+        for m in re.finditer(r"cổ tức", tl):
+            w = tl[max(0, m.start() - 160):m.end() + 200]
+            if STOCKDIV.search(w) or not CASH.search(w) or re.search(r"ưu đãi cổ tức|giá chào bán|sau khi trừ", w): continue
+            a = amounts(w)
+            if a:
+                res["amt"] += a
+                if not res["snip"]: res["snip"] = t[max(0, m.start() - 60):m.end() + 170]
+        mw = WHEN.search(t)
+        if res["amt"] and mw: res["when"] = mw.group(1)[:110]
+        mr = RD.search(t)
+        if res["amt"] and mr:
+            dd, mm, yy = mr.group(1).split("/")
+            try: res["rd"] = datetime.date(int(yy), int(mm), int(dd)).isoformat()
+            except ValueError: pass
+        res["amt"] = res["amt"][:6]
+        if res["amt"]: break
+    PC[page_url] = res
+    try: json.dump(PC, open(CACHE_F, "w"), ensure_ascii=False, separators=(",", ":"))
+    except Exception: pass
+    return res
 def txt(h): return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", h or "")).split())
 def scan(s):
     since = max(last_ex.get(s, "2000"), (today - datetime.timedelta(days=75)).isoformat())
-    docs = []
+    docs, pdfs = [], []
     r = get(f"https://api-finfo.vndirect.com.vn/v4/news?q=tagCodes:{s}~newsDate:gt:{since}&size=200&sort=newsDate:desc")
     for x in (r or {}).get("data", []):
         docs.append((x["newsDate"][:10], "VNDirect", x.get("newsTitle") or "", txt(x.get("newsContent"))[:4000]))
@@ -60,22 +114,41 @@ def scan(s):
     for m in re.finditer(r'timeTitle">([^<]+)</span>.*?href="([^"]+)" title="([^"]*)"', p or "", re.S):
         try: d = datetime.datetime.strptime(m.group(1).strip(), "%d/%m/%Y %H:%M").date().isoformat()
         except ValueError: continue
-        if d > since: docs.append((d, "CafeF", html.unescape(m.group(3)), ""))
+        if d <= since: continue
+        ti = html.unescape(m.group(3)); href = m.group(2)
+        docs.append((d, "CafeF", ti, ""))
+        if HAVE and "/du-lieu/" in href and DOCT.search(ti) and not OFFICIAL.search(ti):
+            u = (href if href.startswith("http") else "https://cafef.vn" + href).split("?")[0]
+            pdfs.append((d, ti, u))
     hits = []
     for d, src, ti, ct in docs:
         t = (ti + " " + ct).lower()
         if OFFICIAL.search(t) or not CASH.search(t) or STOCKDIV.search(t): continue
         a = amounts(t)
         if a: hits.append({"d": d, "src": src, "t": ti[:160], "amt": max(set(a), key=a.count)})
+    for d, ti, u in pdfs[:6]:
+        x = read_doc(u, d)
+        if x["amt"]:
+            hits.append({"d": d, "src": "PDF", "t": ti[:160], "amt": max(set(x["amt"]), key=x["amt"].count), "snip": x["snip"], "when": x["when"], "rd": x.get("rd", ""), "u": u})
     hits.sort(key=lambda h: h["d"])
     return s, hits
-with ThreadPoolExecutor(5) as ex: R = dict(ex.map(scan, sorted(big)))
+with ThreadPoolExecutor(4) as ex: R = dict(ex.map(scan, sorted(big)))
+cut = (today - datetime.timedelta(days=150)).isoformat()
+json.dump({k: v for k, v in PC.items() if v.get("d", "") >= cut}, open(CACHE_F, "w"), ensure_ascii=False, separators=(",", ":"))
 out = []
 for s, hits in R.items():
     if not hits or s in upcoming: continue
-    amt = hits[-1]["amt"]; dy = amt / px[s] * 100
+    pdfh = [h for h in hits if h["src"] == "PDF"]
+    amt = (pdfh or hits)[-1]["amt"]; dy = amt / px[s] * 100
     if dy < 3 or dy > 40: continue
-    out.append({"s": s, "first": hits[0]["d"], "last": hits[-1]["d"], "amt": amt, "px": px[s], "dy": round(dy, 2), "n": len(hits),
+    rd = max((h.get("rd") or "" for h in hits), default="")
+    if rd and rd < today.isoformat(): continue          # đợt này đã chốt xong
+    ex = None
+    if rd and rd >= today.isoformat():   # GDKHQ = 1 phiên trước ngày đăng ký cuối cùng (T+1)
+        e = datetime.date.fromisoformat(rd) - datetime.timedelta(days=1)
+        while e.weekday() >= 5: e -= datetime.timedelta(days=1)
+        ex = e.isoformat()
+    out.append({"s": s, "rd": rd, "ex": ex, "first": hits[0]["d"], "last": hits[-1]["d"], "amt": amt, "px": px[s], "dy": round(dy, 2), "n": len(hits),
                 "docs": hits[-3:], "prev": last_ex.get(s)})
 out.sort(key=lambda x: -x["dy"])
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), "items": out},
