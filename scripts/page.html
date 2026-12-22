@@ -545,7 +545,7 @@ function drawTin() {
     }
   }
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
-  el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ (cổ tức ≥ 8%: còn 7–15 phiên) · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn, không quá cột “Tối đa/lệnh” · nhiều mã cùng lúc: ưu tiên cổ tức cao · không mua sau GDKHQ</span></h2>
+  el.innerHTML = `<h2><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ (cổ tức ≥ 8%: còn 7–15 phiên) · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn, không quá cột “Tối đa/lệnh” · nhiều mã cùng lúc: ưu tiên cổ tức cao · không mua sau GDKHQ</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th><th title="10% giá trị giao dịch trung bình 1 phiên, để khớp ATC không bị trượt giá">Tối đa/lệnh</th></tr></thead><tbody>
   ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span>${myPos()[x.s] ? ' <button class="mk on" data-s="${esc(x.s)}" title="Bỏ đánh dấu">✓ Đã mua</button>' : x.st[0] !== 'wait' || x.st[1] === 'DỰ PHÒNG' ? ' <button class="mk" data-s="${esc(x.s)}" data-px="${x.px}" title="Đánh dấu đã mua thật">+ Đã mua</button>' : ''}</td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
 }
@@ -577,7 +577,7 @@ function myCard() {
     const todo = x ? (x.n === 1 ? '<b class="dn">Bán ATC hôm nay</b>' : x.n < 1 ? '<b class="dn">Đã qua GDKHQ · bán chưa?</b>' : `Bán ATC ${dmy(x.sd)}`) : '<span class="sub">Không theo lịch cổ tức</span>';
     return `<tr><td><b>${esc(s)}</b></td><td class="sub">${dmy(p.d)}</td><td>${fmtP(p.px)}</td><td>${fmtP(px)}</td><td class="${pl >= 0 ? 'up' : 'dn'}">${pl >= 0 ? '+' : ''}${fmtN(pl, 1)}%</td><td class="l">${todo}</td><td><button class="sold" data-s="${esc(s)}">Đã bán</button></td></tr>`; }).join('');
   return `<div class="card my"><b class="h">Danh mục của tôi <span class="sub">${S.length}/3 mã · ${myOn() ? 'trang tính chỗ trống theo danh mục này' : 'chưa dùng: trang đang giả định anh làm đúng mọi tín hiệu'}</span></b>
-    ${S.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th>Ngày mua</th><th>Giá mua</th><th>Giá</th><th>Lãi/lỗ</th><th class="l">Việc cần làm</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="sub" style="margin:6px 0">Bấm “+ Đã mua” ở bảng Phương pháp 1, hoặc thêm mã bên dưới.</p>'}
+    ${S.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th>Ngày mua</th><th>Giá mua</th><th>Giá</th><th>Lãi/lỗ</th><th class="l">Việc cần làm</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="sub" style="margin:6px 0">Bấm “+ Đã mua” ở bảng Lướt cổ tức, hoặc thêm mã bên dưới.</p>'}
     <div class="add"><input id="myS" placeholder="Mã" maxlength="5" size="5"><input id="myP" placeholder="Giá mua (vd 54,7)" size="14"><button id="myAdd">Thêm</button>${myOn() ? ' <button id="myOff" class="sub" title="Quay lại giả định làm đúng mọi tín hiệu">Tắt danh mục</button>' : ''}</div></div>`;
 }
 function myAdd(s, px) { s = (s || '').trim().toUpperCase(); if (!/^[A-Z0-9]{3,5}$/.test(s)) return alert('Mã không hợp lệ');
@@ -674,7 +674,7 @@ function drawBig() {
   const el = $('#big'); el.hidden = false;
   const groups = []; for (const x of R) { const g = groups[groups.length - 1]; if (g && g.q === x.q) g.r.push(x); else groups.push({q: x.q, r: [x]}); }
   const kc = {'Đã có lịch': 'buy', 'Nghị quyết': 'hold', 'Dự kiến': 'wait', 'Chưa rõ': 'wait'};
-  el.innerHTML = `<h2><span class="mt m3">Lịch</span><span class="ttl">Cổ tức sắp tới</span><span>Xếp theo ngày GDKHQ, chia theo quý · mã đang trong tầm mua/bán xem ở Phương pháp 1 · gồm mã đã có lịch, có nghị quyết, dự kiến theo các năm trước và các mã cổ tức khủng (★ khủng: tiền mặt ≥ 10% giá/năm, chia ≥ 3/4 năm)</span></h2>
+  el.innerHTML = `<h2><span class="mt m3">Lịch</span><span class="ttl">Cổ tức sắp tới</span><span>Xếp theo ngày GDKHQ, chia theo quý · mã đang trong tầm mua/bán xem ở bảng Lướt cổ tức · gồm mã đã có lịch, có nghị quyết, dự kiến theo các năm trước và các mã cổ tức khủng (★ khủng: tiền mặt ≥ 10% giá/năm, chia ≥ 3/4 năm)</span></h2>
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">GDKHQ</th><th class="l">Loại</th><th>Đợt này</th><th>Cả năm</th><th class="l">Điểm mua / bán</th><th>Giá</th><th class="l">Nguồn</th></tr></thead><tbody>
   ${groups.map((g) => `<tr class="qh"><td colspan="8">${g.q} <span class="sub">· ${g.r.length} mã</span></td></tr>` + g.r.map((x) => `<tr${x.st ? ` class="r-${x.st}"` : ''}>
     <td><b>${esc(x.s)}</b>${x.big ? ' <span class="kb" title="Cổ tức khủng: ' + fmtN(x.big.dyT, 1) + '% 12 tháng, TB 3 năm ' + fmtN(x.big.dy3, 1) + '%">★ khủng</span>' : ''}</td>
@@ -843,7 +843,7 @@ $('#rf').onclick = () => load();
 }
 
 
-// ---------- Hiệu suất Phương pháp 1 so với VN-Index (data/perf.json) ----------
+// ---------- Hiệu suất Lướt cổ tức so với VN-Index (data/perf.json) ----------
 (async () => { try {
   const d = await (await fetch('data/perf.json?t=' + Date.now(), {cache: 'no-store'})).json(), C = d.curve, el = document.querySelector('#perf');
   const f1 = (v) => (v > 0 ? '+' : '') + v.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
@@ -854,7 +854,7 @@ $('#rf').onclick = () => load();
   const path = (k) => C.map((c, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(c[k]).toFixed(1)).join('');
   let grid = ''; C.forEach((c, i) => { if (i && c[0].slice(0, 4) !== C[i - 1][0].slice(0, 4)) grid += `<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H - 18}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><text x="${X(i) + 6}" y="${H - 4}" fill="var(--mut)" font-size="13">${c[0].slice(2, 4)}</text>`; });
   const mx = Math.max(...d.years.map((y) => Math.abs(y[1])));
-  el.innerHTML = `<h2>Hiệu suất · Phương pháp 1 (lướt cổ tức) so với VN-Index</h2>
+  el.innerHTML = `<h2>Hiệu suất · Lướt cổ tức so với VN-Index</h2>
    <div class="sub">Mô phỏng ${d.curve[0][0].slice(0, 4)}–${L[0].slice(0, 4)} · từ 2022: ${d.n} lệnh, thắng ${d.win}%, lãi trung bình ${f1(d.avg)} mỗi lệnh (sau phí, thuế)</div>
    <div class="ch"><div class="lg"><b class="up">Tài khoản ${f1((L[1] - 1) * 100)} · ${f1(cg(L[1]))}/năm · sụt tối đa ${f1(d.dd ?? dd(1))}</b><br><span class="sub">VN-Index ${f1((L[2] - 1) * 100)} · ${f1(cg(L[2]))}/năm · sụt tối đa ${f1(d.idd ?? dd(2))}</span></div>
    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}<path d="${path(2)}" fill="none" stroke="#8b9bab" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${path(1)}" fill="none" stroke="var(--up)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
