@@ -419,9 +419,13 @@ function drawTin() {
 }
 async function loadTin() {
   try { const d = await getJSON('signals.json'); if (d && d.ev) { TIN.d = d; drawTin(); drawSC(); } } catch {}
-  if (TIN.d && inSession()) {
+  await tinPx(true);
+}
+// Giá trực tiếp cho các mã ở bảng tín hiệu / doanh nghiệp tốt / ăn theo (chưa khớp lệnh thì dùng giá tham chiếu)
+async function tinPx(force) {
+  if (TIN.d && (force || inSession())) {
     const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(SC.d ? [...SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)), ...(SC.d.best || []).map((x) => x.s)] : [])])];
-    if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); for (const q of a) if (q.lastPrice > 0) TIN.px[q.sym] = q.lastPrice * 1000; drawTin(); drawSC(); } catch {}
+    if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); for (const q of a) { const v = q.lastPrice > 0 ? q.lastPrice : q.r; if (v > 0) TIN.px[q.sym] = v * 1000; } drawTin(); drawSC(); } catch {}
   }
 }
 // ---------- Lọc theo trường phái + soi sổ sách + ngành hưởng lợi (data/screen.json) ----------
@@ -536,7 +540,7 @@ async function vps() {
 }
 const _status = status;
 status = function () { if (Date.now() - liveAt > 30000) _status(); };
-load().then(vps); loadBT(); loadRS(); loadSC(); loadTin(); setInterval(() => { if (!document.hidden) loadTin(); }, 60000); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); loadSC(); } }, 600000);
+load().then(vps); loadBT(); loadRS(); loadSC(); loadTin(); setInterval(() => { if (!document.hidden) loadTin(); }, 60000); setInterval(() => { if (!document.hidden && inSession()) tinPx(); }, 5000); setInterval(() => { if (!document.hidden && inSession()) tinPx(); }, 5000); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); loadSC(); } }, 600000);
 setInterval(() => { if (!document.hidden) load(); }, 60000);
 setInterval(() => { if (!document.hidden && inSession()) vps(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) vps(); });
