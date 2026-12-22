@@ -70,6 +70,12 @@ for d in VD[start:]:
             BAND={'HOSE':0.07,'HNX':0.10,'UPCOM':0.15}.get(FLR.get(s),0.07)
             BL=os.environ.get('T0B')   # nấc theo % biên độ, vd 0.5,0.75,0.95
             if BL: LV=[BAND*float(z) for z in BL.split(',')]
+            AT=os.environ.get('T0ATR')
+            if AT:
+                vi_=VD.index(d); o_=OH(s); h_=OHH(s)
+                ds_=[q for q in VD[max(0,vi_-20):vi_] if q in o_ and o_[q][0]]
+                rg=sum((h_.get(q,o_[q][3])-o_[q][2])/o_[q][0] for q in ds_)/max(1,len(ds_)) or 0.03
+                LV=[max(0.005,rg*float(z)) for z in AT.split(',')]
             fb,fs=float(os.environ.get('TFB',FB)),float(os.environ.get('TFS',FS))
             ATO=float(os.environ.get('T0ATO','0'))
             if ATO>0 and op>0 and pc>0:
@@ -79,6 +85,7 @@ for d in VD[start:]:
                     g=use*(cl/op*(1-fb)*(1-fs)-1); cash+=g; T0N.append(g/max(1e-9,use))
             UPL=[float(z) for z in os.environ.get('T0UP','').split(',') if z]
             if os.environ.get('T0BU'): UPL=[BAND*float(z) for z in os.environ['T0BU'].split(',')]
+            if os.environ.get('T0ATR') and os.environ.get('T0UPA'): UPL=list(LV)
             for k in UPL:
                 up=pc*(1+k)
                 if o and pc>0 and op>0:
@@ -151,3 +158,4 @@ print('T+0: số lần',len(T0N),'lãi TB/lần',round(sum(T0N)/max(1,len(T0N))*
 for k,a,b in out: print(k,f"{a:+.1f}% · VNI {b:+.1f}%")
 json.dump([[d,v,i,e] for (d,v,i),e in zip(curve,EXPO)],open(os.environ.get('OUT','x')+'.full','w'))
 json.dump({'curve':[[d,round(v,4),round(i,4)] for d,v,i in curve[::3]]+[[curve[-1][0],round(curve[-1][1],4),round(curve[-1][2],4)]],'years':out,'dd':round(dd([c[1] for c in curve]),1),'idd':round(dd([c[2] for c in curve]),1),'n':len(trades),'win':round(len(w)/len(trades)*100),'avg':round(sum(t[2] for t in trades)/len(trades)*100,2)},open(os.environ.get('OUT','pp1curve.json'),'w'))
+if os.environ.get('TRD'): json.dump(trades,open(os.environ['TRD'],'w'))
