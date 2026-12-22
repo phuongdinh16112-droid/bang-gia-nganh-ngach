@@ -497,7 +497,7 @@ function drawTin() {
     if (have.has(f.s) || upc.some((u) => u.s === f.s)) continue;
     const px = TIN.px[f.s] || f.px;
     upc.push({s: f.s, d: f.d, px, dy: f.d / px * 100, board: f.board, k: f.lo, ex: f.mid, sure: false, when: f.lo === f.hi ? dmy(f.lo) : dmy(f.lo) + '–' + dmy(f.hi),
-      src: `<span title="${esc(f.past.map((z) => dmy(z) + '/' + z.slice(2, 4)).join(' · '))}">Lịch ${f.past.length}/${f.of} · đúng ~${f.past.length >= 3 ? 65 : 45}%</span>`});
+      src: ``});
   }
   upc.sort((a, b) => a.k.localeCompare(b.k)); TIN.upc = upc;
   for (const u of upc) {
@@ -583,7 +583,7 @@ function drawBig() {
   for (const u of TIN.upc || []) put(u.s, {s: u.s, ex: u.ex || null, lo: u.ex ? null : null, d: u.d, px0: u.px, rank: u.sure ? 1 : 2, kind: u.sure ? 'Nghị quyết' : 'Dự kiến', src: u.src, when: u.when, board: u.board});
   for (const c of B) {
     const o = c.nx ? {s: c.s, ex: c.nx.ex, d: c.nx.d, rank: 0, kind: 'Đã có lịch'} : c.fc ? {s: c.s, ex: c.fc.mid, d: c.fc.d, rank: 2, kind: 'Dự kiến',
-      when: c.fc.lo === c.fc.hi ? dmy(c.fc.lo) : dmy(c.fc.lo) + '–' + dmy(c.fc.hi), src: `<span title="Theo ngày GDKHQ các năm trước. Backtest 2023-2026: trùng 3 năm đúng ~65%, trùng 2 năm đúng ~45% (lệch ≤ 10 ngày)">Lịch ${c.fc.ny} năm · đúng ~${c.fc.ny >= 3 ? 65 : 45}%</span>`} : {s: c.s, ex: null, d: null, rank: 3, kind: 'Chưa rõ'};
+      when: c.fc.lo === c.fc.hi ? dmy(c.fc.lo) : dmy(c.fc.lo) + '–' + dmy(c.fc.hi), src: ``} : {s: c.s, ex: null, d: null, rank: 3, kind: 'Chưa rõ'};
     put(c.s, {...o, px0: c.px, board: c.board, big: c});
   }
   // mã đã chia xong đợt gần nhất (trong ~4 tháng) và đợt tới chỉ là dự kiến -> nhóm chờ mùa sau
@@ -627,7 +627,7 @@ function drawBig() {
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Đã GDKHQ</th><th>Đợt vừa chia</th><th>Cả năm</th><th class="l">Mùa tới dự kiến</th><th>Giá</th></tr></thead><tbody>
   ${D.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.big ? ' <span class="kb">★ khủng</span>' : ''}</td><td class="l">${dmy(x.l.ex)}</td><td>${fmtN(x.ly, 1)}% <span class="sub">${fmtN(x.l.d, 0)}đ</span></td>
     <td class="${x.yr >= 10 ? 'up' : 'ref'}">${x.yr != null ? fmtN(x.yr, 1) + '%' : '—'}</td><td class="l sub">${x.big && x.big.fc ? `~${dmy(x.big.fc.lo)}${x.big.fc.hi !== x.big.fc.lo ? '–' + dmy(x.big.fc.hi) : ''}/${x.big.fc.mid.slice(2, 4)} · ~${fmtN(x.big.fc.d, 0)}đ` : 'chưa đoán được'}</td><td>${fmtP(x.px)}</td></tr>`).join('')}
-  </tbody></table></div>` : ''}<p class="sub" style="margin:8px 2px 0">Điểm mua/bán theo backtest 2016–2026: cổ tức đợt này ≥ 8% giá thì mua khi còn 7–15 phiên tới GDKHQ, càng sớm càng tốt (còn 10 phiên: TB +3,1%/lệnh, thắng 71%), 5–8% thì còn 5–10 phiên; mô phỏng danh mục 3 mã 2022–2026: +21%/năm, sụt tối đa −9,5% (VN-Index +1,2%/năm, sụt −40%); bán ATC phiên liền trước GDKHQ. Giữ qua GDKHQ để nhận cổ tức kém hơn (giá bị điều chỉnh + thuế 5%). Không mua sau GDKHQ (20 phiên sau kém VN-Index ~2,6%). Dòng "Dự kiến" là đoán theo các năm trước, chỉ mua khi đã có lịch. Rê chuột vào cột "Cả năm" để xem số tiền từng năm. Lưu ý: dữ liệu backtest chỉ gồm mã đang niêm yết (thiếu mã đã huỷ niêm yết) nên kết quả thực tế có thể kém hơn một chút; chưa tính trượt giá ATC, nên mỗi lệnh không quá 10% giá trị giao dịch 1 phiên (cột "Tối đa/lệnh" ở Phương pháp 1).</p>`;
+  </tbody></table></div>` : ''}<p class="sub" style="margin:8px 2px 0">Điểm mua/bán theo backtest 2016–2026: cổ tức đợt này ≥ 8% giá thì mua khi còn 7–15 phiên tới GDKHQ, càng sớm càng tốt (còn 10 phiên: TB +3,1%/lệnh, thắng 71%), 5–8% thì còn 5–10 phiên; mô phỏng danh mục 3 mã 2022–2026: +21%/năm, sụt tối đa −9,5% (VN-Index +1,2%/năm, sụt −40%); bán ATC phiên liền trước GDKHQ. Giữ qua GDKHQ để nhận cổ tức kém hơn (giá bị điều chỉnh + thuế 5%). Không mua sau GDKHQ (20 phiên sau kém VN-Index ~2,6%). Dòng "Dự kiến": chỉ mua khi đã có lịch công bố. Rê chuột vào cột "Cả năm" để xem số tiền từng năm. Lưu ý: dữ liệu backtest chỉ gồm mã đang niêm yết (thiếu mã đã huỷ niêm yết) nên kết quả thực tế có thể kém hơn một chút; chưa tính trượt giá ATC, nên mỗi lệnh không quá 10% giá trị giao dịch 1 phiên (cột "Tối đa/lệnh" ở Phương pháp 1).</p>`;
 }
 function flashPx(old) {
   TIN.shown = {};
