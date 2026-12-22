@@ -3,7 +3,14 @@ FROM=os.environ.get('FROM','2022'); SLOTS=int(os.environ.get('SLOTS','3')); MIND
 R=pickle.load(open('rows.pkl','rb'))
 V=json.load(open('cache/VNINDEX.json')); VD=[d for d,c in V]; VC={d:c for d,c in V}
 FB,FS=0.0015,0.0025
-ev=[dict(x) for x in R if x['dy']>=MINDY and x['liq']>=float(os.environ.get('LIQ','0.5')) and x['ex']>=FROM]
+import pickle as _pk
+FLR=json.load(open('floor.json')); _PX=_pk.load(open('px.pkl','rb')); _I={d:k for k,d in enumerate(_PX[0])}
+UPC=os.environ.get('UPC'); UMIN=float(os.environ.get('UMIN','0.05'))
+def _upc_ok(x):
+    if not UPC or FLR.get(x['s'])!='UPCOM' or x['liq']<UMIN or x['s'] not in _PX[2] or x['ex'] not in _I: return False
+    k=_I[x['ex']]-15; v=_PX[2][x['s']][1]
+    return k>20 and all(v[t]>0 for t in range(k-20,k))
+ev=[dict(x) for x in R if x['dy']>=MINDY and (x['liq']>=(float(os.environ.get('LIQ8','0.5')) if x['dy']>=8 else float(os.environ.get('LIQ','0.5'))) or _upc_ok(x)) and x['ex']>=FROM]
 if os.environ.get('EXACT'): ev=[x for x in ev if x.get('lag') is not None]
 for x in ev:
     if ASSUME or x.get('lag') is None: x['lag']=ASSUME or 9
@@ -55,7 +62,7 @@ for d in VD[start:]:
             if x['s'] in seen or x.get('_done'): continue
             p=px(x['s']).get(d)
             if not p: continue
-            amt=min(cash, val/SLOTS)
+            amt=min(cash, val/SLOTS*(float(os.environ.get('UPCSZ','1')) if x['liq']<0.5 else 1))
             if amt<val*0.05: break
             _sl=float(os.environ.get('SLIP','0'))/100 if x['liq']<0.5 else 0
             pos[x['s']]=[amt*(1-FB-2*_sl)/p,sd,amt]; cash-=amt; free-=1; seen.add(x['s']); x['_done']=1
