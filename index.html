@@ -493,6 +493,7 @@ function drawDip() {
   ${L.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.a <= today ? ' <span class="b buy">ĐẶT CHỜ</span>' : ''}</td><td>${fmtN(x.dy, 1)}%</td><td>${fmtP(x.px)}</td><td class="up">${fmtP(x.lim)}</td><td>${dmy(x.a)}</td><td>${dmy(x.last)}</td><td>${dmy(x.sd)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Hiện chưa có mã UPCoM nào đạt điều kiện.</p>'}`;
 }
 const SOFF = 3;
+const t0Mode = () => localStorage.getItem('t0m') === '1';   // lướt T+0: mở cửa sổ mua sớm hơn (≥ 8%: 25 phiên, 5–8%: 20 phiên)
 // T+0 bằng hàng có sẵn (lượng giữ không đổi): mua chờ −1/−2/−3% khớp thì bán ATC phần cổ cũ; bán chờ +1/+2/+3% khớp thì mua lại ATC.
 // Backtest tài khoản (được hoàn phí, chỉ thuế bán 0,1%) từ 2022: nấc gần +37,8%/năm, sụt −11%; rải 4 nấc 15–30–60–90% biên độ +35,6%, sụt −11,2%
 // (không T+0: +32,6%, sụt −13,5%).
@@ -518,7 +519,7 @@ function drawTin() {
     const px = TIN.px[e.s] || e.px, dy = e.d / px * 100;
     if (dy < r.dy || e.val < r.val || (e.fl && e.fl.length > r.flags)) continue;
     const n = sessions(today, e.ex); if (n < 1) continue;
-    const hi = dy >= 8 ? 15 : r.win, lo = dy >= 8 ? 7 : r.min;
+    const hi = dy >= 8 ? (t0Mode() ? 25 : 15) : (t0Mode() ? 20 : r.win), lo = dy >= 8 ? 7 : r.min;
     let a = addSess(e.ex, -hi); const pub = e.pub ? addSess(e.pub, 1) : null; if (pub && pub > a) a = pub;
     C.push({...e, ref: e.px, px, dy, n, a, b: addSess(e.ex, -lo), sd: addSess(e.ex, -SOFF), score: dy - (e.val > 10 ? 5 : 0)});
   }
@@ -576,7 +577,7 @@ function drawTin() {
     }
   }
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
-  el.innerHTML = `<h2><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% · mua trước GDKHQ ${r.min}–${r.win} phiên (≥ 8%: 7–15) · bán ATC trước GDKHQ 3 phiên · tối đa 3 mã</span></h2>
+  el.innerHTML = `<h2><span class="ttl">Lướt cổ tức</span> <button id="t0m" class="b ${t0Mode() ? 'buy' : 'wait'}" style="font-size:13px;cursor:pointer;border:0" title="Bật nếu anh lướt T+0 mỗi phiên: mua sớm hơn để có thêm phiên lướt. Backtest từ 2022 (hoàn phí): +50,6%/năm, sụt −11%; không lướt thì không nên bật (sụt −19%).">Chế độ lướt T+0: ${t0Mode() ? 'BẬT' : 'TẮT'}</button> <span>Cổ tức ≥ ${r.dy}% · mua trước GDKHQ ${t0Mode() ? '5–20 phiên (≥ 8%: 7–25)' : `${r.min}–${r.win} phiên (≥ 8%: 7–15)`} · bán ATC trước GDKHQ 3 phiên · tối đa 3 mã</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th><th title="10% giá trị giao dịch trung bình 1 phiên, để khớp ATC không bị trượt giá">Tối đa/lệnh</th></tr></thead><tbody>
   ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span>${myPos()[x.s] ? ' <button class="mk on" data-s="${esc(x.s)}" title="Bỏ đánh dấu">✓ Đã mua</button>' : x.st[0] !== 'wait' || x.st[1] === 'DỰ PHÒNG' ? ' <button class="mk" data-s="${esc(x.s)}" data-px="${x.px}" title="Đánh dấu đã mua thật">+ Đã mua</button>' : ''}</td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
 }
@@ -620,6 +621,7 @@ document.addEventListener('click', (e) => {
     if (m[s]) { delete m[s]; mySave(m); } else { const v = prompt(`Giá mua ${s} (nghìn đồng):`, fmtN(+b.dataset.px / 1000, 2)); if (v === null) return; myAdd(s, parseFloat(v.replace(/\./g, '').replace(',', '.')) * 1000); } }
   else if (b.classList.contains('sold')) { const m = myPos(); delete m[b.dataset.s]; mySave(m); }
   else if (b.id === 'myAdd') myAdd($('#myS').value, parseFloat(($('#myP').value || '').replace(/\./g, '').replace(',', '.')) * 1000);
+  else if (b.id === 't0m') { localStorage.setItem('t0m', t0Mode() ? '0' : '1'); drawTin(); drawBig(); }
   else if (b.id === 'myOff') { if (confirm('Tắt danh mục? Các mã đã đánh dấu vẫn được giữ lại.')) { localStorage.setItem('myOn', '0'); drawTin(); drawSC(); drawBig(); } }
 });
 // ---------- Thông báo trình duyệt khi có lệnh mới (mỗi mã/lệnh báo 1 lần trong ngày) ----------
