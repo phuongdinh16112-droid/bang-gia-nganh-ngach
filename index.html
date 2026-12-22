@@ -114,6 +114,11 @@ body:not([data-t=board]) #sort{display:none}
 #tin h2 .mt,#sc h2 .mt{display:inline-block;font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
 html{scroll-padding-top:110px}
 @media (max-width:560px){#today .vn{margin-left:0;flex-basis:100%}}
+#two{display:grid;gap:14px;margin-bottom:14px}#two>section{margin:0;min-width:0}
+body:not([data-t=sig]) #two{display:none}
+@media (min-width:1100px){#two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+#two td.l{white-space:normal}#two .b{white-space:nowrap}#two td,#two th{padding:6px 7px}
+#tt th:nth-child(n+8),#tt td:nth-child(n+8){display:none}#two td .sub,#two td.src,#two td.src a{white-space:nowrap}#two table{font-size:13.5px}#two h2>span:not(.mt):not(.b){display:block;margin-top:4px}}
 </style>
 </head>
 <body>
@@ -136,8 +141,10 @@ html{scroll-padding-top:110px}
 <main>
   <div id="note" hidden></div>
   <section id="today" aria-label="Hôm nay"></section>
+  <div id="two">
   <section id="tin" aria-label="Tín hiệu cổ tức" hidden></section>
   <section id="sc" aria-label="Doanh nghiệp tốt và mã ăn theo" hidden></section>
+  </div>
   <div id="ex" hidden></div>
   <div id="lay">
   <section id="tiles" aria-label="Các nhóm ngành"></section>
@@ -435,8 +442,8 @@ function drawTin() {
     let st;
     if (n < 1) continue;
     else if (n === 1) st = ['sell', 'BÁN hôm nay', 'ATC hôm nay, trước GDKHQ (không nhận cổ tức, không thuế)'];
-    else if (n < r.min) st = ['hold', 'GIỮ', `Đã mua thì bán ATC ${sd}. Không mua mới`];
-    else if (n <= r.win) st = ['buy', 'MUA', `Hạn mua ${dmy(addSess(e.ex, -r.min))} · bán ATC ${sd}${ran ? ` · đã tăng ${fmtN(e.run, 1)}%` : ''}`];
+    else if (n < r.min) st = ['hold', 'GIỮ', `Không mua mới · bán ATC ${sd}`];
+    else if (n <= r.win) st = ['buy', 'MUA', `Mua đến ${dmy(addSess(e.ex, -r.min))} · bán ATC ${sd}${ran ? ` · đã tăng ${fmtN(e.run, 1)}%` : ''}`];
     else st = ['wait', 'CHỜ', `Mua từ ${dmy(addSess(e.ex, -r.win))} · bán ATC ${sd}`];
     L.push({...e, px, dy, n, st});
   }
@@ -449,27 +456,27 @@ function drawTin() {
     const q = x.docs.filter((z) => z.src === 'PDF').pop() || x.docs[x.docs.length - 1], px = TIN.px[x.s] || x.px;
     const tip = esc([q.t, q.snip, q.when].filter(Boolean).join(' — '));
     upc.push({s: x.s, d: x.amt, px, dy: x.amt / px * 100, k: x.ex || '9', ex: x.ex, sure: true, when: x.ex ? '~' + dmy(x.ex) : '<span class="sub">chưa có ngày</span>',
-      src: `<a href="${esc(q.u || '#')}" target="_blank" rel="noopener" title="${tip}">${q.src === 'PDF' ? 'Nghị quyết' : esc(q.src)} ${dmy(q.d)}</a>`});
+      src: `<a href="${esc(q.u || '#')}" target="_blank" rel="noopener" title="${tip}">${q.src === 'PDF' ? 'NQ' : esc(q.src)} ${dmy(q.d)}</a>`});
   }
   for (const f of d.fc || []) {
     if (have.has(f.s) || upc.some((u) => u.s === f.s)) continue;
     const px = TIN.px[f.s] || f.px;
     upc.push({s: f.s, d: f.d, px, dy: f.d / px * 100, board: f.board, k: f.lo, ex: f.mid, sure: false, when: f.lo === f.hi ? dmy(f.lo) : dmy(f.lo) + '–' + dmy(f.hi),
-      src: `<span title="${esc(f.past.map((z) => dmy(z) + '/' + z.slice(2, 4)).join(' · '))}">Lịch ${f.past.length}/${f.of} năm trước</span>`});
+      src: `<span title="${esc(f.past.map((z) => dmy(z) + '/' + z.slice(2, 4)).join(' · '))}">Lịch ${f.past.length}/${f.of}</span>`});
   }
   upc.sort((a, b) => a.k.localeCompare(b.k)); TIN.upc = upc;
   for (const u of upc) {
     if (u.dy < r.dy) u.plan = `<span class="sub">Cổ tức &lt; ${r.dy}%: không vào</span>`;
-    else if (!u.ex) u.plan = '<span class="sub">Chờ nghị quyết có ngày ĐKCC</span>';
+    else if (!u.ex) u.plan = '<span class="sub">Chờ ngày ĐKCC</span>';
     else {
       const a = dmy(addSess(u.ex, -r.win)), b = dmy(addSess(u.ex, -r.min)), s = dmy(addSess(u.ex, -1));
-      u.plan = u.sure ? `<b>Mua ${a}–${b} · bán ATC ${s}</b>` : `Mua ~${a}–${b} · bán ~${s} <span class="sub">(chờ lịch xác nhận)</span>`;
+      u.plan = u.sure ? `<b>Mua ${a}–${b} · bán ATC ${s}</b>` : `Mua ~${a}–${b} · bán ~${s} <span class="sub">(dự kiến)</span>`;
     }
   }
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
   el.innerHTML = `<h2><span class="mt">Cách 1</span>Lướt cổ tức <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn</span></h2>
-  ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Còn</th><th>Cổ tức</th></tr></thead><tbody>
-  ${L.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub">theo nghị quyết</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)}</td><td>${x.n} phiên</td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}
+  ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th></tr></thead><tbody>
+  ${L.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}
   ${upc.length ? `<h3 style="font-size:14px;margin:12px 0 4px">Sắp có cổ tức <span class="sub" style="font-weight:400">chưa có lịch công khai · khi có ngày chắc chắn sẽ tự lên bảng tín hiệu</span></h3>
   <div class="scroll"><table class="upc"><thead><tr><th>Mã</th><th class="l">Vào/ra dự kiến</th><th>Giá</th><th class="l">GDKHQ dự kiến</th><th>Cổ tức</th><th class="l">Nguồn</th></tr></thead><tbody>
   ${upc.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b></td><td class="l">${x.plan}</td><td>${fmtP(x.px)}</td><td class="l">${x.when}</td><td class="${x.dy >= r.dy ? 'up' : 'ref'}">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="l sub src">${x.src}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
