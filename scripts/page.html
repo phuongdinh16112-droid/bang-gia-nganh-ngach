@@ -494,14 +494,18 @@ function drawDip() {
 }
 const SOFF = 3;
 // T+0 bằng hàng có sẵn (lượng giữ không đổi): mua chờ −1/−2/−3% khớp thì bán ATC phần cổ cũ; bán chờ +1/+2/+3% khớp thì mua lại ATC.
-// Backtest tài khoản (được hoàn phí, chỉ thuế bán 0,1%) từ 2022: +37,8%/năm, sụt −11% (không T+0: +32,6%, sụt −13,5%).
+// Backtest tài khoản (được hoàn phí, chỉ thuế bán 0,1%) từ 2022: nấc gần +37,8%/năm, sụt −11%; rải 4 nấc 15–30–60–90% biên độ +35,6%, sụt −11,2%
+// (không T+0: +32,6%, sụt −13,5%).
 function t0(x, today) {
   // hàng đã về (sau T+2) và cổ mua T+0 còn kịp về trước ngày bán chính
   if (!x.ref || !x.got || addSess(x.got, 2) > today || addSess(today, 2) > x.sd) return '';
   const tk = x.sx !== 'HOSE' ? 100 : x.ref < 10000 ? 10 : x.ref < 50000 ? 50 : 100;
-  const dn = [1, 2, 3].map((k) => fmtP(Math.floor(x.ref * (1 - k / 100) / tk) * tk)).join(' / ');
-  const up = [1, 2, 3].map((k) => fmtP(Math.ceil(x.ref * (1 + k / 100) / tk) * tk)).join(' / ');
-  return `<br><span class="sub">T+0 (chia 3 phần số cổ): mua chờ ${dn} → khớp thì bán ATC phần cổ cũ · bán chờ ${up} → khớp thì mua lại ATC</span>`;
+  const band = x.sx === 'UPCOM' ? 15 : x.sx === 'HNX' ? 10 : 7;
+  const lv = (ks) => [ks.map((k) => fmtP(Math.floor(x.ref * (1 - k / 100) / tk) * tk)).join(' / '), ks.map((k) => fmtP(Math.ceil(x.ref * (1 + k / 100) / tk) * tk)).join(' / ')];
+  const [d1, u1] = lv([1, 2, 3]), [d2, u2] = lv([0.15, 0.3, 0.6, 0.9].map((f) => f * band));
+  return `<br><span class="sub">T+0 nấc gần (chia 3): mua chờ ${d1} · bán chờ ${u1}</span>` +
+    `<br><span class="sub">T+0 rải 4 nấc tới sàn/trần (chia 4): mua chờ ${d2} · bán chờ ${u2}</span>` +
+    `<br><span class="sub">Khớp mua → bán ATC phần cổ cũ; khớp bán → mua lại ATC</span>`;
 }
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
 function drawToday() {

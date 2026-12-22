@@ -67,6 +67,9 @@ for d in VD[start:]:
             liq_=x_[0]['liq'] if x_ else 1
             k=0.05 if (FLR.get(s)=='UPCOM' or (FLR.get(s)=='HOSE' and liq_>=0.5)) else 0.03
             LV=[k] if T0=='1' else [0.05] if T0=='5' else [float(z) for z in T0.split(',')]
+            BAND={'HOSE':0.07,'HNX':0.10,'UPCOM':0.15}.get(FLR.get(s),0.07)
+            BL=os.environ.get('T0B')   # nấc theo % biên độ, vd 0.5,0.75,0.95
+            if BL: LV=[BAND*float(z) for z in BL.split(',')]
             fb,fs=float(os.environ.get('TFB',FB)),float(os.environ.get('TFS',FS))
             ATO=float(os.environ.get('T0ATO','0'))
             if ATO>0 and op>0 and pc>0:
@@ -74,14 +77,16 @@ for d in VD[start:]:
                 use=min(pv*(op/pc)*ATO,cash)
                 if use>0:
                     g=use*(cl/op*(1-fb)*(1-fs)-1); cash+=g; T0N.append(g/max(1e-9,use))
-            for k in [float(z) for z in os.environ.get('T0UP','').split(',') if z]:
+            UPL=[float(z) for z in os.environ.get('T0UP','').split(',') if z]
+            if os.environ.get('T0BU'): UPL=[BAND*float(z) for z in os.environ['T0BU'].split(',')]
+            for k in UPL:
                 up=pc*(1+k)
                 if o and pc>0 and op>0:
                     hi_=OHH(s).get(d)
                     if hi_ and hi_>=up:
                         sold=max(up,op)
                         pv=u*(px(s).get(d) or 0)/(cl/pc) if cl else 0
-                        amt_=pv*(sold/pc)/max(1,len(os.environ.get('T0UP').split(',')))
+                        amt_=pv*(sold/pc)/max(1,len(UPL))
                         g=amt_*((1-fs)*(1-fb)*sold/cl-1)*(cl/sold) if False else amt_*((sold*(1-fs))/(cl*(1+fb))-1)
                         cash+=g; T0N.append(g/max(1e-9,amt_))
             for k in LV:
