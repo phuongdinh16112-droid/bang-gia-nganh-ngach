@@ -545,7 +545,7 @@ function drawTin() {
     }
   }
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
-  el.innerHTML = `<h2><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ (cổ tức ≥ 8%: còn 7–15 phiên) · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn, không quá cột “Tối đa/lệnh” · nhiều mã cùng lúc: ưu tiên cổ tức cao · không mua sau GDKHQ</span></h2>
+  el.innerHTML = `<h2><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% · mua trước GDKHQ ${r.min}–${r.win} phiên (≥ 8%: 7–15) · bán ATC phiên trước GDKHQ · tối đa 3 mã</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th><th title="10% giá trị giao dịch trung bình 1 phiên, để khớp ATC không bị trượt giá">Tối đa/lệnh</th></tr></thead><tbody>
   ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span>${myPos()[x.s] ? ' <button class="mk on" data-s="${esc(x.s)}" title="Bỏ đánh dấu">✓ Đã mua</button>' : x.st[0] !== 'wait' || x.st[1] === 'DỰ PHÒNG' ? ' <button class="mk" data-s="${esc(x.s)}" data-px="${x.px}" title="Đánh dấu đã mua thật">+ Đã mua</button>' : ''}</td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
 }
@@ -674,7 +674,7 @@ function drawBig() {
   const el = $('#big'); el.hidden = false;
   const groups = []; for (const x of R) { const g = groups[groups.length - 1]; if (g && g.q === x.q) g.r.push(x); else groups.push({q: x.q, r: [x]}); }
   const kc = {'Đã có lịch': 'buy', 'Nghị quyết': 'hold', 'Dự kiến': 'wait', 'Chưa rõ': 'wait'};
-  el.innerHTML = `<h2><span class="mt m3">Lịch</span><span class="ttl">Cổ tức sắp tới</span><span>Xếp theo ngày GDKHQ, chia theo quý · mã đang trong tầm mua/bán xem ở bảng Lướt cổ tức · gồm mã đã có lịch, có nghị quyết, dự kiến theo các năm trước và các mã cổ tức khủng (★ khủng: tiền mặt ≥ 10% giá/năm, chia ≥ 3/4 năm)</span></h2>
+  el.innerHTML = `<h2><span class="mt m3">Lịch</span><span class="ttl">Cổ tức sắp tới</span><span>Theo ngày GDKHQ · ★ khủng: cổ tức tiền ≥ 10%/năm, đều đặn</span></h2>
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">GDKHQ</th><th class="l">Loại</th><th>Đợt này</th><th>Cả năm</th><th class="l">Điểm mua / bán</th><th>Giá</th><th class="l">Nguồn</th></tr></thead><tbody>
   ${groups.map((g) => `<tr class="qh"><td colspan="8">${g.q} <span class="sub">· ${g.r.length} mã</span></td></tr>` + g.r.map((x) => `<tr${x.st ? ` class="r-${x.st}"` : ''}>
     <td><b>${esc(x.s)}</b>${x.big ? ' <span class="kb" title="Cổ tức khủng: ' + fmtN(x.big.dyT, 1) + '% 12 tháng, TB 3 năm ' + fmtN(x.big.dy3, 1) + '%">★ khủng</span>' : ''}</td>
@@ -683,12 +683,11 @@ function drawBig() {
     <td class="${x.yr >= 10 ? 'up' : 'ref'}" title="${x.big ? esc(ys.map((y) => y + ': ' + fmtN(x.big.yrs[y], 0) + 'đ').join(' · ')) : ''}">${x.yr != null ? fmtN(x.yr, 1) + '%' : '—'}</td>
     <td class="l">${x.plan}</td><td>${fmtP(x.px)}</td><td class="l sub src">${x.src || (x.rank === 0 ? 'Lịch công khai' : '')}</td></tr>`).join('')).join('')}
   </tbody></table></div>
-  ${D.length ? `<h3 class="dn2">Đã chia xong · chờ mùa sau <span class="sub">${D.length} mã · không mua sau GDKHQ, theo dõi lại khi gần mùa tới</span></h3>
-  <p class="sub" style="margin:2px 2px 6px">Backtest 5.080 đợt (2016–2026): 5 phiên sau GDKHQ chỉ 35% số mã tăng (cổ tức ≥ 8%: 28%); 20 phiên sau ngang VN-Index; cổ tức ≥ 10% chỉ 18% lấp lại khoảng trống cổ tức trong 20 phiên, 35% trong 60 phiên. Sau khi chia thường không chạy tiếp, nên bán trước GDKHQ.</p>
+  ${D.length ? `<h3 class="dn2">Đã chia xong · chờ mùa sau <span class="sub">${D.length} mã · không mua sau GDKHQ</span></h3>
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Đã GDKHQ</th><th>Đợt vừa chia</th><th>Cả năm</th><th class="l">Mùa tới dự kiến</th><th>Giá</th></tr></thead><tbody>
   ${D.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.big ? ' <span class="kb">★ khủng</span>' : ''}</td><td class="l">${dmy(x.l.ex)}</td><td>${fmtN(x.ly, 1)}% <span class="sub">${fmtN(x.l.d, 0)}đ</span></td>
     <td class="${x.yr >= 10 ? 'up' : 'ref'}">${x.yr != null ? fmtN(x.yr, 1) + '%' : '—'}</td><td class="l sub">${x.big && x.big.fc ? `~${dmy(x.big.fc.lo)}${x.big.fc.hi !== x.big.fc.lo ? '–' + dmy(x.big.fc.hi) : ''}/${x.big.fc.mid.slice(2, 4)} · ~${fmtN(x.big.fc.d, 0)}đ` : 'chưa đoán được'}</td><td>${fmtP(x.px)}</td></tr>`).join('')}
-  </tbody></table></div>` : ''}<p class="sub" style="margin:8px 2px 0">Điểm mua/bán theo backtest 2016–2026: cổ tức đợt này ≥ 8% giá thì mua khi còn 7–15 phiên tới GDKHQ, càng sớm càng tốt (còn 10 phiên: TB +3,1%/lệnh, thắng 71%), 5–8% thì còn 5–10 phiên; mô phỏng danh mục 3 mã 2022–2026: +21%/năm, sụt tối đa −9,5% (VN-Index +1,2%/năm, sụt −40%); bán ATC phiên liền trước GDKHQ. Giữ qua GDKHQ để nhận cổ tức kém hơn (giá bị điều chỉnh + thuế 5%). Không mua sau GDKHQ (20 phiên sau kém VN-Index ~2,6%). Dòng "Dự kiến": chỉ mua khi đã có lịch công bố. Rê chuột vào cột "Cả năm" để xem số tiền từng năm. Lưu ý: dữ liệu backtest chỉ gồm mã đang niêm yết (thiếu mã đã huỷ niêm yết) nên kết quả thực tế có thể kém hơn một chút; chưa tính trượt giá ATC, nên mỗi lệnh không quá 10% giá trị giao dịch 1 phiên (cột "Tối đa/lệnh" ở Phương pháp 1).</p>`;
+  </tbody></table></div>` : ''}<p class="sub" style="margin:8px 2px 0">Sau GDKHQ giá thường kém VN-Index ~2,6% trong 20 phiên, nên bán trước, không giữ lấy cổ tức. Mỗi lệnh không quá 10% GTGD 1 phiên.</p>`;
 }
 function flashPx(old) {
   TIN.shown = {};
@@ -828,7 +827,7 @@ status = function () { if (Date.now() - liveAt > 30000) _status(); };
     const f = (x) => (x > 0 ? '+' : '') + x.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
     const dd = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
     el.innerHTML = `<h2>Siêu cổ phiếu đang chạy <span class="sub" style="font-size:13px;font-weight:400">chỉ để theo dõi · không phải lệnh mua</span></h2>
-    <p class="sub" style="margin:0 0 8px;font-size:13px">Mã vượt đỉnh 55 phiên khi đang trong xu hướng tăng dài (trên MA200), thanh khoản ≥ 3 tỷ/phiên, trong 60 phiên gần đây và chưa gãy. Cách này từng bắt được VIC, VVS, GEE, VHM, GEX từ đầu sóng, nhưng chỉ khoảng 1/3 lần vượt đỉnh thành sóng lớn: chọn mã mình hiểu doanh nghiệp, nếu đã giữ thì bán khi giá đóng cửa thủng mức “Gồng lãi”.${d.vni && d.vni.up === false ? ' <b class="dn">VN-Index đang dưới MA50: ít sóng mới.</b>' : ''}</p>
+    <p class="sub" style="margin:0 0 8px;font-size:13px">Vượt đỉnh 55 phiên trong xu hướng tăng dài, thanh khoản ≥ 3 tỷ. Chỉ ~1/3 thành sóng lớn: bán khi thủng mức gồng lãi.${d.vni && d.vni.up === false ? ' <b class="dn">VN-Index dưới MA50.</b>' : ''}</p>
     ${d.list.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th>Vượt đỉnh</th><th>Từ điểm vượt</th><th>Cao nhất</th><th>Gồng lãi (bán nếu thủng)</th><th>Còn cách</th><th>Tăng 6 tháng</th><th class="l">Tên</th></tr></thead><tbody>
     ${d.list.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.new ? '<span class="nw">mới</span>' : ''}</td><td class="l">${x.px <= x.trail ? '<b class="dn">Thủng, bán</b>' : x.gain <= 5 && !(d.vni && d.vni.up === false) ? '<b class="up">Mua được</b> · cắt lỗ ' + fmtP(x.trail) : 'Giữ · bán nếu thủng ' + fmtP(x.trail)}</td><td>${fmtP(x.px)}</td><td>${dd(x.d)} · ${fmtP(x.b)}</td><td class="${x.gain >= 0 ? 'up' : 'dn'}">${f(x.gain)}</td><td>${f(x.top)}</td><td>${fmtP(x.trail)}</td><td>${f(x.room)}</td><td class="${x.mom >= 0 ? 'up' : 'dn'}">${f(x.mom)}</td><td class="l sub">${esc(x.name)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Hiện chưa có mã nào.</p>'}`;
   } catch (e) { console.error('sup', e); }
@@ -859,7 +858,7 @@ $('#rf').onclick = () => load();
    <div class="ch"><div class="lg"><b class="up">Tài khoản ${f1((L[1] - 1) * 100)} · ${f1(cg(L[1]))}/năm · sụt tối đa ${f1(d.dd ?? dd(1))}</b><br><span class="sub">VN-Index ${f1((L[2] - 1) * 100)} · ${f1(cg(L[2]))}/năm · sụt tối đa ${f1(d.idd ?? dd(2))}</span></div>
    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}<path d="${path(2)}" fill="none" stroke="#8b9bab" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${path(1)}" fill="none" stroke="var(--up)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
    <div class="yr">${d.years.map(([y, a, b]) => `<b>${y}${d.exact && y < d.exact.from ? '*' : ''}</b><div class="bar ${a < 0 ? 'n' : ''}" style="width:${Math.max(1, Math.abs(a) / mx * 100)}%"></div><span><b class="${a >= 0 ? 'up' : 'dn'}">${f1(a)}</b> · VN-Index ${f1(b)}</span>`).join('')}</div>
-   <p class="sub" style="margin:10px 0 0">Đúng quy tắc trên trang: cổ tức ≥ 5% giá, chỉ khi đã công bố lịch, thanh khoản ≥ 0,5 tỷ/phiên, tối đa 3 mã mỗi mã 1/3 vốn, ưu tiên cổ tức cao, bán ATC trước GDKHQ. Phí mua 0,15%, bán 0,25% (gồm thuế). Tiền chờ không tính lãi. ${d.exact ? `* Trước ${d.exact.from} chưa có dữ liệu ngày công bố lịch và chưa tách được cổ tức tiền mặt với cổ tức cổ phiếu, nên giả định lịch công bố trước 9 phiên và tính lẫn cả sự kiện cổ phiếu (ước tính thận trọng). Từ ${d.exact.from} tính chính xác chỉ với cổ tức tiền mặt đã công bố (${d.exact.n} lệnh, thắng ${d.exact.win}%).` : ''} Chưa tính trượt giá ở mã ít thanh khoản; kết quả quá khứ không bảo đảm tương lai.</p>`;
+   <p class="sub" style="margin:10px 0 0">Đã trừ phí, thuế; tiền chờ không tính lãi. ${d.exact ? `* Trước ${d.exact.from}: ước tính.` : ''} Quá khứ không bảo đảm tương lai.</p>`;
   el.hidden = false;
 } catch {} })();
 </script>
