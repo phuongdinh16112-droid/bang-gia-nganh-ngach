@@ -43,7 +43,17 @@ for k, ss in G.items():
 grp.sort(key=lambda x: -x["r10"]); out["groups"] = grp
 stk = [x for x in stk if x["r20"] > 0 and x["ma20"]]; stk.sort(key=lambda x: -x["r20"]); out["top"] = stk[:5]
 
-# ---------- Phương pháp 2: 5 mã ngách mạnh nhất, chỉ khi VN-Index trên MA50, xét lại mỗi 5 phiên (backtest scripts/sector_t0_bt.py MODE=stock N=5 VF=50) ----------
+# ---------- Phương pháp 2: 10 mã mạnh nhất TOÀN THỊ TRƯỜNG (lọc theo luật, không dùng danh sách chọn sẵn), chỉ khi VN-Index trên MA50, xét lại mỗi 5 phiên (backtest scripts/sector_t0_bt.py UNI=all MODE=stock N=10 VF=50) ----------
+import os
+NP = 10
+GOF = {s: k for k, ss in G.items() if k != "Danh mục theo dõi" for s in ss}
+if os.environ.get("MACRO_FULL"):
+    try:
+        lst = json.loads(url("https://api-finfo.vndirect.com.vn/v4/stocks?q=type:STOCK~status:LISTED&fields=code,floor&size=3000", 60))["data"]
+        U = sorted({x["code"] for x in lst if len(x["code"]) == 3 and x["code"].isalpha()} - set(H))
+        with ThreadPoolExecutor(12) as ex: H.update(dict(ex.map(lambda s: hist(s, 60), U)))
+    except Exception as e: print("toàn thị trường lỗi", e)
+
 VS = [x[0] for x in v]                      # các phiên đã đóng cửa
 VCL = {x[0]: x[1] for x in v}
 def pick(d):
@@ -52,15 +62,14 @@ def pick(d):
     c = [VCL[VS[j]] for j in range(i - 49, i + 1)]
     if c[-1] < sum(c) / 50: return False, []
     cs = []
-    for k, ss in G.items():
-        if k == "Danh mục theo dõi": continue
-        for s in ss:
-            q = [x for x in H.get(s) or [] if x[0] <= d]
-            if len(q) < 22 or q[-1][0] != d: continue
-            liq = sum(x[2] for x in q[-21:-1]) / 20 / 1e9
-            r20 = q[-1][1] / q[-21][1] - 1
-            if liq >= 1 and r20 > 0: cs.append({"s": s, "g": k, "r20": round(r20 * 100, 1), "liq": round(liq, 1), "px": q[-1][1]})
-    cs.sort(key=lambda x: -x["r20"]); return True, cs[:5]
+    for s in H:
+        if s == "VNINDEX": continue
+        q = [x for x in H.get(s) or [] if x[0] <= d]
+        if len(q) < 22 or q[-1][0] != d: continue
+        liq = sum(x[2] for x in q[-21:-1]) / 20 / 1e9
+        r20 = q[-1][1] / q[-21][1] - 1
+        if liq >= 1 and r20 > 0: cs.append({"s": s, "g": GOF.get(s, ""), "r20": round(r20 * 100, 1), "liq": round(liq, 1), "px": q[-1][1]})
+    cs.sort(key=lambda x: -x["r20"]); return True, cs[:NP]
 ANC = "2026-01-02"
 reb = [d for i, d in enumerate([x for x in VS if x >= ANC]) if i % 5 == 0]
 # phiên giao dịch tiếp theo (hôm nay nếu là ngày làm việc)
@@ -84,6 +93,12 @@ if reb:
             if c["s"] in {x["s"] for x in h}: d0 = d
             else: break
         pp2["since"][c["s"]] = d0
+if not os.environ.get("MACRO_FULL"):      # chạy 30 phút: giữ danh sách đã quét toàn thị trường buổi sáng
+    try:
+        o = json.load(open(OUT)).get("pp2") or {}
+        if o.get("reb") == pp2.get("reb") and o.get("full"): pp2 = o
+    except Exception: pass
+else: pp2["full"] = 1
 out["pp2"] = pp2
 # Mùa vụ: cặp nhóm–tháng mạnh 2016–2021 và vẫn vượt VN-Index 2022–2026 (backtest scripts/season_bt.py)
 SEA = {2: [("Đường mía", "+2,4%")], 3: [("Phân bón & hóa chất", "+2,5%"), ("Chăn nuôi", "+1,7%")], 6: [("Thủy sản", "+3,5%"), ("Dịch vụ hàng không", "+3,0%")], 9: [("Dầu khí thượng nguồn", "+3,5%")]}
