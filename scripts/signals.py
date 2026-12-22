@@ -33,7 +33,7 @@ def runup(q, pub, ex):
 with ThreadPoolExecutor(8) as ex: H = dict(ex.map(hist, sorted({e["code"] for e in ev})))
 seen, out = set(), []
 for e in ev:
-    k = (e["code"], e["effectiveDate"])
+    k = (e["code"], e["effectiveDate"], e["dividend"], (e.get("note") or "")[:40])
     if k in seen: continue
     seen.add(k); h = H.get(e["code"])
     if not h or not h["px"]: continue
@@ -41,6 +41,13 @@ for e in ev:
                 "d": e["dividend"], "px": h["px"], "dy": round(e["dividend"] / h["px"] * 100, 2), "val": h["val"],
                 "fl": flags.get(e["code"]), "board": e["code"] in SYMS,
                 "run": runup(h["q"], (e.get("disclosureDate") or "")[:10], e["effectiveDate"])})
+# gộp các đợt cùng mã, cùng ngày GDKHQ thành một dòng (cộng tiền)
+_m = {}
+for x in out:
+    k = (x["s"], x["ex"])
+    if k in _m: _m[k]["d"] += x["d"]; _m[k]["dy"] = round(_m[k]["d"] / _m[k]["px"] * 100, 2)
+    else: _m[k] = x
+out = list(_m.values())
 # ---- Lịch dự kiến: mã chưa công bố nhưng các năm trước hay GDKHQ cổ tức tiền vào khoảng thời gian tới ----
 past = []
 for pg in range(1, 30):
@@ -48,8 +55,11 @@ for pg in range(1, 30):
     if not r or not r.get("data"): break
     past += [x for x in r["data"] if x.get("dividend") and len(x["code"]) == 3 and x.get("effectiveDate")]
     if len(r["data"]) < 1000: break
-by = {}
-for x in past: by.setdefault(x["code"], {})[x["effectiveDate"][:10]] = x["dividend"]
+by, _u = {}, set()
+for x in past:   # cộng các đợt cùng ngày GDKHQ (vd VNM 03/08/2023: 950 + 1500)
+    k = (x["code"], x["effectiveDate"][:10], x["dividend"], (x.get("note") or "")[:40])
+    if k in _u: continue
+    _u.add(k); d = by.setdefault(x["code"], {}); d[k[1]] = d.get(k[1], 0) + x["dividend"]
 announced = {x["s"] for x in out}
 def proj(d, y):  # ngày cùng tháng/ngày ở năm y
     try: return datetime.date(y, int(d[5:7]), int(d[8:10]))
@@ -93,9 +103,49 @@ for f in fc:
     if not h or h["val"] < 0.5 or len(flags.get(f["s"]) or []) > 1: continue
     plan.append({**f, "px": Q[f["s"]], "dy": round(f["d"] / Q[f["s"]] * 100, 2), "val": h["val"], "fl": flags.get(f["s"]), "board": f["s"] in SYMS})
 plan.sort(key=lambda f: f["mid"])
+# ---- Cổ tức khủng: lợi suất tiền mặt 12 tháng hoặc TB 3 năm >= 10% giá, chia đều >= 3/4 năm gần nhất ----
+for e in ev:
+    k = (e["code"], e["effectiveDate"][:10], e["dividend"], (e.get("note") or "")[:40])
+    if e["effectiveDate"][:10] <= today.isoformat() and k not in _u:
+        _u.add(k); d = by.setdefault(e["code"], {}); d[k[1]] = d.get(k[1], 0) + e["dividend"]
+allc = sorted(by)
+for i in range(0, len(allc), 80):
+    miss = [c for c in allc[i:i + 80] if c not in Q]
+    if not miss: continue
+    try:
+        for q in json.load(urllib.request.urlopen(urllib.request.Request("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(miss), headers=UA), timeout=40)):
+            v = q.get("lastPrice") or q.get("r")
+            if v: Q[q["sym"]] = v * 1000
+    except Exception: pass
+y0 = today.year - 1; yrs = [y0 - 2, y0 - 1, y0]
+c12 = (today - datetime.timedelta(days=365)).isoformat()
+cand = []
+for s, evs in by.items():
+    px = Q.get(s)
+    if not px: continue
+    per = {y: sum(v for d, v in evs.items() if int(d[:4]) == y) for y in [y0 - 3] + yrs}
+    ttm = sum(v for d, v in evs.items() if d > c12)
+    n4 = sum(1 for v in per.values() if v > 0)
+    avg = sum(per[y] for y in yrs) / 3
+    if n4 < 3 or ttm / px * 100 < 5 or max(ttm, avg) / px * 100 < 10: continue
+    prev = sorted(per[y] for y in yrs if per[y] > 0)
+    cand.append({"s": s, "px": px, "ttm": ttm, "dyT": round(ttm / px * 100, 1), "dy3": round(avg / px * 100, 1),
+                 "yrs": {str(y): per[y] for y in yrs}, "n4": n4, "spike": bool(prev) and ttm > 2.5 * prev[len(prev) // 2]})
+with ThreadPoolExecutor(8) as ex: H3 = dict(ex.map(hist, sorted({c["s"] for c in cand} - set(H) - set(H2))))
+H3.update(H); H3.update(H2)
+nx = {}
+for x in out:
+    if x["ex"] >= today.isoformat() and x["s"] not in nx: nx[x["s"]] = {"ex": x["ex"], "d": x["d"], "dy": x["dy"]}
+big = []
+for c in cand:
+    h = H3.get(c["s"])
+    if not h or h["val"] < 0.3 or len(flags.get(c["s"]) or []) > 1: continue
+    big.append({**c, "val": h["val"], "fl": flags.get(c["s"]), "nx": nx.get(c["s"]), "board": c["s"] in SYMS})
+big.sort(key=lambda c: -min(c["dyT"], c["dy3"] * 1.5))
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-           "rule": {"dy": 5, "val": 0.5, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan},
+           "rule": {"dy": 5, "val": 0.5, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan, "big": big},
           open(sys.argv[1] if len(sys.argv) > 1 else "data/signals.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print("cổ tức khủng:", [(c["s"], c["dyT"], c["dy3"], c["spike"]) for c in big])
 ok = [x for x in out if x["dy"] >= 5 and x["val"] >= 0.5]
 print("dự kiến:", [(f["s"], f["mid"], f["dy"], len(f["past"]), f["of"]) for f in plan])
 print(len(out), "sự kiện,", len(ok), "đạt:", [(x["s"], x["ex"], x["dy"]) for x in ok])
