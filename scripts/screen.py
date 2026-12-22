@@ -318,5 +318,10 @@ for b in best:
     q = HB.get(b["s"])
     if q and len(q) > 55: b["plan"] = plan(b["s"], q)
 out["best"] = best[:10]
+# Bộ lọc thị trường cho tín hiệu vào/ra (backtest: chỉ mua khi VN-Index trên MA50)
+_, vq = hist("VNINDEX")
+if vq and len(vq) > 50:
+    m50 = sum(x[1] for x in vq[-50:]) / 50
+    out["vni"] = {"d": vq[-1][0], "px": round(vq[-1][1], 2), "ma50": round(m50, 2), "up": vq[-1][1] > m50}
 print("tinh túy:", [(b["s"], b["n"], b.get("plan", {}).get("tr")) for b in out["best"]])
 json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "data/screen.json", "w"), ensure_ascii=False, separators=(",", ":"))

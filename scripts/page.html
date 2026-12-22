@@ -167,19 +167,11 @@ function cls(r) {
 const adjf = (r) => { const c = B.base[r.sym][7], f = r.ref && c ? r.ref / c : 1; return f < 0.95 ? f : 1; };
 const lv = (r, i) => { const f = adjf(r), v = B.base[r.sym][i]; return f === 1 ? v : Math.round(v * f / 100) * 100; };
 function plan(r) {
-  const b = B.base[r.sym], [trend, buy, sl, tp1, tp2] = [b[2], lv(r, 3), lv(r, 4), lv(r, 5), lv(r, 6)], p = r.px;
-  if (trend === 'Tăng') {
-    if (p <= sl) return 'Gãy hỗ trợ, đứng ngoài';
-    if (p >= buy * 0.98 && p <= buy * 1.02) return 'Trong vùng mua';
-    if (p < buy * 0.98) return 'Dưới MA20, theo dõi';
-    if (p >= tp2) return 'Đã đạt TP2';
-    if (p >= tp1) return 'Đã đạt TP1';
-    return 'Chờ chỉnh về vùng mua';
-  }
+  const b = B.base[r.sym], [trend, buy, sl, tp2] = [b[2], lv(r, 3), lv(r, 4), lv(r, 6)], p = r.px;
+  if (p >= tp2) return 'Đạt TP, chốt lời';
+  if (trend === 'Tăng') return 'Đang tăng, không vào mới';
   if (p < buy) return 'Chờ vượt';
-  if (p <= buy * 1.03) return 'Vừa vượt, vào được';
-  if (p >= tp2) return 'Đã đạt TP2';
-  if (p >= tp1) return 'Đã đạt TP1';
+  if (p <= buy * 1.03) return vniUp() === false ? 'Vượt nhưng VNI yếu, đứng ngoài' : 'Vừa vượt, vào được';
   return 'Đã chạy xa điểm mua';
 }
 function sectors() {
@@ -443,32 +435,27 @@ function drawSC() {
   const lag = d.hot.map((h) => [h.ind, h.m.filter((x) => x.lag)]).filter(([, m]) => m.length);
   const qp = (s) => s ? s.replace(/Q(\d) 20(\d\d)/, 'Q$1/$2') : '', qa = qp(d.qp && d.qp[7]), qb = qp(d.qp && d.qp[3]);
   const tr = (x, first) => { const pl = x.plan; if (!pl) return ''; const px = TIN.px[x.s] || pl.px, g = timing(px, pl);
-    return `<td>${fmtP(px)}</td><td class="${pl.tr === 'Tăng' ? 'up' : pl.tr === 'Giảm' ? 'dn' : 'ref'}">${pl.tr}</td><td>${pl.tr === 'Tăng' ? 'về ' : 'vượt '}${fmtP(pl.buy)}</td><td class="dn">${fmtP(pl.sl)}</td><td class="up">${fmtP(pl.tp1)}</td><td class="up">${fmtP(pl.tp2)}</td><td class="l"><span class="b ${g[0]}">${g[1]}</span></td>`; };
-  $('#sc').innerHTML = `<h2>Mã tinh túy</h2>
-  <div class="scroll"><table><thead><tr><th>Mã</th><th>Đạt</th><th>P/E</th><th>ROE</th><th>Cổ tức</th><th>Giá</th><th>Xu hướng</th><th>Mua khi</th><th>Cắt lỗ</th><th>Chốt lời 1</th><th>Chốt lời 2</th><th class="l">Tín hiệu</th></tr></thead><tbody>
+    return `<td>${fmtP(px)}</td><td class="${pl.tr === 'Tăng' ? 'up' : pl.tr === 'Giảm' ? 'dn' : 'ref'}">${pl.tr}</td><td>${pl.tr === 'Tăng' ? '—' : 'vượt ' + fmtP(pl.buy)}</td><td class="dn">${fmtP(pl.sl)}</td><td class="up">${fmtP(pl.tp2)}</td><td class="l"><span class="b ${g[0]}">${g[1]}</span></td>`; };
+  $('#sc').innerHTML = `<h2>Mã tinh túy ${d.vni ? `<span class="b ${d.vni.up ? 'buy' : 'hold'}" style="font-size:13px">VN-Index ${d.vni.up ? 'trên' : 'dưới'} MA50${d.vni.up ? '' : ': chưa mua mới'}</span>` : ''}</h2>
+  <div class="scroll"><table><thead><tr><th>Mã</th><th>Đạt</th><th>P/E</th><th>ROE</th><th>Cổ tức</th><th>Giá</th><th>Xu hướng</th><th>Mua khi</th><th>Cắt lỗ</th><th>Chốt lời</th><th class="l">Tín hiệu</th></tr></thead><tbody>
   ${(d.best || []).map((x) => `<tr><td><b>${esc(x.s)}</b> <span class="sub">${esc(x.name)}</span></td><td title="${esc(x.by.join(', '))}">${x.n}/7</td><td>${n0(x.pe)}</td><td>${n0(x.roe)}%</td><td>${x.dy ? n0(x.dy) + '%' : '—'}</td>${tr(x)}</tr>`).join('')}</tbody></table></div>
   <h3>Ngành lãi tăng mạnh · mã ăn theo · điểm vào/ra</h3>
-  <div class="scroll" id="tin2"><table><thead><tr><th>Ngành</th><th>Mã</th><th>Giá</th><th>Xu hướng</th><th>Mua khi</th><th>Cắt lỗ</th><th>Chốt lời 1</th><th>Chốt lời 2</th><th class="l">Tín hiệu</th></tr></thead><tbody>
+  <div class="scroll" id="tin2"><table><thead><tr><th>Ngành</th><th>Mã</th><th>Giá</th><th>Xu hướng</th><th>Mua khi</th><th>Cắt lỗ</th><th>Chốt lời</th><th class="l">Tín hiệu</th></tr></thead><tbody>
   ${lag.slice(0, 8).flatMap(([ind, m]) => m.filter((x) => x.plan).slice(0, 2).map((x) => { const pl = x.plan, px = TIN.px[x.s] || pl.px, g = timing(px, pl);
-    return `<tr><td>${esc(ind)}</td><td><b>${esc(x.s)}</b></td><td>${fmtP(px)}</td><td class="${pl.tr === 'Tăng' ? 'up' : pl.tr === 'Giảm' ? 'dn' : 'ref'}">${pl.tr}</td><td>${pl.tr === 'Tăng' ? 'về ' : 'vượt '}${fmtP(pl.buy)}</td><td class="dn">${fmtP(pl.sl)}</td><td class="up">${fmtP(pl.tp1)}</td><td class="up">${fmtP(pl.tp2)}</td><td class="l"><span class="b ${g[0]}">${g[1]}</span></td></tr>`; })).join('')}</tbody></table></div>`;
+    return `<tr><td>${esc(ind)}</td><td><b>${esc(x.s)}</b></td><td>${fmtP(px)}</td><td class="${pl.tr === 'Tăng' ? 'up' : pl.tr === 'Giảm' ? 'dn' : 'ref'}">${pl.tr}</td><td>${pl.tr === 'Tăng' ? '—' : 'vượt ' + fmtP(pl.buy)}</td><td class="dn">${fmtP(pl.sl)}</td><td class="up">${fmtP(pl.tp2)}</td><td class="l"><span class="b ${g[0]}">${g[1]}</span></td></tr>`; })).join('')}</tbody></table></div>`;
 }
-// Tín hiệu vào/ra theo giá hiện tại (cùng cách với bảng chính)
+// Tín hiệu vào/ra theo cách tốt nhất đã backtest 12 năm: chỉ mua khi vượt đỉnh 20 phiên (mã chưa ở xu hướng tăng)
+// và VN-Index trên MA50; thoát ở chốt lời (3R) hoặc cắt lỗ. Mua khi chỉnh về MA20 không có lợi thế nên bỏ.
+function vniUp() { return window.__vni ? window.__vni.up : null; }
 function timing(p, pl) {
-  if (pl.tr === 'Tăng') {
-    if (p <= pl.sl) return ['sell', 'CẮT LỖ / ĐỨNG NGOÀI'];
-    if (p >= pl.tp2) return ['sell', 'CHỐT LỜI 2'];
-    if (p >= pl.tp1) return ['hold', 'CHỐT LỜI 1'];
-    if (p >= pl.buy * 0.98 && p <= pl.buy * 1.02) return ['buy', 'MUA'];
-    return ['wait', 'CHỜ VỀ ĐIỂM MUA'];
-  }
+  if (p >= pl.tp2) return ['sell', 'CHỐT LỜI'];
+  if (pl.tr === 'Tăng') return ['wait', 'KHÔNG VÀO MỚI'];
   if (p < pl.buy) return ['wait', 'CHỜ VƯỢT'];
-  if (p <= pl.buy * 1.03) return ['buy', 'MUA'];
-  if (p >= pl.tp2) return ['sell', 'CHỐT LỜI 2'];
-  if (p >= pl.tp1) return ['hold', 'CHỐT LỜI 1'];
+  if (p <= pl.buy * 1.03) return vniUp() === false ? ['hold', 'VƯỢT · VNI YẾU, ĐỨNG NGOÀI'] : ['buy', 'MUA'];
   return ['wait', 'ĐÃ CHẠY XA'];
 }
 $('#sc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.k) { SC.k = b.dataset.k; drawSC(); } });
-async function loadSC() { try { const d = await getJSON('screen.json'); if (d && d.schools && d.at !== (SC.d && SC.d.at)) { SC.d = d; drawSC(); } } catch (e) { console.error('SC', e); } }
+async function loadSC() { try { const d = await getJSON('screen.json'); if (d && d.schools && d.at !== (SC.d && SC.d.at)) { SC.d = d; window.__vni = d.vni; drawSC(); draw(); } } catch (e) { console.error('SC', e); } }
 // ---------- Backtest 12 năm (data/research.json) ----------
 function hmColor(v, m) { if (v == null) return ''; const a = Math.min(1, Math.abs(v) / (m === 'avg' ? 3 : 2)); return v >= 0 ? `background:rgba(47,210,122,${(a * 0.55).toFixed(2)})` : `background:rgba(255,90,95,${(a * 0.55).toFixed(2)})`; }
 const XN = {'-1': 'Trước GDKHQ 1 phiên', '0': 'Phiên GDKHQ', '1': 'Sau 1 phiên', '3': 'Sau 3', '5': 'Sau 5', '10': 'Sau 10', '20': 'Sau 20'};
