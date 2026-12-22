@@ -93,6 +93,7 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
 
 #tabs{flex-basis:100%;display:flex;gap:4px;overflow-x:auto;margin:2px 0 -14px;scrollbar-width:none}
 #tabs button{flex-shrink:0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 12px;color:var(--mut);font-size:14.5px;white-space:nowrap}
+@media(max-width:600px){#tabs .lg{display:none}#tabs button{padding:8px 10px;font-size:15px;flex:1}}
 #tabs button[aria-selected=true]{color:var(--fg,#e6e9ee);border-bottom-color:#4ade80;font-weight:600}
 body:not([data-t=sig]) #today,body:not([data-t=sig]) #tin,body:not([data-t=sig]) #sc{display:none!important}
 body:not([data-t=board]) #lay{display:none!important}
@@ -178,7 +179,7 @@ body:not([data-t=ps]) #ps{display:none!important}
   <button id="rf" hidden>Cập nhật</button>
   <button id="ntf" title="Báo khi có lệnh MUA/BÁN mới (trang cần đang mở, tab nền vẫn được)">🔔 Bật thông báo</button>
   <nav id="tabs" role="tablist" aria-label="Mục">
-    <button data-t="sig">Tín hiệu mua/bán</button><button data-t="board">Bảng giá ngành &amp; tin tức</button><button data-t="ps">Phái sinh</button>
+    <button data-t="sig">Tín hiệu<span class="lg"> mua/bán</span></button><button data-t="board">Bảng giá ngành<span class="lg"> &amp; tin tức</span></button><button data-t="ps">Phái sinh</button>
   </nav>
 </header>
 <main>
