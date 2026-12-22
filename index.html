@@ -471,9 +471,9 @@ function drawTin() {
     let st;
     if (n < 1) continue;
     else if (n === 1) st = ['sell', 'BÁN hôm nay', 'ATC hôm nay, trước GDKHQ (không nhận cổ tức, không thuế)'];
-    else if (n < r.min) st = ['hold', 'GIỮ', `Không mua mới · bán ATC ${sd}`];
-    else if (n <= r.win) st = ['buy', 'MUA', `Mua đến ${dmy(addSess(e.ex, -r.min))} · bán ATC ${sd}${ran ? ` · đã tăng ${fmtN(e.run, 1)}%` : ''}`];
-    else st = ['wait', 'CHỜ', `Mua từ ${dmy(addSess(e.ex, -r.win))} · bán ATC ${sd}`];
+    else if (n < (dy >= 8 ? 7 : r.min)) st = ['hold', 'GIỮ', `Không mua mới · bán ATC ${sd}`];
+    else if (n <= (dy >= 8 ? 12 : r.win)) st = ['buy', 'MUA', `Mua đến ${dmy(addSess(e.ex, -(dy >= 8 ? 7 : r.min)))} · bán ATC ${sd}${ran ? ` · đã tăng ${fmtN(e.run, 1)}%` : ''}`];
+    else st = ['wait', 'CHỜ', `Mua từ ${dmy(addSess(e.ex, -(dy >= 8 ? 12 : r.win)))} · bán ATC ${sd}`];
     L.push({...e, px, dy, n, st});
   }
   TIN.st = Object.fromEntries(L.map((x) => [x.s, x.st])); TIN.L = L;
@@ -503,7 +503,7 @@ function drawTin() {
     }
   }
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
-  el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn</span></h2>
+  el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ (cổ tức ≥ 8%: còn 7–12 phiên) · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th></tr></thead><tbody>
   ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
 }
@@ -573,7 +573,7 @@ function drawBig() {
   const today = vnToday(), B = d.big || [], M = new Map();
   const ys = B.length ? Object.keys(B[0].yrs) : [];
   const put = (s, o) => { const x = M.get(s); if (!x || (o.rank < x.rank)) M.set(s, {...(x || {}), ...o, big: (x && x.big) || o.big}); else if (o.big) x.big = o.big; };
-  for (const e of d.ev) if (e.ex >= today && !(e.fl && e.fl.length > 1)) put(e.s, {s: e.s, ex: e.ex, d: e.d, px0: e.px, rank: 0, kind: 'Đã có lịch', board: e.board});
+  for (const e of d.ev) if (e.ex >= today && !(e.fl && e.fl.length > 1) && e.val >= (d.rule.val || 0.5)) put(e.s, {s: e.s, ex: e.ex, d: e.d, px0: e.px, rank: 0, kind: 'Đã có lịch', board: e.board, val: e.val});
   for (const u of TIN.upc || []) put(u.s, {s: u.s, ex: u.ex || null, lo: u.ex ? null : null, d: u.d, px0: u.px, rank: u.sure ? 1 : 2, kind: u.sure ? 'Nghị quyết' : 'Dự kiến', src: u.src, when: u.when, board: u.board});
   for (const c of B) {
     const o = c.nx ? {s: c.s, ex: c.nx.ex, d: c.nx.d, rank: 0, kind: 'Đã có lịch'} : c.fc ? {s: c.s, ex: c.fc.mid, d: c.fc.d, rank: 2, kind: 'Dự kiến',
