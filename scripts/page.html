@@ -824,7 +824,7 @@ status = function () { if (Date.now() - liveAt > 30000) _status(); };
 (async function loadSup() {
   try {
     const d = await (await fetch('data/super.json', {cache: 'no-store'})).json(); const el = $('#sup');
-    if (!d || !d.list) return; el.hidden = false;
+    if (!d || !d.list) return; el.hidden = false; if (d.vni) { window.__vni = d.vni; drawToday(); }
     const f = (x) => (x > 0 ? '+' : '') + x.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
     const dd = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
     el.innerHTML = `<h2>Siêu cổ phiếu đang chạy <span class="sub" style="font-size:13px;font-weight:400">chỉ để theo dõi · không phải lệnh mua</span></h2>
@@ -833,7 +833,7 @@ status = function () { if (Date.now() - liveAt > 30000) _status(); };
     ${d.list.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.new ? '<span class="nw">mới</span>' : ''}</td><td class="l">${x.px <= x.trail ? '<b class="dn">Thủng, bán</b>' : x.gain <= 5 && !(d.vni && d.vni.up === false) ? '<b class="up">Mua được</b> · cắt lỗ ' + fmtP(x.trail) : 'Giữ · bán nếu thủng ' + fmtP(x.trail)}</td><td>${fmtP(x.px)}</td><td>${dd(x.d)} · ${fmtP(x.b)}</td><td class="${x.gain >= 0 ? 'up' : 'dn'}">${f(x.gain)}</td><td>${f(x.top)}</td><td>${fmtP(x.trail)}</td><td>${f(x.room)}</td><td class="${x.mom >= 0 ? 'up' : 'dn'}">${f(x.mom)}</td><td class="l sub">${esc(x.name)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Hiện chưa có mã nào.</p>'}`;
   } catch (e) { console.error('sup', e); }
 })();
-load().then(vps); loadBT(); loadRS(); loadSC(); loadTin(); setInterval(() => { if (!document.hidden) loadTin(); }, 60000); setInterval(() => { if (!document.hidden && inSession()) tinPx(); }, 5000); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); loadSC(); } }, 600000);
+load().then(vps); loadBT(); loadRS(); loadTin(); setInterval(() => { if (!document.hidden) loadTin(); }, 60000); setInterval(() => { if (!document.hidden && inSession()) tinPx(); }, 5000); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); loadSC(); } }, 600000);
 setInterval(() => { if (!document.hidden) load(); }, 60000);
 setInterval(() => { if (!document.hidden && inSession()) vps(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) vps(); });
