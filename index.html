@@ -419,23 +419,31 @@ function drawTin() {
     if (have.has(x.s) || inL.has(x.s) || (!x.ex && x.last < cut)) continue;
     const q = x.docs.filter((z) => z.src === 'PDF').pop() || x.docs[x.docs.length - 1], px = TIN.px[x.s] || x.px;
     const tip = esc([q.t, q.snip, q.when].filter(Boolean).join(' — '));
-    upc.push({s: x.s, d: x.amt, px, dy: x.amt / px * 100, k: x.ex || '9', when: x.ex ? '~' + dmy(x.ex) : '<span class="sub">chưa có ngày</span>',
+    upc.push({s: x.s, d: x.amt, px, dy: x.amt / px * 100, k: x.ex || '9', ex: x.ex, sure: true, when: x.ex ? '~' + dmy(x.ex) : '<span class="sub">chưa có ngày</span>',
       src: `<a href="${esc(q.u || '#')}" target="_blank" rel="noopener" title="${tip}">${q.src === 'PDF' ? 'Nghị quyết' : esc(q.src)} ${dmy(q.d)}</a>`});
   }
   for (const f of d.fc || []) {
     if (have.has(f.s) || upc.some((u) => u.s === f.s)) continue;
     const px = TIN.px[f.s] || f.px;
-    upc.push({s: f.s, d: f.d, px, dy: f.d / px * 100, board: f.board, k: f.lo, when: f.lo === f.hi ? dmy(f.lo) : dmy(f.lo) + '–' + dmy(f.hi),
+    upc.push({s: f.s, d: f.d, px, dy: f.d / px * 100, board: f.board, k: f.lo, ex: f.mid, sure: false, when: f.lo === f.hi ? dmy(f.lo) : dmy(f.lo) + '–' + dmy(f.hi),
       src: `<span title="${esc(f.past.map((z) => dmy(z) + '/' + z.slice(2, 4)).join(' · '))}">Lịch ${f.past.length}/${f.of} năm trước</span>`});
   }
   upc.sort((a, b) => a.k.localeCompare(b.k));
+  for (const u of upc) {
+    if (u.dy < r.dy) u.plan = `<span class="sub">Cổ tức &lt; ${r.dy}%: không vào</span>`;
+    else if (!u.ex) u.plan = '<span class="sub">Chờ nghị quyết có ngày ĐKCC</span>';
+    else {
+      const a = dmy(addSess(u.ex, -r.win)), b = dmy(addSess(u.ex, -r.min)), s = dmy(addSess(u.ex, -1));
+      u.plan = u.sure ? `<b>Mua ${a}–${b} · bán ATC ${s}</b>` : `Mua ~${a}–${b} · bán ~${s} <span class="sub">(chờ lịch xác nhận)</span>`;
+    }
+  }
   const el = $('#tin'); el.hidden = false;
   el.innerHTML = `<h2>Tín hiệu cổ tức <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th>Cổ tức</th><th>GDKHQ</th><th>Còn</th><th class="l">Việc cần làm</th></tr></thead><tbody>
   ${L.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub">theo nghị quyết</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td>${dmy(x.ex)}</td><td>${x.n} phiên</td><td class="l">${x.st[2]}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}
-  ${upc.length ? `<h3 style="font-size:14px;margin:12px 0 4px">Sắp có cổ tức <span class="sub" style="font-weight:400">chưa có lịch công khai · theo dõi, chỉ mua khi đủ điều kiện ở trên</span></h3>
-  <div class="scroll"><table class="upc"><thead><tr><th>Mã</th><th>Cổ tức</th><th>Giá</th><th class="l">GDKHQ dự kiến</th><th class="l">Nguồn</th></tr></thead><tbody>
-  ${upc.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b></td><td class="${x.dy >= r.dy ? 'up' : 'ref'}">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td>${fmtP(x.px)}</td><td class="l">${x.when}</td><td class="l sub src">${x.src}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+  ${upc.length ? `<h3 style="font-size:14px;margin:12px 0 4px">Sắp có cổ tức <span class="sub" style="font-weight:400">chưa có lịch công khai · khi có ngày chắc chắn sẽ tự lên bảng tín hiệu</span></h3>
+  <div class="scroll"><table class="upc"><thead><tr><th>Mã</th><th>Cổ tức</th><th>Giá</th><th class="l">GDKHQ dự kiến</th><th class="l">Vào/ra dự kiến</th><th class="l">Nguồn</th></tr></thead><tbody>
+  ${upc.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b></td><td class="${x.dy >= r.dy ? 'up' : 'ref'}">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td>${fmtP(x.px)}</td><td class="l">${x.when}</td><td class="l">${x.plan}</td><td class="l sub src">${x.src}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
 }
 async function loadTin() {
   try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
