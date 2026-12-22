@@ -530,7 +530,7 @@ function drawTin() {
     C.push({...e, ref: e.px, px, dy, n, a, b: addSess(e.ex, -lo), sd: addSess(e.ex, -SOFF), score: dy - (e.val > 10 ? 5 : 0)});
   }
   const pos = new Map();   // mã -> ngày mua
-  const MY = myPos(), useMine = myOn();
+  const MY = myPos(), useMine = false;
   if (useMine) {   // danh mục thật: mã anh đã đánh dấu; chỗ trống = 3 - số mã đang giữ
     for (const x of C) if (MY[x.s]) { x.got = MY[x.s].d; x.own = true; }
     let free = 3 - Object.keys(MY).length;
@@ -585,7 +585,7 @@ function drawTin() {
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
   el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <button id="t0m" class="b ${t0Mode() ? 'buy' : 'wait'}" style="font-size:13px;cursor:pointer;border:0" title="Bật nếu anh lướt T+0 mỗi phiên: mua sớm hơn để có thêm phiên lướt. Backtest từ 2022 (hoàn phí): +50,6%/năm, sụt −11%; không lướt thì không nên bật (sụt −19%).">Chế độ lướt T+0: ${t0Mode() ? 'BẬT' : 'TẮT'}</button> <span>Cổ tức ≥ ${r.dy}% · mua trước GDKHQ ${t0Mode() ? '5–20 phiên (≥ 8%: 7–25)' : `${r.min}–${r.win} phiên (≥ 8%: 7–15)`} · bán ATC trước GDKHQ 3 phiên · tối đa 3 mã</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th><th title="10% giá trị giao dịch trung bình 1 phiên, để khớp ATC không bị trượt giá">Tối đa/lệnh</th></tr></thead><tbody>
-  ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span>${myPos()[x.s] ? ' <button class="mk on" data-s="${esc(x.s)}" title="Bỏ đánh dấu">✓ Đã mua</button>' : x.st[0] !== 'wait' || x.st[1] === 'DỰ PHÒNG' ? ' <button class="mk" data-s="${esc(x.s)}" data-px="${x.px}" title="Đánh dấu đã mua thật">+ Đã mua</button>' : ''}</td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
+  ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
 }
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
@@ -603,8 +603,7 @@ function drawToday() {
   const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src === 'Cổ tức' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><span class="lb">${((s) => s.charAt(0) + s.slice(1).toLowerCase())(x.b[1].replace(' (cổ tức)', ''))}</span><b class="sy">${esc(x.s)}</b></a>`;
   el.innerHTML = `<div class="card sum"><b class="h">Việc hôm nay</b>
     ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : '<span class="sub">Không có lệnh mới</span>'}
-    <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50</span></div>
-  ${myCard()}`;
+    <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50</span></div>`;
 }
 // ---------- Danh mục của tôi (lưu trên máy này, localStorage) ----------
 function myPos() { try { return JSON.parse(localStorage.getItem('myPos') || '{}'); } catch { return {}; } }
