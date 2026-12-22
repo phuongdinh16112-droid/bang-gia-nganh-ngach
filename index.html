@@ -95,8 +95,8 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
 #tabs button{flex-shrink:0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 12px;color:var(--mut);font-size:14.5px;white-space:nowrap}
 #tabs button[aria-selected=true]{color:var(--fg,#e6e9ee);border-bottom-color:#4ade80;font-weight:600}
 body:not([data-t=today]) #today,body:not([data-t=div]) #tin,body:not([data-t=good]) #sc{display:none!important}
-body:not([data-t=board]):not([data-t=news]) #lay{display:none!important}
-body[data-t=news] #lay{display:block}body[data-t=news] #tiles,body[data-t=news] #det{display:none}body[data-t=board] #news{display:none}
+body:not([data-t=board]) #lay{display:none!important}
+
 body:not([data-t=board]) #sort{display:none}
 #today{display:grid;gap:14px}
 #today .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -123,7 +123,7 @@ body:not([data-t=board]) #sort{display:none}
   <button id="rf" hidden>Cập nhật</button>
   <button id="ntf" title="Báo khi có lệnh MUA/BÁN mới (trang cần đang mở, tab nền vẫn được)">🔔 Bật thông báo</button>
   <nav id="tabs" role="tablist" aria-label="Mục">
-    <button data-t="today">Hôm nay</button><button data-t="div">Cổ tức</button><button data-t="good">Cổ phiếu tốt</button><button data-t="board">Bảng giá ngành</button><button data-t="news">Tin tức</button>
+    <button data-t="today">Hôm nay</button><button data-t="div">Cổ tức</button><button data-t="good">Cổ phiếu tốt</button><button data-t="board">Bảng giá ngành &amp; tin tức</button>
   </nav>
 </header>
 <main>
@@ -519,10 +519,11 @@ function setTab(k) {
   try { localStorage.setItem('tab', k); } catch {}
   if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
 }
-addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['today', 'div', 'good', 'board', 'news'].includes(k)) setTab(k); });
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['today', 'div', 'good', 'board'].includes(k)) setTab(k); });
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setTab(b.dataset.t); scrollTo(0, 0); } });
 $('#today').addEventListener('click', (e) => { const k = e.target.closest('[data-go]'); if (k) setTab(k.dataset.go); });
-setTab(['today', 'div', 'good', 'board', 'news'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (localStorage.getItem('tab') || 'today'));
+if (location.hash === '#news') location.hash = '#board';
+setTab(['today', 'div', 'good', 'board'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (localStorage.getItem('tab') === 'news' ? 'board' : localStorage.getItem('tab') || 'today'));
 async function loadTin() {
   try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
   try { const d = await getJSON('signals.json'); if (d && d.ev) { TIN.d = d; drawTin(); drawSC(); } } catch {}
