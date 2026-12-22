@@ -147,6 +147,11 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #big .b.buy{background:#12351f;color:var(--up)}#big .b.hold{background:#3a2e0a;color:#eab308}#big .b.wait{background:var(--line);color:var(--mut)}#big td.l{white-space:normal}
 #today .chip{gap:7px}#today .chip .lb{font-size:13.5px;font-weight:600}#today .chip .sy{font-size:18px;font-weight:800;color:var(--fg,#f1f3f6)}
 #today .chip.buy .sy{color:var(--up)}#today .chip.sell .sy{color:var(--dn)}#today .chip.hold .sy{color:#facc15}
+#today .my{display:block}#today .my .h{display:block;margin-bottom:6px;font-size:15px}#today .my .h .sub{font-weight:400;font-size:13px}
+#today .my table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}#today .my td,#today .my th{padding:6px 12px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+#today .my th{color:var(--mut);font-weight:500;border-top:0}#today .my td:first-child,#today .my th:first-child,#today .my .l{text-align:left}
+#today .my .add{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}#today .my input{background:var(--bg);border:1px solid var(--line);color:inherit;border-radius:8px;padding:5px 8px;font:inherit;font-size:13.5px}
+#today .my button,#tin .mk{font-size:12.5px;padding:3px 9px;border-radius:7px}#tin .mk{margin-left:6px;background:none;border:1px dashed var(--line);color:var(--mut)}#tin .mk.on{border:1px solid var(--up);color:var(--up)}
 </style>
 </head>
 <body>
@@ -477,7 +482,12 @@ function drawTin() {
     C.push({...e, px, dy, n, a, b: addSess(e.ex, -lo), sd: addSess(e.ex, -1), score: dy - (e.val > 10 ? 5 : 0)});
   }
   const pos = new Map();   // mã -> ngày mua
-  if (C.length) {
+  const MY = myPos(), useMine = myOn();
+  if (useMine) {   // danh mục thật: mã anh đã đánh dấu; chỗ trống = 3 - số mã đang giữ
+    for (const x of C) if (MY[x.s]) { x.got = MY[x.s].d; x.own = true; }
+    let free = 3 - Object.keys(MY).length;
+    for (const x of [...C].sort((p, q) => q.score - p.score)) if (!x.got && x.a <= today && today <= x.b && free > 0) { x.got = today; free--; }
+  } else if (C.length) {
     let day = C.reduce((m, x) => x.a < m ? x.a : m, today);
     while (day <= today) {
       for (const [s, bd] of pos) { const x = C.find((y) => y.s === s); if (x.sd < day) pos.delete(s); }
@@ -489,14 +499,15 @@ function drawTin() {
   let k = 0; TIN.skip = new Set();
   for (const x of C.sort((p, q) => q.score - p.score)) {
     const sd = dmy(x.sd); let st;
-    if (x.got && x.got < today) st = x.n === 1 ? ['sell', 'BÁN hôm nay', 'ATC hôm nay, trước GDKHQ (không nhận cổ tức, không thuế)'] : ['hold', 'GIỮ', `Mua từ ${dmy(x.got)} · bán ATC ${sd}`];
+    if (x.got && (x.got < today || x.own)) st = x.n === 1 ? ['sell', 'BÁN hôm nay', 'ATC hôm nay, trước GDKHQ (không nhận cổ tức, không thuế)'] : ['hold', 'GIỮ', `${x.own ? 'Đã mua' : 'Mua từ'} ${dmy(x.got)} · bán ATC ${sd}`];
     else if (x.got === today) st = ['buy', 'MUA', `${++k > 1 || C.filter((y) => y.got === today).length > 1 ? 'Ưu tiên ' + k + ' · ' : ''}Mua đến ${dmy(x.b)} · bán ATC ${sd}`];
     else if (x.a <= today && today <= x.b) st = ['wait', 'DỰ PHÒNG', `Đã đủ 3 mã · có chỗ trước ${dmy(x.b)} thì mua`];
+    else if (useMine) continue;
     else if (today < x.a) st = ['wait', 'CHỜ', `Mua từ ${dmy(x.a)} · bán ATC ${sd}`];
     else { TIN.skip.add(x.s); continue; }   // hết cửa sổ mua mà không có chỗ -> bỏ qua
     L.push({...x, st});
   }
-  TIN.st = Object.fromEntries(L.map((x) => [x.s, x.st])); TIN.L = L;
+  TIN.st = Object.fromEntries(L.map((x) => [x.s, x.st])); TIN.L = L; TIN.C = C;
   const ord = {sell: 0, buy: 1, hold: 2, wait: 3};
   L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || a.ex.localeCompare(b.ex));
   const cut = addSess(today, -25), upc = [], inL = new Set(L.map((l) => l.s));
@@ -525,7 +536,7 @@ function drawTin() {
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
   el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ (cổ tức ≥ 8%: còn 7–15 phiên) · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn, không quá cột “Tối đa/lệnh” · nhiều mã cùng lúc: ưu tiên cổ tức cao · không mua sau GDKHQ</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th><th title="10% giá trị giao dịch trung bình 1 phiên, để khớp ATC không bị trượt giá">Tối đa/lệnh</th></tr></thead><tbody>
-  ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
+  ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span>${myPos()[x.s] ? ' <button class="mk on" data-s="${esc(x.s)}" title="Bỏ đánh dấu">✓ Đã mua</button>' : x.st[0] !== 'wait' || x.st[1] === 'DỰ PHÒNG' ? ' <button class="mk" data-s="${esc(x.s)}" data-px="${x.px}" title="Đánh dấu đã mua thật">+ Đã mua</button>' : ''}</td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
 }
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
 function drawToday() {
@@ -542,8 +553,32 @@ function drawToday() {
   const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src === 'Cổ tức' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><span class="lb">${((s) => s.charAt(0) + s.slice(1).toLowerCase())(x.b[1].replace(' (cổ tức)', ''))}</span><b class="sy">${esc(x.s)}</b></a>`;
   el.innerHTML = `<div class="card sum"><b class="h">Việc hôm nay</b>
     ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : '<span class="sub">Không có lệnh mới</span>'}
-    <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50${vu === false ? ' · hạn chế mua theo xu hướng' : ''}</span></div>`;
+    <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50${vu === false ? ' · hạn chế mua theo xu hướng' : ''}</span></div>
+  ${myCard()}`;
 }
+// ---------- Danh mục của tôi (lưu trên máy này, localStorage) ----------
+function myPos() { try { return JSON.parse(localStorage.getItem('myPos') || '{}'); } catch { return {}; } }
+function myOn() { return localStorage.getItem('myOn') === '1'; }
+function mySave(m) { localStorage.setItem('myPos', JSON.stringify(m)); localStorage.setItem('myOn', '1'); drawTin(); drawSC(); drawBig(); }
+function myCard() {
+  const M = myPos(), S = Object.keys(M), today = vnToday();
+  const rows = S.map((s) => { const p = M[s], px = TIN.px[s] || p.px, x = (TIN.C || []).find((y) => y.s === s), pl = (px / p.px - 1) * 100;
+    const todo = x ? (x.n === 1 ? '<b class="dn">Bán ATC hôm nay</b>' : x.n < 1 ? '<b class="dn">Đã qua GDKHQ · bán chưa?</b>' : `Bán ATC ${dmy(x.sd)}`) : '<span class="sub">Không theo lịch cổ tức</span>';
+    return `<tr><td><b>${esc(s)}</b></td><td class="sub">${dmy(p.d)}</td><td>${fmtP(p.px)}</td><td>${fmtP(px)}</td><td class="${pl >= 0 ? 'up' : 'dn'}">${pl >= 0 ? '+' : ''}${fmtN(pl, 1)}%</td><td class="l">${todo}</td><td><button class="sold" data-s="${esc(s)}">Đã bán</button></td></tr>`; }).join('');
+  return `<div class="card my"><b class="h">Danh mục của tôi <span class="sub">${S.length}/3 mã · ${myOn() ? 'trang tính chỗ trống theo danh mục này' : 'chưa dùng: trang đang giả định anh làm đúng mọi tín hiệu'}</span></b>
+    ${S.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th>Ngày mua</th><th>Giá mua</th><th>Giá</th><th>Lãi/lỗ</th><th class="l">Việc cần làm</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="sub" style="margin:6px 0">Bấm “+ Đã mua” ở bảng Phương pháp 1, hoặc thêm mã bên dưới.</p>'}
+    <div class="add"><input id="myS" placeholder="Mã" maxlength="5" size="5"><input id="myP" placeholder="Giá mua (vd 54,7)" size="14"><button id="myAdd">Thêm</button>${myOn() ? ' <button id="myOff" class="sub" title="Quay lại giả định làm đúng mọi tín hiệu">Tắt danh mục</button>' : ''}</div></div>`;
+}
+function myAdd(s, px) { s = (s || '').trim().toUpperCase(); if (!/^[A-Z0-9]{3,5}$/.test(s)) return alert('Mã không hợp lệ');
+  const m = myPos(); m[s] = {d: vnToday(), px: px > 0 ? px : (TIN.px[s] || 0)}; mySave(m); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('mk')) { const m = myPos(), s = b.dataset.s;
+    if (m[s]) { delete m[s]; mySave(m); } else { const v = prompt(`Giá mua ${s} (nghìn đồng):`, fmtN(+b.dataset.px / 1000, 2)); if (v === null) return; myAdd(s, parseFloat(v.replace(/\./g, '').replace(',', '.')) * 1000); } }
+  else if (b.classList.contains('sold')) { const m = myPos(); delete m[b.dataset.s]; mySave(m); }
+  else if (b.id === 'myAdd') myAdd($('#myS').value, parseFloat(($('#myP').value || '').replace(/\./g, '').replace(',', '.')) * 1000);
+  else if (b.id === 'myOff') { if (confirm('Tắt danh mục? Các mã đã đánh dấu vẫn được giữ lại.')) { localStorage.setItem('myOn', '0'); drawTin(); drawSC(); drawBig(); } }
+});
 // ---------- Thông báo trình duyệt khi có lệnh mới (mỗi mã/lệnh báo 1 lần trong ngày) ----------
 function ntfOn() { return 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem('ntf') !== '0'; }
 function ntfBtn() { const b = $('#ntf'); if (!b) return; if (!('Notification' in window)) { b.hidden = true; return; }
