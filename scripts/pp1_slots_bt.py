@@ -19,7 +19,7 @@ def px(s):
 cand=collections.defaultdict(list)   # ngày -> list ứng viên
 for x in ev:
     if x['ex'] not in VC: continue
-    i=bisect.bisect_left(VD,x['ex']); hi,lo=(15,7) if x['dy']>=8 else (10,5)
+    i=bisect.bisect_left(VD,x['ex']); hi,lo=(int(os.environ.get('H8','15')),int(os.environ.get('L8','7'))) if x['dy']>=8 else (int(os.environ.get('H5','10')),int(os.environ.get('L5','5')))
     if x['lag']<lo: continue
     a=i-min(hi,x['lag']); b=i-lo; sd=VD[i-int(os.environ.get('SOFF','1'))]
     for j in range(max(a,0),b+1): cand[VD[j]].append((x,sd))
@@ -42,6 +42,10 @@ for d in VD[start:]:
             return P_[ds[-1]]/P_[ds[0]]-1 if len(ds)>5 else 0
         cs=[c for c in cand.get(d,[]) if c[0]['s'] not in pos and d<c[1]]
         if VF and not vup: cs=[]
+        RM=float(os.environ.get('RUNMAX','99'))/100
+        if RM<0.99: cs=[c_ for c_ in cs if _run(c_[0])<RM]
+        RMN=float(os.environ.get('RUNMIN','-99'))/100
+        if RMN>-0.99: cs=[c_ for c_ in cs if _run(c_[0])>=RMN]
         if RK=='dy': cs.sort(key=lambda c:-(c[0]['dy']-(5 if c[0]['liq']>10 else 0)))
         elif RK=='lowrun': cs.sort(key=lambda c:_run(c[0]))
         elif RK=='hirun': cs.sort(key=lambda c:-_run(c[0]))
