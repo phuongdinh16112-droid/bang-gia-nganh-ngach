@@ -480,7 +480,11 @@ function drawTin() {
   }
   TIN.st = Object.fromEntries(L.map((x) => [x.s, x.st])); TIN.L = L;
   const ord = {sell: 0, buy: 1, hold: 2, wait: 3};
-  L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || a.ex.localeCompare(b.ex));
+  // Ưu tiên khi nhiều mã MUA: cổ tức cao trước, mã lớn (>10 tỷ/phiên) xuống sau; số chỗ trống = 3 - số mã đang giữ/bán
+  const score = (x) => x.dy - (x.val > 10 ? 5 : 0);
+  L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || (a.st[0] === 'buy' ? score(b) - score(a) : a.ex.localeCompare(b.ex)));
+  { const held = L.filter((x) => x.st[0] === 'hold' || x.st[0] === 'sell').length; let k = 0;
+    for (const x of L) if (x.st[0] === 'buy') { k++; if (k > Math.max(0, 3 - held)) x.st = ['wait', 'DỰ PHÒNG', `Đủ 3 mã thì bỏ qua · nếu còn chỗ: ${x.st[2]}`]; else if (L.filter((y) => y.st[0] === 'buy').length > 1) x.st[2] = `Ưu tiên ${k} · ` + x.st[2]; } }
   const cut = addSess(today, -25), upc = [], inL = new Set(L.map((l) => l.s));
   for (const x of TIN.e || []) {
     if (have.has(x.s) || inL.has(x.s) || (!x.ex && x.last < cut)) continue;
@@ -505,7 +509,7 @@ function drawTin() {
     }
   }
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
-  el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ (cổ tức ≥ 8%: còn 7–15 phiên) · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn</span></h2>
+  el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ (cổ tức ≥ 8%: còn 7–15 phiên) · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn, không quá cột “Tối đa/lệnh” · nhiều mã cùng lúc: ưu tiên cổ tức cao · không mua sau GDKHQ</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th><th title="10% giá trị giao dịch trung bình 1 phiên, để khớp ATC không bị trượt giá">Tối đa/lệnh</th></tr></thead><tbody>
   ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
 }
