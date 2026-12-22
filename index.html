@@ -116,7 +116,7 @@ body:not([data-t=board]) #lay{display:none!important}
 html{scroll-padding-top:110px}
 @media (max-width:560px){#today .vn{margin-left:0;flex-basis:100%}}
 #two{display:grid;gap:14px;margin-bottom:14px}#two>section{margin:0;min-width:0}
-body:not([data-t=sig]) #two,body:not([data-t=sig]) #big{display:none!important}
+body:not([data-t=sig]) #two,body:not([data-t=sig]) #big,body:not([data-t=sig]) #perf{display:none!important}
 @media (min-width:1100px){#two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 #two td.l{white-space:normal}#two .b{white-space:nowrap}#two td,#two th{padding:6px 7px}
 #tt th:nth-child(n+8),#tt td:nth-child(n+8){display:none}#two td .sub,#two td.src,#two td.src a{white-space:nowrap}#two table{font-size:13.5px}#two h2>span:not(.mt):not(.b):not(.ttl){display:block;margin-top:6px}}
@@ -153,6 +153,9 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #today .my th{color:var(--mut);font-weight:500;border-top:0}#today .my td:first-child,#today .my th:first-child,#today .my .l{text-align:left}
 #today .my .add{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}#today .my input{background:var(--bg);border:1px solid var(--line);color:inherit;border-radius:8px;padding:5px 8px;font:inherit;font-size:13.5px}
 #today .my button,#tin .mk{font-size:12.5px;padding:3px 9px;border-radius:7px}#tin .mk{margin-left:6px;background:none;border:1px dashed var(--line);color:var(--mut)}#tin .mk.on{border:1px solid var(--up);color:var(--up)}
+#perf{background:var(--pan);border:1px solid var(--line);border-top:3px solid var(--up);border-radius:12px;padding:16px}#perf h2{margin:0 0 4px;font-size:20px}
+#perf .ch{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}#perf .lg{font-size:14px;line-height:1.6}#perf svg{width:100%;height:240px;display:block}
+#perf .yr{display:grid;grid-template-columns:52px 1fr;gap:2px 12px;align-items:center;font-variant-numeric:tabular-nums}#perf .yr b{font-size:16px}#perf .bar{height:14px;border-radius:7px;background:var(--up)}#perf .bar.n{background:var(--dn)}#perf .yr span{grid-column:2;font-size:14px;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -175,6 +178,7 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
   <section id="sc" aria-label="Doanh nghiệp tốt và mã ăn theo" hidden></section>
   </div>
   <section id="big" aria-label="Cổ tức khủng" hidden></section>
+<section id="perf" class="card" hidden></section>
   <div id="ex" hidden></div>
   <div id="lay">
   <div id="tcol">
@@ -818,6 +822,26 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) load
 $('#rf').onclick = () => load();
 }
 
+
+// ---------- Hiệu suất Phương pháp 1 so với VN-Index (data/perf.json) ----------
+(async () => { try {
+  const d = await (await fetch('data/perf.json?t=' + Date.now(), {cache: 'no-store'})).json(), C = d.curve, el = document.querySelector('#perf');
+  const f1 = (v) => (v > 0 ? '+' : '') + v.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
+  const yrs = C.length * 3 / 250, cg = (x) => (Math.pow(x, 1 / yrs) - 1) * 100;
+  const dd = (k) => { let pk = 0, m = 0; for (const c of C) { pk = Math.max(pk, c[k]); m = Math.min(m, c[k] / pk - 1); } return m * 100; };
+  const L = C[C.length - 1], W = 800, H = 240, lo = Math.min(...C.map((c) => Math.min(c[1], c[2]))), hi = Math.max(...C.map((c) => Math.max(c[1], c[2])));
+  const X = (i) => i / (C.length - 1) * W, Y = (v) => H - 18 - (v - lo) / (hi - lo) * (H - 30);
+  const path = (k) => C.map((c, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(c[k]).toFixed(1)).join('');
+  let grid = ''; C.forEach((c, i) => { if (i && c[0].slice(0, 4) !== C[i - 1][0].slice(0, 4)) grid += `<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H - 18}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><text x="${X(i) + 6}" y="${H - 4}" fill="var(--mut)" font-size="13">${c[0].slice(2, 4)}</text>`; });
+  const mx = Math.max(...d.years.map((y) => Math.abs(y[1])));
+  el.innerHTML = `<h2>Hiệu suất · Phương pháp 1 (lướt cổ tức) so với VN-Index</h2>
+   <div class="sub">Mô phỏng ${d.curve[0][0].slice(0, 4)}–${L[0].slice(0, 4)}: ${d.n} lệnh, thắng ${d.win}%, lãi trung bình ${f1(d.avg)} mỗi lệnh (sau phí, thuế)</div>
+   <div class="ch"><div class="lg"><b class="up">Tài khoản ${f1((L[1] - 1) * 100)} · ${f1(cg(L[1]))}/năm · sụt tối đa ${f1(d.dd ?? dd(1))}</b><br><span class="sub">VN-Index ${f1((L[2] - 1) * 100)} · ${f1(cg(L[2]))}/năm · sụt tối đa ${f1(d.idd ?? dd(2))}</span></div>
+   <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}<path d="${path(2)}" fill="none" stroke="#8b9bab" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${path(1)}" fill="none" stroke="var(--up)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
+   <div class="yr">${d.years.map(([y, a, b]) => `<b>${y}</b><div class="bar ${a < 0 ? 'n' : ''}" style="width:${Math.max(1, Math.abs(a) / mx * 100)}%"></div><span><b class="${a >= 0 ? 'up' : 'dn'}">${f1(a)}</b> · VN-Index ${f1(b)}</span>`).join('')}</div>
+   <p class="sub" style="margin:10px 0 0">Đúng quy tắc trên trang: cổ tức ≥ 5% giá, chỉ khi đã công bố lịch, thanh khoản ≥ 0,5 tỷ/phiên, tối đa 3 mã mỗi mã 1/3 vốn, ưu tiên cổ tức cao, bán ATC trước GDKHQ. Phí mua 0,15%, bán 0,25% (gồm thuế). Tiền chờ không tính lãi. Dữ liệu ngày công bố lịch chỉ có từ 2022. Chưa tính trượt giá ở mã ít thanh khoản; kết quả quá khứ không bảo đảm tương lai.</p>`;
+  el.hidden = false;
+} catch {} })();
 </script>
 </body>
 </html>
