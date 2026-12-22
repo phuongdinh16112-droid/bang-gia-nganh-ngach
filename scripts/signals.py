@@ -1,4 +1,5 @@
-# Tín hiệu theo cách đã chọn: cổ tức tiền ≥ 5% giá, mua khi đã có lịch (từ 10 phiên trước GDKHQ), bán ngay phiên GDKHQ.
+# Tín hiệu theo backtest toàn thị trường (scripts/div_bt.py): cổ tức tiền ≥ 5% giá, mua sau khi công bố lịch khi còn 5–10 phiên tới GDKHQ,
+# bỏ qua mã đã tăng ≥ 5% trong 20 phiên trước điểm mua, bán ATC phiên liền trước GDKHQ (không nhận cổ tức, không thuế).
 # Lấy lịch GDKHQ cổ tức tiền toàn thị trường (VNDirect) + giá, thanh khoản 20 phiên (FireAnt) -> data/signals.json
 import json, os, sys, time, datetime, urllib.request, statistics
 from concurrent.futures import ThreadPoolExecutor
@@ -16,11 +17,19 @@ flags = {}
 try: flags = json.load(open("data/screen.json")).get("flags", {})
 except Exception: pass
 def hist(s):
-    st = (today - datetime.timedelta(days=45)).isoformat()
+    st = (today - datetime.timedelta(days=90)).isoformat()
     d = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={s}&startDate={st}&endDate={today.isoformat()}")
     if not isinstance(d, list) or not d: return s, None
     q = sorted((r["Date"][:10], r["Close"], r.get("Volume") or 0) for r in d)
-    return s, {"px": q[-1][1], "val": round(statistics.mean(c * v for _, c, v in q[-20:]) / 1e9, 2)}
+    return s, {"px": q[-1][1], "val": round(statistics.mean(c * v for _, c, v in q[-20:]) / 1e9, 2), "q": [(x[0], x[1]) for x in q]}
+def runup(q, pub, ex):
+    # % tăng 20 phiên tính tới điểm mua = phiên sau công bố, nhưng không sớm hơn 10 phiên trước GDKHQ (chưa tới thì tính tới hôm nay)
+    ds = [x[0] for x in q]
+    i = next((j for j, d in enumerate(ds) if d > pub), len(ds) - 1) if pub else len(ds) - 1
+    k = next((j for j, d in enumerate(ds) if d >= ex), None)
+    if k is not None: i = max(i, k - 10)
+    i = min(i, len(ds) - 1)
+    return round((q[i][1] / q[i - 20][1] - 1) * 100, 1) if i >= 20 else None
 with ThreadPoolExecutor(8) as ex: H = dict(ex.map(hist, sorted({e["code"] for e in ev})))
 seen, out = set(), []
 for e in ev:
@@ -30,9 +39,63 @@ for e in ev:
     if not h or not h["px"]: continue
     out.append({"s": e["code"], "ex": e["effectiveDate"], "pub": (e.get("disclosureDate") or "")[:10], "pay": (e.get("expiredDate") or "")[:10],
                 "d": e["dividend"], "px": h["px"], "dy": round(e["dividend"] / h["px"] * 100, 2), "val": h["val"],
-                "fl": flags.get(e["code"]), "board": e["code"] in SYMS})
+                "fl": flags.get(e["code"]), "board": e["code"] in SYMS,
+                "run": runup(h["q"], (e.get("disclosureDate") or "")[:10], e["effectiveDate"])})
+# ---- Lịch dự kiến: mã chưa công bố nhưng các năm trước hay GDKHQ cổ tức tiền vào khoảng thời gian tới ----
+past = []
+for pg in range(1, 30):
+    r = get(f"https://api-finfo.vndirect.com.vn/v4/events?q=type:DIVIDEND~locale:VN~effectiveDate:gte:2021-01-01~effectiveDate:lt:{a}&size=1000&page={pg}&sort=effectiveDate:asc")
+    if not r or not r.get("data"): break
+    past += [x for x in r["data"] if x.get("dividend") and len(x["code"]) == 3 and x.get("effectiveDate")]
+    if len(r["data"]) < 1000: break
+by = {}
+for x in past: by.setdefault(x["code"], {})[x["effectiveDate"][:10]] = x["dividend"]
+announced = {x["s"] for x in out}
+def proj(d, y):  # ngày cùng tháng/ngày ở năm y
+    try: return datetime.date(y, int(d[5:7]), int(d[8:10]))
+    except ValueError: return datetime.date(y, int(d[5:7]), 28)
+fc = []
+horizon = today + datetime.timedelta(days=75)
+for s, evs in by.items():
+    if s in announced: continue
+    ds = sorted(evs)
+    yrs_all = sorted({int(d[:4]) for d in ds})
+    for y in (today.year, today.year + 1):
+        # các đợt các năm trước có ngày (chiếu sang năm y) rơi vào [hôm nay, +75 ngày]
+        hits = [d for d in ds if today <= proj(d, y) <= horizon and int(d[:4]) < y]
+        if not hits: continue
+        # gom theo năm: mỗi năm 1 đợt gần nhất với trung vị
+        mids = sorted(proj(d, y) for d in hits); mid = mids[len(mids) // 2]
+        per = {}
+        for d in hits:
+            if abs((proj(d, y) - mid).days) <= 25:
+                yy = int(d[:4]); per[yy] = d if yy not in per or abs((proj(d, y) - mid).days) < abs((proj(per[yy], y) - mid).days) else per[yy]
+        if len(per) < 2 or max(per) < y - 2: continue   # ít nhất 2 năm, và vẫn còn chia trong 2 năm gần đây
+        span = [yy for yy in yrs_all if yy < y and yy >= 2022] or [min(per)]
+        last = per[max(per)]
+        pdates = sorted(proj(d, y) for d in per.values())
+        fc.append({"s": s, "y": y, "d": evs[last], "lo": pdates[0].isoformat(), "hi": pdates[-1].isoformat(),
+                   "mid": pdates[len(pdates) // 2].isoformat(), "past": sorted(per.values()), "of": len(set(span) | set(per))})
+# giá + thanh khoản cho các mã dự kiến có cổ tức đáng kể
+codes = sorted({f["s"] for f in fc})
+Q = {}
+for i in range(0, len(codes), 80):
+    try:
+        for q in json.load(urllib.request.urlopen(urllib.request.Request("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(codes[i:i + 80]), headers=UA), timeout=40)):
+            v = q.get("lastPrice") or q.get("r")
+            if v: Q[q["sym"]] = v * 1000
+    except Exception: pass
+fc = [f for f in fc if f["s"] in Q and f["d"] / Q[f["s"]] * 100 >= 4]
+with ThreadPoolExecutor(8) as ex: H2 = dict(ex.map(hist, sorted({f["s"] for f in fc})))
+plan = []
+for f in fc:
+    h = H2.get(f["s"])
+    if not h or h["val"] < 0.5 or len(flags.get(f["s"]) or []) > 1: continue
+    plan.append({**f, "px": Q[f["s"]], "dy": round(f["d"] / Q[f["s"]] * 100, 2), "val": h["val"], "fl": flags.get(f["s"]), "board": f["s"] in SYMS})
+plan.sort(key=lambda f: f["mid"])
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-           "rule": {"dy": 5, "val": 0.5, "flags": 1, "win": 10}, "ev": out},
+           "rule": {"dy": 5, "val": 0.5, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan},
           open(sys.argv[1] if len(sys.argv) > 1 else "data/signals.json", "w"), ensure_ascii=False, separators=(",", ":"))
 ok = [x for x in out if x["dy"] >= 5 and x["val"] >= 0.5]
+print("dự kiến:", [(f["s"], f["mid"], f["dy"], len(f["past"]), f["of"]) for f in plan])
 print(len(out), "sự kiện,", len(ok), "đạt:", [(x["s"], x["ex"], x["dy"]) for x in ok])

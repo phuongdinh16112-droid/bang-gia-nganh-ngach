@@ -215,7 +215,7 @@ function divTip(s) {
   }
   const y = n[1] && px ? n[1] / (px < 1000 ? px * 1000 : px) * 100 : null;
   if (y == null) return ['', 'Cổ tức không phải tiền mặt'];
-  if (y >= 5) return ['up', `Cổ tức ${fmtN(y, 1)}% giá: vào ngay khi có lịch, bán phiên GDKHQ (vẫn nhận cổ tức)`];
+  if (y >= 5) return ['up', `Cổ tức ${fmtN(y, 1)}% giá: mua khi có lịch (còn 5–10 phiên), bán phiên trước GDKHQ`];
   if (y >= 3) return ['ref', `Cổ tức ${fmtN(y, 1)}%: lợi thế nhỏ`];
   return ['', `Cổ tức ${fmtN(y, 1)}%: không có lợi thế`];
 }
@@ -248,7 +248,7 @@ const COLS = [
   {k: 'nx', h: 'GDKHQ tới', v: 'vr', f: (r) => { const n = nextEx(r.sym); return ['ref', n ? `${dmy(n.ex)}${n.amt ? ' · ' + fmtN(n.amt, 0) + 'đ' : ''}` : '—']; }},
   {k: 'p10', h: '10 phiên trước GDKHQ', v: 'vr', f: (r) => { const t = DF(r.sym).dt; return [t ? (t.p10 > 0 ? 'up' : 'dn') : '', t ? `${pc1(t.p10)} · ${Math.round(t.w * t.n / 100)}/${t.n} lần lãi` : '—']; }},
   {k: 'hh', h: 'Giữ qua', v: 'vr', o: 1, f: (r) => { const t = DF(r.sym).dt; return [t ? (t.h > 0 ? 'up' : 'dn') : '', t ? pc1(t.h) : '—']; }},
-  {k: 'tip', h: 'Gợi ý vào/ra', v: 'vr', f: (r) => { const [c, s] = divTip(r.sym); const n = nextEx(r.sym); return ['l ' + c, esc(s) + (n && c === 'up' ? `<br><span class="sub">Bán phiên ${dmy(n.ex)} (GDKHQ)</span>` : '')]; }},
+  {k: 'tip', h: 'Gợi ý vào/ra', v: 'vr', f: (r) => { const [c, s] = divTip(r.sym); const n = nextEx(r.sym); return ['l ' + c, esc(s) + (n && c === 'up' ? `<br><span class="sub">Bán ATC ${dmy(addSess(n.ex, -1))} (trước GDKHQ ${dmy(n.ex)})</span>` : '')]; }},
 ];function draw() {
   const L = sectors().sort((a, b) => S.sort === 'flow' ? (b.ratio ?? 0) - (a.ratio ?? 0) : S.sort === 'def' ? (b.def ?? 0) - (a.def ?? 0) : b.avg - a.avg);
   if (!S.picked || !B.groups[S.sec]) S.sec = L[0].name;
@@ -396,26 +396,30 @@ function sessions(a, b) { // số phiên (ngày thường) từ a tới b, a < b
 function addSess(a, k) { let d = new Date(a + 'T00:00:00Z'), n = 0; const s = k < 0 ? -1 : 1; while (n !== k) { d = new Date(+d + s * 864e5); const w = d.getUTCDay(); if (w && w !== 6) n += s; } return d.toISOString().slice(0, 10); }
 function drawTin() {
   const d = TIN.d; if (!d) return;
-  const r = d.rule, today = vnToday(), L = [];
+  const r = {min: 5, run: 5, ...d.rule}, today = vnToday(), L = [];
   for (const e of d.ev) {
     const px = TIN.px[e.s] || e.px, dy = e.d / px * 100;
     if (dy < r.dy || e.val < r.val || (e.fl && e.fl.length > r.flags)) continue;
-    const n = sessions(today, e.ex);
+    const n = sessions(today, e.ex), sd = dmy(addSess(e.ex, -1)), ran = e.run != null && e.run >= r.run;
     let st;
-    if (n < 0) continue;
-    else if (n === 0) st = ['sell', 'BÁN hôm nay', 'ATC phiên GDKHQ, vẫn nhận cổ tức'];
-    else if (n === 1) st = ['hold', 'GIỮ', `Bán phiên mai ${dmy(e.ex)}, không mua mới`];
-    else if (n <= r.win) st = ['buy', 'MUA', `Hạn mua ${dmy(addSess(e.ex, -2))} · bán ${dmy(e.ex)}`];
-    else st = ['wait', 'CHỜ', `Mua từ ${dmy(addSess(e.ex, -r.win))}`];
+    if (n < 1) continue;
+    else if (n === 1) st = ['sell', 'BÁN hôm nay', 'ATC hôm nay, trước GDKHQ (không nhận cổ tức, không thuế)'];
+    else if (n < r.min) st = ['hold', 'GIỮ', `Đã mua thì bán ATC ${sd}. Không mua mới`];
+    else if (n <= r.win) st = ran ? ['wait', 'BỎ QUA', `Đã tăng ${fmtN(e.run, 1)}% trong 20 phiên`] : ['buy', 'MUA', `Hạn mua ${dmy(addSess(e.ex, -r.min))} · bán ATC ${sd}`];
+    else st = ['wait', 'CHỜ', `Mua từ ${dmy(addSess(e.ex, -r.win))} · bán ATC ${sd}`];
     L.push({...e, px, dy, n, st});
   }
   TIN.st = Object.fromEntries(L.map((x) => [x.s, x.st]));
-  const ord = {sell: 0, hold: 1, buy: 2, wait: 3};
+  const ord = {sell: 0, buy: 1, hold: 2, wait: 3};
   L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || a.ex.localeCompare(b.ex));
   const el = $('#tin'); el.hidden = false;
-  el.innerHTML = `<h2>Tín hiệu cổ tức <span>Cổ tức ≥ ${r.dy}% giá · mua khi có lịch (≤ ${r.win} phiên trước GDKHQ) · bán phiên GDKHQ</span></h2>
+  el.innerHTML = `<h2>Tín hiệu cổ tức <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min || 5}–${r.win} phiên tới GDKHQ · bán ATC phiên liền trước GDKHQ</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th>Cổ tức</th><th>GDKHQ</th><th>Còn</th><th class="l">Việc cần làm</th></tr></thead><tbody>
-  ${L.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b></td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td>${dmy(x.ex)}</td><td>${x.n ? x.n + ' phiên' : 'hôm nay'}</td><td class="l">${x.st[2]}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
+  ${L.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b></td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td>${dmy(x.ex)}</td><td>${x.n} phiên</td><td class="l">${x.st[2]}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}
+  ${(d.fc || []).length ? `<h3 style="font-size:14px;margin:12px 0 4px">Lịch dự kiến <span class="sub" style="font-weight:400">chưa công bố, đoán theo các năm trước · chỉ mua khi đã công bố</span></h3>
+  <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Dự kiến GDKHQ</th><th>Giá</th><th>Cổ tức</th><th class="l">Các năm trước</th></tr></thead><tbody>
+  ${d.fc.map((f) => { const px = TIN.px[f.s] || f.px, dy = f.d / px * 100;
+    return `<tr><td>${f.board ? '★ ' : ''}<b>${esc(f.s)}</b></td><td class="l">${f.lo === f.hi ? dmy(f.lo) : dmy(f.lo) + ' – ' + dmy(f.hi)}</td><td>${fmtP(px)}</td><td class="${dy >= r.dy ? 'up' : 'ref'}">${fmtN(dy, 1)}% <span class="sub">${fmtN(f.d, 0)}đ</span></td><td class="l sub">${f.past.map((x) => dmy(x) + '/' + x.slice(2, 4)).join(' · ')} <span title="số năm có chia vào dịp này / số năm có dữ liệu">(${f.past.length}/${f.of} năm)</span></td></tr>`; }).join('')}</tbody></table></div>` : ''}`;
 }
 async function loadTin() {
   try { const d = await getJSON('signals.json'); if (d && d.ev) { TIN.d = d; drawTin(); drawSC(); } } catch {}
@@ -424,7 +428,7 @@ async function loadTin() {
 // Giá trực tiếp cho các mã ở bảng tín hiệu / doanh nghiệp tốt / ăn theo (chưa khớp lệnh thì dùng giá tham chiếu)
 async function tinPx(force) {
   if (TIN.d && (force || inSession())) {
-    const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(SC.d ? [...SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)), ...(SC.d.best || []).map((x) => x.s)] : [])])];
+    const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(TIN.d.fc || []).map((f) => f.s), ...(SC.d ? [...SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)), ...(SC.d.best || []).map((x) => x.s)] : [])])];
     if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); for (const q of a) { const v = q.lastPrice > 0 ? q.lastPrice : q.r; if (v > 0) TIN.px[q.sym] = v * 1000; } drawTin(); drawSC(); } catch {}
   }
 }
