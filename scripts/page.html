@@ -153,21 +153,6 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #today .my th{color:var(--mut);font-weight:500;border-top:0}#today .my td:first-child,#today .my th:first-child,#today .my .l{text-align:left}
 #today .my .add{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}#today .my input{background:var(--bg);border:1px solid var(--line);color:inherit;border-radius:8px;padding:5px 8px;font:inherit;font-size:13.5px}
 #today .my button,#tin .mk{font-size:12.5px;padding:3px 9px;border-radius:7px}#tin .mk{margin-left:6px;background:none;border:1px dashed var(--line);color:var(--mut)}#tin .mk.on{border:1px solid var(--up);color:var(--up)}
-body:not([data-t=ps]) #ps{display:none!important}
-#ps{display:grid;gap:14px}#ps h3{margin:0 0 10px;font-size:16px}#ps .card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px}
-.psh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.psh h3{margin:0!important}
-#ps button,#ps .btn{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}#ps button.on{background:var(--up);color:#000;border-color:var(--up)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.kpis div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpis b{display:block;font-size:20px}.kpis span{font-size:12.5px;color:var(--mut)}
-.dsg{align-items:start;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}@media(max-width:860px){.dsg{grid-template-columns:minmax(0,1fr)}}
-.dsf{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}.dsf.one{grid-template-columns:minmax(0,1fr)}
-.dsf label{display:grid;gap:3px;font-size:12.5px;color:var(--mut)}.dsf input,.dsf select{width:100%;min-height:40px;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:5px 9px}
-#dsF{border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:12px}
-#dsT{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#dsT td,#dsT th{padding:8px 10px;border-top:1px solid var(--line);text-align:right}#dsT th{color:var(--mut);font-weight:500;border-top:0}#dsT td:first-child,#dsT th:first-child{text-align:left}#dsT tbody tr{cursor:pointer}#dsT small{display:block;font-size:12px;color:var(--mut)}#dsT small.dn{color:var(--dn)}
-.dsbig{font-size:15px;margin:4px 0 6px}.dsbig b{font-size:30px;display:block;line-height:1.1}
-.dsst{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.dsst span{color:var(--mut)}.dsst .hd{color:var(--ref)}
-.kv{border-collapse:collapse;margin-top:10px;font-size:14px}.kv td{padding:6px 10px;border-top:1px solid var(--line);vertical-align:top}.kv td:first-child{color:var(--mut);width:30%}
-#psPx{display:flex;gap:22px;align-items:center;flex-wrap:wrap}#psPx .pv{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}#psPx svg{flex:1;min-width:240px;height:70px}
-#ps .up{color:var(--up)}#ps .dn{color:var(--dn)}
 </style>
 </head>
 <body>
@@ -179,7 +164,7 @@ body:not([data-t=ps]) #ps{display:none!important}
   <button id="rf" hidden>Cập nhật</button>
   <button id="ntf" title="Báo khi có lệnh MUA/BÁN mới (trang cần đang mở, tab nền vẫn được)">🔔 Bật thông báo</button>
   <nav id="tabs" role="tablist" aria-label="Mục">
-    <button data-t="sig">Tín hiệu<span class="lg"> mua/bán</span></button><button data-t="board">Bảng giá ngành<span class="lg"> &amp; tin tức</span></button><button data-t="ps">Phái sinh</button>
+    <button data-t="sig">Tín hiệu<span class="lg"> mua/bán</span></button><button data-t="board">Bảng giá ngành<span class="lg"> &amp; tin tức</span></button>
   </nav>
 </header>
 <main>
@@ -218,54 +203,6 @@ body:not([data-t=ps]) #ps{display:none!important}
   </section>
   </div>
   </div>
-<section id="ps">
- <div class="psh"><div><h2 class="ttl">Phái sinh · Bot VN30F1M</h2><span class="sub">G + Tự doanh · bot báo lệnh qua ntfy · trang này ghi sổ lệnh, tính số hợp đồng và điều kiện dừng</span></div><span class="sub" id="dsSave"></span></div>
- <div class="card" id="psPx"></div>
- <div class="kpis" id="dsK"></div>
- <div class="dsg">
-  <div class="card">
-   <div class="psh"><h3>Sổ lệnh thật</h3><button id="dsAdd">+ Thêm lệnh</button></div>
-   <form id="dsF" hidden>
-    <div class="dsf">
-     <label>Ngày<input type="date" id="fD" required></label>
-     <label>Khung<select id="fK"><option>Gap 9:00</option><option>ORB 9:30</option><option>10:00</option><option>11:00</option><option>13:00</option><option>Phá biên chiều</option><option>13:30</option><option>14:00</option></select></label>
-     <label>Chiều<select id="fS"><option value="1">MUA</option><option value="-1">BÁN</option></select></label>
-     <label>Số HĐ<input type="number" id="fQ" min="1" step="1" value="1" required></label>
-     <label>Giá bot vào<input type="number" id="fBi" step="0.1" required></label>
-     <label>Giá bot ra<input type="number" id="fBo" step="0.1"></label>
-     <label>Khớp vào<input type="number" id="fFi" step="0.1"></label>
-     <label>Khớp ra<input type="number" id="fFo" step="0.1"></label>
-    </div>
-    <div class="psh"><span></span><span><button type="button" id="fDel" hidden>Xóa</button> <button type="button" id="fX">Hủy</button> <button type="submit" class="on">Lưu</button></span></div>
-   </form>
-   <div class="scroll"><table id="dsT"><thead><tr><th>Ngày</th><th>Lệnh</th><th>Vào → ra</th><th>Lãi/lỗ</th></tr></thead><tbody></tbody></table></div>
-   <div class="psh" style="margin:10px 0 0"><span class="sub">Sổ lệnh lưu trên trình duyệt máy này</span><span><button type="button" id="dsExp">Xuất file</button> <label class="btn">Nhập file<input type="file" id="dsImp" accept=".json" hidden></label></span></div>
-  </div>
-  <div class="card">
-   <h3>Tính số HĐ</h3>
-   <div class="dsf one">
-    <label>Cắt lỗ bot báo (điểm)<input type="number" id="cSL" step="0.1" value="7.5"></label>
-    <label>Khung<select id="cHalf"><option value="1">Thường</option><option value="0.5">Nửa rủi ro (13:00, 14:00, tin ghi "nửa rủi ro")</option></select></label>
-   </div>
-   <div id="cOut" class="dsbig"></div>
-   <h3 style="margin-top:18px">Điều kiện dừng</h3>
-   <div id="dsStop"></div>
-  </div>
- </div>
- <details class="card"><summary><b>Cấu hình bot</b></summary><table class="kv">
-  <tr><td>Vốn gốc</td><td>500 triệu · 1 điểm = 100.000đ/HĐ</td></tr>
-  <tr><td>Rủi ro</td><td>0,4% vốn/lệnh · vào ≤ 5 HĐ · lãi ≥ 1R nhồi gấp đôi, tổng ≤ 8</td></tr>
-  <tr><td>Cắt lỗ</td><td>Lãi ≥ 1R → dời SL về −0,5R · thoát ATC, không qua đêm</td></tr>
-  <tr><td>Khung</td><td>9:00 · 9:30 · 10:00 · 11:00 · 13:00 (2) · 13:30 · 14:00 · nghỉ ngày đáo hạn</td></tr>
-  <tr><td>Bảo vệ</td><td>Lỗ ngày ≤ 3,8% · sụt ≥ 6%: nửa khối lượng · sụt 15%: bot dừng</td></tr>
-  <tr><td>Backtest</td><td>Chạy lại đúng mã bot trên nến 1 phút DNSE, mỗi năm bắt đầu 500tr:<br>
-   <table class="kv" style="margin:6px 0"><tr><td>Năm</td><td>Phí 0,4 điểm (như bot tính)</td><td>Phí + trượt 0,9 điểm (sát thực tế)</td></tr>
-   <tr><td>2021</td><td>+176% · sụt 4%</td><td>+149% · sụt 5%</td></tr><tr><td>2022</td><td>+122% · sụt 7%</td><td>+81% · sụt 9%</td></tr>
-   <tr><td>2023*</td><td>+23% · sụt 5%</td><td>+12% · sụt 6%</td></tr><tr><td>2024</td><td>+73% · sụt 7%</td><td>+23% · sụt 8%</td></tr>
-   <tr><td>2025</td><td>+176% · sụt 6%</td><td>+143% · sụt 9%</td></tr><tr><td>2026</td><td>+56% · sụt 8%</td><td>+31% · sụt 9%</td></tr></table>
-   <span class="sub">* 2023 thiếu dữ liệu tháng 4–9. Chưa tính hệ số S&amp;P 500. Đã khớp lệnh ngày 22/12/2026 với bot thật. Kết quả rất nhạy với trượt giá: giữ trượt dưới 0,5 điểm/lệnh.</span></td></tr>
- </table></details>
-</section>
 </main>
 <script id="base" type="application/json">__BASE__</script>
 <script id="news0" type="application/json">__NEWS__</script>
@@ -673,11 +610,11 @@ function setTab(k) {
   try { localStorage.setItem('tab', k); } catch {}
   if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
 }
-addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['sig', 'board', 'ps'].includes(k)) setTab(k); });
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['sig', 'board'].includes(k)) setTab(k); });
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setTab(b.dataset.t); scrollTo(0, 0); } });
 $('#today').addEventListener('click', (e) => { const k = e.target.closest('[data-go]'); if (k) setTab(k.dataset.go); });
 if (['#news', '#today', '#div', '#good'].includes(location.hash)) location.hash = location.hash === '#news' ? '#board' : '#sig';
-setTab(['sig', 'board', 'ps'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (['board', 'ps'].includes(localStorage.getItem('tab')) ? localStorage.getItem('tab') : 'sig'));
+setTab(['sig', 'board'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (localStorage.getItem('tab') === 'board' ? 'board' : 'sig'));
 async function loadTin() {
   try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
   try { const d = await getJSON('signals.json'); if (d && d.ev) { TIN.d = d; drawTin(); drawSC(); drawBig(); } } catch {}
@@ -881,54 +818,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) load
 $('#rf').onclick = () => load();
 }
 
-// ---------- Phái sinh: sổ lệnh bot VN30F1M (chuyển từ trang Tín hiệu xu hướng) ----------
-{
-const CAP0 = 500e6, PT = 1e5, RISK = .004, QMAX = 5, QTOT = 8, DAYB = .038, DDH = .06, DDS = .15, LK = 'ps-trades';
-const $ = (s) => document.querySelector(s), esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-const fmtN = (v, d = 1) => v == null || isNaN(v) ? '—' : v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d});
-const tr = (x) => (x / 1e6).toLocaleString('vi-VN', {maximumFractionDigits: 1}) + 'tr', sg = (x) => (x > 0 ? '+' : '') + tr(x), cl = (x) => x > 0 ? 'up' : x < 0 ? 'dn' : '';
-const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-let T = [], edit = null;
-const pnl = (t) => { const i = +t.fi || +t.bi, o = +t.fo || +t.bo; return o && i ? (o - i) * t.s * t.q * PT : 0; };
-const slip = (t) => (t.fi ? (t.fi - t.bi) * t.s : 0) + (t.fo && t.bo ? (t.bo - t.fo) * t.s : 0);
-function stats() { const s = [...T].sort((a, b) => a.d < b.d ? -1 : 1); let eq = CAP0, pk = CAP0, dd = 0; for (const t of s) { eq += pnl(t); pk = Math.max(pk, eq); dd = Math.max(dd, 1 - eq / pk); }
-  const closed = s.filter((t) => t.bo || t.fo), w = closed.filter((t) => pnl(t) > 0).length, real = s.filter((t) => t.fi), sl = real.length ? real.reduce((a, t) => a + slip(t), 0) / real.length : null,
-    td = s.filter((t) => t.d === today()).reduce((a, t) => a + pnl(t), 0); return {eq, pk, dd, cur: 1 - eq / pk, n: closed.length, w, sl, td}; }
-function render() { const S = stats();
-  $('#dsK').innerHTML = [[`<b class="${cl(S.eq - CAP0)}">${sg(S.eq - CAP0)}</b>`, `Lãi/lỗ · vốn ${tr(S.eq)}`], [`<b class="${cl(S.td)}">${sg(S.td)}</b>`, 'Hôm nay'],
-    [`<b>${S.n ? Math.round(S.w / S.n * 100) + '%' : '–'}</b>`, `Thắng · ${S.n} lệnh`], [`<b class="${S.sl > 0.5 ? 'dn' : S.sl != null ? 'up' : ''}">${S.sl == null ? '–' : S.sl.toFixed(1) + ' điểm'}</b>`, S.sl > 0.5 ? 'Trượt TB/lệnh · <span class="dn">quá 0,5: lãi giảm mạnh</span>' : 'Trượt TB/lệnh (nên < 0,5)']].map(([a, b]) => `<div>${a}<span>${b}</span></div>`).join('');
-  const rows = [...T].sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
-  $('#dsT tbody').innerHTML = rows.length ? rows.map((t) => { const p = pnl(t), sl = slip(t); const i = t.fi || t.bi, o = t.fi ? t.fo : t.bo; return `<tr data-id="${esc(t.id)}"><td>${esc(t.d.slice(8) + '/' + t.d.slice(5, 7))}<small>${esc(t.k)}</small></td><td><b class="${t.s > 0 ? 'up' : 'dn'}">${t.s > 0 ? 'MUA' : 'BÁN'} ${esc(t.q)}</b></td><td>${esc(i)} → ${esc(o || '…')}${t.fi ? `<small class="${sl > 0 ? 'dn' : ''}">trượt ${sl.toFixed(1)} đ</small>` : ''}</td><td class="${cl(p)}"><b>${p ? sg(p) : '…'}</b></td></tr>`; }).join('') : '<tr><td colspan="4" class="sub" style="text-align:center;padding:18px">Chưa có lệnh · bấm “+ Thêm lệnh” khi bot báo</td></tr>';
-  const cap = S.eq, half = +$('#cHalf').value, sl = +$('#cSL').value, ddF = S.cur >= DDH ? .5 : 1, stop = S.cur >= DDS || S.td <= -DAYB * cap;
-  const q = sl > 0 ? Math.min(QMAX, Math.floor(cap * RISK * half * ddF / (sl * PT))) : 0;
-  $('#cOut').innerHTML = stop ? '<b class="dn">Dừng</b>Đã chạm giới hạn lỗ – không vào lệnh mới' : q < 1 ? '<b>0 HĐ</b>Bỏ khung này (rủi ro dưới 1 HĐ)' : `<b>${q} HĐ</b>Rủi ro ${tr(q * sl * PT)} · lãi đạt +${sl} điểm thì nhồi thêm ${Math.min(q, QTOT - q)} HĐ${ddF < 1 ? ' · <span class="dn">đang sụt ≥ 6%: nửa khối lượng</span>' : ''}`;
-  const bar = (n, v, lim, txt) => `<div class="dsst"><span>${n}</span><b class="${v >= lim ? 'dn' : v >= lim * .6 ? 'hd' : 'up'}">${txt}</b></div>`;
-  $('#dsStop').innerHTML = bar('Lỗ hôm nay / hạn mức', Math.max(0, -S.td), DAYB * cap, `${tr(Math.max(0, -S.td))} / ${tr(DAYB * cap)}`) + bar('Sụt từ đỉnh → giảm nửa KL', S.cur, DDH, `${(S.cur * 100).toFixed(1)}% / 6%`) + bar('Sụt từ đỉnh → dừng bot', S.cur, DDS, `${(S.cur * 100).toFixed(1)}% / 15%`); }
-const F = ['d', 'k', 's', 'q', 'bi', 'bo', 'fi', 'fo'], I = {d: '#fD', k: '#fK', s: '#fS', q: '#fQ', bi: '#fBi', bo: '#fBo', fi: '#fFi', fo: '#fFo'};
-function open(t) { edit = t?.id || null; $('#dsF').hidden = false; $('#fDel').hidden = !t; for (const k of F) $(I[k]).value = t ? t[k] ?? '' : k === 'd' ? today() : k === 'q' ? 1 : k === 's' ? 1 : k === 'k' ? $(I.k).options[0].text : k === 'bi' && PS.last ? PS.last : ''; $('#fBi').focus(); }
-const keep = () => { try { localStorage.setItem(LK, JSON.stringify(T)); $('#dsSave').textContent = 'Đã lưu trên máy này'; } catch {} };
-$('#dsAdd').onclick = () => open(null); $('#fX').onclick = () => { $('#dsF').hidden = true; };
-$('#fDel').onclick = () => { if (edit && confirm('Xóa lệnh này?')) { T = T.filter((x) => x.id !== edit); keep(); render(); $('#dsF').hidden = true; } };
-$('#dsF').onsubmit = (e) => { e.preventDefault(); const t = {id: edit || 't' + Date.now().toString(36)}; for (const k of F) { const v = $(I[k]).value; t[k] = ['d', 'k'].includes(k) ? v : v === '' ? null : +v; } $('#dsF').hidden = true; T = T.filter((x) => x.id !== t.id).concat(t); keep(); render(); };
-$('#dsT').onclick = (e) => { const r = e.target.closest('tr[data-id]'); if (r) open(T.find((t) => t.id === r.dataset.id)); };
-$('#cSL').oninput = $('#cHalf').onchange = render;
-$('#dsExp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(T, null, 1)], {type: 'application/json'})); a.download = 'so-lenh-phai-sinh-' + today() + '.json'; a.click(); };
-$('#dsImp').onchange = async (e) => { try { const x = JSON.parse(await e.target.files[0].text()); const L = Array.isArray(x) ? x : x.trades || []; if (!L.every((t) => t.id && t.d)) throw 0;
-  const m = new Map(T.map((t) => [t.id, t])); for (const t of L) m.set(t.id, t); T = [...m.values()]; keep(); render(); alert('Đã nhập ' + L.length + ' lệnh'); } catch { alert('File không đúng định dạng sổ lệnh'); } e.target.value = ''; };
-try { T = JSON.parse(localStorage.getItem(LK) || '[]'); } catch { T = []; } render();
-// Giá VN30F1M (máy chủ cập nhật 5 phút/lần trong phiên)
-const PS = {};
-async function psPx() { try { const d = await (await fetch('data/futures.json?t=' + Date.now(), {cache: 'no-store'})).json(); if (!d || !d.day) return;
-  const D = d.day, c = D[D.length - 1], p = D[D.length - 2], last = d.m5.length ? d.m5[d.m5.length - 1][4] : c[4], ch = last - p[4]; PS.last = last;
-  const m = d.m5.map((x) => x[4]), lo = Math.min(...m, p[4]), hi = Math.max(...m, p[4]), W = 600, H = 70, y = (v) => H - 4 - (v - lo) / (hi - lo || 1) * (H - 8);
-  const path = m.map((v, i) => (i ? 'L' : 'M') + (i / Math.max(1, m.length - 1) * W).toFixed(1) + ',' + y(v).toFixed(1)).join('');
-  const t = new Date((d.m5.length ? d.m5[d.m5.length - 1][0] : c[0]) * 1000 + 7 * 3600e3);
-  $('#psPx').innerHTML = `<div><span class="sub">VN30F1M</span><div class="pv ${cl(ch)}">${fmtN(last, 1)}</div><span class="${cl(ch)}">${ch > 0 ? '+' : ''}${fmtN(ch, 1)} (${ch > 0 ? '+' : ''}${fmtN(ch / p[4] * 100, 2)}%)</span></div>
-    <div class="sub">Cao ${fmtN(Math.max(...d.m5.map((x) => x[2]), c[2]), 1)} · Thấp ${fmtN(Math.min(...d.m5.map((x) => x[3]), c[3]), 1)}<br>Biên ngày ${fmtN(c[2] - c[3], 1)} điểm · KL ${(c[5] / 1000).toLocaleString('vi-VN', {maximumFractionDigits: 0})}k HĐ<br>Lúc ${String(t.getUTCHours()).padStart(2, '0')}:${String(t.getUTCMinutes()).padStart(2, '0')} ${String(t.getUTCDate()).padStart(2, '0')}/${String(t.getUTCMonth() + 1).padStart(2, '0')}</div>
-    ${m.length > 1 ? `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${y(p[4])}" y2="${y(p[4])}" stroke="var(--ref)" stroke-dasharray="4 4" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="${path}" fill="none" stroke="${ch >= 0 ? 'var(--up)' : 'var(--dn)'}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>` : ''}`;
-} catch {} }
-psPx(); setInterval(() => { if (!document.hidden && document.body.dataset.t === 'ps') psPx(); }, 60000);
-}
 </script>
 </body>
 </html>
