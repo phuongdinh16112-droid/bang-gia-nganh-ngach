@@ -43,7 +43,7 @@ h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-
 main{padding:16px max(16px,3vw) 40px;display:grid;gap:14px;max-width:1500px;margin:0 auto}
 #lay{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 #right{display:grid;gap:14px}
-@media(min-width:560px){#lay{grid-template-columns:minmax(0,1fr) clamp(230px,32%,330px)}#tiles{order:2;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;padding-right:2px}}
+@media(min-width:560px){#lay{grid-template-columns:minmax(0,1fr) clamp(230px,32%,330px)}#tcol{order:2;position:sticky;top:110px}#tiles{max-height:calc(100vh - 160px);overflow-y:auto;padding-right:2px}}
 #det{container-type:inline-size}
 @container (max-width:480px){#tb .o{display:none}}
 .vt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.vt button{min-height:34px;padding:0 12px;font-size:14px}
@@ -97,7 +97,7 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
 body:not([data-t=sig]) #today,body:not([data-t=sig]) #tin,body:not([data-t=sig]) #sc{display:none!important}
 body:not([data-t=board]) #lay{display:none!important}
 
-body:not([data-t=board]) #sort{display:none}
+
 #today{display:grid;gap:14px}
 #today .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 #today .k{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
@@ -132,6 +132,9 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #today .chip.sell{background:rgba(239,68,68,.14);border-color:var(--dn);color:var(--dn);font-size:17px;font-weight:700}
 #today .chip.hold{border-color:#a16207;color:#eab308}
 @keyframes fu{0%{background:rgba(34,197,94,.55)}100%{background:transparent}}@keyframes fd{0%{background:rgba(239,68,68,.55)}100%{background:transparent}}#two td.fu{animation:fu 1.6s ease-out}#two td.fd{animation:fd 1.6s ease-out}
+#sort{display:flex;align-items:center;gap:2px;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:8px;font-size:12.5px}
+#sort span{color:var(--mut);padding:0 6px 0 4px;white-space:nowrap}#sort button{flex:1;border:0;background:none;padding:5px 4px;border-radius:7px;font-size:12.5px;color:var(--mut);white-space:nowrap}
+#sort button[aria-pressed=true]{background:var(--line);color:var(--fg,#f1f3f6);font-weight:600}
 </style>
 </head>
 <body>
@@ -140,11 +143,6 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
   <div id="st"><span id="dot"></span><span id="stx">Ảnh chụp dữ liệu</span></div>
   <div id="vni" hidden></div>
   <div class="sp"></div>
-  <div id="sort" role="group" aria-label="Sắp xếp">
-    <button data-s="chg" aria-pressed="true">% hôm nay</button>
-    <button data-s="flow" aria-pressed="false">Dòng tiền</button>
-    <button data-s="def" aria-pressed="false">Phòng thủ</button>
-  </div>
   <button id="rf" hidden>Cập nhật</button>
   <button id="ntf" title="Báo khi có lệnh MUA/BÁN mới (trang cần đang mở, tab nền vẫn được)">🔔 Bật thông báo</button>
   <nav id="tabs" role="tablist" aria-label="Mục">
@@ -160,7 +158,10 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
   </div>
   <div id="ex" hidden></div>
   <div id="lay">
-  <section id="tiles" aria-label="Các nhóm ngành"></section>
+  <div id="tcol">
+    <div id="sort" role="group" aria-label="Xếp ngành theo"><span>Xếp theo</span><button data-s="chg" aria-pressed="true">% hôm nay</button><button data-s="flow" aria-pressed="false">Dòng tiền</button><button data-s="def" aria-pressed="false">Phòng thủ</button></div>
+    <section id="tiles" aria-label="Các nhóm ngành"></section>
+  </div>
   <div id="right">
   <section id="det">
     <h2 id="dt"></h2>
@@ -686,7 +687,7 @@ setInterval(() => { if (!document.hidden) load(); }, 60000);
 setInterval(() => { if (!document.hidden && inSession()) vps(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) vps(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
-$('#rf').hidden = false;
+
 $('#rf').onclick = () => load();
 }
 </script>
