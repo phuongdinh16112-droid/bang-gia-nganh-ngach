@@ -196,7 +196,7 @@ body:not([data-t=sig]) #sup{display:none!important}
     <h2 id="dt"></h2>
     <p id="sig"></p>
     <p id="hint" class="hint"></p>
-    <div class="vt" id="vt" role="group" aria-label="Kiểu bảng"><button data-v="gia" aria-pressed="true">Giá &amp; dòng tiền</button><button data-v="kh" aria-pressed="false">Điểm mua · SL/TP</button><button data-v="pt" aria-pressed="false">Phòng thủ</button><button data-v="vr" aria-pressed="false">Vào/ra quanh cổ tức</button></div>
+    <div class="vt" id="vt" role="group" aria-label="Kiểu bảng"><button data-v="gia" aria-pressed="true">Giá &amp; dòng tiền</button><button data-v="kh" aria-pressed="false">Điểm mua / bán</button><button data-v="pt" aria-pressed="false">Phòng thủ</button><button data-v="vr" aria-pressed="false">Vào/ra quanh cổ tức</button></div>
     <div class="scroll"><table id="tb">
       <thead><tr></tr></thead><tbody></tbody>
     </table></div>
@@ -313,11 +313,11 @@ const COLS = [
   {k: 'ratio', h: '× TB20', v: 'gia', f: (r, x) => [x.ratio >= 1.5 ? 'ref' : '', x.ratio == null ? '—' : fmtN(x.ratio, 2) + '×']},
   {k: 'ab', h: 'Mua CĐ', v: 'gia', f: (r) => [r.ab == null ? '' : r.ab >= 55 ? 'up' : r.ab <= 45 ? 'dn' : '', r.ab == null ? '—' : fmtN(r.ab, 0) + '%']},
   {k: 'nn', h: 'NN ròng (tỷ)', v: 'gia', o: 1, f: (r) => [r.nn > 0 ? 'up' : r.nn < 0 ? 'dn' : '', r.nn == null ? '—' : fmtN(r.nn, 2)]},
-  {k: 'buy', h: 'Điểm mua', v: 'kh', f: (r) => ['', fmtP(lv(r, 3))]},
-  {k: 'sl', h: 'Cắt lỗ', v: 'kh', f: (r) => ['dn', fmtP(lv(r, 4))]},
+  {k: 'buy', h: 'Điểm mua', v: 'gia kh', f: (r) => ['', fmtP(lv(r, 3))]},
+  {k: 'sl', h: 'Cắt lỗ', v: 'gia kh', f: (r) => ['dn', fmtP(lv(r, 4))]},
   {k: 'tp1', h: 'TP1', v: 'kh', f: (r) => ['up', fmtP(lv(r, 5))]},
-  {k: 'tp2', h: 'TP2', v: 'kh', o: 1, f: (r) => ['up', fmtP(lv(r, 6))]},
-  {k: 'st', h: 'Trạng thái', v: 'kh', f: (r, x) => ['l ' + (/vùng mua|vào được/.test(x.st) ? 'up' : /Gãy/.test(x.st) ? 'dn' : /TP/.test(x.st) ? 'ce' : ''), esc(x.st)]},
+  {k: 'tp2', h: 'TP2', v: 'gia kh', o: 1, f: (r) => ['up', fmtP(lv(r, 6))]},
+  {k: 'st', h: 'Tín hiệu', v: 'gia kh', f: (r, x) => ['l ' + (/vùng mua|vào được/.test(x.st) ? 'up' : /Gãy/.test(x.st) ? 'dn' : /TP/.test(x.st) ? 'ce' : ''), esc(x.st)]},
   {k: 'rel', h: 'So VNI', v: 'pt', f: (r) => { const d = S.vni == null ? null : r.chg - S.vni; return [d == null ? '' : d > 0 ? 'up' : d < 0 ? 'dn' : '', d == null ? '—' : sgn(d)]; }},
   {k: 'beta', h: 'Beta', v: 'pt', f: (r) => { const b = DF(r.sym).b; return [b != null && b < 0.5 ? 'up' : b > 1 ? 'dn' : '', b == null ? '—' : fmtN(b, 2)]; }},
   {k: 'dc', h: 'Giảm theo VNI', v: 'pt', o: 1, f: (r) => { const v = DF(r.sym).dc; return [v != null && v < 30 ? 'up' : v > 80 ? 'dn' : '', v == null ? '—' : v + '%']; }},
@@ -829,8 +829,8 @@ status = function () { if (Date.now() - liveAt > 30000) _status(); };
     const dd = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
     el.innerHTML = `<h2>Siêu cổ phiếu đang chạy <span class="sub" style="font-size:13px;font-weight:400">chỉ để theo dõi · không phải lệnh mua</span></h2>
     <p class="sub" style="margin:0 0 8px;font-size:13px">Mã vượt đỉnh 55 phiên khi đang trong xu hướng tăng dài (trên MA200), thanh khoản ≥ 3 tỷ/phiên, trong 60 phiên gần đây và chưa gãy. Cách này từng bắt được VIC, VVS, GEE, VHM, GEX từ đầu sóng, nhưng chỉ khoảng 1/3 lần vượt đỉnh thành sóng lớn: chọn mã mình hiểu doanh nghiệp, nếu đã giữ thì bán khi giá đóng cửa thủng mức “Gồng lãi”.${d.vni && d.vni.up === false ? ' <b class="dn">VN-Index đang dưới MA50: ít sóng mới.</b>' : ''}</p>
-    ${d.list.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th>Giá</th><th>Vượt đỉnh</th><th>Từ điểm vượt</th><th>Cao nhất</th><th>Gồng lãi (bán nếu thủng)</th><th>Còn cách</th><th>Tăng 6 tháng</th><th class="l">Tên</th></tr></thead><tbody>
-    ${d.list.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.new ? '<span class="nw">mới</span>' : ''}</td><td>${fmtP(x.px)}</td><td>${dd(x.d)} · ${fmtP(x.b)}</td><td class="${x.gain >= 0 ? 'up' : 'dn'}">${f(x.gain)}</td><td>${f(x.top)}</td><td>${fmtP(x.trail)}</td><td>${f(x.room)}</td><td class="${x.mom >= 0 ? 'up' : 'dn'}">${f(x.mom)}</td><td class="l sub">${esc(x.name)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Hiện chưa có mã nào.</p>'}`;
+    ${d.list.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th>Vượt đỉnh</th><th>Từ điểm vượt</th><th>Cao nhất</th><th>Gồng lãi (bán nếu thủng)</th><th>Còn cách</th><th>Tăng 6 tháng</th><th class="l">Tên</th></tr></thead><tbody>
+    ${d.list.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.new ? '<span class="nw">mới</span>' : ''}</td><td class="l">${x.px <= x.trail ? '<b class="dn">Thủng, bán</b>' : x.gain <= 5 && !(d.vni && d.vni.up === false) ? '<b class="up">Mua được</b> · cắt lỗ ' + fmtP(x.trail) : 'Giữ · bán nếu thủng ' + fmtP(x.trail)}</td><td>${fmtP(x.px)}</td><td>${dd(x.d)} · ${fmtP(x.b)}</td><td class="${x.gain >= 0 ? 'up' : 'dn'}">${f(x.gain)}</td><td>${f(x.top)}</td><td>${fmtP(x.trail)}</td><td>${f(x.room)}</td><td class="${x.mom >= 0 ? 'up' : 'dn'}">${f(x.mom)}</td><td class="l sub">${esc(x.name)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Hiện chưa có mã nào.</p>'}`;
   } catch (e) { console.error('sup', e); }
 })();
 load().then(vps); loadBT(); loadRS(); loadSC(); loadTin(); setInterval(() => { if (!document.hidden) loadTin(); }, 60000); setInterval(() => { if (!document.hidden && inSession()) tinPx(); }, 5000); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); loadSC(); } }, 600000);
