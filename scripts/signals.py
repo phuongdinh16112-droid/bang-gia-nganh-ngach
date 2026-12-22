@@ -129,7 +129,8 @@ for s, evs in by.items():
     avg = sum(per[y] for y in yrs) / 3
     if n4 < 3 or ttm / px * 100 < 5 or max(ttm, avg) / px * 100 < 10: continue
     prev = sorted(per[y] for y in yrs if per[y] > 0)
-    cand.append({"s": s, "px": px, "ttm": ttm, "dyT": round(ttm / px * 100, 1), "dy3": round(avg / px * 100, 1),
+    ld = max(evs)
+    cand.append({"s": s, "last": ld, "lastd": evs[ld], "px": px, "ttm": ttm, "dyT": round(ttm / px * 100, 1), "dy3": round(avg / px * 100, 1),
                  "yrs": {str(y): per[y] for y in yrs}, "n4": n4, "spike": bool(prev) and ttm > 2.5 * prev[len(prev) // 2]})
 with ThreadPoolExecutor(8) as ex: H3 = dict(ex.map(hist, sorted({c["s"] for c in cand} - set(H) - set(H2))))
 H3.update(H); H3.update(H2)
@@ -140,7 +141,23 @@ big = []
 for c in cand:
     h = H3.get(c["s"])
     if not h or h["val"] < 0.3 or len(flags.get(c["s"]) or []) > 1: continue
-    big.append({**c, "val": h["val"], "fl": flags.get(c["s"]), "nx": nx.get(c["s"]), "board": c["s"] in SYMS})
+    # đoán đợt GDKHQ tới theo ngày các năm trước (3 năm gần nhất): ngày chiếu sang tương lai có nhiều năm trùng nhất (±25 ngày)
+    pj = []
+    for d0, v in by[c["s"]].items():
+        if int(d0[:4]) < y0 - 2: continue
+        for yy in (today.year, today.year + 1):
+            q = proj(d0, yy)
+            if today < q <= today + datetime.timedelta(days=365) and not any(abs((datetime.date.fromisoformat(d1) - q).days) <= 25 for d1 in by[c["s"]]):
+                pj.append((q, int(d0[:4]), v))
+    fcx = None
+    if pj and not nx.get(c["s"]):
+        best = max(pj, key=lambda z: (len({w[1] for w in pj if abs((w[0] - z[0]).days) <= 25}), -(z[0] - today).days))
+        grp = sorted(w for w in pj if abs((w[0] - best[0]).days) <= 25)
+        ny = len({w[1] for w in grp})
+        if ny >= 2:
+            fcx = {"lo": grp[0][0].isoformat(), "hi": grp[-1][0].isoformat(), "mid": grp[len(grp) // 2][0].isoformat(), "ny": ny,
+                   "d": round(statistics.median(w[2] for w in grp))}
+    big.append({**c, "val": h["val"], "fl": flags.get(c["s"]), "nx": nx.get(c["s"]), "fc": fcx, "board": c["s"] in SYMS})
 big.sort(key=lambda c: -min(c["dyT"], c["dy3"] * 1.5))
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
            "rule": {"dy": 5, "val": 0.5, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan, "big": big},
