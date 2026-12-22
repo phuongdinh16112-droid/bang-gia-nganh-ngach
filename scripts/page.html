@@ -492,7 +492,16 @@ function drawDip() {
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th>Cổ tức</th><th>Giá</th><th>Đặt mua ≤</th><th>Đặt từ</th><th>Hết hạn</th><th>Bán ATC</th></tr></thead><tbody>
   ${L.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.a <= today ? ' <span class="b buy">ĐẶT CHỜ</span>' : ''}</td><td>${fmtN(x.dy, 1)}%</td><td>${fmtP(x.px)}</td><td class="up">${fmtP(x.lim)}</td><td>${dmy(x.a)}</td><td>${dmy(x.last)}</td><td>${dmy(x.sd)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Hiện chưa có mã UPCoM nào đạt điều kiện.</p>'}`;
 }
-const SOFF = 3;   // bán ATC trước GDKHQ 3 phiên (backtest: 2 phiên cuối không lãi thêm, bán sớm để quay vòng vốn)
+const SOFF = 3;
+// T+0 bằng hàng có sẵn: đặt mua giới hạn thấp hơn tham chiếu, khớp thì bán ATC đúng số cổ đã có (lượng giữ không đổi).
+// Backtest 2016–2026 trên các phiên đang giữ: HOSE/HNX < 0,5 tỷ đặt −3%: +1,6–2,3%/lần; UPCoM đặt −5%: +3,2%/lần;
+// HOSE ≥ 0,5 tỷ chỉ đáng khi đặt −5% (+0,8%/lần).
+function t0(x, today) {
+  if (!x.ref || !x.got || addSess(x.got, 2) > today || today >= x.sd) return '';
+  const k = x.sx === 'UPCOM' || (x.sx === 'HOSE' && x.val >= 0.5) ? 0.05 : 0.03;
+  const tk = x.sx !== 'HOSE' ? 100 : x.ref < 10000 ? 10 : x.ref < 50000 ? 50 : 100;
+  return `<br><span class="sub">T+0: đặt mua ≤ ${fmtP(Math.floor(x.ref * (1 - k) / tk) * tk)} (−${k * 100}%), khớp thì bán ATC số cổ có sẵn</span>`;
+}   // bán ATC trước GDKHQ 3 phiên (backtest: 2 phiên cuối không lãi thêm, bán sớm để quay vòng vốn)
 function drawTin() {
   const d = TIN.d; if (!d) return;
   const r = {min: 5, run: 5, ...d.rule}, today = vnToday(), L = [];
@@ -506,7 +515,7 @@ function drawTin() {
     const n = sessions(today, e.ex); if (n < 1) continue;
     const hi = dy >= 8 ? 15 : r.win, lo = dy >= 8 ? 7 : r.min;
     let a = addSess(e.ex, -hi); const pub = e.pub ? addSess(e.pub, 1) : null; if (pub && pub > a) a = pub;
-    C.push({...e, px, dy, n, a, b: addSess(e.ex, -lo), sd: addSess(e.ex, -SOFF), score: dy - (e.val > 10 ? 5 : 0)});
+    C.push({...e, ref: e.px, px, dy, n, a, b: addSess(e.ex, -lo), sd: addSess(e.ex, -SOFF), score: dy - (e.val > 10 ? 5 : 0)});
   }
   const pos = new Map();   // mã -> ngày mua
   const MY = myPos(), useMine = myOn();
@@ -527,7 +536,7 @@ function drawTin() {
   for (const x of C.sort((p, q) => q.score - p.score)) {
     const sd = dmy(x.sd); let st;
     if (x.got && today > x.sd && !x.own) continue;   // đã bán
-    if (x.got && (x.got < today || x.own)) st = today >= x.sd ? ['sell', today === x.sd ? 'BÁN hôm nay' : 'BÁN ngay', `ATC ${today === x.sd ? 'hôm nay' : 'ngay (đã qua ngày bán ' + sd + ')'}, trước GDKHQ ${dmy(x.ex)}`] : ['hold', 'GIỮ', `${x.own ? 'Đã mua' : 'Mua từ'} ${dmy(x.got)} · bán ATC ${sd}`];
+    if (x.got && (x.got < today || x.own)) st = today >= x.sd ? ['sell', today === x.sd ? 'BÁN hôm nay' : 'BÁN ngay', `ATC ${today === x.sd ? 'hôm nay' : 'ngay (đã qua ngày bán ' + sd + ')'}, trước GDKHQ ${dmy(x.ex)}`] : ['hold', 'GIỮ', `${x.own ? 'Đã mua' : 'Mua từ'} ${dmy(x.got)} · bán ATC ${sd}${t0(x, today)}`];
     else if (x.got === today) st = ['buy', 'MUA', `${++k > 1 || C.filter((y) => y.got === today).length > 1 ? 'Ưu tiên ' + k + ' · ' : ''}Mua đến ${dmy(x.b)} · bán ATC ${sd}`];
     else if (x.a <= today && today <= x.b) st = ['wait', 'DỰ PHÒNG', `Đã đủ 3 mã · có chỗ trước ${dmy(x.b)} thì mua`];
     else if (useMine) continue;
