@@ -1,5 +1,5 @@
 # Tín hiệu theo backtest toàn thị trường (scripts/div_bt.py): cổ tức tiền ≥ 5% giá, mua sau khi công bố lịch khi còn 5–10 phiên tới GDKHQ,
-# bỏ qua mã đã tăng ≥ 5% trong 20 phiên trước điểm mua, bán ATC phiên liền trước GDKHQ (không nhận cổ tức, không thuế).
+# bán ATC phiên liền trước GDKHQ (không nhận cổ tức, không thuế), tối đa 3 mã cùng lúc. Danh mục 2022-2026: ~+20%/năm, sụt tối đa ~14%.
 # Lấy lịch GDKHQ cổ tức tiền toàn thị trường (VNDirect) + giá, thanh khoản 20 phiên (FireAnt) -> data/signals.json
 import json, os, sys, time, datetime, urllib.request, statistics
 from concurrent.futures import ThreadPoolExecutor

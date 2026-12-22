@@ -405,7 +405,7 @@ function drawTin() {
     if (n < 1) continue;
     else if (n === 1) st = ['sell', 'BÁN hôm nay', 'ATC hôm nay, trước GDKHQ (không nhận cổ tức, không thuế)'];
     else if (n < r.min) st = ['hold', 'GIỮ', `Đã mua thì bán ATC ${sd}. Không mua mới`];
-    else if (n <= r.win) st = ran ? ['wait', 'BỎ QUA', `Đã tăng ${fmtN(e.run, 1)}% trong 20 phiên`] : ['buy', 'MUA', `Hạn mua ${dmy(addSess(e.ex, -r.min))} · bán ATC ${sd}`];
+    else if (n <= r.win) st = ['buy', 'MUA', `Hạn mua ${dmy(addSess(e.ex, -r.min))} · bán ATC ${sd}${ran ? ` · đã tăng ${fmtN(e.run, 1)}%` : ''}`];
     else st = ['wait', 'CHỜ', `Mua từ ${dmy(addSess(e.ex, -r.win))} · bán ATC ${sd}`];
     L.push({...e, px, dy, n, st});
   }
@@ -413,22 +413,27 @@ function drawTin() {
   const ord = {sell: 0, buy: 1, hold: 2, wait: 3};
   L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || a.ex.localeCompare(b.ex));
   const el = $('#tin'); el.hidden = false;
-  el.innerHTML = `<h2>Tín hiệu cổ tức <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min || 5}–${r.win} phiên tới GDKHQ · bán ATC phiên liền trước GDKHQ</span></h2>
+  el.innerHTML = `<h2>Tín hiệu cổ tức <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th>Cổ tức</th><th>GDKHQ</th><th>Còn</th><th class="l">Việc cần làm</th></tr></thead><tbody>
   ${L.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b></td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td>${dmy(x.ex)}</td><td>${x.n} phiên</td><td class="l">${x.st[2]}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}
+  ${(TIN.e || []).length ? `<h3 style="font-size:14px;margin:12px 0 4px">Văn bản sớm <span class="sub" style="font-weight:400">đã có tin/nghị quyết về cổ tức tiền, chưa có lịch GDKHQ · theo dõi, chưa mua</span></h3>
+  <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Văn bản</th><th>Giá</th><th>Cổ tức</th><th>Ngày</th></tr></thead><tbody>
+  ${TIN.e.map((x) => { const px = TIN.px[x.s] || x.px, dy = x.amt / px * 100, k = x.docs[x.docs.length - 1];
+    return `<tr><td><b>${esc(x.s)}</b></td><td class="l sub" style="white-space:normal">${esc(k.t)} <span>(${esc(k.src)})</span></td><td>${fmtP(px)}</td><td class="${dy >= r.dy ? 'up' : 'ref'}">${fmtN(dy, 1)}% <span class="sub">${fmtN(x.amt, 0)}đ</span></td><td>${dmy(x.last)}</td></tr>`; }).join('')}</tbody></table></div>` : ''}
   ${(d.fc || []).length ? `<h3 style="font-size:14px;margin:12px 0 4px">Lịch dự kiến <span class="sub" style="font-weight:400">chưa công bố, đoán theo các năm trước · chỉ mua khi đã công bố</span></h3>
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Dự kiến GDKHQ</th><th>Giá</th><th>Cổ tức</th><th class="l">Các năm trước</th></tr></thead><tbody>
   ${d.fc.map((f) => { const px = TIN.px[f.s] || f.px, dy = f.d / px * 100;
     return `<tr><td>${f.board ? '★ ' : ''}<b>${esc(f.s)}</b></td><td class="l">${f.lo === f.hi ? dmy(f.lo) : dmy(f.lo) + ' – ' + dmy(f.hi)}</td><td>${fmtP(px)}</td><td class="${dy >= r.dy ? 'up' : 'ref'}">${fmtN(dy, 1)}% <span class="sub">${fmtN(f.d, 0)}đ</span></td><td class="l sub">${f.past.map((x) => dmy(x) + '/' + x.slice(2, 4)).join(' · ')} <span title="số năm có chia vào dịp này / số năm có dữ liệu">(${f.past.length}/${f.of} năm)</span></td></tr>`; }).join('')}</tbody></table></div>` : ''}`;
 }
 async function loadTin() {
+  try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
   try { const d = await getJSON('signals.json'); if (d && d.ev) { TIN.d = d; drawTin(); drawSC(); } } catch {}
   await tinPx(true);
 }
 // Giá trực tiếp cho các mã ở bảng tín hiệu / doanh nghiệp tốt / ăn theo (chưa khớp lệnh thì dùng giá tham chiếu)
 async function tinPx(force) {
   if (TIN.d && (force || inSession())) {
-    const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(TIN.d.fc || []).map((f) => f.s), ...(SC.d ? [...SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)), ...(SC.d.best || []).map((x) => x.s)] : [])])];
+    const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(TIN.d.fc || []).map((f) => f.s), ...(TIN.e || []).map((f) => f.s), ...(SC.d ? [...SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)), ...(SC.d.best || []).map((x) => x.s)] : [])])];
     if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); for (const q of a) { const v = q.lastPrice > 0 ? q.lastPrice : q.r; if (v > 0) TIN.px[q.sym] = v * 1000; } drawTin(); drawSC(); } catch {}
   }
 }
