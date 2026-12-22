@@ -29,7 +29,7 @@ h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-
 @media (max-width:560px){#tin th:nth-child(3),#tin td:nth-child(3),#tin th:nth-child(6),#tin td:nth-child(6),#tin td .sub{display:none}}
 #tin .b,#sc .b{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:600;font-size:13px}#tin .b.buy,#sc .b.buy{background:#12351f;color:var(--up)}#tin .b.sell,#sc .b.sell{background:#3a1518;color:var(--dn)}#tin .b.hold,#sc .b.hold{background:#33290c;color:var(--ref)}#tin .b.wait,#sc .b.wait{background:#1d2633;color:var(--mut)}
 #sc .fl{display:inline-block;background:#3a1518;color:var(--dn);border-radius:6px;padding:0 6px;margin:2px 4px 0 0;font-size:12px}#sc .ok{color:var(--up)}#sc .no{color:var(--dn)}#sc .rl{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:14px}#sc tr.lag td{background:#13261b}
-#rs,#bt{padding:8px max(16px,3vw) 32px}#rs h2,#bt h2{font-size:20px;margin:24px 0 4px}#rs h3,#bt h3{font-size:16px;margin:20px 0 6px}#sc h2{font-size:17px;margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#sc h3{font-size:17px;margin:16px 0 6px}#ex{display:none!important}@media (max-width:560px){#sc th:nth-child(n+7),#sc td:nth-child(n+7){display:none}#sc th,#sc td{padding:6px 5px}#tin th:nth-child(5),#tin td:nth-child(5){display:none}}#sc td.sub{white-space:nowrap}#sc th.l,#sc td.l{text-align:left}
+#rs,#bt{padding:8px max(16px,3vw) 32px}#rs h2,#bt h2{font-size:20px;margin:24px 0 4px}#rs h3,#bt h3{font-size:16px;margin:20px 0 6px}#sc h2{font-size:17px;margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#sc h3{font-size:17px;margin:16px 0 6px}#ex{display:none!important}#tin .upc td.src{max-width:260px;overflow:hidden;text-overflow:ellipsis}#tin .upc a{color:inherit}@media (max-width:560px){#sc th:nth-child(n+7),#sc td:nth-child(n+7){display:none}#sc th,#sc td{padding:6px 5px}#tin th:nth-child(5),#tin td:nth-child(5){display:none}}#sc td.sub{white-space:nowrap}#sc th.l,#sc td.l{text-align:left}
 #sc .scroll,#rs .scroll,#bt .scroll{overflow-x:auto}#sc table,#rs table,#bt table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;min-width:100%}
 #sc th,#sc td,#sc th,#rs th,#rs td,#bt th,#bt td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#sc th:first-child,#sc td:first-child,#rs th:first-child,#rs td:first-child,#bt th:first-child,#bt td:first-child{text-align:left;white-space:normal}
 #rs th,#bt th{color:var(--mut);font-weight:500}#bt tr.d td{background:#1a2430}#sc .rule,#rs .rule,#bt .rule{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-width:820px}
@@ -414,19 +414,28 @@ function drawTin() {
   TIN.st = Object.fromEntries(L.map((x) => [x.s, x.st]));
   const ord = {sell: 0, buy: 1, hold: 2, wait: 3};
   L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || a.ex.localeCompare(b.ex));
+  const cut = addSess(today, -25), upc = [], inL = new Set(L.map((l) => l.s));
+  for (const x of TIN.e || []) {
+    if (have.has(x.s) || inL.has(x.s) || (!x.ex && x.last < cut)) continue;
+    const q = x.docs.filter((z) => z.src === 'PDF').pop() || x.docs[x.docs.length - 1], px = TIN.px[x.s] || x.px;
+    const tip = esc([q.t, q.snip, q.when].filter(Boolean).join(' — '));
+    upc.push({s: x.s, d: x.amt, px, dy: x.amt / px * 100, k: x.ex || '9', when: x.ex ? '~' + dmy(x.ex) : '<span class="sub">chưa có ngày</span>',
+      src: `<a href="${esc(q.u || '#')}" target="_blank" rel="noopener" title="${tip}">${q.src === 'PDF' ? 'Nghị quyết' : esc(q.src)} ${dmy(q.d)}</a>`});
+  }
+  for (const f of d.fc || []) {
+    if (have.has(f.s) || upc.some((u) => u.s === f.s)) continue;
+    const px = TIN.px[f.s] || f.px;
+    upc.push({s: f.s, d: f.d, px, dy: f.d / px * 100, board: f.board, k: f.lo, when: f.lo === f.hi ? dmy(f.lo) : dmy(f.lo) + '–' + dmy(f.hi),
+      src: `<span title="${esc(f.past.map((z) => dmy(z) + '/' + z.slice(2, 4)).join(' · '))}">Lịch ${f.past.length}/${f.of} năm trước</span>`});
+  }
+  upc.sort((a, b) => a.k.localeCompare(b.k));
   const el = $('#tin'); el.hidden = false;
   el.innerHTML = `<h2>Tín hiệu cổ tức <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th>Cổ tức</th><th>GDKHQ</th><th>Còn</th><th class="l">Việc cần làm</th></tr></thead><tbody>
   ${L.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub">theo nghị quyết</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td>${dmy(x.ex)}</td><td>${x.n} phiên</td><td class="l">${x.st[2]}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}
-  ${(TIN.e || []).length ? `<h3 style="font-size:14px;margin:12px 0 4px">Văn bản sớm <span class="sub" style="font-weight:400">đã có tin/nghị quyết về cổ tức tiền, chưa có lịch GDKHQ · theo dõi, chưa mua</span></h3>
-  <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Văn bản</th><th>Giá</th><th>Cổ tức</th><th>Ngày</th></tr></thead><tbody>
-  ${TIN.e.map((x) => { const px = TIN.px[x.s] || x.px, dy = x.amt / px * 100, k = x.docs[x.docs.length - 1];
-    const pd = x.docs.filter((z) => z.src === 'PDF').pop(), q = pd || k;
-    return `<tr><td><b>${esc(x.s)}</b></td><td class="l sub" style="white-space:normal">${q.u ? `<a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.t)}</a>` : esc(q.t)} <span>(${q.src === 'PDF' ? 'văn bản gốc' : esc(q.src)})</span>${q.snip ? `<br><i>“…${esc(q.snip)}…”</i>` : ''}${q.when ? `<br>${esc(q.when)}` : ''}</td><td>${fmtP(px)}</td><td class="${dy >= r.dy ? 'up' : 'ref'}">${fmtN(dy, 1)}% <span class="sub">${fmtN(x.amt, 0)}đ</span></td><td>${dmy(q.d)}${x.ex ? `<br><span class="sub">GDKHQ ~${dmy(x.ex)}</span>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : ''}
-  ${(d.fc || []).length ? `<h3 style="font-size:14px;margin:12px 0 4px">Lịch dự kiến <span class="sub" style="font-weight:400">chưa công bố, đoán theo các năm trước · chỉ mua khi đã công bố</span></h3>
-  <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Dự kiến GDKHQ</th><th>Giá</th><th>Cổ tức</th><th class="l">Các năm trước</th></tr></thead><tbody>
-  ${d.fc.map((f) => { const px = TIN.px[f.s] || f.px, dy = f.d / px * 100;
-    return `<tr><td>${f.board ? '★ ' : ''}<b>${esc(f.s)}</b></td><td class="l">${f.lo === f.hi ? dmy(f.lo) : dmy(f.lo) + ' – ' + dmy(f.hi)}</td><td>${fmtP(px)}</td><td class="${dy >= r.dy ? 'up' : 'ref'}">${fmtN(dy, 1)}% <span class="sub">${fmtN(f.d, 0)}đ</span></td><td class="l sub">${f.past.map((x) => dmy(x) + '/' + x.slice(2, 4)).join(' · ')} <span title="số năm có chia vào dịp này / số năm có dữ liệu">(${f.past.length}/${f.of} năm)</span></td></tr>`; }).join('')}</tbody></table></div>` : ''}`;
+  ${upc.length ? `<h3 style="font-size:14px;margin:12px 0 4px">Sắp có cổ tức <span class="sub" style="font-weight:400">chưa có lịch công khai · theo dõi, chỉ mua khi đủ điều kiện ở trên</span></h3>
+  <div class="scroll"><table class="upc"><thead><tr><th>Mã</th><th>Cổ tức</th><th>Giá</th><th class="l">GDKHQ dự kiến</th><th class="l">Nguồn</th></tr></thead><tbody>
+  ${upc.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b></td><td class="${x.dy >= r.dy ? 'up' : 'ref'}">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td>${fmtP(x.px)}</td><td class="l">${x.when}</td><td class="l sub src">${x.src}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
 }
 async function loadTin() {
   try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
