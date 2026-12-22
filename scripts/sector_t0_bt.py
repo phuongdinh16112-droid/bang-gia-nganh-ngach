@@ -5,12 +5,20 @@ G=json.load(open('/home/user/bang-gia-nganh-ngach/data/base.json'))['groups']; G
 FROM=E('FROM','2017'); LB=int(E('LB','20')); RB=int(E('RB','5')); N=int(E('N','3')); INV=float(E('INV','1'))
 T0=[float(x) for x in E('T0','').split(',') if x]; T0U=[float(x) for x in E('T0U','').split(',') if x]
 FB,FS=float(E('FB','0')),float(E('FS','0.001')); VF=E('VF','0'); MODE=E('MODE','group'); MINV=float(E('MINV','1e9')); STOPG=E('STOPG','1')
-D={}
+D={}; GOF={}
 for g,ss in G.items():
     for s in ss:
         try: q=sorted(json.load(open(f'ohlc/{s}.json')))
         except Exception: continue
-        D[s]={r[0]:r for r in q if r[4]>0}
+        D[s]={r[0]:r for r in q if r[4]>0}; GOF[s]=g
+if E('UNI')=='all':
+    for f in os.listdir('ohlc'):
+        s=f[:-5]
+        if s in D or not s.isalpha() or len(s)!=3: continue
+        try: q=sorted(json.load(open('ohlc/'+f)))
+        except Exception: continue
+        D[s]={r[0]:r for r in q if r and r[4]>0}; GOF[s]='_'+s
+MAXV=float(E('MAXV','1e15'))
 vq=json.load(open('ohlc/VNINDEX.json')) if os.path.exists('ohlc/VNINDEX.json') else None
 import pickle
 VD=None
@@ -42,7 +50,7 @@ cash=1.0; pos={}  # s -> [units, ngày mua]
 curve=[]; T0N=[]; days=[d for d in ALL if d>=FROM]
 for k,d in enumerate(days):
     # T+0 trong phiên
-    for s,(u,bd) in pos.items():
+    for s,(u,bd,*_) in pos.items():
         r=D[s].get(d)
         if not r or idx[d]-idx[bd]<2: continue
         i=idx[d]; pc=None
@@ -61,6 +69,15 @@ for k,d in enumerate(days):
             if h>=up:
                 sold=max(up,o); amt=pv/len(T0U)*sold/pc
                 g=amt*(sold*(1-FS)/(c*(1+FB))-1); cash+=g; T0N.append(g/amt)
+    if E('VFD') and pos and not vni_ok(d):
+        for s in list(pos):
+            c=cl(s,d)
+            if c: cash+=pos[s][0]*c*(1-FS); del pos[s]
+    SL=float(E('SL','0'))
+    if SL:
+        for s in list(pos):
+            c=cl(s,d)
+            if c and c<pos[s][2]*(1-SL): cash+=pos[s][0]*c*(1-FS); del pos[s]
     # cân lại danh mục mỗi RB phiên, giá đóng cửa
     if k%RB==0:
         sc={}
@@ -81,20 +98,35 @@ for k,d in enumerate(days):
                 cs=[s for s in G[gb] if s in D and d in D[s] and liq(s,d)>=MINV]
                 cs.sort(key=lambda s:-(back(s,d,LB) or -9)); want+=cs[:max(1,N//2)]
         elif MODE=='stock':
-            cs=[s for s in D if d in D[s] and liq(s,d)>=MINV and (back(s,d,LB) or 0)>0 and ma_ok(s,d)] if vni_ok(d) else []
-            cs.sort(key=lambda s:-back(s,d,LB)); want=cs[:N]
+            cs=[s for s in D if d in D[s] and MINV<=liq(s,d)<=MAXV and (back(s,d,LB) or 0)>0 and ma_ok(s,d)] if vni_ok(d) else []
+            RKM=E('RKM','r')
+            def key(s):
+                r=back(s,d,LB)
+                if RKM=='rv':   # đà tăng / biến động
+                    i=idx[d]; c=[D[s][ALL[t]][4] for t in range(max(0,i-LB),i+1) if ALL[t] in D[s]]
+                    rr=[c[j]/c[j-1]-1 for j in range(1,len(c))]; sd=(sum(x*x for x in rr)/max(1,len(rr)))**0.5 or 1
+                    return -r/sd
+                if RKM=='r2': return -(back(s,d,LB)+back(s,d,int(E('LB2','60'))) or 0)
+                return -r
+            cs.sort(key=key); want=[]; gc={}
+            GCAP=int(E('GCAP','9'))
+            for s in cs:
+                g=GOF.get(s)
+                if gc.get(g,0)>=GCAP: continue
+                want.append(s); gc[g]=gc.get(g,0)+1
+                if len(want)>=N: break
         for s in list(pos):
             if s not in want:
                 c=cl(s,d)
                 if c: cash+=pos[s][0]*c*(1-FS); del pos[s]
-        val=cash+sum(u*(cl(s,d) or 0) for s,(u,bd) in pos.items())
+        val=cash+sum(u*(cl(s,d) or 0) for s,(u,bd,*_) in pos.items())
         tgt=val*INV/max(1,len(want)) if want else 0
         for s in want:
             if s not in pos:
                 c=cl(s,d); amt=min(tgt,cash)
-                if c and amt>0: pos[s]=[amt*(1-FB)/c,d]; cash-=amt
+                if c and amt>0: pos[s]=[amt*(1-FB)/c,d,c]; cash-=amt
     val=cash
-    for s,(u,bd) in pos.items():
+    for s,(u,bd,*_) in pos.items():
         c=cl(s,d)
         if c is None:
             i=idx[d]
