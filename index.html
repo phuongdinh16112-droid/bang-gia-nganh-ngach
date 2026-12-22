@@ -616,6 +616,7 @@ function drawBig() {
     <td class="l">${x.plan}</td><td>${fmtP(x.px)}</td><td class="l sub src">${x.src || (x.rank === 0 ? 'Lịch công khai' : '')}</td></tr>`).join('')).join('')}
   </tbody></table></div>
   ${D.length ? `<h3 class="dn2">Đã chia xong · chờ mùa sau <span class="sub">${D.length} mã · không mua sau GDKHQ, theo dõi lại khi gần mùa tới</span></h3>
+  <p class="sub" style="margin:2px 2px 6px">Backtest 5.080 đợt (2016–2026): 5 phiên sau GDKHQ chỉ 35% số mã tăng (cổ tức ≥ 8%: 28%); 20 phiên sau ngang VN-Index; cổ tức ≥ 10% chỉ 18% lấp lại khoảng trống cổ tức trong 20 phiên, 35% trong 60 phiên. Sau khi chia thường không chạy tiếp, nên bán trước GDKHQ.</p>
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Đã GDKHQ</th><th>Đợt vừa chia</th><th>Cả năm</th><th class="l">Mùa tới dự kiến</th><th>Giá</th></tr></thead><tbody>
   ${D.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.big ? ' <span class="kb">★ khủng</span>' : ''}</td><td class="l">${dmy(x.l.ex)}</td><td>${fmtN(x.ly, 1)}% <span class="sub">${fmtN(x.l.d, 0)}đ</span></td>
     <td class="${x.yr >= 10 ? 'up' : 'ref'}">${x.yr != null ? fmtN(x.yr, 1) + '%' : '—'}</td><td class="l sub">${x.big && x.big.fc ? `~${dmy(x.big.fc.lo)}${x.big.fc.hi !== x.big.fc.lo ? '–' + dmy(x.big.fc.hi) : ''}/${x.big.fc.mid.slice(2, 4)} · ~${fmtN(x.big.fc.d, 0)}đ` : 'chưa đoán được'}</td><td>${fmtP(x.px)}</td></tr>`).join('')}
