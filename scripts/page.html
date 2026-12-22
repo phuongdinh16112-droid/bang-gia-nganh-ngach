@@ -156,6 +156,7 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #perf{background:var(--pan);border:1px solid var(--line);border-top:3px solid var(--up);border-radius:12px;padding:16px}#perf h2{margin:0 0 4px;font-size:20px}
 #perf .ch{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}#perf .lg{font-size:14px;line-height:1.6}#perf svg{width:100%;height:240px;display:block}
 #perf .yr{display:grid;grid-template-columns:52px 1fr;gap:2px 12px;align-items:center;font-variant-numeric:tabular-nums}#perf .yr b{font-size:16px}#perf .bar{height:14px;border-radius:7px;background:var(--up)}#perf .bar.n{background:var(--dn)}#perf .yr span{grid-column:2;font-size:14px;margin-bottom:8px}
+#two.one{grid-template-columns:minmax(0,1fr)!important}
 </style>
 </head>
 <body>
@@ -173,9 +174,8 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 <main>
   <div id="note" hidden></div>
   <section id="today" aria-label="Hôm nay"></section>
-  <div id="two">
+  <div id="two" class="one">
   <section id="tin" aria-label="Tín hiệu cổ tức" hidden></section>
-  <section id="sc" aria-label="Doanh nghiệp tốt và mã ăn theo" hidden></section>
   </div>
   <section id="big" aria-label="Cổ tức khủng" hidden></section>
 <section id="perf" class="card" hidden></section>
@@ -558,7 +558,7 @@ function drawToday() {
   const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src === 'Cổ tức' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><span class="lb">${((s) => s.charAt(0) + s.slice(1).toLowerCase())(x.b[1].replace(' (cổ tức)', ''))}</span><b class="sy">${esc(x.s)}</b></a>`;
   el.innerHTML = `<div class="card sum"><b class="h">Việc hôm nay</b>
     ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : '<span class="sub">Không có lệnh mới</span>'}
-    <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50${vu === false ? ' · hạn chế mua theo xu hướng' : ''}</span></div>
+    <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50</span></div>
   ${myCard()}`;
 }
 // ---------- Danh mục của tôi (lưu trên máy này, localStorage) ----------
@@ -704,6 +704,7 @@ const n0 = (v, d = 1) => v == null ? '—' : fmtN(v, d);
 function flagsHtml(fl, d) { return fl == null ? '—' : fl.length ? `<span class="fl" title="${esc(fl.map((k) => d.flagn[k]).join('\n'))}">${fl.length} cờ đỏ</span>` : '<span class="ok">Sạch</span>'; }
 function qHtml(q, d) { if (!q) return ''; const last = q[7], yo = q[3]; return `<span class="sub">Q gần nhất ${n0(last, 0)} tỷ · cùng kỳ ${n0(yo, 0)}</span>`; }
 function drawSC() {
+  SC.acts = []; return;   // Phương pháp 2 (mua theo xu hướng) đã bỏ 22/12/2026: backtest từ 2022 chỉ +3%/năm, sụt −32%
   const d = SC.d; if (!d) return;
   const sc = d.schools.find((x) => x.id === SC.k) || d.schools[0];
   const rows = sc.picks.filter((p) => p.ok.every(Boolean) && (p.fl || []).length <= 1).slice(0, 15);
@@ -734,7 +735,7 @@ function timing(p, pl) {
   if (p <= pl.buy * 1.03) return vniUp() === false ? ['hold', 'VƯỢT · VNI YẾU, ĐỨNG NGOÀI'] : ['buy', 'MUA'];
   return ['wait', 'ĐÃ CHẠY XA'];
 }
-$('#sc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.k) { SC.k = b.dataset.k; drawSC(); } });
+false && $('#sc').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.k) { SC.k = b.dataset.k; drawSC(); } });
 async function loadSC() { try { const d = await getJSON('screen.json'); if (d && d.schools && d.at !== (SC.d && SC.d.at)) { SC.d = d; window.__vni = d.vni; drawSC(); draw(); } } catch (e) { console.error('SC', e); } }
 // ---------- Backtest 12 năm (data/research.json) ----------
 function hmColor(v, m) { if (v == null) return ''; const a = Math.min(1, Math.abs(v) / (m === 'avg' ? 3 : 2)); return v >= 0 ? `background:rgba(47,210,122,${(a * 0.55).toFixed(2)})` : `background:rgba(255,90,95,${(a * 0.55).toFixed(2)})`; }
