@@ -1,7 +1,8 @@
 # Siêu cổ phiếu (chỉ theo dõi, không phải lệnh) -> data/super.json
-# Mã vượt đỉnh 55 phiên khi đang trên MA200 và MA50 > MA200, GTGD TB20 >= 3 tỷ, trong 60 phiên gần đây,
+# Mã vượt đỉnh 55 phiên khi đang trên MA200 và MA50 > MA200, GTGD TB20 >= 3 tỷ, mạnh hơn VN-Index >= 80 điểm % trong 120 phiên
+# (dấu hiệu rõ nhất của siêu cổ phiếu: tỷ lệ thành sóng >= +50% gấp đôi mã thường; lọc theo lãi DN không giúp), trong 60 phiên gần đây,
 # và chưa thủng mức gồng lãi (đỉnh kể từ lúc vượt − 3 ATR). Xếp theo mức tăng 120 phiên.
-# Backtest (2016–2026) quy tắc này bắt được VIC, VVS, GEE, VHM, GEX... nhưng chỉ ~30–35% lần vượt đỉnh thành công,
+# Backtest 2016–2026, 8 mã: +17%/năm, sụt tối đa −22% (không lọc sức mạnh: sụt −44%). Quy tắc này bắt được VIC, VVS, GEE, VHM, GEX... nhưng chỉ ~30–35% lần vượt đỉnh thành công,
 # nên dùng để theo dõi, tự chọn mã hiểu doanh nghiệp, không mua đồng loạt.
 import json, sys, time, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +21,7 @@ def hist(s):
 t0 = time.time()
 with ThreadPoolExecutor(16) as ex: H = dict(ex.map(hist, list(NAME) + ["VNINDEX"]))
 ma = lambda a, i, n: sum(a[i - n + 1:i + 1]) / n
+VQ = {r['Date'][:10]: r['Close'] for r in H.get('VNINDEX') or []}
 out = []
 for s, q in H.items():
     if s == "VNINDEX" or len(q) < 262: continue
@@ -36,11 +38,15 @@ for s, q in H.items():
             top = max(top, c[j])
             if c[j] <= sl0 or c[j] < top - 3 * atr(j): ok = False; break
         if not ok: continue
+        d0, d1 = q[i - 120]["Date"][:10], q[i]["Date"][:10]
+        if d0 not in VQ or d1 not in VQ: continue
+        rs = (c[i] / c[i - 120] - 1) - (VQ[d1] / VQ[d0] - 1)
+        if rs < 0.8: continue
         trail = max(sl0, top - 3 * atr(n - 1))
         out.append({"s": s, "name": NAME.get(s, ""), "px": round(c[-1]), "d": q[i]["Date"][:10], "ago": n - 1 - i, "b": round(b),
                     "gain": round((c[-1] / b - 1) * 100, 1), "top": round((top / b - 1) * 100, 1), "trail": round(trail),
                     "room": round((c[-1] / trail - 1) * 100, 1), "mom": round((c[-1] / c[-121] - 1) * 100, 1),
-                    "liq": round(sum(val[-20:]) / 20, 1), "new": n - 1 - i <= 2})
+                    "liq": round(sum(val[-20:]) / 20, 1), "rs": round(rs * 100), "new": n - 1 - i <= 2})
         break
 out.sort(key=lambda x: -x["mom"])
 v = [r["Close"] for r in H.get("VNINDEX") or []]
