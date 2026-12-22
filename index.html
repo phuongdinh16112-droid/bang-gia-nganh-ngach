@@ -878,10 +878,10 @@ async function drawMacro() {
   else {
     head = `<span class="b buy">ĐƯỢC VÀO</span> ${P.act ? 'hôm nay là phiên xét lại · đặt lệnh ATC' : `đang cầm · xét lại ATC ${dmy(nx)}`}`;
     rows = (P.hold || []).map((x) => row(x, P.act && P.new.includes(x.s) ? ['buy', 'MUA ATC hôm nay', `1/5 vốn PP2 · giữ tới phiên xét lại ${dmy(nx)}`] : ['hold', 'GIỮ', `cầm từ ${dmy(P.since[x.s])} · xét lại ATC ${dmy(nx)}`])).join('')
-      + (P.drop || []).map((x) => row(x, ['sell', 'BÁN ATC hôm nay', 'rời top 5'])).join('');
+      + (P.drop || []).map((x) => row(x, ['sell', 'BÁN ATC hôm nay', 'rời top 10'])).join('');
   }
   const el2 = document.querySelector('#pp2');
-  if (el2) { el2.innerHTML = `<h2><span class="mt m2">Phương pháp 2</span><span class="ttl">Ngành ngách</span> <span>VN-Index trên MA50 · 5 mã ngách tăng mạnh nhất 20 phiên (GTGD ≥ 1 tỷ) · xét lại mỗi 5 phiên, đặt ATC · lướt T+0 bán chờ +1/2/3%</span></h2>
+  if (el2) { el2.innerHTML = `<h2><span class="mt m2">Phương pháp 2</span><span class="ttl">Cổ phiếu dẫn sóng</span> <span>VN-Index trên MA50 · 10 mã tăng mạnh nhất 20 phiên toàn thị trường (GTGD ≥ 1 tỷ) · xét lại mỗi 5 phiên, đặt ATC · lướt T+0 bán chờ +1/2/3%</span></h2>
     <div style="margin:4px 0 8px">${head}</div>${rows ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th class="l">Nhóm</th><th>20 phiên</th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}`; el2.hidden = false; }
   // Thông tin vĩ mô tổng hợp (chỉ để đọc)
   const el = document.querySelector('#macro'); if (!el) return;
