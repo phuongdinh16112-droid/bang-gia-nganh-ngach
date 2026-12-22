@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Giá trực tiếp
-        run: python3 scripts/quotes.py data/quotes.json || echo "::warning::Không lấy được giá"
+        run: python3 scripts/quotes.py data/quotes.json || echo "::warning::Không lấy được giá"; python3 scripts/futures.py data/futures.json || echo "::warning::Không lấy được giá phái sinh"
 
       - name: Tin tức (mỗi 30 phút, và khi chạy tay)
         run: |
