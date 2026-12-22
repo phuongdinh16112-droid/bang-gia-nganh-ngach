@@ -3,7 +3,7 @@ FROM=os.environ.get('FROM','2022'); SLOTS=int(os.environ.get('SLOTS','3')); MIND
 R=pickle.load(open('rows.pkl','rb'))
 V=json.load(open('cache/VNINDEX.json')); VD=[d for d,c in V]; VC={d:c for d,c in V}
 FB,FS=0.0015,0.0025
-ev=[dict(x) for x in R if x['dy']>=MINDY and x['liq']>=0.5 and x['ex']>=FROM]
+ev=[dict(x) for x in R if x['dy']>=MINDY and x['liq']>=float(os.environ.get('LIQ','0.5')) and x['ex']>=FROM]
 if os.environ.get('EXACT'): ev=[x for x in ev if x.get('lag') is not None]
 for x in ev:
     if ASSUME or x.get('lag') is None: x['lag']=ASSUME or 9
@@ -57,7 +57,8 @@ for d in VD[start:]:
             if not p: continue
             amt=min(cash, val/SLOTS)
             if amt<val*0.05: break
-            pos[x['s']]=[amt*(1-FB)/p,sd,amt]; cash-=amt; free-=1; seen.add(x['s']); x['_done']=1
+            _sl=float(os.environ.get('SLIP','0'))/100 if x['liq']<0.5 else 0
+            pos[x['s']]=[amt*(1-FB-2*_sl)/p,sd,amt]; cash-=amt; free-=1; seen.add(x['s']); x['_done']=1
     val=cash+sum(u*(px(s).get(d) or px(s).get(max([k for k in px(s) if k<=d] or [d]),0) or 0) for s,(u,sd,c0) in pos.items())
     curve.append((d,val,VC[d]/VC[VD[start]])); EXPO.append(1-cash/val if val else 0)
 import math
