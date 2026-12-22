@@ -157,7 +157,8 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #perf .ch{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}#perf .lg{font-size:14px;line-height:1.6}#perf svg{width:100%;height:240px;display:block}
 #perf .yr{display:grid;grid-template-columns:52px 1fr;gap:2px 12px;align-items:center;font-variant-numeric:tabular-nums}#perf .yr b{font-size:16px}#perf .bar{height:14px;border-radius:7px;background:var(--up)}#perf .bar.n{background:var(--dn)}#perf .yr span{grid-column:2;font-size:14px;margin-bottom:8px}
 #two.one{grid-template-columns:minmax(0,1fr)!important}
-body:not([data-t=sig]) #dip{display:none!important}
+body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro{display:none!important}
+#macro{margin:14px 0 0;padding:12px 14px}#macro h2{font-size:17px;margin:0 0 6px}#macro ul{margin:6px 0;padding-left:18px}#macro li{margin:3px 0}#macro .kv{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:4px 0}#macro .up{color:#16a34a}#macro .dn{color:#dc2626}#macro table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}#macro td,#macro th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#macro td:first-child,#macro th:first-child{text-align:left}#macro th{color:var(--mut);font-weight:500}#macro .scroll{overflow-x:auto}
 #dip{margin:14px 0 0;padding:12px 14px}#dip h2{font-size:17px;margin:0 0 4px}#dip .scroll{overflow-x:auto}#dip table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
 #dip th,#dip td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#dip th{color:var(--mut);font-weight:500}#dip td:first-child,#dip th:first-child{text-align:left}
 </style>
@@ -182,6 +183,7 @@ body:not([data-t=sig]) #dip{display:none!important}
   <section id="dip" class="card" aria-label="UPCoM lệnh chờ" hidden></section>
   </div>
   <section id="big" aria-label="Cổ tức khủng" hidden></section>
+<section id="macro" class="card" hidden></section>
 <section id="perf" class="card" hidden></section>
   <div id="ex" hidden></div>
   <div id="lay">
@@ -487,8 +489,7 @@ function drawDip() {
     return {...e, px, dy, a, last: addSess(e.ex, -5), sd: addSess(e.ex, -3), lim: Math.floor(e.px * 0.95 / 100) * 100};
   }).filter((x) => x.dy >= (r.dy || 5) && today <= x.last).sort((p, q) => p.ex.localeCompare(q.ex));
   el.hidden = false;
-  el.innerHTML = `<h2>UPCoM · lệnh chờ giá đạp <span class="sub" style="font-size:13px;font-weight:400">dùng vốn rảnh, tối đa nửa suất/mã</span></h2>
-  <p class="sub" style="margin:0 0 8px;font-size:13px">Mã UPCoM cổ tức ≥ 5%, khớp đều 20 phiên (≥ 0,05 tỷ/phiên). Đặt mua giới hạn thấp hơn giá tham chiếu 5% mỗi phiên trong cửa sổ; không khớp thì bỏ, không mua đuổi. Backtest: khi khớp lãi TB ~+5%/lệnh, chỉ 2% lỗ > 5%.</p>
+  el.innerHTML = `<h2>UPCoM · lệnh chờ giá đạp</h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th>Cổ tức</th><th>Giá</th><th>Đặt mua ≤</th><th>Đặt từ</th><th>Hết hạn</th><th>Bán ATC</th></tr></thead><tbody>
   ${L.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.a <= today ? ' <span class="b buy">ĐẶT CHỜ</span>' : ''}</td><td>${fmtN(x.dy, 1)}%</td><td>${fmtP(x.px)}</td><td class="up">${fmtP(x.lim)}</td><td>${dmy(x.a)}</td><td>${dmy(x.last)}</td><td>${dmy(x.sd)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Hiện chưa có mã UPCoM nào đạt điều kiện.</p>'}`;
 }
@@ -504,9 +505,8 @@ function t0(x, today) {
   const band = x.sx === 'UPCOM' ? 15 : x.sx === 'HNX' ? 10 : 7;
   const lv = (ks) => [ks.map((k) => fmtP(Math.floor(x.ref * (1 - k / 100) / tk) * tk)).join(' / '), ks.map((k) => fmtP(Math.ceil(x.ref * (1 + k / 100) / tk) * tk)).join(' / ')];
   const [d1, u1] = lv([1, 2, 3]), [d2, u2] = lv([0.15, 0.3, 0.6, 0.9].map((f) => f * band));
-  return `<br><span class="sub">T+0 nấc gần (chia 3): mua chờ ${d1} · bán chờ ${u1}</span>` +
-    `<br><span class="sub">T+0 rải 4 nấc tới sàn/trần (chia 4): mua chờ ${d2} · bán chờ ${u2}</span>` +
-    `<br><span class="sub">Khớp mua → bán ATC phần cổ cũ; khớp bán → mua lại ATC</span>`;
+  return `<br><span class="sub">T+0 ±1/2/3%: mua ${d1} · bán ${u1}</span>` +
+    `<br><span class="sub">T+0 rải 4 nấc: mua ${d2} · bán ${u2}</span>`;
 }
 function drawTin() {
   const d = TIN.d; if (!d) return;
@@ -721,7 +721,7 @@ function drawBig() {
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Đã GDKHQ</th><th>Đợt vừa chia</th><th>Cả năm</th><th class="l">Mùa tới dự kiến</th><th>Giá</th></tr></thead><tbody>
   ${D.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.big ? ' <span class="kb">★ khủng</span>' : ''}</td><td class="l">${dmy(x.l.ex)}</td><td>${fmtN(x.ly, 1)}% <span class="sub">${fmtN(x.l.d, 0)}đ</span></td>
     <td class="${x.yr >= 10 ? 'up' : 'ref'}">${x.yr != null ? fmtN(x.yr, 1) + '%' : '—'}</td><td class="l sub">${x.big && x.big.fc ? `~${dmy(x.big.fc.lo)}${x.big.fc.hi !== x.big.fc.lo ? '–' + dmy(x.big.fc.hi) : ''}/${x.big.fc.mid.slice(2, 4)} · ~${fmtN(x.big.fc.d, 0)}đ` : 'chưa đoán được'}</td><td>${fmtP(x.px)}</td></tr>`).join('')}
-  </tbody></table></div>` : ''}<p class="sub" style="margin:8px 2px 0">Sau GDKHQ giá thường kém VN-Index ~2,6% trong 20 phiên, nên bán trước, không giữ lấy cổ tức. Mỗi lệnh không quá 10% GTGD 1 phiên.</p>`;
+  </tbody></table></div>` : ''}`;
 }
 function flashPx(old) {
   TIN.shown = {};
@@ -863,6 +863,33 @@ $('#rf').onclick = () => load();
 }
 
 
+// ---------- Bối cảnh vĩ mô (data/macro.json tự động + data/macro_notes.json nhận định chuyên gia) ----------
+async function drawMacro() {
+  const getJSON = async (f) => { const r = await fetch(`data/${f}?t=${Date.now()}`, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const fmtN = (v, k) => v.toLocaleString('vi-VN', {maximumFractionDigits: k});
+  const el = document.querySelector('#macro'); if (!el) return;
+  let m, n;
+  try { m = await getJSON('macro.json'); } catch (e) { return; }
+  try { n = await getJSON('macro_notes.json'); } catch (e) { n = null; }
+  const sg = (v) => `<b class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${String(v).replace('.', ',')}%</b>`;
+  const b = m.brent, v = m.vni, hint = [];
+  if (v) hint.push(v.up ? 'VN-Index trên MA50 → thị trường thuận, có thể cầm nhóm ngách mạnh và lướt T+0 (backtest 5 mã mạnh nhất: +40%/năm, sụt −18%).' : 'VN-Index dưới MA50 → thận trọng: không cầm nhóm ngách theo đà, ưu tiên Lướt cổ tức + T+0.');
+  if (b && b.c20 > 5) hint.push('Dầu tăng mạnh 20 phiên → tháng tới để ý <b>Cao su</b> (backtest vượt VN-Index +2,2%, thắng 64%) và <b>Phân bón</b> (+2,9%). Nhóm dầu khí thường đã chạy trước.');
+  if (b && b.c20 < -5) hint.push('Dầu giảm mạnh 20 phiên → tháng tới Phân bón (−1,3%) và Cao su (−0,5%) hay kém VN-Index.');
+  (m.season || []).forEach(([g, r]) => hint.push(`Mùa vụ tháng này: <b>${g}</b> thường vượt VN-Index (${r} TB 2022–2026).`));
+  const G = (m.groups || []).slice(0, 5).map((x) => `<tr><td>${x.g}</td><td>${sg(x.r10)}</td></tr>`).join('');
+  const T = (m.top || []).map((x) => `<tr><td><b>${x.s}</b></td><td>${x.g}</td><td>${sg(x.r20)}</td><td>${String(x.liq).replace('.', ',')} tỷ</td></tr>`).join('');
+  el.innerHTML = `<h2>Bối cảnh vĩ mô <span class="sub" style="font-size:13px;font-weight:400">cập nhật ${m.asof.split('-').reverse().join('/')}</span></h2>
+  <div class="kv">${v ? `<span>VN-Index ${fmtN(v.px, 1)} · 20 phiên ${sg(v.c20)} · ${v.up ? '<b class="up">trên MA50</b>' : '<b class="dn">dưới MA50</b>'}</span>` : ''}
+  ${b ? `<span>Dầu Brent ${String(b.px).replace('.', ',')} USD (${b.d.split('-').reverse().slice(0, 2).join('/')}) · 20 phiên ${sg(b.c20)}</span>` : ''}</div>
+  ${n && n.text ? `<div style="margin:8px 0"><b>Nhận định chuyên gia ${n.d.split('-').reverse().join('/')}</b><ul>${n.text.map((x) => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+  <b>Tín hiệu từ backtest</b><ul>${hint.map((x) => `<li>${x}</li>`).join('')}</ul>
+  <div class="scroll" style="display:flex;gap:24px;flex-wrap:wrap">
+  <div><b>Nhóm ngách mạnh nhất 10 phiên</b><table><thead><tr><th>Nhóm</th><th>10 phiên</th></tr></thead><tbody>${G}</tbody></table></div>
+  <div><b>Mã ngách mạnh nhất</b><table><thead><tr><th>Mã</th><th>Nhóm</th><th>20 phiên</th><th>GTGD</th></tr></thead><tbody>${T || '<tr><td colspan="4">Chưa có mã đạt</td></tr>'}</tbody></table></div></div>`;
+  el.hidden = false;
+}
+drawMacro();
 // ---------- Hiệu suất Lướt cổ tức so với VN-Index (data/perf.json) ----------
 (async () => { try {
   const d = await (await fetch('data/perf.json?t=' + Date.now(), {cache: 'no-store'})).json(), C = d.curve, el = document.querySelector('#perf');
@@ -875,11 +902,9 @@ $('#rf').onclick = () => load();
   let grid = ''; C.forEach((c, i) => { if (i && c[0].slice(0, 4) !== C[i - 1][0].slice(0, 4)) grid += `<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H - 18}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><text x="${X(i) + 6}" y="${H - 4}" fill="var(--mut)" font-size="13">${c[0].slice(2, 4)}</text>`; });
   const mx = Math.max(...d.years.map((y) => Math.abs(y[1])));
   el.innerHTML = `<h2>Hiệu suất · Lướt cổ tức so với VN-Index</h2>
-   <div class="sub">Mô phỏng ${d.curve[0][0].slice(0, 4)}–${L[0].slice(0, 4)} · từ 2022: ${d.n} lệnh, thắng ${d.win}%, lãi trung bình ${f1(d.avg)} mỗi lệnh (sau phí, thuế)</div>
    <div class="ch"><div class="lg"><b class="up">Tài khoản ${f1((L[1] - 1) * 100)} · ${f1(cg(L[1]))}/năm · sụt tối đa ${f1(d.dd ?? dd(1))}</b><br><span class="sub">VN-Index ${f1((L[2] - 1) * 100)} · ${f1(cg(L[2]))}/năm · sụt tối đa ${f1(d.idd ?? dd(2))}</span></div>
    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}<path d="${path(2)}" fill="none" stroke="#8b9bab" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${path(1)}" fill="none" stroke="var(--up)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
-   <div class="yr">${d.years.map(([y, a, b]) => `<b>${y}${d.exact && y < d.exact.from ? '*' : ''}</b><div class="bar ${a < 0 ? 'n' : ''}" style="width:${Math.max(1, Math.abs(a) / mx * 100)}%"></div><span><b class="${a >= 0 ? 'up' : 'dn'}">${f1(a)}</b> · VN-Index ${f1(b)}</span>`).join('')}</div>
-   <p class="sub" style="margin:10px 0 0">Đã trừ phí, thuế; tiền chờ không tính lãi. ${d.exact ? `* Trước ${d.exact.from}: ước tính.` : ''} Quá khứ không bảo đảm tương lai.</p>`;
+   <div class="yr">${d.years.map(([y, a, b]) => `<b>${y}${d.exact && y < d.exact.from ? '*' : ''}</b><div class="bar ${a < 0 ? 'n' : ''}" style="width:${Math.max(1, Math.abs(a) / mx * 100)}%"></div><span><b class="${a >= 0 ? 'up' : 'dn'}">${f1(a)}</b> · VN-Index ${f1(b)}</span>`).join('')}</div>`;
   el.hidden = false;
 } catch {} })();
 </script>
