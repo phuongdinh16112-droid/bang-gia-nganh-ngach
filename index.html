@@ -867,6 +867,7 @@ $('#rf').onclick = () => load();
 async function drawMacro() {
   const getJSON = async (f) => { const r = await fetch(`data/${f}?t=${Date.now()}`, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return r.json(); };
   const fmtN = (v, k) => v.toLocaleString('vi-VN', {maximumFractionDigits: k});
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const el = document.querySelector('#macro'); if (!el) return;
   let m, n;
   try { m = await getJSON('macro.json'); } catch (e) { return; }
@@ -882,8 +883,7 @@ async function drawMacro() {
   el.innerHTML = `<h2>Bối cảnh vĩ mô <span class="sub" style="font-size:13px;font-weight:400">cập nhật ${m.asof.split('-').reverse().join('/')}</span></h2>
   <div class="kv">${v ? `<span>VN-Index ${fmtN(v.px, 1)} · 20 phiên ${sg(v.c20)} · ${v.up ? '<b class="up">trên MA50</b>' : '<b class="dn">dưới MA50</b>'}</span>` : ''}
   ${b ? `<span>Dầu Brent ${String(b.px).replace('.', ',')} USD (${b.d.split('-').reverse().slice(0, 2).join('/')}) · 20 phiên ${sg(b.c20)}</span>` : ''}</div>
-  ${n && n.text ? `<div style="margin:8px 0"><b>Nhận định chuyên gia ${n.d.split('-').reverse().join('/')}</b><ul>${n.text.map((x) => `<li>${x}</li>`).join('')}</ul></div>` : ''}
-  <b>Tín hiệu từ backtest</b><ul>${hint.map((x) => `<li>${x}</li>`).join('')}</ul>
+  <b>Nhận định chuyên gia</b><ul>${(m.expert || hint).map((x) => `<li>${esc(x)}</li>`).join('')}${n && n.text ? n.text.map((x) => `<li>${esc(x)}</li>`).join('') : ''}</ul>
   <div class="scroll" style="display:flex;gap:24px;flex-wrap:wrap">
   <div><b>Nhóm ngách mạnh nhất 10 phiên</b><table><thead><tr><th>Nhóm</th><th>10 phiên</th></tr></thead><tbody>${G}</tbody></table></div>
   <div><b>Mã ngách mạnh nhất</b><table><thead><tr><th>Mã</th><th>Nhóm</th><th>20 phiên</th><th>GTGD</th></tr></thead><tbody>${T || '<tr><td colspan="4">Chưa có mã đạt</td></tr>'}</tbody></table></div></div>`;
