@@ -90,37 +90,52 @@
    "g": "Cao su tự nhiên",
    "r20": 68.9,
    "liq": 4.5,
-   "ma20": true
+   "ma20": true,
+   "px": 51500.0
   },
   {
    "s": "BFC",
    "g": "Phân bón & hóa chất",
    "r20": 18.3,
    "liq": 7.3,
-   "ma20": true
+   "ma20": true,
+   "px": 69800.0
   },
   {
    "s": "ANV",
    "g": "Thủy sản",
    "r20": 14.5,
    "liq": 18.2,
-   "ma20": true
+   "ma20": true,
+   "px": 17800.0
   },
   {
    "s": "CSV",
    "g": "Phân bón & hóa chất",
    "r20": 11.6,
    "liq": 12.6,
-   "ma20": true
+   "ma20": true,
+   "px": 22650.0
   },
   {
    "s": "CST",
    "g": "Than",
    "r20": 10.6,
    "liq": 1.7,
-   "ma20": true
+   "ma20": true,
+   "px": 15600.0
   }
  ],
+ "pp2": {
+  "reb": "2026-12-17",
+  "act": false,
+  "ok": false,
+  "next_in": 2,
+  "hold": [],
+  "drop": [],
+  "new": [],
+  "since": {}
+ },
  "season": [],
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",

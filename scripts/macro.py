@@ -5,7 +5,7 @@ from groups import G, UA
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/macro.json"
 today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date()
 def url(u, t=40): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read()
-def hist(s, days=150):
+def hist(s, days=260):
     st = (today - datetime.timedelta(days=days)).isoformat()
     u = f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={s}&startDate={st}&endDate={today.isoformat()}"
     for _ in range(3):
@@ -38,10 +38,53 @@ for k, ss in G.items():
         liq = sum(x[2] for x in q[-20:]) / 20 / 1e9
         r10, r20 = q[-1][1] / q[-11][1] - 1, q[-1][1] / q[-21][1] - 1
         ma20 = q[-1][1] >= sum(x[1] for x in q[-20:]) / 20
-        if liq >= 1: r.append(r10); stk.append({"s": s, "g": k, "r20": round(r20 * 100, 1), "liq": round(liq, 1), "ma20": ma20})
+        if liq >= 1: r.append(r10); stk.append({"s": s, "g": k, "r20": round(r20 * 100, 1), "liq": round(liq, 1), "ma20": ma20, "px": q[-1][1]})
     if len(r) >= 2: grp.append({"g": k, "r10": round(sum(r) / len(r) * 100, 1), "n": len(r)})
 grp.sort(key=lambda x: -x["r10"]); out["groups"] = grp
 stk = [x for x in stk if x["r20"] > 0 and x["ma20"]]; stk.sort(key=lambda x: -x["r20"]); out["top"] = stk[:5]
+
+# ---------- Phương pháp 2: 5 mã ngách mạnh nhất, chỉ khi VN-Index trên MA50, xét lại mỗi 5 phiên (backtest scripts/sector_t0_bt.py MODE=stock N=5 VF=50) ----------
+VS = [x[0] for x in v]                      # các phiên đã đóng cửa
+VCL = {x[0]: x[1] for x in v}
+def pick(d):
+    i = VS.index(d)
+    if i < 50: return None, []
+    c = [VCL[VS[j]] for j in range(i - 49, i + 1)]
+    if c[-1] < sum(c) / 50: return False, []
+    cs = []
+    for k, ss in G.items():
+        if k == "Danh mục theo dõi": continue
+        for s in ss:
+            q = [x for x in H.get(s) or [] if x[0] <= d]
+            if len(q) < 22 or q[-1][0] != d: continue
+            liq = sum(x[2] for x in q[-21:-1]) / 20 / 1e9
+            r20 = q[-1][1] / q[-21][1] - 1
+            if liq >= 1 and r20 > 0: cs.append({"s": s, "g": k, "r20": round(r20 * 100, 1), "liq": round(liq, 1), "px": q[-1][1]})
+    cs.sort(key=lambda x: -x["r20"]); return True, cs[:5]
+ANC = "2026-01-02"
+reb = [d for i, d in enumerate([x for x in VS if x >= ANC]) if i % 5 == 0]
+# phiên giao dịch tiếp theo (hôm nay nếu là ngày làm việc)
+nxt = today.isoformat() if today.weekday() < 5 else None
+pp2 = {"reb": None}
+if reb:
+    last = reb[-1]; prev = reb[-2] if len(reb) > 1 else None
+    n_after = len([x for x in VS if x > last])          # số phiên đã qua kể từ lần xét
+    ok, cur = pick(last); _, old = pick(prev) if prev else (None, [])
+    # lệnh xét lại được đặt ATC phiên kế tiếp sau ngày có dữ liệu chọn mã
+    act = n_after == 0                                   # hôm nay là phiên thực hiện
+    pp2 = {"reb": last, "act": act, "ok": ok, "next_in": 5 - n_after if n_after < 5 else 0,
+           "hold": cur, "drop": [x for x in old if x["s"] not in {c["s"] for c in cur}] if act else [],
+           "new": [c["s"] for c in cur if c["s"] not in {x["s"] for x in old}] if act else [],
+           "since": {}}
+    # ngày bắt đầu cầm của từng mã đang giữ (tính ngược các lần xét)
+    for c in cur:
+        d0 = last
+        for d in reversed(reb[:-1]):
+            o, h = pick(d)
+            if c["s"] in {x["s"] for x in h}: d0 = d
+            else: break
+        pp2["since"][c["s"]] = d0
+out["pp2"] = pp2
 # Mùa vụ: cặp nhóm–tháng mạnh 2016–2021 và vẫn vượt VN-Index 2022–2026 (backtest scripts/season_bt.py)
 SEA = {2: [("Đường mía", "+2,4%")], 3: [("Phân bón & hóa chất", "+2,5%"), ("Chăn nuôi", "+1,7%")], 6: [("Thủy sản", "+3,5%"), ("Dịch vụ hàng không", "+3,0%")], 9: [("Dầu khí thượng nguồn", "+3,5%")]}
 out["season"] = SEA.get(today.month, [])

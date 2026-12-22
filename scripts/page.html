@@ -22,12 +22,12 @@ h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-
 .bd.cc{background:#12351f;color:var(--up)}
 #rs .hm td{min-width:64px;text-align:center;font-size:13px}#rs .hm td b{display:block;font-size:14px}#rs .key{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
 #rs .key div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 12px}#rs .key b{display:block;margin-bottom:2px}
-#tin,#sc,#big{margin:0;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+#tin,#sc,#big,#pp2{margin:0;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 #tin h2{font-size:17px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}#tin h2 span{font-size:13px;color:var(--mut);font-weight:400}
 #tin table{border-collapse:collapse;width:auto;font-variant-numeric:tabular-nums;font-size:14px}#tin td,#tin th{padding:6px 12px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 #tin th{color:var(--mut);font-weight:500;border-top:0}#tin td:first-child,#tin th:first-child,#tin td.l,#tin th.l{text-align:left}
 @media (max-width:560px){#tin th:nth-child(3),#tin td:nth-child(3),#tin th:nth-child(n+5),#tin td:nth-child(n+5),#tin td:not(.l) .sub{display:none}#tin .upc th:nth-child(4),#tin .upc td:nth-child(4){display:table-cell}#tin td,#tin th{padding:6px 5px}#tin td.l{white-space:normal}#tin table{font-size:13px}}
-#tin .b,#sc .b,#today .b{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:600;font-size:13px}#tin .b.buy,#sc .b.buy,#today .b.buy{background:#12351f;color:var(--up)}#tin .b.sell,#sc .b.sell,#today .b.sell{background:#3a1518;color:var(--dn)}#tin .b.hold,#sc .b.hold,#today .b.hold{background:#33290c;color:var(--ref)}#tin .b.wait,#sc .b.wait,#today .b.wait{background:#1d2633;color:var(--mut)}
+#tin .b,#sc .b,#today .b,#pp2 .b{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:600;font-size:13px}#tin .b.buy,#sc .b.buy,#today .b.buy,#pp2 .b.buy{background:#12351f;color:var(--up)}#tin .b.sell,#sc .b.sell,#today .b.sell,#pp2 .b.sell{background:#3a1518;color:var(--dn)}#tin .b.hold,#sc .b.hold,#today .b.hold,#pp2 .b.hold{background:#33290c;color:var(--ref)}#tin .b.wait,#sc .b.wait,#today .b.wait,#pp2 .b.wait{background:#1d2633;color:var(--mut)}
 #sc .fl{display:inline-block;background:#3a1518;color:var(--dn);border-radius:6px;padding:0 6px;margin:2px 4px 0 0;font-size:12px}#sc .ok{color:var(--up)}#sc .no{color:var(--dn)}#sc .rl{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:14px}#sc tr.lag td{background:#13261b}
 #rs,#bt{padding:8px max(16px,3vw) 32px}#rs h2,#bt h2{font-size:20px;margin:24px 0 4px}#rs h3,#bt h3{font-size:16px;margin:20px 0 6px}#sc h2{font-size:17px;margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#sc h3{font-size:17px;margin:16px 0 6px}#ex{display:none!important}#tin .upc td.src{max-width:260px;overflow:hidden;text-overflow:ellipsis}#tin .upc a{color:inherit}@media (max-width:560px){#sc th:nth-child(n+7),#sc td:nth-child(n+7),#sc th:nth-child(3),#sc td:nth-child(3){display:none}#sc table{font-size:12px}#sc .scroll th,#sc .scroll td{padding:6px 3px}#sc .b{font-size:10.5px;padding:2px 5px}#sc .vw{display:none}}#sc td.sub{white-space:nowrap}#sc th.l,#sc td.l{text-align:left}
 #sc .scroll,#rs .scroll,#bt .scroll{overflow-x:auto}#sc table,#rs table,#bt table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;width:auto}
@@ -112,7 +112,7 @@ body:not([data-t=board]) #lay{display:none!important}
 #today .chip{display:inline-flex;gap:5px;align-items:center;padding:4px 10px;border-radius:999px;text-decoration:none;color:inherit;border:1px solid var(--line);font-size:14px}
 #today .chip.buy b{color:var(--up)}#today .chip.sell b{color:var(--dn)}#today .chip.hold b{color:#e6b422}
 #today .vn{margin-left:auto;font-size:13px}
-#tin h2 .mt,#sc h2 .mt{display:inline-block;font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+#tin h2 .mt,#sc h2 .mt,#pp2 h2 .mt{display:inline-block;font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
 html{scroll-padding-top:110px}
 @media (max-width:560px){#today .vn{margin-left:0;flex-basis:100%}}
 #two{display:grid;gap:14px;margin-bottom:14px}#two>section{margin:0;min-width:0}
@@ -120,10 +120,10 @@ body:not([data-t=sig]) #two,body:not([data-t=sig]) #big,body:not([data-t=sig]) #
 @media (min-width:1100px){#two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 #two td.l{white-space:normal}#two .b{white-space:nowrap}#two td,#two th{padding:6px 7px}
 #tt th:nth-child(n+8),#tt td:nth-child(n+8){display:none}#two td .sub,#two td.src,#two td.src a{white-space:nowrap}#two table{font-size:13.5px}#two h2>span:not(.mt):not(.b):not(.ttl){display:block;margin-top:6px}}
-#tin h2 .mt,#sc h2 .mt{font-size:12.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;border:0;border-radius:6px;padding:3px 9px;margin-right:10px;vertical-align:4px}
-#tin h2 .m1{background:#12351f;color:var(--up)}#sc h2 .m2{background:#132a4a;color:#60a5fa}
+#tin h2 .mt,#sc h2 .mt,#pp2 h2 .mt{font-size:12.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;border:0;border-radius:6px;padding:3px 9px;margin-right:10px;vertical-align:4px}
+#tin h2 .m1{background:#12351f;color:var(--up)}#sc h2 .m2,#pp2 h2 .m2{background:#132a4a;color:#60a5fa}
 #tin h2 .ttl,#sc h2 .ttl{font-size:22px;font-weight:800;color:var(--fg,#f1f3f6);margin-right:6px}
-#two>#tin{border-top:3px solid var(--up)}#two>#sc{border-top:3px solid #60a5fa}
+#two>#tin{border-top:3px solid var(--up)}#two>#pp2{border-top:3px solid #60a5fa}#two>#sc{border-top:3px solid #60a5fa}
 #tin>h2,#sc>h2{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
 tr.r-buy td{background:rgba(34,197,94,.09)}tr.r-sell td{background:rgba(239,68,68,.10)}tr.r-hold td{background:rgba(234,179,8,.06)}
 tr.r-buy td:first-child b,tr.r-sell td:first-child b,tr.r-hold td:first-child b{font-size:17px}
@@ -158,6 +158,7 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #perf .yr{display:grid;grid-template-columns:52px 1fr;gap:2px 12px;align-items:center;font-variant-numeric:tabular-nums}#perf .yr b{font-size:16px}#perf .bar{height:14px;border-radius:7px;background:var(--up)}#perf .bar.n{background:var(--dn)}#perf .yr span{grid-column:2;font-size:14px;margin-bottom:8px}
 #two.one{grid-template-columns:minmax(0,1fr)!important}
 body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro{display:none!important}
+#pp2 table{border-collapse:collapse;font-variant-numeric:tabular-nums}#pp2 td,#pp2 th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#pp2 th{color:var(--mut);font-weight:500}#pp2 td:first-child,#pp2 th:first-child,#pp2 .l{text-align:left}#pp2 .scroll{overflow-x:auto}#pp2 h2{font-size:17px;margin:0 0 4px}
 #macro{margin:14px 0 0;padding:12px 14px}#macro h2{font-size:17px;margin:0 0 6px}#macro ul{margin:6px 0;padding-left:18px}#macro li{margin:3px 0}#macro .kv{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:4px 0}#macro .up{color:#16a34a}#macro .dn{color:#dc2626}#macro table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}#macro td,#macro th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#macro td:first-child,#macro th:first-child{text-align:left}#macro th{color:var(--mut);font-weight:500}#macro .scroll{overflow-x:auto}
 #dip{margin:14px 0 0;padding:12px 14px}#dip h2{font-size:17px;margin:0 0 4px}#dip .scroll{overflow-x:auto}#dip table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
 #dip th,#dip td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#dip th{color:var(--mut);font-weight:500}#dip td:first-child,#dip th:first-child{text-align:left}
@@ -178,12 +179,13 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro{display:none!important
 <main>
   <div id="note" hidden></div>
   <section id="today" aria-label="Hôm nay"></section>
-  <div id="two" class="one">
+  <div id="two">
   <section id="tin" aria-label="Tín hiệu cổ tức" hidden></section>
-  <section id="dip" class="card" aria-label="UPCoM lệnh chờ" hidden></section>
+  <section id="pp2" aria-label="Phương pháp 2" hidden></section>
   </div>
+  <section id="macro" class="card" aria-label="Thông tin vĩ mô" hidden></section>
+  <section id="dip" class="card" aria-label="UPCoM lệnh chờ" hidden></section>
   <section id="big" aria-label="Cổ tức khủng" hidden></section>
-<section id="macro" class="card" hidden></section>
 <section id="perf" class="card" hidden></section>
   <div id="ex" hidden></div>
   <div id="lay">
@@ -221,6 +223,10 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro{display:none!important
 const B = JSON.parse(document.getElementById('base').textContent);
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Bước giá và nấc giá đúng luật sàn: HOSE 10/50/100đ theo vùng giá, HNX/UPCoM 100đ; kẹp trong biên trần/sàn của phiên
+const tickOf = (p, sx) => sx !== 'HOSE' ? 100 : p < 10000 ? 10 : p < 50000 ? 50 : 100;
+const lvDn = (ref, k, sx, fl) => { const v = ref * (1 - k / 100), t = tickOf(v, sx); return Math.max(Math.floor(v / t) * t, fl || 0); };
+const lvUp = (ref, k, sx, ce) => { const v = ref * (1 + k / 100), t = tickOf(v, sx); return Math.min(Math.ceil(v / t) * t, ce || 1e12); };
 const syms = Object.keys(B.base);
 const URL_Q = 'https://www.fireant.vn/api/Data/Markets/Quotes?symbols=' + syms.join(',');
 const fmtP = (v) => v == null ? '—' : (v / 1000).toLocaleString('vi-VN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -465,7 +471,7 @@ async function load() {
 
 
 // ---------- Tín hiệu theo cách đã chọn (data/signals.json): cổ tức ≥ 5%, mua từ 10 phiên trước GDKHQ, bán phiên GDKHQ ----------
-const TIN = {d: null, px: {}};
+const TIN = {d: null, px: {}, rf: {}};
 const vnToday = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
 // Ngày nghỉ lễ HOSE/HNX (thêm khi Sở công bố lịch nghỉ năm mới)
 const HOL = new Set(['2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20', '2026-04-27', '2026-04-30', '2026-05-01', '2026-09-01', '2026-09-02',
@@ -486,7 +492,7 @@ function drawDip() {
   const L = d.ev.filter((e) => e.sx === 'UPCOM' && e.val >= 0.05 && e.val < (r.val || 0.5) && e.z === 0 && !(e.fl && e.fl.length > (r.flags ?? 1))).map((e) => {
     const px = TIN.px[e.s] || e.px, dy = e.d / px * 100, hi = dy >= 8 ? 10 : 7;
     let a = addSess(e.ex, -hi); const pub = e.pub ? addSess(e.pub, 1) : null; if (pub && pub > a) a = pub;
-    return {...e, px, dy, a, last: addSess(e.ex, -5), sd: addSess(e.ex, -3), lim: Math.floor(e.px * 0.95 / 100) * 100};
+    return {...e, px, dy, a, last: addSess(e.ex, -5), sd: addSess(e.ex, -3), lim: lvDn((TIN.rf[e.s] || [e.px])[0], 5, 'UPCOM', (TIN.rf[e.s] || [])[2])};
   }).filter((x) => x.dy >= (r.dy || 5) && today <= x.last).sort((p, q) => p.ex.localeCompare(q.ex));
   el.hidden = false;
   el.innerHTML = `<h2>UPCoM · lệnh chờ giá đạp</h2>
@@ -501,11 +507,11 @@ const t0Mode = () => localStorage.getItem('t0m') === '1';   // lướt T+0: mở
 function t0(x, today) {
   // hàng đã về (sau T+2) và cổ mua T+0 còn kịp về trước ngày bán chính
   if (!x.ref || !x.got || addSess(x.got, 2) > today || addSess(today, 2) > x.sd) return '';
-  const tk = x.sx !== 'HOSE' ? 100 : x.ref < 10000 ? 10 : x.ref < 50000 ? 50 : 100;
+  const [ref, ce, fl] = TIN.rf[x.s] || [x.ref, 0, 0];   // tham chiếu thật của phiên (UPCoM = giá bình quân phiên trước)
   const band = x.sx === 'UPCOM' ? 15 : x.sx === 'HNX' ? 10 : 7;
-  const lv = (ks) => [ks.map((k) => fmtP(Math.floor(x.ref * (1 - k / 100) / tk) * tk)).join(' / '), ks.map((k) => fmtP(Math.ceil(x.ref * (1 + k / 100) / tk) * tk)).join(' / ')];
+  const lv = (ks) => [ks.map((k) => fmtP(lvDn(ref, k, x.sx, fl))).join(' / '), ks.map((k) => fmtP(lvUp(ref, k, x.sx, ce))).join(' / ')];
   const [d1, u1] = lv([1, 2, 3]), [d2, u2] = lv([0.15, 0.3, 0.6, 0.9].map((f) => f * band));
-  return `<br><span class="sub">T+0 ±1/2/3%: mua ${d1} · bán ${u1}</span>` +
+  return `<br><span class="sub">T+0 (tham chiếu ${fmtP(ref)}) ±1/2/3%: mua ${d1} · bán ${u1}</span>` +
     `<br><span class="sub">T+0 rải 4 nấc: mua ${d2} · bán ${u2}</span>`;
 }
 function drawTin() {
@@ -577,7 +583,7 @@ function drawTin() {
     }
   }
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
-  el.innerHTML = `<h2><span class="ttl">Lướt cổ tức</span> <button id="t0m" class="b ${t0Mode() ? 'buy' : 'wait'}" style="font-size:13px;cursor:pointer;border:0" title="Bật nếu anh lướt T+0 mỗi phiên: mua sớm hơn để có thêm phiên lướt. Backtest từ 2022 (hoàn phí): +50,6%/năm, sụt −11%; không lướt thì không nên bật (sụt −19%).">Chế độ lướt T+0: ${t0Mode() ? 'BẬT' : 'TẮT'}</button> <span>Cổ tức ≥ ${r.dy}% · mua trước GDKHQ ${t0Mode() ? '5–20 phiên (≥ 8%: 7–25)' : `${r.min}–${r.win} phiên (≥ 8%: 7–15)`} · bán ATC trước GDKHQ 3 phiên · tối đa 3 mã</span></h2>
+  el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <button id="t0m" class="b ${t0Mode() ? 'buy' : 'wait'}" style="font-size:13px;cursor:pointer;border:0" title="Bật nếu anh lướt T+0 mỗi phiên: mua sớm hơn để có thêm phiên lướt. Backtest từ 2022 (hoàn phí): +50,6%/năm, sụt −11%; không lướt thì không nên bật (sụt −19%).">Chế độ lướt T+0: ${t0Mode() ? 'BẬT' : 'TẮT'}</button> <span>Cổ tức ≥ ${r.dy}% · mua trước GDKHQ ${t0Mode() ? '5–20 phiên (≥ 8%: 7–25)' : `${r.min}–${r.win} phiên (≥ 8%: 7–15)`} · bán ATC trước GDKHQ 3 phiên · tối đa 3 mã</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th><th title="10% giá trị giao dịch trung bình 1 phiên, để khớp ATC không bị trượt giá">Tối đa/lệnh</th></tr></thead><tbody>
   ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span>${myPos()[x.s] ? ' <button class="mk on" data-s="${esc(x.s)}" title="Bỏ đánh dấu">✓ Đã mua</button>' : x.st[0] !== 'wait' || x.st[1] === 'DỰ PHÒNG' ? ' <button class="mk" data-s="${esc(x.s)}" data-px="${x.px}" title="Đánh dấu đã mua thật">+ Đã mua</button>' : ''}</td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
 }
@@ -734,7 +740,7 @@ function flashPx(old) {
 async function tinPx(force) {
   if (TIN.d && (force || inSession())) {
     const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(TIN.d.big || []).map((c) => c.s), ...(TIN.d.fc || []).map((f) => f.s), ...(TIN.e || []).map((f) => f.s), ...(SC.d ? [...SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)), ...(SC.d.best || []).map((x) => x.s)] : [])])];
-    if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); let ch = !!force; for (const q of a) { const v = q.lastPrice > 0 ? q.lastPrice : q.r; if (v > 0 && TIN.px[q.sym] !== v * 1000) { TIN.px[q.sym] = v * 1000; ch = true; } } if (!ch) return; const old = {...TIN.shown}; drawTin(); drawSC(); drawBig(); flashPx(old); } catch {}
+    if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); let ch = !!force; for (const q of a) { if (q.r > 0) TIN.rf[q.sym] = [Math.round(q.r * 1000), Math.round(q.c * 1000), Math.round(q.f * 1000)]; const v = q.lastPrice > 0 ? q.lastPrice : q.r; if (v > 0 && TIN.px[q.sym] !== v * 1000) { TIN.px[q.sym] = v * 1000; ch = true; } } if (!ch) return; const old = {...TIN.shown}; drawTin(); drawSC(); drawBig(); flashPx(old); } catch {}
   }
 }
 // ---------- Lọc theo trường phái + soi sổ sách + ngành hưởng lợi (data/screen.json) ----------
@@ -860,36 +866,43 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) vps(
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 $('#rf').onclick = () => load();
-}
 
-
-// ---------- Bối cảnh vĩ mô (data/macro.json tự động + data/macro_notes.json nhận định chuyên gia) ----------
+// ---------- Phương pháp 2 · Ngành ngách (data/macro.json → pp2) + Thông tin vĩ mô tổng hợp (chỉ để đọc) ----------
 async function drawMacro() {
-  const getJSON = async (f) => { const r = await fetch(`data/${f}?t=${Date.now()}`, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return r.json(); };
-  const fmtN = (v, k) => v.toLocaleString('vi-VN', {maximumFractionDigits: k});
-  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let m; try { m = await getJSON('macro.json'); } catch (e) { return; }
+  const sg = (v) => `<b class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${fmtN(v, 1)}%</b>`;
+  const P = m.pp2 || {}, today = vnToday(), all = [...(P.hold || []), ...(P.drop || [])];
+  const RF = {};
+  if (all.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + all.map((x) => x.s).join(','), {cache: 'no-store'})).json(); for (const q of a) RF[q.sym] = {r: Math.round(q.r * 1000), c: Math.round(q.c * 1000), f: Math.round(q.f * 1000), px: Math.round((q.lastPrice > 0 ? q.lastPrice : q.r) * 1000), sx: q.mc === '10' ? 'HOSE' : q.mc === '02' ? 'HNX' : 'UPCOM'}; } catch {}
+  const nx = P.reb ? addSess(today, P.act ? 5 : P.next_in || 5) : null;
+  const row = (x, st) => { const q = RF[x.s], px = q ? q.px : x.px, t0 = q && st[0] !== 'sell' ? [1, 2, 3].map((k) => fmtP(lvUp(q.r, k, q.sx, q.c))).join(' / ') : '';
+    return `<tr class="r-${st[0]}"><td><b>${esc(x.s)}</b></td><td class="l"><span class="b ${st[0]}">${st[1]}</span></td><td>${fmtP(px)}</td><td class="l">${st[2]}${t0 ? `<br><span class="sub">T+0: bán chờ ${t0} → khớp thì mua lại ATC</span>` : ''}</td><td class="l">${esc(x.g)}</td><td>${sg(x.r20)}</td></tr>`; };
+  let rows = '', head;
+  if (!P.reb) head = '<span class="b wait">CHƯA ĐỦ DỮ LIỆU</span>';
+  else if (!P.ok) head = `<span class="b ${P.act ? 'sell' : 'wait'}">${P.act ? 'BÁN HẾT ATC hôm nay' : 'ĐỨNG NGOÀI'}</span> VN-Index dưới MA50 · không mua mã ngách · xét lại ATC ${dmy(nx)}`;
+  else {
+    head = `<span class="b buy">ĐƯỢC VÀO</span> ${P.act ? 'hôm nay là phiên xét lại · đặt lệnh ATC' : `đang cầm · xét lại ATC ${dmy(nx)}`}`;
+    rows = (P.hold || []).map((x) => row(x, P.act && P.new.includes(x.s) ? ['buy', 'MUA ATC hôm nay', `1/5 vốn PP2 · giữ tới phiên xét lại ${dmy(nx)}`] : ['hold', 'GIỮ', `cầm từ ${dmy(P.since[x.s])} · xét lại ATC ${dmy(nx)}`])).join('')
+      + (P.drop || []).map((x) => row(x, ['sell', 'BÁN ATC hôm nay', 'rời top 5'])).join('');
+  }
+  const el2 = document.querySelector('#pp2');
+  if (el2) { el2.innerHTML = `<h2><span class="mt m2">Phương pháp 2</span><span class="ttl">Ngành ngách</span> <span>VN-Index trên MA50 · 5 mã ngách tăng mạnh nhất 20 phiên (GTGD ≥ 1 tỷ) · xét lại mỗi 5 phiên, đặt ATC · lướt T+0 bán chờ +1/2/3%</span></h2>
+    <div style="margin:4px 0 8px">${head}</div>${rows ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th class="l">Nhóm</th><th>20 phiên</th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}`; el2.hidden = false; }
+  // Thông tin vĩ mô tổng hợp (chỉ để đọc)
   const el = document.querySelector('#macro'); if (!el) return;
-  let m, n;
-  try { m = await getJSON('macro.json'); } catch (e) { return; }
-  try { n = await getJSON('macro_notes.json'); } catch (e) { n = null; }
-  const sg = (v) => `<b class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${String(v).replace('.', ',')}%</b>`;
-  const b = m.brent, v = m.vni, hint = [];
-  if (v) hint.push(v.up ? 'VN-Index trên MA50 → thị trường thuận, có thể cầm nhóm ngách mạnh và lướt T+0 (backtest 5 mã mạnh nhất: +40%/năm, sụt −18%).' : 'VN-Index dưới MA50 → thận trọng: không cầm nhóm ngách theo đà, ưu tiên Lướt cổ tức + T+0.');
-  if (b && b.c20 > 5) hint.push('Dầu tăng mạnh 20 phiên → tháng tới để ý <b>Cao su</b> (backtest vượt VN-Index +2,2%, thắng 64%) và <b>Phân bón</b> (+2,9%). Nhóm dầu khí thường đã chạy trước.');
-  if (b && b.c20 < -5) hint.push('Dầu giảm mạnh 20 phiên → tháng tới Phân bón (−1,3%) và Cao su (−0,5%) hay kém VN-Index.');
-  (m.season || []).forEach(([g, r]) => hint.push(`Mùa vụ tháng này: <b>${g}</b> thường vượt VN-Index (${r} TB 2022–2026).`));
-  const G = (m.groups || []).slice(0, 5).map((x) => `<tr><td>${x.g}</td><td>${sg(x.r10)}</td></tr>`).join('');
-  const T = (m.top || []).map((x) => `<tr><td><b>${x.s}</b></td><td>${x.g}</td><td>${sg(x.r20)}</td><td>${String(x.liq).replace('.', ',')} tỷ</td></tr>`).join('');
-  el.innerHTML = `<h2>Bối cảnh vĩ mô <span class="sub" style="font-size:13px;font-weight:400">cập nhật ${m.asof.split('-').reverse().join('/')}</span></h2>
+  const b = m.brent, v = m.vni;
+  const G = (m.groups || []).slice(0, 5).map((x) => `<tr><td>${esc(x.g)}</td><td>${sg(x.r10)}</td></tr>`).join('');
+  el.innerHTML = `<h2>Thông tin vĩ mô tổng hợp <span class="sub" style="font-size:13px;font-weight:400">${m.asof.split('-').reverse().join('/')}</span></h2>
   <div class="kv">${v ? `<span>VN-Index ${fmtN(v.px, 1)} · 20 phiên ${sg(v.c20)} · ${v.up ? '<b class="up">trên MA50</b>' : '<b class="dn">dưới MA50</b>'}</span>` : ''}
-  ${b ? `<span>Dầu Brent ${String(b.px).replace('.', ',')} USD (${b.d.split('-').reverse().slice(0, 2).join('/')}) · 20 phiên ${sg(b.c20)}</span>` : ''}</div>
-  <b>Nhận định chuyên gia</b><ul>${(m.expert || hint).map((x) => `<li>${esc(x)}</li>`).join('')}${n && n.text ? n.text.map((x) => `<li>${esc(x)}</li>`).join('') : ''}</ul>
-  <div class="scroll" style="display:flex;gap:24px;flex-wrap:wrap">
-  <div><b>Nhóm ngách mạnh nhất 10 phiên</b><table><thead><tr><th>Nhóm</th><th>10 phiên</th></tr></thead><tbody>${G}</tbody></table></div>
-  <div><b>Mã ngách mạnh nhất</b><table><thead><tr><th>Mã</th><th>Nhóm</th><th>20 phiên</th><th>GTGD</th></tr></thead><tbody>${T || '<tr><td colspan="4">Chưa có mã đạt</td></tr>'}</tbody></table></div></div>`;
+  ${b ? `<span>Dầu Brent ${fmtN(b.px, 2)} USD (${b.d.split('-').reverse().slice(0, 2).join('/')}) · 20 phiên ${sg(b.c20)}</span>` : ''}</div>
+  <b>Nhận định chuyên gia</b><ul>${(m.expert || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+  <b>Nhóm ngách mạnh nhất 10 phiên</b><table><tbody>${G}</tbody></table>`;
   el.hidden = false;
 }
-drawMacro();
+drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
+}
+
+
 // ---------- Hiệu suất Lướt cổ tức so với VN-Index (data/perf.json) ----------
 (async () => { try {
   const d = await (await fetch('data/perf.json?t=' + Date.now(), {cache: 'no-store'})).json(), C = d.curve, el = document.querySelector('#perf');
