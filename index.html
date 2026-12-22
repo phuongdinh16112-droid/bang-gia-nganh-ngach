@@ -108,7 +108,7 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
 <main>
   <div id="note" hidden></div>
   <section id="tin" aria-label="Tín hiệu cổ tức" hidden></section>
-  <section id="sc" aria-label="Mã tinh túy và mã ăn theo" hidden></section>
+  <section id="sc" aria-label="Doanh nghiệp tốt và mã ăn theo" hidden></section>
   <div id="ex" hidden></div>
   <div id="lay">
   <section id="tiles" aria-label="Các nhóm ngành"></section>
@@ -440,7 +440,7 @@ function drawSC() {
     return `<td><b>${esc(x.s)}</b></td><td class="l"><span class="b ${g[0]}">${g[1]}</span></td><td>${fmtP(px)}</td><td>${pl.tr === 'Tăng' ? '—' : 'vượt ' + fmtP(pl.buy)}</td><td class="dn">${fmtP(pl.sl)}</td><td class="up">${fmtP(pl.tp2)}</td><td class="${pl.tr === 'Tăng' ? 'up' : pl.tr === 'Giảm' ? 'dn' : 'ref'}">${pl.tr}</td>`; };
   const H = '<th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th>Mua khi</th><th>Cắt lỗ</th><th>Chốt lời</th><th>Xu hướng</th>';
   $('#sc').hidden = false;
-  $('#sc').innerHTML = `<h2>Mã tinh túy ${d.vni ? `<span class="b ${d.vni.up ? 'buy' : 'hold'}" style="font-size:13px">VN-Index ${d.vni.up ? 'trên' : 'dưới'} MA50${d.vni.up ? '' : ': chưa mua mới'}</span>` : ''}</h2>
+  $('#sc').innerHTML = `<h2>Doanh nghiệp tốt ${d.vni ? `<span class="b ${d.vni.up ? 'buy' : 'hold'}" style="font-size:13px">VN-Index ${d.vni.up ? 'trên' : 'dưới'} MA50${d.vni.up ? '' : ': chưa mua mới'}</span>` : ''}</h2>
   <div class="scroll" id="tt"><table><thead><tr>${H}<th>Đạt</th><th>P/E</th><th>ROE</th><th>Cổ tức</th><th class="l">Tên</th></tr></thead><tbody>
   ${(d.best || []).filter((x) => x.plan).map((x) => `<tr>${core(x)}<td title="${esc(x.by.join(', '))}">${x.n}/7</td><td>${n0(x.pe)}</td><td>${n0(x.roe)}%</td><td>${x.dy ? n0(x.dy) + '%' : '—'}</td><td class="l sub">${esc(x.name)}</td></tr>`).join('')}</tbody></table></div>
   <h3>Mã ăn theo ngành lãi tăng mạnh</h3>
