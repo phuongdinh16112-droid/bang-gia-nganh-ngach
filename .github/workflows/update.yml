@@ -40,7 +40,7 @@ jobs:
         run: |
           M=$(date -u +%M)
           if [ "${{ github.event_name }}" != "schedule" ] || [ $((10#$M % 30)) -lt 5 ]; then
-            python3 scripts/news.py data/news.json || echo "::warning::Không lấy được tin"; python3 scripts/signals.py data/signals.json || echo "::warning::Không lấy được tín hiệu"
+            python3 scripts/news.py data/news.json || echo "::warning::Không lấy được tin"; python3 scripts/signals.py data/signals.json || echo "::warning::Không lấy được tín hiệu"; python3 scripts/macro.py data/macro.json || echo "::warning::Vĩ mô lỗi"
           fi
 
       - name: Mức tham khảo (8:30 sáng, hoặc chạy tay với full)

@@ -121,5 +121,82 @@
    "ma20": true
   }
  ],
- "season": []
+ "season": [],
+ "expert": [
+  "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
+  "Tin đầu tư công / hạ tầng (13 bài, vd: “Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Ira”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
+  "Tin điện / năng lượng (2 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
+  "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
+  "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Brent -10,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
+ ],
+ "themes": [
+  {
+   "th": "Đầu tư công / hạ tầng",
+   "n": 13,
+   "ex": "Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4 làn xe 80km/h, do các kỹ sư Việt làm chủ",
+   "u": "https://cafef.vn/viet-nam-lam-cao-toc-29000-ty-dong-co-93-cay-cau-3-ham-xuyen-nui-4-lan-xe-80km-h-do-cac-ky-su-viet-lam-chu-1882612221947264.chn",
+   "plus": [
+    "Đá & VLXD",
+    "Dịch vụ hàng không"
+   ],
+   "minus": []
+  },
+  {
+   "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
+   "n": 4,
+   "ex": "Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Iran và Triều Tiên",
+   "u": "https://cafef.vn/nghich-ly-20000-lenh-trung-phat-ma-my-ap-dat-len-nga-trung-quoc-iran-va-trieu-tien-188261222155106925.chn",
+   "plus": [
+    "Dầu khí thượng nguồn",
+    "Vận tải biển",
+    "Phân bón & hóa chất"
+   ],
+   "minus": [
+    "Dịch vụ hàng không"
+   ]
+  },
+  {
+   "th": "Điện / năng lượng",
+   "n": 2,
+   "ex": "Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?",
+   "u": "https://cafef.vn/tham-gia-dppa-doanh-nghiep-can-tinh-gi-ngoai-gia-dien-188261222135953006.chn",
+   "plus": [
+    "Điện tái tạo & thủy điện"
+   ],
+   "minus": []
+  },
+  {
+   "th": "Dịch bệnh",
+   "n": 2,
+   "ex": "Điểm bất thường trong ba ca mắc MERS ở Trung Quốc",
+   "u": "https://cafef.vn/diem-bat-thuong-trong-ba-ca-mac-mers-o-trung-quoc-188261222135825135.chn",
+   "plus": [
+    "Dược phẩm"
+   ],
+   "minus": [
+    "Dịch vụ hàng không"
+   ]
+  },
+  {
+   "th": "FDI / khu công nghiệp",
+   "n": 1,
+   "ex": "Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều công nghệ hiện đại",
+   "u": "https://cafef.vn/mot-nha-may-san-xuat-lon-nhat-the-gioi-dat-tai-viet-nam-so-huu-nhieu-cong-nghe-hien-dai-188261222145755698.chn",
+   "plus": [
+    "Khu công nghiệp"
+   ],
+   "minus": []
+  },
+  {
+   "th": "Khối ngoại mua ròng",
+   "n": 1,
+   "ex": "Phiên 22/12: Khối ngoại đảo chiều mua ròng gần 400 tỷ đồng, gom mạnh một cổ phiếu \"hot\"",
+   "u": "https://cafef.vn/phien-22-12-khoi-ngoai-dao-chieu-mua-rong-gan-400-ty-dong-gom-manh-mot-co-phieu-hot-188261222151556006.chn",
+   "plus": [],
+   "minus": []
+  }
+ ]
 }

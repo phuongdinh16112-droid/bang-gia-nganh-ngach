@@ -45,5 +45,66 @@ stk = [x for x in stk if x["r20"] > 0 and x["ma20"]]; stk.sort(key=lambda x: -x[
 # Mùa vụ: cặp nhóm–tháng mạnh 2016–2021 và vẫn vượt VN-Index 2022–2026 (backtest scripts/season_bt.py)
 SEA = {2: [("Đường mía", "+2,4%")], 3: [("Phân bón & hóa chất", "+2,5%"), ("Chăn nuôi", "+1,7%")], 6: [("Thủy sản", "+3,5%"), ("Dịch vụ hàng không", "+3,0%")], 9: [("Dầu khí thượng nguồn", "+3,5%")]}
 out["season"] = SEA.get(today.month, [])
+
+# ---------- Chuyên gia tự tổng hợp: tin vĩ mô/thế giới (CafeF RSS) + giá nhóm → nhận định ----------
+import re, html as H_
+from email.utils import parsedate_to_datetime
+news = []
+for f in ["vi-mo-dau-tu", "tai-chinh-quoc-te", "thi-truong-chung-khoan"]:
+    try:
+        x = url(f"https://cafef.vn/{f}.rss").decode("utf-8", "replace")
+        for it in re.findall(r"<item>(.*?)</item>", x, re.S):
+            ti = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", it, re.S); dd = re.search(r"<pubDate>(.*?)</pubDate>", it)
+            ln = re.search(r"<link>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</link>", it, re.S)
+            try: d = parsedate_to_datetime(dd.group(1)).date()
+            except Exception: continue
+            if (today - d).days <= 3 and ti: news.append({"t": " ".join(H_.unescape(ti.group(1)).split()), "u": ln.group(1).strip() if ln else ""})
+    except Exception as e: print("rss lỗi", f, e)
+# Chủ đề → nhóm hưởng lợi (+) / bị ảnh hưởng (−)
+TH = [
+ ("Xung đột Trung Đông / chiến tranh → rủi ro giá dầu", r"iran|israel|trung đông|houthi|biển đỏ|eo biển hormuz|opec|chiến tranh|xung đột vũ trang|tấn công", ["Dầu khí thượng nguồn", "Vận tải biển", "Phân bón & hóa chất"], ["Dịch vụ hàng không"]),
+ ("Giá dầu", r"giá dầu|dầu thô|brent|wti", ["Dầu khí thượng nguồn", "Vận tải biển"], ["Dịch vụ hàng không"]),
+ ("Fed / lãi suất giảm", r"(fed|ngân hàng trung ương|nhnn|lãi suất).{0,40}(hạ|giảm|cắt)", ["Khu công nghiệp", "Đá & VLXD"], []),
+ ("Fed / lãi suất tăng", r"(fed|ngân hàng trung ương|nhnn|lãi suất).{0,40}(tăng|nâng)", [], ["Khu công nghiệp"]),
+ ("Đầu tư công / hạ tầng", r"cao tốc|vành đai|đầu tư công|sân bay|đường sắt|giải ngân", ["Đá & VLXD", "Dịch vụ hàng không"], []),
+ ("Thuế quan / thương mại Mỹ", r"thuế quan|thuế đối ứng|chống bán phá giá|trump.{0,30}thuế", [], ["Thủy sản", "Dệt may & sợi", "Gỗ"]),
+ ("FDI / khu công nghiệp", r"\bfdi\b|vốn ngoại|khu công nghiệp|nhà máy.{0,30}(lớn|tỷ usd)", ["Khu công nghiệp"], []),
+ ("Cao su", r"cao su", ["Cao su tự nhiên"], []),
+ ("Phân bón / ure", r"phân bón|\bure\b|urê", ["Phân bón & hóa chất"], []),
+ ("Cước vận tải / container", r"cước (vận tải|tàu|container)|container", ["Vận tải biển", "Cảng biển"], []),
+ ("Điện / năng lượng", r"giá điện|\bevn\b|dppa|thủy điện|điện gió|điện mặt trời", ["Điện tái tạo & thủy điện"], []),
+ ("Thủy sản / cá tra / tôm", r"cá tra|tôm|thủy sản", ["Thủy sản"], []),
+ ("Dệt may / đơn hàng", r"dệt may|đơn hàng", ["Dệt may & sợi"], []),
+ ("Khối ngoại mua ròng", r"khối ngoại.{0,20}mua ròng", [], []),
+ ("Khối ngoại bán ròng", r"khối ngoại.{0,20}bán ròng", [], []),
+ ("Dịch bệnh", r"dịch bệnh|mers|covid|đại dịch|cúm", ["Dược phẩm"], ["Dịch vụ hàng không"]),
+]
+R10 = {x["g"]: x["r10"] for x in grp}
+hits = []
+for name, rx, plus, minus in TH:
+    m = [n for n in news if re.search(rx, n["t"].lower())]
+    if m: hits.append({"th": name, "n": len(m), "ex": m[0]["t"], "u": m[0]["u"], "plus": plus, "minus": minus})
+hits.sort(key=lambda h: -h["n"])
+ex, focus, avoid = [], [], []
+if (out.get('brent') or {}).get('c20', 0) < -5: avoid += ['Phân bón & hóa chất', 'Cao su tự nhiên']
+vn = lambda v: f'{v:+.1f}%'.replace('.', ',')
+vu = out.get("vni", {}).get("up"); b = out.get("brent") or {}
+ex.append("Thị trường " + ("thuận (VN-Index trên MA50): được cầm thêm mã ngách mạnh + lướt T+0." if vu else "chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách."))
+for h in hits[:5]:
+    conf = [g for g in h["plus"] if R10.get(g, -9) > 0 and g not in avoid]; weak = [g for g in h["plus"] if R10.get(g, 0) <= 0 and g in R10]
+    s = f"Tin {h['th'].lower()} ({h['n']} bài, vd: “{h['ex'][:70]}”)"
+    if conf: s += f" → giá đã xác nhận ở {', '.join(f'{g} ({vn(R10[g])})' for g in conf)}: đáng chú ý."; focus += conf
+    elif weak: s += f" → {', '.join(weak)} chưa tăng theo: chỉ theo dõi, chờ giá xác nhận."
+    if h["minus"]: s += f" Bất lợi cho {', '.join(h['minus'])}."; avoid += h["minus"]
+    if "Khối ngoại mua" in h["th"]: s += " Dòng tiền ngoại hỗ trợ thị trường chung."
+    if "Khối ngoại bán" in h["th"]: s += " Áp lực bán từ khối ngoại."
+    ex.append(s)
+if b.get("c20", 0) > 5: focus += ["Cao su tự nhiên", "Phân bón & hóa chất"]; ex.append(f"Brent {vn(b['c20'])}/20 phiên → tháng tới Cao su, Phân bón hay chạy theo (backtest +2–3%).")
+if b.get("c20", 0) < -5: ex.append(f"Brent {vn(b['c20'])}/20 phiên → tháng tới tránh dồn Phân bón, Cao su.")
+focus = [g for g in dict.fromkeys(focus) if g not in avoid]
+top = [g["g"] for g in grp[:3] if g["r10"] > 0 and g["g"] not in avoid]
+if vu: focus = list(dict.fromkeys(focus + top))
+ex.append("Kết luận: " + ("tập trung " + ", ".join(focus[:3]) if focus and vu else "đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0" if not vu else "chưa có nhóm nổi bật") + (f"; tránh {', '.join(dict.fromkeys(avoid))}" if avoid else "") + ".")
+out["expert"] = ex; out["themes"] = hits[:8]
 json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False)[:800])
