@@ -121,6 +121,7 @@ body:not([data-t=board]) #sort{display:none}
     <button data-s="def" aria-pressed="false">Phòng thủ</button>
   </div>
   <button id="rf" hidden>Cập nhật</button>
+  <button id="ntf" title="Báo khi có lệnh MUA/BÁN mới (trang cần đang mở, tab nền vẫn được)">🔔 Bật thông báo</button>
   <nav id="tabs" role="tablist" aria-label="Mục">
     <button data-t="today">Hôm nay</button><button data-t="div">Cổ tức</button><button data-t="good">Cổ phiếu tốt</button><button data-t="board">Bảng giá ngành</button><button data-t="news">Tin tức</button>
   </nav>
@@ -477,6 +478,7 @@ function drawToday() {
   const up = (TIN.upc || []).filter((u) => u.dy >= ((TIN.d && TIN.d.rule.dy) || 5)).slice(0, 5);
   const near = acts.filter((a) => a.g[1] === 'CHỜ VƯỢT').map((a) => ({...a, gap: (a.pl.buy / a.px - 1) * 100})).sort((a, b) => a.gap - b.gap).slice(0, 4);
   const row = (x) => `<div class="row"><b>${esc(x.s)}</b><span><span class="b ${x.b[0]}">${x.b[1]}</span> <span class="sub">${x.src}</span></span><span class="what">${x.what}</span><span class="px">${fmtP(x.px)}</span></div>`;
+  alertNew(buys, sells);
   el.innerHTML = `<div class="kpi">
     <div class="k" data-go="div"><span>Lệnh mua hôm nay</span><b class="${buys.length ? 'up' : ''}">${buys.length}</b></div>
     <div class="k" data-go="div"><span>Đang giữ / cần bán</span><b>${sells.length}</b></div>
@@ -487,6 +489,30 @@ function drawToday() {
   <div class="card"><h2>Sắp tới</h2>${up.length ? up.map((u) => `<div class="row"><b>${esc(u.s)}</b><span class="up">${fmtN(u.dy, 1)}% <span class="sub">${fmtN(u.d, 0)}đ</span></span><span class="what">${u.plan}</span><span class="px">${u.when}</span></div>`).join('') : '<p class="sub">Chưa có đợt cổ tức ≥ 5% sắp tới.</p>'}
     ${near.length ? `<h2 style="margin-top:12px">Gần điểm mua kỹ thuật</h2>${near.map((a) => `<div class="row"><b>${esc(a.s)}</b><span class="sub">cách ${fmtN(a.gap, 1)}%</span><span class="what">Mua khi vượt ${fmtP(a.pl.buy)}${vu === false ? ' <span class="sub">(chờ VN-Index lên trên MA50)</span>' : ''}</span><span class="px">${fmtP(a.px)}</span></div>`).join('')}` : ''}</div>`;
 }
+// ---------- Thông báo trình duyệt khi có lệnh mới (mỗi mã/lệnh báo 1 lần trong ngày) ----------
+function ntfOn() { return 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem('ntf') !== '0'; }
+function ntfBtn() { const b = $('#ntf'); if (!b) return; if (!('Notification' in window)) { b.hidden = true; return; }
+  const on = ntfOn(); b.textContent = on ? '🔔 Đang bật thông báo' : '🔕 Bật thông báo'; b.setAttribute('aria-pressed', on); }
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, 0.18].forEach((d) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = 0.15; o.connect(g); g.connect(a.destination); o.start(a.currentTime + d); o.stop(a.currentTime + d + 0.12); }); } catch {} }
+function alertNew(buys, sells) {
+  const day = new Date().toISOString().slice(0, 10), key = 'ntfSeen', seen = JSON.parse(localStorage.getItem(key) || '{}');
+  for (const k in seen) if (seen[k] !== day) delete seen[k];
+  const fresh = [...buys, ...sells.filter((x) => x.b[0] === 'sell')].filter((x) => !seen[x.s + '|' + x.b[1]]);
+  const n = buys.length + sells.filter((x) => x.b[0] === 'sell').length;
+  document.title = (n ? `(${n}) ` : '') + document.title.replace(/^\(\d+\) /, '');
+  if (!fresh.length || !ntfOn()) return;
+  for (const x of fresh) { seen[x.s + '|' + x.b[1]] = day;
+    try { const m = new Notification(`${x.b[1]} ${x.s}`, {body: `${x.src}: ${x.what.replace(/<[^>]+>/g, '')}`, tag: x.s + x.b[1]}); m.onclick = () => { focus(); setTab('today'); m.close(); }; } catch {} }
+  localStorage.setItem(key, JSON.stringify(seen)); beep();
+}
+$('#ntf').addEventListener('click', async () => {
+  if (ntfOn()) { localStorage.setItem('ntf', '0'); return ntfBtn(); }
+  localStorage.setItem('ntf', '1');
+  if (Notification.permission !== 'granted') await Notification.requestPermission();
+  ntfBtn(); if (ntfOn()) { localStorage.removeItem('ntfSeen'); drawToday(); }
+  if (Notification.permission === 'denied') alert('Trình duyệt đang chặn thông báo. Bấm biểu tượng ổ khoá cạnh địa chỉ trang → cho phép Thông báo.');
+});
+ntfBtn();
 function setTab(k) {
   document.body.dataset.t = k;
   for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-selected', b.dataset.t === k);
