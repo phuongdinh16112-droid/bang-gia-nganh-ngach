@@ -306,4 +306,17 @@ out["hot"] = hot[:15]
 for sc in out["schools"]: print(sc["name"], "đạt đủ:", sc["full"], [(p["s"], p["fl"]) for p in sc["picks"] if all(p["ok"])][:25])
 print("ngành hưởng lợi:", [(h["ind"], h["med"], h["breadth"], [x["s"] for x in h["m"] if x["lag"]]) for h in out["hot"]])
 print("nhiều trường phái:", [(m["s"], len(m["by"])) for m in out["multi"]][:20])
+# ---- Mã tinh túy: đạt ≥ 3 trường phái, 0 cờ đỏ, lãi 3 năm vẫn tăng; kèm điểm vào/ra ----
+best = []
+for m in out["multi"]:
+    f = F[m["s"]]
+    if len(m["by"]) >= 3 and f.get("flags") == [] and (f.get("g3") or 0) > 0:
+        best.append({"s": m["s"], "name": m["name"], "n": len(m["by"]), "by": m["by"], "pe": f["pe"] and round(f["pe"], 1),
+                     "roe": f["roe"] and round(f["roe"] * 100, 1), "dy": f["dy"] and round(f["dy"], 1), "g3": round(f["g3"] * 100, 1)})
+HB = dict(pmap(hist, [b["s"] for b in best], 8))
+for b in best:
+    q = HB.get(b["s"])
+    if q and len(q) > 55: b["plan"] = plan(b["s"], q)
+out["best"] = best[:10]
+print("tinh túy:", [(b["s"], b["n"], b.get("plan", {}).get("tr")) for b in out["best"]])
 json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "data/screen.json", "w"), ensure_ascii=False, separators=(",", ":"))
