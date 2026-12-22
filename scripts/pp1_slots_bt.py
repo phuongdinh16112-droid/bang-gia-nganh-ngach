@@ -21,7 +21,7 @@ for x in ev:
     if x['ex'] not in VC: continue
     i=bisect.bisect_left(VD,x['ex']); hi,lo=(15,7) if x['dy']>=8 else (10,5)
     if x['lag']<lo: continue
-    a=i-min(hi,x['lag']); b=i-lo; sd=VD[i-1]
+    a=i-min(hi,x['lag']); b=i-lo; sd=VD[i-int(os.environ.get('SOFF','1'))]
     for j in range(max(a,0),b+1): cand[VD[j]].append((x,sd))
 EXPO=[]; eq=1.0; cash=1.0; pos={}  # s -> [units(adj), sd]
 curve=[]; trades=[]
@@ -30,12 +30,21 @@ for d in VD[start:]:
     # bán ATC phiên sd
     for s in list(pos):
         u,sd,c0=pos[s]; p=px(s).get(d)
-        if p and (d>=sd or p*u*(1-FS)/c0-1>=MAXR/100):
+        if p and (d>=sd or p*u*(1-FS)/c0-1>=MAXR/100 or p*u*(1-FS)/c0-1<=-float(os.environ.get('STOP','99'))/100):
             v=u*p*(1-FS); cash+=v; trades.append((d,s,v/c0-1)); del pos[s]
     val=cash+sum(u*(px(s).get(d) or 0) for s,(u,sd,c0) in pos.items())
     free=SLOTS-len(pos)
     if free>0:
-        cs=sorted([c for c in cand.get(d,[]) if c[0]['s'] not in pos and d<c[1]], key=lambda c:-(c[0]['dy']-(5 if c[0]['liq']>10 else 0)))
+        VF=os.environ.get('VF'); vi=VD.index(d); vup=VC[d]>sum(VC[x] for x in VD[vi-49:vi+1])/50
+        RK=os.environ.get('RK','dy')
+        def _run(x):
+            P_=px(x['s']); ds=[k for k in VD[vi-20:vi+1] if k in P_]
+            return P_[ds[-1]]/P_[ds[0]]-1 if len(ds)>5 else 0
+        cs=[c for c in cand.get(d,[]) if c[0]['s'] not in pos and d<c[1]]
+        if VF and not vup: cs=[]
+        if RK=='dy': cs.sort(key=lambda c:-(c[0]['dy']-(5 if c[0]['liq']>10 else 0)))
+        elif RK=='lowrun': cs.sort(key=lambda c:_run(c[0]))
+        elif RK=='hirun': cs.sort(key=lambda c:-_run(c[0]))
         seen=set()
         for x,sd in cs:
             if free<=0: break

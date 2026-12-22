@@ -1,5 +1,5 @@
 # Canh bảng: báo lệnh MUA / BÁN của Phương pháp 1 (lướt cổ tức) về điện thoại qua ntfy.
-# Cùng quy tắc với trang (drawTin): cổ tức tiền >= 5%, mua trong cửa sổ trước GDKHQ, tối đa 3 mã, bán ATC phiên trước GDKHQ.
+# Cùng quy tắc với trang (drawTin): cổ tức tiền >= 5%, mua trong cửa sổ trước GDKHQ, tối đa 3 mã, bán ATC trước GDKHQ 3 phiên.
 # Mỗi lệnh báo một lần (lưu ở data/alert_state.json). Chỉ gửi trong phiên 8:30–14:30 giờ VN.
 import json, os, sys, datetime, urllib.request
 VN = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)
@@ -41,7 +41,7 @@ for e in d["ev"]:
     hi, lo = (15, 7) if dy >= 8 else (r["win"], r["min"])
     a = add(e["ex"], -hi)
     if e.get("pub") and add(e["pub"], 1) > a: a = add(e["pub"], 1)
-    C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -1), "score": dy - (5 if e["val"] > 10 else 0), "got": None})
+    C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -3), "score": dy - (5 if e["val"] > 10 else 0), "got": None})
 pos = {}
 if C:
     day = min([x["a"] for x in C] + [today])
@@ -56,7 +56,7 @@ msgs = []
 for x in C:
     if x["got"] == today:
         msgs.append((f"buy:{x['s']}:{today}", f"MUA {x['s']}", f"Giá ~{f(x['p'])} · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
-    elif x["got"] and x["got"] < today and x["n"] == 1:
+    elif x["got"] and x["got"] < today and x["sd"] == today:
         msgs.append((f"sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Đặt bán ATC hôm nay {dm(today)}, trước GDKHQ {dm(x['ex'])} (không nhận cổ tức). Giá ~{f(x['p'])}"))
 st_f = "data/alert_state.json"
 st = json.load(open(st_f)) if os.path.exists(st_f) else {}
