@@ -145,6 +145,8 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #big tr.qh td{background:var(--bg);color:#f59e0b;font-weight:700;font-size:14.5px;text-align:left;padding-top:14px;border-top:1px solid var(--line)}
 #big h3.dn2{font-size:16px;margin:18px 0 4px;color:var(--mut)}#big .kb{font-size:11px;font-weight:700;color:#f59e0b;white-space:nowrap}#big .b{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:600;font-size:12.5px;white-space:nowrap}
 #big .b.buy{background:#12351f;color:var(--up)}#big .b.hold{background:#3a2e0a;color:#eab308}#big .b.wait{background:var(--line);color:var(--mut)}#big td.l{white-space:normal}
+#today .chip{gap:7px}#today .chip .lb{font-size:13.5px;font-weight:600}#today .chip .sy{font-size:18px;font-weight:800;color:var(--fg,#f1f3f6)}
+#today .chip.buy .sy{color:var(--up)}#today .chip.sell .sy{color:var(--dn)}#today .chip.hold .sy{color:#facc15}
 </style>
 </head>
 <body>
@@ -519,7 +521,7 @@ function drawToday() {
   const near = acts.filter((a) => a.g[1] === 'CHỜ VƯỢT').map((a) => ({...a, gap: (a.pl.buy / a.px - 1) * 100})).sort((a, b) => a.gap - b.gap).slice(0, 4);
   const row = (x) => `<div class="row"><b>${esc(x.s)}</b><span><span class="b ${x.b[0]}">${x.b[1]}</span> <span class="sub">${x.src}</span></span><span class="what">${x.what}</span><span class="px">${fmtP(x.px)}</span></div>`;
   alertNew(buys, sells);
-  const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src === 'Cổ tức' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><b>${x.b[1].replace(' (cổ tức)', '')}</b> ${esc(x.s)}</a>`;
+  const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src === 'Cổ tức' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><span class="lb">${((s) => s.charAt(0) + s.slice(1).toLowerCase())(x.b[1].replace(' (cổ tức)', ''))}</span><b class="sy">${esc(x.s)}</b></a>`;
   el.innerHTML = `<div class="card sum"><b class="h">Việc hôm nay</b>
     ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : '<span class="sub">Không có lệnh mới</span>'}
     <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50${vu === false ? ' · hạn chế mua theo xu hướng' : ''}</span></div>`;
