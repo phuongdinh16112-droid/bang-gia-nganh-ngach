@@ -94,7 +94,7 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
 #tabs{flex-basis:100%;display:flex;gap:4px;overflow-x:auto;margin:2px 0 -14px;scrollbar-width:none}
 #tabs button{flex-shrink:0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 12px;color:var(--mut);font-size:14.5px;white-space:nowrap}
 #tabs button[aria-selected=true]{color:var(--fg,#e6e9ee);border-bottom-color:#4ade80;font-weight:600}
-body:not([data-t=today]) #today,body:not([data-t=div]) #tin,body:not([data-t=good]) #sc{display:none!important}
+body:not([data-t=sig]) #today,body:not([data-t=sig]) #tin,body:not([data-t=sig]) #sc{display:none!important}
 body:not([data-t=board]) #lay{display:none!important}
 
 body:not([data-t=board]) #sort{display:none}
@@ -107,6 +107,13 @@ body:not([data-t=board]) #sort{display:none}
 #today .row{display:grid;grid-template-columns:62px 118px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 #today .row:first-of-type{border-top:0}#today .row .px{font-variant-numeric:tabular-nums;color:var(--mut)}
 @media (max-width:560px){#today .row{grid-template-columns:52px 1fr;}#today .row .what{grid-column:1/-1}#today .row .px{display:none}}
+#today .sum{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#today .sum .h{font-size:15px;margin-right:4px}
+#today .chip{display:inline-flex;gap:5px;align-items:center;padding:4px 10px;border-radius:999px;text-decoration:none;color:inherit;border:1px solid var(--line);font-size:14px}
+#today .chip.buy b{color:var(--up)}#today .chip.sell b{color:var(--dn)}#today .chip.hold b{color:#e6b422}
+#today .vn{margin-left:auto;font-size:13px}
+#tin h2 .mt,#sc h2 .mt{display:inline-block;font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+html{scroll-padding-top:110px}
+@media (max-width:560px){#today .vn{margin-left:0;flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -123,7 +130,7 @@ body:not([data-t=board]) #sort{display:none}
   <button id="rf" hidden>Cập nhật</button>
   <button id="ntf" title="Báo khi có lệnh MUA/BÁN mới (trang cần đang mở, tab nền vẫn được)">🔔 Bật thông báo</button>
   <nav id="tabs" role="tablist" aria-label="Mục">
-    <button data-t="today">Hôm nay</button><button data-t="div">Cổ tức</button><button data-t="good">Cổ phiếu tốt</button><button data-t="board">Bảng giá ngành &amp; tin tức</button>
+    <button data-t="sig">Tín hiệu mua/bán</button><button data-t="board">Bảng giá ngành &amp; tin tức</button>
   </nav>
 </header>
 <main>
@@ -460,7 +467,7 @@ function drawTin() {
     }
   }
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
-  el.innerHTML = `<h2>Tín hiệu cổ tức <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn</span></h2>
+  el.innerHTML = `<h2><span class="mt">Cách 1</span>Lướt cổ tức <span>Cổ tức ≥ ${r.dy}% giá · mua khi còn ${r.min}–${r.win} phiên tới GDKHQ · bán ATC phiên liền trước GDKHQ · tối đa 3 mã, mỗi mã 1/3 vốn</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Còn</th><th>Cổ tức</th></tr></thead><tbody>
   ${L.map((x) => `<tr><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub">theo nghị quyết</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)}</td><td>${x.n} phiên</td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}
   ${upc.length ? `<h3 style="font-size:14px;margin:12px 0 4px">Sắp có cổ tức <span class="sub" style="font-weight:400">chưa có lịch công khai · khi có ngày chắc chắn sẽ tự lên bảng tín hiệu</span></h3>
@@ -479,15 +486,10 @@ function drawToday() {
   const near = acts.filter((a) => a.g[1] === 'CHỜ VƯỢT').map((a) => ({...a, gap: (a.pl.buy / a.px - 1) * 100})).sort((a, b) => a.gap - b.gap).slice(0, 4);
   const row = (x) => `<div class="row"><b>${esc(x.s)}</b><span><span class="b ${x.b[0]}">${x.b[1]}</span> <span class="sub">${x.src}</span></span><span class="what">${x.what}</span><span class="px">${fmtP(x.px)}</span></div>`;
   alertNew(buys, sells);
-  el.innerHTML = `<div class="kpi">
-    <div class="k" data-go="div"><span>Lệnh mua hôm nay</span><b class="${buys.length ? 'up' : ''}">${buys.length}</b></div>
-    <div class="k" data-go="div"><span>Đang giữ / cần bán</span><b>${sells.length}</b></div>
-    <div class="k" data-go="div"><span>Sắp có cổ tức ≥ 5%</span><b>${up.length}</b></div>
-    <div class="k" data-go="good"><span>VN-Index so với MA50</span><b class="${vu ? 'up' : vu === false ? 'dn' : ''}">${vu ? 'Trên' : vu === false ? 'Dưới' : '—'}</b></div></div>
-  <div class="card"><h2>Mua</h2>${buys.length ? buys.map(row).join('') : '<p class="sub">Không có lệnh mua mới hôm nay.</p>'}</div>
-  <div class="card"><h2>Đang giữ · bán</h2>${sells.length ? sells.map(row).join('') : '<p class="sub">Không có.</p>'}</div>
-  <div class="card"><h2>Sắp tới</h2>${up.length ? up.map((u) => `<div class="row"><b>${esc(u.s)}</b><span class="up">${fmtN(u.dy, 1)}% <span class="sub">${fmtN(u.d, 0)}đ</span></span><span class="what">${u.plan}</span><span class="px">${u.when}</span></div>`).join('') : '<p class="sub">Chưa có đợt cổ tức ≥ 5% sắp tới.</p>'}
-    ${near.length ? `<h2 style="margin-top:12px">Gần điểm mua kỹ thuật</h2>${near.map((a) => `<div class="row"><b>${esc(a.s)}</b><span class="sub">cách ${fmtN(a.gap, 1)}%</span><span class="what">Mua khi vượt ${fmtP(a.pl.buy)}${vu === false ? ' <span class="sub">(chờ VN-Index lên trên MA50)</span>' : ''}</span><span class="px">${fmtP(a.px)}</span></div>`).join('')}` : ''}</div>`;
+  const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src === 'Cổ tức' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><b>${x.b[1].replace(' (cổ tức)', '')}</b> ${esc(x.s)}</a>`;
+  el.innerHTML = `<div class="card sum"><b class="h">Việc hôm nay</b>
+    ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : '<span class="sub">Không có lệnh mới</span>'}
+    <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50${vu === false ? ' · hạn chế mua theo xu hướng' : ''}</span></div>`;
 }
 // ---------- Thông báo trình duyệt khi có lệnh mới (mỗi mã/lệnh báo 1 lần trong ngày) ----------
 function ntfOn() { return 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem('ntf') !== '0'; }
@@ -502,7 +504,7 @@ function alertNew(buys, sells) {
   document.title = (n ? `(${n}) ` : '') + document.title.replace(/^\(\d+\) /, '');
   if (!fresh.length || !ntfOn()) return;
   for (const x of fresh) { seen[x.s + '|' + x.b[1]] = day;
-    try { const m = new Notification(`${x.b[1]} ${x.s}`, {body: `${x.src}: ${x.what.replace(/<[^>]+>/g, '')}`, tag: x.s + x.b[1]}); m.onclick = () => { focus(); setTab('today'); m.close(); }; } catch {} }
+    try { const m = new Notification(`${x.b[1]} ${x.s}`, {body: `${x.src}: ${x.what.replace(/<[^>]+>/g, '')}`, tag: x.s + x.b[1]}); m.onclick = () => { focus(); setTab('sig'); m.close(); }; } catch {} }
   localStorage.setItem(key, JSON.stringify(seen)); beep();
 }
 $('#ntf').addEventListener('click', async () => {
@@ -519,11 +521,11 @@ function setTab(k) {
   try { localStorage.setItem('tab', k); } catch {}
   if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
 }
-addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['today', 'div', 'good', 'board'].includes(k)) setTab(k); });
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['sig', 'board'].includes(k)) setTab(k); });
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setTab(b.dataset.t); scrollTo(0, 0); } });
 $('#today').addEventListener('click', (e) => { const k = e.target.closest('[data-go]'); if (k) setTab(k.dataset.go); });
-if (location.hash === '#news') location.hash = '#board';
-setTab(['today', 'div', 'good', 'board'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (localStorage.getItem('tab') === 'news' ? 'board' : localStorage.getItem('tab') || 'today'));
+if (['#news', '#today', '#div', '#good'].includes(location.hash)) location.hash = location.hash === '#news' ? '#board' : '#sig';
+setTab(['sig', 'board'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (localStorage.getItem('tab') === 'board' ? 'board' : 'sig'));
 async function loadTin() {
   try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
   try { const d = await getJSON('signals.json'); if (d && d.ev) { TIN.d = d; drawTin(); drawSC(); } } catch {}
@@ -554,7 +556,7 @@ function drawSC() {
     return `<td><b>${esc(x.s)}</b></td><td class="l"><span class="b ${g[0]}">${g[1]}</span></td><td>${fmtP(px)}</td><td>${pl.tr === 'Tăng' ? '—' : '<span class="vw">vượt </span>' + fmtP(pl.buy)}</td><td class="dn">${fmtP(pl.sl)}</td><td class="up">${fmtP(pl.tp2)}</td><td class="${pl.tr === 'Tăng' ? 'up' : pl.tr === 'Giảm' ? 'dn' : 'ref'}">${pl.tr}</td>`; };
   const H = '<th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th>Mua khi</th><th>Cắt lỗ</th><th>Chốt lời</th><th>Xu hướng</th>';
   $('#sc').hidden = false;
-  $('#sc').innerHTML = `<h2>Doanh nghiệp tốt ${d.vni ? `<span class="b ${d.vni.up ? 'buy' : 'hold'}" style="font-size:13px">VN-Index ${d.vni.up ? 'trên' : 'dưới'} MA50${d.vni.up ? '' : ': chưa mua mới'}</span>` : ''}</h2>
+  $('#sc').innerHTML = `<h2><span class="mt">Cách 2</span>Mua theo xu hướng <span style="font-size:13px">doanh nghiệp tốt vượt đỉnh 20 phiên · cắt lỗ / chốt lời theo giá</span> ${d.vni ? `<span class="b ${d.vni.up ? 'buy' : 'hold'}" style="font-size:13px">VN-Index ${d.vni.up ? 'trên' : 'dưới'} MA50${d.vni.up ? '' : ': chưa mua mới'}</span>` : ''}</h2>
   <div class="scroll" id="tt"><table><thead><tr>${H}<th>Đạt</th><th>P/E</th><th>ROE</th><th>Cổ tức</th><th class="l">Tên</th></tr></thead><tbody>
   ${(d.best || []).filter((x) => x.plan).map((x) => `<tr>${core(x)}<td title="${esc(x.by.join(', '))}">${x.n}/7</td><td>${n0(x.pe)}</td><td>${n0(x.roe)}%</td><td>${x.dy ? n0(x.dy) + '%' : '—'}</td><td class="l sub">${esc(x.name)}</td></tr>`).join('')}</tbody></table></div>
   <h3>Mã ăn theo ngành lãi tăng mạnh</h3>
