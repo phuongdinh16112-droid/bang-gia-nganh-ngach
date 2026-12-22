@@ -507,6 +507,80 @@ function t0(x, today) {
     `<br><span class="sub">T+0 rải 4 nấc tới sàn/trần (chia 4): mua chờ ${d2} · bán chờ ${u2}</span>` +
     `<br><span class="sub">Khớp mua → bán ATC phần cổ cũ; khớp bán → mua lại ATC</span>`;
 }
+function drawTin() {
+  const d = TIN.d; if (!d) return;
+  const r = {min: 5, run: 5, ...d.rule}, today = vnToday(), L = [];
+  const have = new Set(d.ev.map((e) => e.s));
+  const extra = (TIN.e || []).filter((x) => x.ex && !have.has(x.s)).map((x) => ({s: x.s, ex: x.ex, d: x.amt, px: x.px, val: 1, fl: null, board: false, nq: true}));
+  // Chạy lại quy tắc từng phiên (tối đa 3 mã, ưu tiên cổ tức cao, mã > 10 tỷ/phiên xếp sau) để biết mã nào thật sự được mua.
+  const C = [];
+  for (const e of [...d.ev, ...extra]) {
+    const px = TIN.px[e.s] || e.px, dy = e.d / px * 100;
+    if (dy < r.dy || e.val < r.val || (e.fl && e.fl.length > r.flags)) continue;
+    const n = sessions(today, e.ex); if (n < 1) continue;
+    const hi = dy >= 8 ? 15 : r.win, lo = dy >= 8 ? 7 : r.min;
+    let a = addSess(e.ex, -hi); const pub = e.pub ? addSess(e.pub, 1) : null; if (pub && pub > a) a = pub;
+    C.push({...e, ref: e.px, px, dy, n, a, b: addSess(e.ex, -lo), sd: addSess(e.ex, -SOFF), score: dy - (e.val > 10 ? 5 : 0)});
+  }
+  const pos = new Map();   // mã -> ngày mua
+  const MY = myPos(), useMine = myOn();
+  if (useMine) {   // danh mục thật: mã anh đã đánh dấu; chỗ trống = 3 - số mã đang giữ
+    for (const x of C) if (MY[x.s]) { x.got = MY[x.s].d; x.own = true; }
+    let free = 3 - Object.keys(MY).length;
+    for (const x of [...C].sort((p, q) => q.score - p.score)) if (!x.got && x.a <= today && today <= x.b && free > 0) { x.got = today; free--; }
+  } else if (C.length) {
+    let day = C.reduce((m, x) => x.a < m ? x.a : m, today);
+    while (day <= today) {
+      for (const [s, bd] of pos) { const x = C.find((y) => y.s === s); if (x.sd < day) pos.delete(s); }
+      const cand = C.filter((x) => !pos.has(x.s) && x.a <= day && day <= x.b && !x.got).sort((p, q) => q.score - p.score);
+      for (const x of cand) if (pos.size < 3) { pos.set(x.s, day); x.got = day; }
+      day = addSess(day, 1);
+    }
+  }
+  let k = 0; TIN.skip = new Set();
+  for (const x of C.sort((p, q) => q.score - p.score)) {
+    const sd = dmy(x.sd); let st;
+    if (x.got && today > x.sd && !x.own) continue;   // đã bán
+    if (x.got && (x.got < today || x.own)) st = today >= x.sd ? ['sell', today === x.sd ? 'BÁN hôm nay' : 'BÁN ngay', `ATC ${today === x.sd ? 'hôm nay' : 'ngay (đã qua ngày bán ' + sd + ')'}, trước GDKHQ ${dmy(x.ex)}`] : ['hold', 'GIỮ', `${x.own ? 'Đã mua' : 'Mua từ'} ${dmy(x.got)} · bán ATC ${sd}${t0(x, today)}`];
+    else if (x.got === today) st = ['buy', 'MUA', `${++k > 1 || C.filter((y) => y.got === today).length > 1 ? 'Ưu tiên ' + k + ' · ' : ''}Mua đến ${dmy(x.b)} · bán ATC ${sd}`];
+    else if (x.a <= today && today <= x.b) st = ['wait', 'DỰ PHÒNG', `Đã đủ 3 mã · có chỗ trước ${dmy(x.b)} thì mua`];
+    else if (useMine) continue;
+    else if (today < x.a) st = ['wait', 'CHỜ', `Mua từ ${dmy(x.a)} · bán ATC ${sd}`];
+    else { TIN.skip.add(x.s); continue; }   // hết cửa sổ mua mà không có chỗ -> bỏ qua
+    L.push({...x, st});
+  }
+  TIN.st = Object.fromEntries(L.map((x) => [x.s, x.st])); TIN.L = L; TIN.C = C; drawDip();
+  const ord = {sell: 0, buy: 1, hold: 2, wait: 3};
+  L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || a.ex.localeCompare(b.ex));
+  const cut = addSess(today, -25), upc = [], inL = new Set(L.map((l) => l.s));
+  for (const x of TIN.e || []) {
+    if (have.has(x.s) || inL.has(x.s) || (!x.ex && x.last < cut)) continue;
+    const q = x.docs.filter((z) => z.src === 'PDF').pop() || x.docs[x.docs.length - 1], px = TIN.px[x.s] || x.px;
+    const tip = esc([q.t, q.snip, q.when].filter(Boolean).join(' — '));
+    upc.push({s: x.s, d: x.amt, px, dy: x.amt / px * 100, k: x.ex || '9', ex: x.ex, sure: true, when: x.ex ? '~' + dmy(x.ex) : '<span class="sub">chưa có ngày</span>',
+      src: `<a href="${esc(q.u || '#')}" target="_blank" rel="noopener" title="${tip}">${q.src === 'PDF' ? 'NQ' : esc(q.src)} ${dmy(q.d)}</a>`});
+  }
+  for (const f of d.fc || []) {
+    if (have.has(f.s) || upc.some((u) => u.s === f.s)) continue;
+    const px = TIN.px[f.s] || f.px;
+    upc.push({s: f.s, d: f.d, px, dy: f.d / px * 100, board: f.board, k: f.lo, ex: f.mid, sure: false, when: f.lo === f.hi ? dmy(f.lo) : dmy(f.lo) + '–' + dmy(f.hi),
+      src: ``});
+  }
+  upc.sort((a, b) => a.k.localeCompare(b.k)); TIN.upc = upc;
+  for (const u of upc) {
+    if (u.dy < r.dy) u.plan = `<span class="sub">Cổ tức &lt; ${r.dy}%: không vào</span>`;
+    else if (!u.ex) u.plan = '<span class="sub">Chờ ngày ĐKCC</span>';
+    else {
+      const a = dmy(addSess(u.ex, -r.win)), b = dmy(addSess(u.ex, -r.min)), s = dmy(addSess(u.ex, -1));
+      u.plan = u.sure ? `<b>Mua ${a}–${b} · bán ATC ${s}</b>` : `Mua ~${a}–${b} · bán ~${s} <span class="sub">(dự kiến)</span>`;
+    }
+  }
+  const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
+  el.innerHTML = `<h2><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% · mua trước GDKHQ ${r.min}–${r.win} phiên (≥ 8%: 7–15) · bán ATC trước GDKHQ 3 phiên · tối đa 3 mã</span></h2>
+  ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th><th title="10% giá trị giao dịch trung bình 1 phiên, để khớp ATC không bị trượt giá">Tối đa/lệnh</th></tr></thead><tbody>
+  ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span>${myPos()[x.s] ? ' <button class="mk on" data-s="${esc(x.s)}" title="Bỏ đánh dấu">✓ Đã mua</button>' : x.st[0] !== 'wait' || x.st[1] === 'DỰ PHÒNG' ? ' <button class="mk" data-s="${esc(x.s)}" data-px="${x.px}" title="Đánh dấu đã mua thật">+ Đã mua</button>' : ''}</td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
+}
+// ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
 function drawToday() {
   const el = $('#today'); if (!el) return;
