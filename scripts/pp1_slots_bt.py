@@ -114,6 +114,11 @@ for d in VD[start:]:
         if RK=='dy': cs.sort(key=lambda c:-(c[0]['dy']-(5 if c[0]['liq']>10 else 0)))
         elif RK=='lowrun': cs.sort(key=lambda c:_run(c[0]))
         elif RK=='hirun': cs.sort(key=lambda c:-_run(c[0]))
+        elif RK=='range':
+            def _rg(x):
+                o_=OH(x['s']); ds_=[k for k in VD[max(0,vi-20):vi] if k in o_]
+                return sum((OHH(x['s']).get(k,o_[k][3])-o_[k][2])/o_[k][0] for k in ds_ if o_[k][0])/max(1,len(ds_))
+            cs.sort(key=lambda c:-(c[0]['dy']-(5 if c[0]['liq']>10 else 0)+float(os.environ.get('RGW','100'))*_rg(c[0])))
         seen=set()
         for x,sd in cs:
             if free<=0: break
