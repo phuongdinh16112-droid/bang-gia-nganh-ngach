@@ -110,6 +110,8 @@ for s, d in dfn.items():
     p = [r[s] for r in R if s in r]
     d["s"] = round(100 * sum(p) / len(p)) if p else None
 
+_vc = [vni[d] for d in sorted(vni)]
+VNI = {"up": _vc[-1] > sum(_vc[-50:]) / 50} if len(_vc) >= 50 else None
 json.dump({"asof": today, "groups": G, "base": base, "dfn": dfn,
-           "vni": {"close": round(vni[dates[-1]], 2), "rs_note": "VNI 3 tháng %.1f%%" % ((vni[dates[-1]] / vni[dates[-64]] - 1) * 100)}}, open(sys.argv[1], "w"), ensure_ascii=False, separators=(",", ":"))
+           "vni": {"close": round(vni[dates[-1]], 2), "up": VNI["up"] if VNI else None, "rs_note": "VNI 3 tháng %.1f%%" % ((vni[dates[-1]] / vni[dates[-64]] - 1) * 100)}}, open(sys.argv[1], "w"), ensure_ascii=False, separators=(",", ":"))
 print("base", len(base))

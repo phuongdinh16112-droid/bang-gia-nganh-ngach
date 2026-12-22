@@ -157,11 +157,6 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #perf .ch{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}#perf .lg{font-size:14px;line-height:1.6}#perf svg{width:100%;height:240px;display:block}
 #perf .yr{display:grid;grid-template-columns:52px 1fr;gap:2px 12px;align-items:center;font-variant-numeric:tabular-nums}#perf .yr b{font-size:16px}#perf .bar{height:14px;border-radius:7px;background:var(--up)}#perf .bar.n{background:var(--dn)}#perf .yr span{grid-column:2;font-size:14px;margin-bottom:8px}
 #two.one{grid-template-columns:minmax(0,1fr)!important}
-body:not([data-t=sig]) #sup{display:none!important}
-#sup{margin:14px 0;padding:12px 14px}#sup h2{font-size:17px;margin:0 0 4px}#sup .scroll{overflow-x:auto}
-#sup table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}#sup th,#sup td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-#sup th{color:var(--mut);font-weight:500}#sup td:first-child,#sup th:first-child,#sup td.l{text-align:left}#sup .up{color:var(--up)}#sup .dn{color:var(--dn)}
-#sup .nw{background:#132a4a;color:#60a5fa;border-radius:6px;padding:0 6px;font-size:12px;margin-left:6px}
 </style>
 </head>
 <body>
@@ -184,7 +179,6 @@ body:not([data-t=sig]) #sup{display:none!important}
   </div>
   <section id="big" aria-label="Cổ tức khủng" hidden></section>
 <section id="perf" class="card" hidden></section>
-<section id="sup" class="card" hidden></section>
   <div id="ex" hidden></div>
   <div id="lay">
   <div id="tcol">
@@ -732,7 +726,7 @@ function drawSC() {
 }
 // Tín hiệu vào/ra theo cách tốt nhất đã backtest 12 năm: chỉ mua khi vượt đỉnh 20 phiên (mã chưa ở xu hướng tăng)
 // và VN-Index trên MA50; thoát ở chốt lời (3R) hoặc cắt lỗ. Mua khi chỉnh về MA20 không có lợi thế nên bỏ.
-function vniUp() { return window.__vni ? window.__vni.up : null; }
+function vniUp() { return window.__vni ? window.__vni.up : B.vni ? B.vni.up : null; }
 function timing(p, pl) {
   if (p >= pl.tp2) return ['sell', 'CHỐT LỜI'];
   if (pl.tr === 'Tăng') return ['wait', 'KHÔNG VÀO MỚI'];
@@ -819,19 +813,6 @@ async function vps() {
 }
 const _status = status;
 status = function () { if (Date.now() - liveAt > 30000) _status(); };
-// ---------- Siêu cổ phiếu (chỉ theo dõi) ----------
-(async function loadSup() {
-  try {
-    const d = await (await fetch('data/super.json', {cache: 'no-store'})).json(); const el = $('#sup');
-    if (!d || !d.list) return; el.hidden = false; if (d.vni) { window.__vni = d.vni; drawToday(); }
-    const f = (x) => (x > 0 ? '+' : '') + x.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
-    const dd = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
-    el.innerHTML = `<h2>Siêu cổ phiếu đang chạy <span class="sub" style="font-size:13px;font-weight:400">chỉ để theo dõi · không phải lệnh mua</span></h2>
-    <p class="sub" style="margin:0 0 8px;font-size:13px">Vượt đỉnh 55 phiên, mạnh hơn VN-Index ≥ 80 điểm % trong 6 tháng, thanh khoản ≥ 3 tỷ. Backtest 2016–2026 (8 mã): +17%/năm, sụt tối đa −22%. Bán khi thủng mức gồng lãi.${d.vni && d.vni.up === false ? ' <b class="dn">VN-Index dưới MA50.</b>' : ''}</p>
-    ${d.list.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th>Vượt đỉnh</th><th>Từ điểm vượt</th><th>Cao nhất</th><th>Gồng lãi (bán nếu thủng)</th><th>Còn cách</th><th>Hơn VNI 6T</th><th class="l">Tên</th></tr></thead><tbody>
-    ${d.list.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.new ? '<span class="nw">mới</span>' : ''}</td><td class="l">${x.px <= x.trail ? '<b class="dn">Thủng, bán</b>' : x.gain <= 5 && !(d.vni && d.vni.up === false) ? '<b class="up">Mua được</b> · cắt lỗ ' + fmtP(x.trail) : 'Giữ · bán nếu thủng ' + fmtP(x.trail)}</td><td>${fmtP(x.px)}</td><td>${dd(x.d)} · ${fmtP(x.b)}</td><td class="${x.gain >= 0 ? 'up' : 'dn'}">${f(x.gain)}</td><td>${f(x.top)}</td><td>${fmtP(x.trail)}</td><td>${f(x.room)}</td><td class="up">${x.rs != null ? '+' + x.rs + ' điểm' : f(x.mom)}</td><td class="l sub">${esc(x.name)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Hiện chưa có mã nào.</p>'}`;
-  } catch (e) { console.error('sup', e); }
-})();
 load().then(vps); loadBT(); loadRS(); loadTin(); setInterval(() => { if (!document.hidden) loadTin(); }, 60000); setInterval(() => { if (!document.hidden && inSession()) tinPx(); }, 5000); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); loadSC(); } }, 600000);
 setInterval(() => { if (!document.hidden) load(); }, 60000);
 setInterval(() => { if (!document.hidden && inSession()) vps(); }, 5000);
