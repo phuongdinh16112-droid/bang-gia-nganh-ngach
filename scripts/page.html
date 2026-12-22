@@ -164,8 +164,11 @@ function cls(r) {
   if (r.vol > 0 && r.floor && r.px <= r.floor) return 'fl';
   return r.chg > 0.001 ? 'up' : r.chg < -0.001 ? 'dn' : 'ref';
 }
+// Ngày GDKHQ có chia tiền/cổ phiếu: giá tham chiếu bị hạ, nên các mức giá tính từ giá cũ phải nhân theo tỷ lệ điều chỉnh
+const adjf = (r) => { const c = B.base[r.sym][7], f = r.ref && c ? r.ref / c : 1; return f < 0.95 ? f : 1; };
+const lv = (r, i) => { const f = adjf(r), v = B.base[r.sym][i]; return f === 1 ? v : Math.round(v * f / 100) * 100; };
 function plan(r) {
-  const b = B.base[r.sym], [trend, buy, sl, tp1, tp2] = [b[2], b[3], b[4], b[5], b[6]], p = r.px;
+  const b = B.base[r.sym], [trend, buy, sl, tp1, tp2] = [b[2], lv(r, 3), lv(r, 4), lv(r, 5), lv(r, 6)], p = r.px;
   if (trend === 'Tăng') {
     if (p <= sl) return 'Gãy hỗ trợ, đứng ngoài';
     if (p >= buy * 0.98 && p <= buy * 1.02) return 'Trong vùng mua';
@@ -240,10 +243,10 @@ const COLS = [
   {k: 'ratio', h: '× TB20', v: 'gia', f: (r, x) => [x.ratio >= 1.5 ? 'ref' : '', x.ratio == null ? '—' : fmtN(x.ratio, 2) + '×']},
   {k: 'ab', h: 'Mua CĐ', v: 'gia', f: (r) => [r.ab == null ? '' : r.ab >= 55 ? 'up' : r.ab <= 45 ? 'dn' : '', r.ab == null ? '—' : fmtN(r.ab, 0) + '%']},
   {k: 'nn', h: 'NN ròng (tỷ)', v: 'gia', o: 1, f: (r) => [r.nn > 0 ? 'up' : r.nn < 0 ? 'dn' : '', r.nn == null ? '—' : fmtN(r.nn, 2)]},
-  {k: 'buy', h: 'Điểm mua', v: 'kh', f: (r) => ['', fmtP(B.base[r.sym][3])]},
-  {k: 'sl', h: 'Cắt lỗ', v: 'kh', f: (r) => ['dn', fmtP(B.base[r.sym][4])]},
-  {k: 'tp1', h: 'TP1', v: 'kh', f: (r) => ['up', fmtP(B.base[r.sym][5])]},
-  {k: 'tp2', h: 'TP2', v: 'kh', o: 1, f: (r) => ['up', fmtP(B.base[r.sym][6])]},
+  {k: 'buy', h: 'Điểm mua', v: 'kh', f: (r) => ['', fmtP(lv(r, 3))]},
+  {k: 'sl', h: 'Cắt lỗ', v: 'kh', f: (r) => ['dn', fmtP(lv(r, 4))]},
+  {k: 'tp1', h: 'TP1', v: 'kh', f: (r) => ['up', fmtP(lv(r, 5))]},
+  {k: 'tp2', h: 'TP2', v: 'kh', o: 1, f: (r) => ['up', fmtP(lv(r, 6))]},
   {k: 'st', h: 'Trạng thái', v: 'kh', f: (r, x) => ['l ' + (/vùng mua|vào được/.test(x.st) ? 'up' : /Gãy/.test(x.st) ? 'dn' : /TP/.test(x.st) ? 'ce' : ''), esc(x.st)]},
   {k: 'rel', h: 'So VNI', v: 'pt', f: (r) => { const d = S.vni == null ? null : r.chg - S.vni; return [d == null ? '' : d > 0 ? 'up' : d < 0 ? 'dn' : '', d == null ? '—' : sgn(d)]; }},
   {k: 'beta', h: 'Beta', v: 'pt', f: (r) => { const b = DF(r.sym).b; return [b != null && b < 0.5 ? 'up' : b > 1 ? 'dn' : '', b == null ? '—' : fmtN(b, 2)]; }},
@@ -270,7 +273,7 @@ const COLS = [
   $('#sig').textContent = `${g.P.sym} dẫn đầu ${sgn(g.P.chg)}${cls(g.P) === 'ce' ? ' (trần)' : ''} · ${g.fu}/${g.fn} mã còn lại tăng` + (g.signal ? ` · ${g.signal}` : '');
   const exs = Object.fromEntries(B.ex.map((e) => [e[0], e[1]]));
   const val = (r, k) => ({sym: r.sym, px: r.px, chg: r.chg, val: r.val, ratio: B.base[r.sym][1] ? r.val / B.base[r.sym][1] : null, ab: r.ab, nn: r.nn,
-    buy: B.base[r.sym][3], sl: B.base[r.sym][4], tp1: B.base[r.sym][5], tp2: B.base[r.sym][6], st: plan(r),
+    buy: lv(r, 3), sl: lv(r, 4), tp1: lv(r, 5), tp2: lv(r, 6), st: plan(r),
     rel: S.vni == null ? null : r.chg - S.vni, beta: DF(r.sym).b, dc: DF(r.sym).dc, upd: DF(r.sym).up, dy: DF(r.sym).dy, sc: DF(r.sym).s,
     nx: nextEx(r.sym)?.ex || '9999', p10: DF(r.sym).dt?.p10, hh: DF(r.sym).dt?.h, tip: divTip(r.sym)[1]})[k];
   const rows = g.rs.slice().sort((a, b) => {
