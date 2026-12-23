@@ -497,7 +497,7 @@ function sessions(a, b) { // số phiên (ngày thường) từ a tới b, a < b
   while (d.toISOString().slice(0, 10) !== b) { d = new Date(+d + s * 864e5); if (isSess(d)) n += s; }
   return n;
 }
-function addSess(a, k) { let d = new Date(a + 'T00:00:00Z'), n = 0; const s = k < 0 ? -1 : 1; while (n !== k) { d = new Date(+d + s * 864e5); if (isSess(d)) n += s; } return d.toISOString().slice(0, 10); }
+function addSess(a, k) { let d = new Date(String(a).slice(0, 10) + 'T00:00:00Z'), n = 0; if (isNaN(d)) return a; const s = k < 0 ? -1 : 1; while (n !== k) { d = new Date(+d + s * 864e5); if (isSess(d)) n += s; } return d.toISOString().slice(0, 10); }
 // ---------- UPCoM: lệnh chờ giá đạp, dùng vốn rảnh ----------
 // Backtest 2016–2026 (396 đợt UPCoM < 0,5 tỷ/phiên): đặt mua thấp hơn tham chiếu 5%, không khớp thì bỏ;
 // khi khớp lãi TB ~+5%/lệnh, chỉ 2% số suất lỗ > 5%. Mua ngay cả suất thì 10% lỗ > 5%, tệ nhất −35%.
@@ -569,12 +569,17 @@ function drawTin() {
   for (const p of d.pre || []) {
     const px = TIN.px[p.s] || p.px, dy = p.d / px * 100;
     if (dy < r.dy || p.val < r.val || (p.fl && p.fl.length > r.flags)) continue;
-    const a = addSess(p.P, -10), x = C.find((y) => y.s === p.s);
-    if (x) { const lim = addSess(x.ex, x.dy >= 8 ? -25 : -20), na = a > lim ? a : lim; if (na < x.a) { x.preTo = x.a; x.a = na; x.P = p.P; } continue; }
-    const sd = addSess(p.P, 5); if (sd < today) continue;
-    C.push({...p, ex: null, ref: p.px, px, dy, n: sessions(today, sd), a, b: addSess(p.P, 3), sd, pre: true, score: dy - (p.val > 10 ? 5 : 0)});
+    const P0 = isSess(new Date(p.P + 'T00:00:00Z')) ? p.P : addSess(p.P, 1);   // ngày dự kiến rơi vào ngày nghỉ -> phiên kế tiếp
+    const a = addSess(P0, -10), b = addSess(P0, dy >= 8 ? 1 : 3), sd = addSess(P0, 5), x = C.find((y) => y.s === p.s && !y.pre), pd = x && x.pub ? addSess(x.pub.slice(0, 10), 1) : null;
+    if (pd && pd <= sd) {   // có tin đúng hẹn: trước phiên có tin là lệnh theo lịch, sau đó là lệnh thường
+      if (pd > a) Object.assign(x, {pa: a, pb: b < pd ? b : addSess(pd, -1), pd, ps: dy - (p.val > 10 ? 5 : 0), P: p.P});
+      continue;
+    }
+    C.push({...p, ex: null, ref: p.px, px, dy, n: sessions(today, sd), a, b, sd, pre: true, score: dy - (p.val > 10 ? 5 : 0)});
   }
-  const isPre = (x, day) => x.pre || (x.preTo && day < x.preTo);
+  const isPre = (x, day) => x.pre || (x.pd && day < x.pd);
+  const inWin = (x, day) => x.pd && day < x.pd ? x.pa <= day && day <= x.pb : x.a <= day && day <= x.b;
+  const sc = (x, day) => x.pd && day < x.pd ? x.ps : x.score;
   const pos = new Map();   // mã -> ngày mua
   const MY = myPos(), useMine = false;
   if (useMine) {   // danh mục thật: mã anh đã đánh dấu; chỗ trống = 3 - số mã đang giữ
@@ -582,13 +587,13 @@ function drawTin() {
     let free = 3 - Object.keys(MY).length;
     for (const x of [...C].sort((p, q) => q.score - p.score)) if (!x.got && x.a <= today && today <= x.b && free > 0) { x.got = today; free--; }
   } else if (C.length) {
-    let day = C.reduce((m, x) => x.a < m ? x.a : m, today);
+    let day = C.reduce((m, x) => (x.pa || x.a) < m ? (x.pa || x.a) : m, today);
     while (day <= today) {
-      for (const [s, bd] of pos) { const x = C.find((y) => y.s === s); if (x.sd < day) pos.delete(s); }
-      const cand = C.filter((x) => !pos.has(x.s) && x.a <= day && day <= x.b && !x.got).sort((p, q) => (isPre(p, day) - isPre(q, day)) || q.score - p.score);
+      for (const [s, x] of pos) if (x.sd < day) pos.delete(s);
+      const cand = C.filter((x) => !pos.has(x.s) && inWin(x, day) && !x.got).sort((p, q) => (isPre(p, day) - isPre(q, day)) || sc(q, day) - sc(p, day));
       for (const x of cand) if (pos.size < 2) {
-        if (isPre(x, day) && [...pos.keys()].some((s) => isPre(C.find((y) => y.s === s), day))) continue;
-        if (!pos.size && cand.length === 1) x.solo = 1; pos.set(x.s, day); x.got = day; x.early = isPre(x, day);
+        if (isPre(x, day) && [...pos.values()].some((y) => isPre(y, day))) continue;
+        if (!pos.size && cand.length === 1) x.solo = 1; pos.set(x.s, x); x.got = day;
       }
       day = addSess(day, 1);
     }
@@ -600,7 +605,7 @@ function drawTin() {
       if (x.got && today > x.sd) continue;
       const why = `chưa công bố, năm trước công bố ${dmy(x.qpub.slice(0, 10))} · dự kiến ~${dmy(x.P)}`;
       if (x.got && x.got < today) st = today >= x.sd ? ['sell', 'BÁN hôm nay', `Tới ${dmy(x.sd)} chưa công bố cổ tức → bán ATC hôm nay`] : ['hold', 'GIỮ', `Mua từ ${dmy(x.got)} · ${why} · có tin thì giữ tới trước GDKHQ 3 phiên, chưa có tin tới ${dmy(x.sd)} thì bán ATC${t0(x, today)}`];
-      else if (x.got === today) st = ['buy', 'MUA', `<b>Đặt chờ mua ${fmtP(lvDn((TIN.rf[x.s] || [x.ref || x.px])[0], 2, x.sx || 'HOSE', (TIN.rf[x.s] || [0, 0, 0])[2]))}</b> (−2% tham chiếu) · ${why} · chưa có tin tới ${dmy(x.sd)} thì bán ATC · <b>${x.sx === 'HOSE' && x.val >= 1 ? '65% NAV (margin TK đuôi 8)' : '50% NAV, tiền mặt'}</b>`];
+      else if (x.got === today) st = ['buy', 'MUA', `${((rf) => { const atc = addSess(x.b, -5); return today < atc ? `<b>Đặt chờ mua ${fmtP(lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]))}</b> (−2% tham chiếu), không khớp thì mai đặt lại · từ ${dmy(atc)} chờ giá tham chiếu` : `<b>Đặt chờ mua ${fmtP(rf[0])}</b> (giá tham chiếu)`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0])} · mua đến ${dmy(x.b)} · ${why} · chưa có tin tới ${dmy(x.sd)} thì bán ATC · <b>${x.sx === 'HOSE' && x.val >= 1 ? '65% NAV (margin TK đuôi 8)' : '50% NAV, tiền mặt'}</b>`];
       else if (today < x.a) st = ['wait', 'CHỜ', `Mua từ ${dmy(x.a)} nếu còn chỗ · ${why}`];
       else continue;
       L.push({...x, st}); continue;
@@ -616,7 +621,7 @@ function drawTin() {
   }
   TIN.st = Object.fromEntries(L.map((x) => [x.s, x.st])); TIN.L = L; TIN.C = C; drawDip();
   const ord = {sell: 0, buy: 1, hold: 2, wait: 3};
-  L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || a.ex.localeCompare(b.ex));
+  L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || (a.ex || a.sd).localeCompare(b.ex || b.sd));
   const cut = addSess(today, -25), upc = [], inL = new Set(L.map((l) => l.s));
   for (const x of TIN.e || []) {
     if (have.has(x.s) || inL.has(x.s) || (!x.ex && x.last < cut)) continue;
@@ -978,7 +983,7 @@ async function drawMacro() {
   : `${(m.long || []).length ? `<details class="lg2"><summary><b>Suy luận dài hạn</b> <span class="sub">${m.long.map((x) => esc(x.split(':')[0])).join(' · ')}</span></summary><ul>${m.long.map((x) => { const i = x.indexOf(':'); return `<li>${i > 0 ? `<b>${esc(x.slice(0, i))}</b>${esc(x.slice(i))}` : esc(x)}</li>`; }).join('')}</ul></details>` : ''}`}
   </div><div><b>Nhóm ngách mạnh nhất 10 phiên</b><table><tbody>${G}</tbody></table></div>
   <div><b>Hiệu quả backtest</b><table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">PP1 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</td><td class="up">+152% <span class="sub">2022+</span><br>+146% <span class="sub">2016+</span></td><td class="dn">−19%<br>−20%</td></tr><tr><td class="l">PP1 riêng <span class="sub">cổ tức + cổ thưởng + T+0 + margin 1,3</span></td><td class="up">+116% <span class="sub">2022+</span><br>+108% <span class="sub">2016+</span></td><td class="dn">−17%<br>−24%</td></tr>
+  <tr><td class="l">PP1 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</td><td class="up">+142% <span class="sub">2022+</span><br>+140% <span class="sub">2016+</span></td><td class="dn">−19%<br>−20%</td></tr><tr><td class="l">PP1 riêng <span class="sub">cổ tức + cổ thưởng + T+0 + margin 1,3</span></td><td class="up">+114% <span class="sub">2022+</span><br>+107% <span class="sub">2016+</span></td><td class="dn">−17%<br>−24%</td></tr>
   <tr><td class="l">PP2 Dẫn sóng + T+0</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
   <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table></div></div>`;
   el.hidden = false;
