@@ -68,6 +68,9 @@ try:
     ln_on = bool(pk) and E.get("buy", "9") <= today < E.get("sell", "0")   # đang cầm lãi đột biến: tiền nhàn rỗi không sang hàng hóa
     if pk and E.get("buy") == today:
         msgs.append((f"ln-buy:{E['q']}", "MUA lãi đột biến " + ", ".join(pk), f"Đợt {E['q']}: chia đều tiền nhàn rỗi, cầm 35 phiên, lướt T+0 (chờ mua −1/2/3%, chờ bán +1/2/3%), bán ATC {dm(E['sell'])}"))
+    for x in E.get("picks") or []:   # mã ra báo cáo trễ, mua bổ sung giữa đợt
+        if x.get("d") == today and today != E.get("buy"):
+            msgs.append((f"ln-buy:{E['q']}:{x['s']}", f"MUA bổ sung lãi đột biến {x['s']}", f"Đợt {E['q']}: {x['s']} vừa ra báo cáo, lãi quý +{x.get('pg')}%. Mua ATC hôm nay phần tiền còn trống, bán ATC {dm(E['sell'])} cùng cả đợt"))
     if pk and E.get("sell") == today:
         msgs.append((f"ln-sell:{E['q']}", "BÁN lãi đột biến " + ", ".join(pk), f"Đợt {E['q']}: bán ATC hôm nay {dm(today)}, trước khi báo cáo quý tới ra"))
 except Exception as e: print("lãi đột biến lỗi", e)
