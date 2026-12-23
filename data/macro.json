@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.75,
-  "c20": -5.6,
+  "px": 90.62,
+  "c20": -5.7,
   "ma50": false
  },
  "vni": {
@@ -346,6 +346,14 @@
    "u": "https://cafef.vn/nha-may-dien-hat-nhan-noi-duy-nhat-tren-the-gioi-cua-nga-du-suc-cap-dien-cho-100000-dan-co-buoc-tien-moi-188261221212420476.chn"
   },
   {
+   "t": "Tổng thống Mỹ Trump ủng hộ Israel tấn công Hamas nếu không giải giáp",
+   "u": "https://cafef.vn/tong-thong-my-trump-ung-ho-israel-tan-cong-hamas-neu-khong-giai-giap-188261223101010302.chn"
+  },
+  {
+   "t": "Mua 15 đoàn tàu Trung Quốc trị giá hơn 7.600 tỷ đồng, đại dự án đường sắt dài 100 km đón tin vui, dự kiến khai thác năm 2027",
+   "u": "https://cafef.vn/mua-15-doan-tau-trung-quoc-tri-gia-hon-7600-ty-dong-dai-du-an-duong-sat-dai-100-km-don-tin-vui-du-kien-khai-thac-nam-2027-188261223103032737.chn"
+  },
+  {
    "t": "Nga bất ngờ báo tin không vui",
    "u": "https://cafef.vn/nga-bat-ngo-bao-tin-khong-vui-188261223090149869.chn"
   },
@@ -456,39 +464,31 @@
   {
    "t": "Bão tuyết phủ trắng khiến sân bay Mỹ tê liệt giữa mùa Giáng sinh: Hành khách mắc kẹt hơn 8 tiếng trên máy bay, 500 chuyến bay bị hủy",
    "u": "https://cafef.vn/bao-tuyet-phu-trang-khien-san-bay-my-te-liet-giua-mua-giang-sinh-hanh-khach-mac-ket-hon-8-tieng-tren-may-bay-500-chuyen-bay-bi-huy-18826122214370039.chn"
-  },
-  {
-   "t": "Iran tuyên bố tấn công hệ thống phòng không Patriot của Mỹ ở Kuwait",
-   "u": "https://cafef.vn/iran-tuyen-bo-tan-cong-he-thong-phong-khong-patriot-cua-my-o-kuwait-188261222151102682.chn"
-  },
-  {
-   "t": "Lộ diện khối đá 600 mét ẩn trong ánh chói Mặt Trời, bám theo Sao Kim suốt 300.000 năm",
-   "u": "https://cafef.vn/lo-dien-khoi-da-600-met-an-trong-anh-choi-mat-troi-bam-theo-sao-kim-suot-300000-nam-188261222151638302.chn"
   }
  ],
  "hh": {
-  "brent": -2.3,
-  "brent_px": 90.75,
-  "gas": 1.7,
-  "gas_px": 3.154,
+  "brent": -2.4,
+  "brent_px": 90.62,
+  "gas": 2.4,
+  "gas_px": 3.174,
   "act": [],
   "v10": false,
   "picks": []
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (11 bài, vd: “Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Ira”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
+  "Tin đầu tư công / hạ tầng (12 bài, vd: “Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Tổng thống Mỹ Trump ủng hộ Israel tấn công Hamas nếu không giải giáp”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -5,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -5,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 11,
+   "n": 12,
    "ex": "Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4 làn xe 80km/h, do các kỹ sư Việt làm chủ",
    "u": "https://cafef.vn/viet-nam-lam-cao-toc-29000-ty-dong-co-93-cay-cau-3-ham-xuyen-nui-4-lan-xe-80km-h-do-cac-ky-su-viet-lam-chu-1882612221947264.chn",
    "plus": [
@@ -500,9 +500,9 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 2,
-   "ex": "Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Iran và Triều Tiên",
-   "u": "https://cafef.vn/nghich-ly-20000-lenh-trung-phat-ma-my-ap-dat-len-nga-trung-quoc-iran-va-trieu-tien-188261222155106925.chn",
+   "n": 3,
+   "ex": "Tổng thống Mỹ Trump ủng hộ Israel tấn công Hamas nếu không giải giáp",
+   "u": "https://cafef.vn/tong-thong-my-trump-ung-ho-israel-tan-cong-hamas-neu-khong-giai-giap-188261223101010302.chn",
    "plus": [
     "Dầu khí thượng nguồn",
     "Vận tải biển",
