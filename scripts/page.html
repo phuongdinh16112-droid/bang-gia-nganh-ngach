@@ -966,8 +966,17 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
   <div class="scroll"><table><thead><tr><th class="l">Mã</th><th class="l">Loại</th><th>Mua</th><th>Bán</th><th>GDKHQ</th><th>Cổ tức</th><th>Giá mua</th><th>Giá bán</th><th>Cổ phiếu</th><th>Gồm T+0</th></tr></thead><tbody>
   ${Object.keys(Y).sort().reverse().map((y) => { const r = Y[y], ww = r.filter((x) => x[8] > 0).length, tb = r.reduce((a, x) => a + x[8], 0) / r.length;
     return `<tr class="yh"><td colspan="10">${y} · ${r.length} lệnh${j.y && j.y[y] != null ? ` · lãi tài khoản ${pc(j.y[y])}` : ''}</td></tr>` + r.map((x) => `<tr><td class="l"><b>${esc(x[2])}</b></td><td class="l"><span class="sub">${x[9] === 'LN' ? 'Lãi đột biến' : x[9] === 'HH' ? 'Hàng hóa' : 'Cổ tức'}</span></td><td>${dmy(x[0])}</td><td>${dmy(x[1])}</td><td>${x[5] ? dmy(x[5]) : '—'}</td><td>${x[9] && x[9] !== 'PP1' ? '—' : fmtN(x[4], 1) + '%'}</td><td>${fmtN(x[6], 2)}</td><td>${fmtN(x[7], 2)}</td><td>${pc(x[3])}</td><td><b>${pc(x[8])}</b></td></tr>`).join(''); }).join('')}
-  </tbody></table></div></details>`;
+  </tbody></table></div></details><div id="jr2"></div>`;
   el.hidden = false;
+  try {
+    const k = await getJSON('earn_bt.json'), WY = {};
+    for (const w of [...k.w].reverse()) (WY[w[0].slice(0, 4)] ||= []).push(w);
+    const g = Object.values(k.y).reduce((a, v) => a * (1 + v / 100), 1), n = Object.keys(k.y).length;
+    $('#jr2').innerHTML = `<details open><summary>Nhật ký lãi đột biến <span class="sub" style="font-weight:400;font-size:13px">${k.w.length} đợt từ ${k.w[0][0].slice(0, 4)} · tính riêng 100% vốn · tổng lãi tài khoản <b>${pc((g - 1) * 100)}</b> (${pc((g ** (1 / n) - 1) * 100)}/năm)</span></summary>
+    <div class="scroll"><table><thead><tr><th>Mua</th><th>Bán</th><th>Lãi đợt</th><th>VN-Index</th><th style="text-align:left">Mã</th></tr></thead><tbody>
+    ${Object.keys(WY).sort().reverse().map((y) => `<tr class="yh"><td colspan="5">${y} · lãi tài khoản ${pc(k.y[y])} · VN-Index ${pc(k.vy[y])}</td></tr>` + WY[y].map((w) => `<tr><td>${dmy(w[0])}</td><td>${dmy(w[1])}</td><td><b>${w[4].length ? pc(w[2]) : '—'}</b></td><td>${pc(w[3])}</td><td style="text-align:left;white-space:normal;min-width:320px">${w[4].length ? w[4].map((x) => `<b>${esc(x[0])}</b> ${pc(x[1])}`).join(' · ') : '<span class="sub">không mã đạt</span>'}</td></tr>`).join('')).join('')}
+    </tbody></table></div></details>`;
+  } catch (e) { console.error('jr2', e); }
 })();
 }
 
