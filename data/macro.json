@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.43,
-  "c20": -5.9,
+  "px": 90.21,
+  "c20": -6.1,
   "ma50": false
  },
  "vni": {
@@ -346,6 +346,10 @@
    "u": "https://cafef.vn/bo-cong-an-cong-bo-7-thu-tuc-moi-nguoi-dung-flycam-can-biet-188261221223531369.chn"
   },
   {
+   "t": "Giá vàng có 'lội ngược dòng' trong năm 2027?",
+   "u": "https://cafef.vn/gia-vang-co-loi-nguoc-dong-trong-nam-2027-188261223114148822.chn"
+  },
+  {
    "t": "GDP Campuchia bất ngờ tăng 15%",
    "u": "https://cafef.vn/gdp-campuchia-bat-ngo-tang-15-188261223112211646.chn"
   },
@@ -460,35 +464,33 @@
   {
    "t": "Chuyến bay trình diễn của tiêm kích J-35A gây thất vọng lớn",
    "u": "https://cafef.vn/chuyen-bay-trinh-dien-cua-tiem-kich-j-35a-gay-that-vong-lon-188261222190023773.chn"
-  },
-  {
-   "t": "Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Iran và Triều Tiên",
-   "u": "https://cafef.vn/nghich-ly-20000-lenh-trung-phat-ma-my-ap-dat-len-nga-trung-quoc-iran-va-trieu-tien-188261222155106925.chn"
   }
  ],
  "hh": {
-  "brent": -2.6,
-  "brent_px": 90.43,
-  "gas": 1.9,
-  "gas_px": 3.158,
-  "act": [],
+  "brent": -6.1,
+  "brent_px": 90.21,
+  "gas": -4.0,
+  "gas_px": 3.16,
+  "act": [
+   "Nhựa"
+  ],
   "v10": false,
   "picks": []
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Thông tin mới tại tuyến cao tốc hơn 18.900 tỷ đồng, rút ngắn thời gian”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (12 bài, vd: “Thông tin mới tại tuyến cao tốc hơn 18.900 tỷ đồng, rút ngắn thời gian”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Tổng thống Mỹ Trump ủng hộ Israel tấn công Hamas nếu không giải giáp”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -5,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -6,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 13,
+   "n": 12,
    "ex": "Thông tin mới tại tuyến cao tốc hơn 18.900 tỷ đồng, rút ngắn thời gian di chuyển TP. HCM – Đà Lạt từ 6 giờ còn 3 giờ",
    "u": "https://cafef.vn/thong-tin-moi-tai-tuyen-cao-toc-hon-18900-ty-dong-rut-ngan-thoi-gian-di-chuyen-tp-hcm-da-lat-tu-6-gio-con-3-gio-188261223125911142.chn",
    "plus": [
