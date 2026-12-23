@@ -23,8 +23,9 @@ def hist(s):
     st = (today - datetime.timedelta(days=90)).isoformat()
     d = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={s}&startDate={st}&endDate={today.isoformat()}")
     if not isinstance(d, list) or not d: return s, None
-    q = sorted((r["Date"][:10], r["Close"], r.get("Volume") or 0) for r in d)
-    return s, {"px": q[-1][1], "val": round(statistics.mean(c * v for _, c, v in q[-20:]) / 1e9, 2), "z": sum(1 for x in q[-20:] if not x[2]), "q": [(x[0], x[1]) for x in q]}
+    q = sorted((r["Date"][:10], r["Close"], r.get("Volume") or 0, r.get("High") or r["Close"], r.get("Low") or r["Close"]) for r in d)
+    rg = [(q[k][3] - q[k][4]) / q[k - 1][1] for k in range(max(1, len(q) - 20), len(q)) if q[k - 1][1]]
+    return s, {"rg": round(statistics.mean(rg) * 100, 2) if rg else 0, "px": q[-1][1], "val": round(statistics.mean(c * v for _, c, v in q[-20:]) / 1e9, 2), "z": sum(1 for x in q[-20:] if not x[2]), "q": [(x[0], x[1]) for x in q]}
 def runup(q, pub, ex):
     # % tăng 20 phiên tính tới điểm mua = phiên sau công bố, nhưng không sớm hơn 10 phiên trước GDKHQ (chưa tới thì tính tới hôm nay)
     ds = [x[0] for x in q]
@@ -54,7 +55,7 @@ for e in ev:
     seen.add(k); h = H.get(e["code"])
     if not h or not h["px"]: continue
     out.append({"s": e["code"], "ex": e["effectiveDate"], "pub": (e.get("disclosureDate") or "")[:10], "pay": (e.get("expiredDate") or "")[:10],
-                "d": e["dividend"], "px": h["px"], "dy": round(e["dividend"] / h["px"] * 100, 2), "val": h["val"],
+                "d": e["dividend"], "px": h["px"], "dy": round(e["dividend"] / h["px"] * 100, 2), "val": h["val"], "rg": h["rg"],
                 "fl": flags.get(e["code"]), "board": e["code"] in SYMS, "sx": FLOOR.get(e["code"]), "z": h["z"],
                 "run": runup(h["q"], (e.get("disclosureDate") or "")[:10], e["effectiveDate"])})
 # gộp các đợt cùng mã, cùng ngày GDKHQ thành một dòng (cộng tiền)

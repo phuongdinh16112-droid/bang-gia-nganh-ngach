@@ -41,7 +41,7 @@ for e in d["ev"]:
     hi, lo = (25, 7) if dy >= 8 else (20, r["min"])   # chế độ lướt T+0
     a = add(e["ex"], -hi)
     if e.get("pub") and add(e["pub"], 1) > a: a = add(e["pub"], 1)
-    C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -3), "score": dy - (5 if e["val"] > 10 else 0), "got": None})
+    C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -3), "score": dy - (5 if e["val"] > 10 else 0) + 50 * (e.get("rg") or 0), "got": None})
 pos = {}
 if C:
     day = min([x["a"] for x in C] + [today])
