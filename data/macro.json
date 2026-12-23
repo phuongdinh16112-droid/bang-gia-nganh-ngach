@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.73,
-  "c20": -5.6,
+  "px": 90.79,
+  "c20": -5.5,
   "ma50": false
  },
  "vni": {
@@ -346,6 +346,10 @@
    "u": "https://cafef.vn/quoc-lo-6-doan-ba-la-xuan-mai-dat-hon-32-khoi-luong-thi-cong-188261221133344089.chn"
   },
   {
+   "t": "Hai tướng Pháp được cho là mất tích gần Odessa, Zaporizhzhia vắng bóng trong báo cáo Bộ Tổng tham mưu - Nga lo ngại diễn biến ở Transnistria",
+   "u": "https://cafef.vn/hai-tuong-phap-duoc-cho-la-mat-tich-gan-odessa-zaporizhzhia-vang-bong-trong-bao-cao-bo-tong-tham-muu-nga-lo-ngai-dien-bien-o-transnistria-188261223101643644.chn"
+  },
+  {
    "t": "Bố mẹ cắm ruộng cho sang Anh du học, con trai không tìm được việc, về quê làm với lương chưa tới 10 triệu đồng",
    "u": "https://cafef.vn/bo-me-cam-ruong-cho-sang-anh-du-hoc-con-trai-khong-tim-duoc-viec-ve-que-lam-voi-luong-chua-toi-10-trieu-dong-188261223101848855.chn"
   },
@@ -460,17 +464,13 @@
   {
    "t": "Đức tiếp tục vay 210 tỷ euro: Lãnh đạo tập đoàn Trumpf cảnh báo kịch bản 'vụ nổ lớn'",
    "u": "https://cafef.vn/duc-tiep-tuc-vay-210-ty-euro-lanh-dao-tap-doan-trumpf-canh-bao-kich-ban-vu-no-lon-188261222145840367.chn"
-  },
-  {
-   "t": "Bị nước EU đòi trả lại hơn 91 tấn vàng gửi giữ từ thế kỷ trước, Nga nói gì?",
-   "u": "https://cafef.vn/bi-nuoc-eu-doi-tra-lai-hon-91-tan-vang-gui-giu-tu-the-ky-truoc-nga-noi-gi-188261222143933689.chn"
   }
  ],
  "hh": {
   "brent": -2.3,
-  "brent_px": 90.73,
-  "gas": 1.5,
-  "gas_px": 3.145,
+  "brent_px": 90.79,
+  "gas": 1.4,
+  "gas_px": 3.144,
   "act": [],
   "v10": false,
   "picks": []
@@ -482,7 +482,7 @@
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -5,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -5,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
