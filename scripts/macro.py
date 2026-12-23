@@ -18,8 +18,17 @@ out = {"asof": today.isoformat()}
 # Brent
 try:
     rows = [r for r in csv.DictReader(io.StringIO(url("https://raw.githubusercontent.com/datasets/oil-prices/main/data/brent-daily.csv", 60).decode())) if r["Price"]]
-    p = [float(r["Price"]) for r in rows[-60:]]
-    out["brent"] = {"d": rows[-1]["Date"], "px": p[-1], "c20": round((p[-1] / p[-21] - 1) * 100, 1), "ma50": p[-1] > sum(p[-50:]) / 50}
+    q = [(r["Date"], float(r["Price"])) for r in rows[-80:]]
+    try:  # giá trực tuyến (CafeF, cập nhật trong ngày) vì bộ dữ liệu trên chậm khoảng 1 tuần
+        import re as _re
+        t = url("https://cafef.vn/du-lieu/hang-hoa.chn", 40).decode("utf-8", "ignore")
+        m = _re.search(r'"material":"Dầu Brent","last":([\d.]+).*?"lastUpdate":"(\d{4}-\d{2}-\d{2})', t)
+        if m and float(m.group(1)) > 0:
+            q = [x for x in q if x[0] < m.group(2)] + [(m.group(2), float(m.group(1)))]
+    except Exception as e: print("brent cafef lỗi", e)
+    d0 = (datetime.date.fromisoformat(q[-1][0]) - datetime.timedelta(days=28)).isoformat()
+    b20 = [x[1] for x in q if x[0] <= d0][-1]; p = [x[1] for x in q]
+    out["brent"] = {"d": q[-1][0], "px": p[-1], "c20": round((p[-1] / b20 - 1) * 100, 1), "ma50": p[-1] > sum(p[-50:]) / 50}
 except Exception as e: print("brent lỗi", e)
 syms = sorted({s for k, v in G.items() if k != "Danh mục theo dõi" for s in v})
 with ThreadPoolExecutor(8) as ex: H = dict(ex.map(hist, syms + ["VNINDEX"]))
