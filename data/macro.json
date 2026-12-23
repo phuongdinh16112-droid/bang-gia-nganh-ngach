@@ -2,7 +2,7 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.62,
+  "px": 90.61,
   "c20": -5.7,
   "ma50": false
  },
@@ -346,6 +346,10 @@
    "u": "https://cafef.vn/nha-may-dien-hat-nhan-noi-duy-nhat-tren-the-gioi-cua-nga-du-suc-cap-dien-cho-100000-dan-co-buoc-tien-moi-188261221212420476.chn"
   },
   {
+   "t": "Thị trấn mất tích 700 năm dưới đáy biển, hé lộ truyền thuyết tiếng chuông bí ẩn",
+   "u": "https://cafef.vn/thi-tran-mat-tich-700-nam-duoi-day-bien-he-lo-truyen-thuyet-tieng-chuong-bi-an-188261223102405328.chn"
+  },
+  {
    "t": "Tổng thống Mỹ Trump ủng hộ Israel tấn công Hamas nếu không giải giáp",
    "u": "https://cafef.vn/tong-thong-my-trump-ung-ho-israel-tan-cong-hamas-neu-khong-giai-giap-188261223101010302.chn"
   },
@@ -460,17 +464,13 @@
   {
    "t": "Lãnh đạo Greenland chuẩn bị cho tình huống bị quân đội Mỹ bắt",
    "u": "https://cafef.vn/lanh-dao-greenland-chuan-bi-cho-tinh-huong-bi-quan-doi-my-bat-188261222153235223.chn"
-  },
-  {
-   "t": "Bão tuyết phủ trắng khiến sân bay Mỹ tê liệt giữa mùa Giáng sinh: Hành khách mắc kẹt hơn 8 tiếng trên máy bay, 500 chuyến bay bị hủy",
-   "u": "https://cafef.vn/bao-tuyet-phu-trang-khien-san-bay-my-te-liet-giua-mua-giang-sinh-hanh-khach-mac-ket-hon-8-tieng-tren-may-bay-500-chuyen-bay-bi-huy-18826122214370039.chn"
   }
  ],
  "hh": {
-  "brent": -2.4,
-  "brent_px": 90.62,
-  "gas": 2.4,
-  "gas_px": 3.174,
+  "brent": -2.5,
+  "brent_px": 90.56,
+  "gas": 1.9,
+  "gas_px": 3.159,
   "act": [],
   "v10": false,
   "picks": []
