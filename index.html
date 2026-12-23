@@ -525,8 +525,8 @@ function t0(x, today) {
   const [ref, ce, fl] = TIN.rf[x.s] || [x.ref, 0, 0];   // tham chiếu thật của phiên (UPCoM = giá bình quân phiên trước)
   const band = x.sx === 'UPCOM' ? 15 : x.sx === 'HNX' ? 10 : 7;
   const lv = (ks) => [ks.map((k) => fmtP(lvDn(ref, k, x.sx, fl))).join(' / '), ks.map((k) => fmtP(lvUp(ref, k, x.sx, ce))).join(' / ')];
-  const [d1, u1] = lv([1, 2, 3]), [d2, u2] = lv([0.15, 0.3, 0.6, 0.9].map((f) => f * band));
-  return `<br><span class="sub">T+0 (tham chiếu ${fmtP(ref)}) ±1/2/3%: mua ${d1} · bán ${u1}</span>` +
+  const d1 = lv([1, 2, 3])[0], u1 = lv([1, 1.5, 2])[1], [d2, u2] = lv([0.15, 0.3, 0.6, 0.9].map((f) => f * band));   // backtest: nấc bán +1/1,5/2% lãi hơn +1/2/3% cả 2016–21 và 2022+
+  return `<br><span class="sub">T+0 (tham chiếu ${fmtP(ref)}): mua −1/2/3% ${d1} · bán +1/1,5/2% ${u1}</span>` +
     `<br><span class="sub">T+0 rải 4 nấc: mua ${d2} · bán ${u2}</span>`;
 }
 function bonusHTML(today) {
@@ -983,7 +983,7 @@ async function drawMacro() {
   : `${(m.long || []).length ? `<details class="lg2"><summary><b>Suy luận dài hạn</b> <span class="sub">${m.long.map((x) => esc(x.split(':')[0])).join(' · ')}</span></summary><ul>${m.long.map((x) => { const i = x.indexOf(':'); return `<li>${i > 0 ? `<b>${esc(x.slice(0, i))}</b>${esc(x.slice(i))}` : esc(x)}</li>`; }).join('')}</ul></details>` : ''}`}
   </div><div><b>Nhóm ngách mạnh nhất 10 phiên</b><table><tbody>${G}</tbody></table></div>
   <div><b>Hiệu quả backtest</b><table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">PP1 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</td><td class="up">+142% <span class="sub">2022+</span><br>+140% <span class="sub">2016+</span></td><td class="dn">−19%<br>−20%</td></tr><tr><td class="l">PP1 riêng <span class="sub">cổ tức + cổ thưởng + T+0 + margin 1,3</span></td><td class="up">+114% <span class="sub">2022+</span><br>+107% <span class="sub">2016+</span></td><td class="dn">−17%<br>−24%</td></tr>
+  <tr><td class="l">PP1 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</td><td class="up">+148% <span class="sub">2022+</span><br>+144% <span class="sub">2016+</span></td><td class="dn">−19%<br>−20%</td></tr><tr><td class="l">PP1 riêng <span class="sub">cổ tức + cổ thưởng + T+0 + margin 1,3</span></td><td class="up">+119% <span class="sub">2022+</span><br>+110% <span class="sub">2016+</span></td><td class="dn">−17%<br>−24%</td></tr>
   <tr><td class="l">PP2 Dẫn sóng + T+0</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
   <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table></div></div>`;
   el.hidden = false;
