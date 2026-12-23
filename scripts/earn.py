@@ -1,6 +1,6 @@
 # PP1 · tiền nhàn rỗi: lãi đột biến (backtest 2016–2026, scripts trong phòng nghiên cứu):
 # quý vừa báo lãi tăng > 50% và doanh thu tăng > 20% so cùng kỳ, cùng kỳ năm trước của quý đang chạy < 60% lãi TB 8 quý
-# lãi quý ≥ 10 tỷ → mua 8 mã (lãi tăng mạnh nhất, GTGD trung vị 20 phiên ≥ 1 tỷ, ≥ 18/20 phiên có khớp) phiên đầu sau ngày 31 kể từ hết quý, bán sau 25 phiên. -> data/earn.json
+# lãi quý ≥ 10 tỷ → mua 8 mã (lãi tăng mạnh nhất, GTGD trung vị 20 phiên ≥ 1 tỷ, ≥ 18/20 phiên có khớp) phiên đầu sau ngày 31 kể từ hết quý, bán sau 35 phiên. -> data/earn.json
 import json, sys, time, datetime, statistics, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
@@ -27,7 +27,7 @@ def nth_after(d, n):  # phiên thứ n tính từ phiên đầu tiên sau ngày 
     return ds[n]
 def window(y, q):
     pub = qend(y, q) + datetime.timedelta(days=31)
-    return nth_after(pub, 0), nth_after(pub, 25)
+    return nth_after(pub, 0), nth_after(pub, 35)
 b, e = window(Ly, Lq)
 import os as _os
 if _os.environ.get("EQ"): Ly, Lq = map(int, _os.environ["EQ"].split(",")); b, e = window(Ly, Lq)
