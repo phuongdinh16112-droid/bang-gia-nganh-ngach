@@ -1,5 +1,5 @@
 # PP1 · tiền nhàn rỗi: lãi đột biến (backtest 2016–2026, scripts trong phòng nghiên cứu):
-# quý vừa báo lãi tăng > 50% và doanh thu tăng > 20% so cùng kỳ, cùng kỳ năm trước của quý đang chạy < 60% lãi TB 8 quý
+# quý vừa báo lãi tăng > 50% và doanh thu tăng so cùng kỳ, người mua trả trước < 10% tổng tài sản, cùng kỳ năm trước của quý đang chạy < 60% lãi TB 8 quý
 # lãi quý ≥ 10 tỷ, ≥ 30% phần lãi tăng đến từ hoạt động chính (không phải tài chính/liên kết/thanh lý) → mua 8 mã (lãi tăng mạnh nhất, GTGD trung vị 20 phiên ≥ 1 tỷ, ≥ 18/20 phiên có khớp) phiên đầu sau ngày 31 kể từ hết quý, bán sau 35 phiên. -> data/earn.json
 import json, sys, time, datetime, statistics, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -66,7 +66,7 @@ for s, v in F.items():
           "tài chính": (g("6", Ly) - g("7", Ly)) - (g("6", Ly - 1) - g("7", Ly - 1)), "liên kết": g("8", Ly) - g("8", Ly - 1), "khác": g("14", Ly) - g("14", Ly - 1)}
     tot = g("15", Ly) - g("15", Ly - 1); sh = dl["chính"] / tot if tot > 0 else 0
     # backtest 2016–2026: lãi tăng chủ yếu từ tài chính / liên kết thì giá không theo → chỉ lấy mã có ≥ 30% phần tăng từ hoạt động chính
-    if pg > 0.5 and rg > 0.2 and bs < 0.6 and pc >= 10e9 and sh >= 0.3:
+    if pg > 0.5 and rg > 0 and bs < 0.6 and pc >= 10e9 and sh >= 0.3:
         cand.append({"s": s, "pg": round(pg * 100), "rg": round(rg * 100), "base": round(bs * 100), "ni": round(pc / 1e9, 1), "nib": round(pb / 1e9, 1),
                      "sh": round(sh * 100), "src": max(dl, key=dl.get)})
 def px(c):
@@ -79,6 +79,15 @@ def px(c):
     if b in [r[0] for r in qq]: c["pb"] = next(r[1] for r in qq if r[0] == b)
     return c if c["val"] >= 1 else None
 with ThreadPoolExecutor(8) as ex: cand = [c for c in ex.map(px, cand) if c]
+# người mua trả tiền trước ≥ 10% tổng tài sản: lãi đến từ bàn giao hàng đã bán trước, thị trường đã phản ánh → bỏ (backtest 2016–2026)
+def adv(c):
+    d = get(f"https://www.fireant.vn/api/Data/Finance/LastestFinancialReports?symbol={c['s']}&type=1&year={Ly}&quarter={Lq}&count=2")
+    if not isinstance(d, list): return c
+    v = {str(r.get("ID")): {(x["Year"], x["Quarter"]): x["Value"] for x in r["Values"] if x.get("Value") is not None} for r in d}
+    a, t = (v.get("3010104") or {}).get((Ly, Lq)), (v.get("2") or {}).get((Ly, Lq))
+    if a is not None and t: c["adv"] = round(a / t * 100)
+    return None if c.get("adv", 0) >= 10 else c
+with ThreadPoolExecutor(8) as ex: cand = [c for c in ex.map(adv, cand) if c]
 cand.sort(key=lambda c: -c["pg"])
 st = "hold" if b <= today.isoformat() <= e else "wait" if today.isoformat() < b else "done"
 out = {"at": today.isoformat(), "q": f"Q{Lq}/{Ly}", "buy": b, "sell": e, "st": st, "n": len([1 for v in F.values() if v and (Ly, Lq) in v[0]]), "picks": cand[:8]}
