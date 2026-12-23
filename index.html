@@ -51,7 +51,7 @@ main{padding:16px max(16px,3vw) 40px;display:grid;gap:14px;max-width:1500px;marg
 #note[hidden]{display:none}
 #ex{display:flex;flex-wrap:wrap;gap:8px}
 #ex span{background:#2a2410;color:var(--ref);border-radius:6px;padding:4px 10px;font-size:13px}
-#tiles{display:grid;gap:6px;align-content:start}#sum{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}#sum h3{margin:0 0 6px;font-size:18px}#sum .l{color:var(--mut);font-size:13px;margin:8px 0 4px}#sum .chips{gap:6px}#sum .chips i{font-size:14px;padding:4px 10px;border-radius:7px;border:1px solid var(--line);cursor:pointer}#sum .n{font-size:16px;font-variant-numeric:tabular-nums}
+#tiles{display:grid;gap:6px;align-content:start}.sumx{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 12px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 28px}.sumx h3{margin:0;font-size:18px;flex-basis:100%}.sumx .l{color:var(--mut);font-size:13px;margin:0 0 4px}.sumx .chips{gap:6px}.sumx .chips i{font-size:14px;padding:4px 10px;border-radius:7px;border:1px solid var(--line);cursor:pointer}.sumx .n{font-size:16px;font-variant-numeric:tabular-nums}#sum2{display:none}@media(max-width:559px){#sum{display:none}#sum2{display:flex}}
 .t{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;cursor:pointer;text-align:left;align-content:start;min-height:0}
 .t.sel{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
 .t h3{margin:0;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
@@ -193,10 +193,11 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=jr]) 
   <div id="lay">
   <div id="tcol">
     <div id="sort" role="group" aria-label="Xếp ngành theo"><span>Xếp theo</span><button data-s="chg" aria-pressed="true">% hôm nay</button><button data-s="flow" aria-pressed="false">Dòng tiền</button><button data-s="def" aria-pressed="false">Phòng thủ</button></div>
-    <section id="sum" class="card" aria-label="Tóm tắt phiên"></section>
+    <section id="sum2" class="sumx" aria-label="Tóm tắt phiên"></section>
     <section id="tiles" aria-label="Các nhóm ngành"></section>
   </div>
   <div id="right">
+  <section id="sum" class="sumx" aria-label="Tóm tắt phiên"></section>
   <section id="det">
     <h2 id="dt"></h2>
     <p id="sig"></p>
@@ -348,7 +349,8 @@ const COLS = [
   </button>`).join('');
   { const R = Object.values(S.rows), ce = R.filter((r) => cls(r) === 'ce'), fl = R.filter((r) => cls(r) === 'fl'), act = R.filter((r) => r.vol > 0).length;
     const top = L.filter((x) => x.avg > 0.001).slice().sort((a, b) => b.avg - a.avg).slice(0, 4);
-    $('#sum').innerHTML = `<h3>Tóm tắt phiên</h3>${ce.length ? `<div class="l">Đang trần</div><div class="chips">${ce.map((r) => `<i class="ce" data-sym="${esc(r.sym)}">${esc(r.sym)} ${fmtP(r.px)}</i>`).join('')}</div>` : ''}${fl.length ? `<div class="l">Đang sàn</div><div class="chips">${fl.map((r) => `<i class="fl" data-sym="${esc(r.sym)}">${esc(r.sym)} ${fmtP(r.px)}</i>`).join('')}</div>` : ''}${top.length ? `<div class="l">Ngành tăng mạnh</div><div class="chips">${top.map((x) => `<i class="up" data-sec="${esc(x.name)}">${esc(x.name)} ${sgn(x.avg)}</i>`).join('')}</div>` : ''}<div class="l">Khớp lệnh</div><div class="n">${act}/${R.length} mã</div>`; }
+    const sg = (l, h) => `<div class="g"><div class="l">${l}</div><div class="chips">${h}</div></div>`;
+    $('#sum').innerHTML = $('#sum2').innerHTML = `<h3>Tóm tắt phiên</h3>${ce.length ? sg('Đang trần', ce.map((r) => `<i class="ce" data-sym="${esc(r.sym)}">${esc(r.sym)} ${fmtP(r.px)}</i>`).join('')) : ''}${fl.length ? sg('Đang sàn', fl.map((r) => `<i class="fl" data-sym="${esc(r.sym)}">${esc(r.sym)} ${fmtP(r.px)}</i>`).join('')) : ''}${top.length ? sg('Ngành tăng mạnh', top.map((x) => `<i class="up" data-sec="${esc(x.name)}">${esc(x.name)} ${sgn(x.avg)}</i>`).join('')) : ''}${sg('Khớp lệnh', `<span class="n">${act}/${R.length} mã</span>`)}`; }
   const g = L.find((x) => x.name === S.sec);
   $('#dt').textContent = g.name;
   $('#hint').textContent = '';
@@ -373,7 +375,7 @@ const COLS = [
   for (const b of document.querySelectorAll('#sort button')) b.setAttribute('aria-pressed', String(b.dataset.s === S.sort));
   return L;
 }
-$('#sum').addEventListener('click', (e) => { const i = e.target.closest('i'); if (!i) return; const sec = i.dataset.sec || Object.keys(B.groups).find((g) => g !== 'Danh mục theo dõi' && B.groups[g].includes(i.dataset.sym)); if (sec) { S.sec = sec; S.picked = true; save(); draw(); drawNews(); $('#det').scrollIntoView({block: 'start'}); } });
+for (const x of ['#sum', '#sum2']) $(x).addEventListener('click', (e) => { const i = e.target.closest('i'); if (!i) return; const sec = i.dataset.sec || Object.keys(B.groups).find((g) => g !== 'Danh mục theo dõi' && B.groups[g].includes(i.dataset.sym)); if (sec) { S.sec = sec; S.picked = true; save(); draw(); drawNews(); $('#det').scrollIntoView({block: 'start'}); } });
 $('#tiles').addEventListener('click', (e) => { const t = e.target.closest('.t'); if (t) { S.sec = t.dataset.sec; S.picked = true; save(); draw(); drawNews(); if (innerWidth < 560) $('#det').scrollIntoView({block: 'start'}); } });
 $('#vt').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.view = b.dataset.v; save(); draw(); } });
 $('#sort').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.sort = b.dataset.s; save(); draw(); } });
