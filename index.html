@@ -914,8 +914,7 @@ async function drawMacro() {
     ${(A.kich_ban || []).length ? `<b>Kịch bản</b><ul>${A.kich_ban.map((k) => `<li><b>${esc(k.ten)}</b> ${esc(k.xac_suat || '')} · dấu hiệu: ${esc(k.dau_hieu || '')} → ${esc(k.hanh_dong || '')}</li>`).join('')}</ul>` : ''}
     ${(A.theo_doi || []).length ? `<b>Cần canh</b><ul>${A.theo_doi.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     <p><b>Kết luận:</b> ${esc(A.ket_luan || '')}</p>`; })()
-  : `<b>Nhận định chuyên gia</b><ul>${(m.expert || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-  ${(m.long || []).length ? `<b>Suy luận dài hạn</b><ul>${m.long.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`}
+  : `${(m.long || []).length ? `<b>Suy luận dài hạn</b><ul>${m.long.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`}
   <b>Nhóm ngách mạnh nhất 10 phiên</b><table><tbody>${G}</tbody></table>`;
   el.hidden = false;
 }
