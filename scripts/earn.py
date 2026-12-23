@@ -1,6 +1,6 @@
 # PP1 · tiền nhàn rỗi: lãi đột biến (backtest 2016–2026, scripts trong phòng nghiên cứu):
 # quý vừa báo lãi tăng > 50% và doanh thu tăng > 20% so cùng kỳ, cùng kỳ năm trước của quý đang chạy < 60% lãi TB 8 quý
-# lãi quý ≥ 10 tỷ → mua 8 mã (lãi tăng mạnh nhất, GTGD trung vị 20 phiên ≥ 1 tỷ, ≥ 18/20 phiên có khớp) phiên đầu sau ngày 31 kể từ hết quý, bán sau 35 phiên. -> data/earn.json
+# lãi quý ≥ 10 tỷ, ≥ 30% phần lãi tăng đến từ hoạt động chính (không phải tài chính/liên kết/thanh lý) → mua 8 mã (lãi tăng mạnh nhất, GTGD trung vị 20 phiên ≥ 1 tỷ, ≥ 18/20 phiên có khớp) phiên đầu sau ngày 31 kể từ hết quý, bán sau 35 phiên. -> data/earn.json
 import json, sys, time, datetime, statistics, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
@@ -47,19 +47,28 @@ def fin(s):
     rv = [r for r in d if "doanh thu thuần" in (r.get("Name") or "").lower()]
     if not ni: return s, None
     f = lambda r: {(v["Year"], v["Quarter"]): v["Value"] for v in r["Values"] if v.get("Value") is not None}
-    return s, (f(ni[0]), f(rv[0]) if rv else {})
+    by = {str(r.get("ID")): f(r) for r in d}   # 5 LN gộp, 6/7 DT/CP tài chính, 8 liên kết, 9 CP bán hàng, 10 CP quản lý, 14 LN khác, 15 LN trước thuế
+    return s, (f(ni[0]), f(rv[0]) if rv else {}, by)
 with ThreadPoolExecutor(10) as ex: F = dict(ex.map(fin, codes))
 cand = []
 for s, v in F.items():
     if not v: continue
-    ni, rv = v
+    ni, rv, by = v
     pc, pb = ni.get((Ly, Lq)), ni.get((Ly - 1, Lq)); base = ni.get((Ty - 1, Tq))
     hist = [ni[(yy, qq)] for yy in (Ty - 1, Ty - 2) for qq in (1, 2, 3, 4) if (yy, qq) in ni]
     if None in (pc, pb, base) or pb <= 0 or base <= 0 or len(hist) < 5: continue
     avg = statistics.mean(hist); rc, rb = rv.get((Ly, Lq)), rv.get((Ly - 1, Lq))
     pg, rg = pc / pb - 1, (rc / rb - 1) if rc and rb and rb > 0 else 0
     bs = base / avg if avg > 0 else 9
-    if pg > 0.5 and rg > 0.2 and bs < 0.6 and pc >= 10e9: cand.append({"s": s, "pg": round(pg * 100), "rg": round(rg * 100), "base": round(bs * 100), "ni": round(pc / 1e9, 1), "nib": round(pb / 1e9, 1)})
+    # nguồn phần lãi tăng thêm (trước thuế, so cùng kỳ): hoạt động chính = LN gộp − CP bán hàng − CP quản lý; còn lại tài chính, liên kết, khác
+    g = lambda k, yy: (by.get(k) or {}).get((yy, Lq)) or 0
+    dl = {"chính": sum(g(k, Ly) - g(k, Ly - 1) for k in ("5",)) - sum(g(k, Ly) - g(k, Ly - 1) for k in ("9", "10")),
+          "tài chính": (g("6", Ly) - g("7", Ly)) - (g("6", Ly - 1) - g("7", Ly - 1)), "liên kết": g("8", Ly) - g("8", Ly - 1), "khác": g("14", Ly) - g("14", Ly - 1)}
+    tot = g("15", Ly) - g("15", Ly - 1); sh = dl["chính"] / tot if tot > 0 else 0
+    # backtest 2016–2026: lãi tăng chủ yếu từ tài chính / liên kết thì giá không theo → chỉ lấy mã có ≥ 30% phần tăng từ hoạt động chính
+    if pg > 0.5 and rg > 0.2 and bs < 0.6 and pc >= 10e9 and sh >= 0.3:
+        cand.append({"s": s, "pg": round(pg * 100), "rg": round(rg * 100), "base": round(bs * 100), "ni": round(pc / 1e9, 1), "nib": round(pb / 1e9, 1),
+                     "sh": round(sh * 100), "src": max(dl, key=dl.get)})
 def px(c):
     d = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={c['s']}&startDate={(today - datetime.timedelta(days=45)).isoformat()}&endDate={today.isoformat()}")
     if not isinstance(d, list) or not d: return None
