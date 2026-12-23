@@ -2,7 +2,7 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.55,
+  "px": 90.56,
   "c20": -5.8,
   "ma50": false
  },
@@ -346,6 +346,10 @@
    "u": "https://cafef.vn/nha-may-dien-hat-nhan-noi-duy-nhat-tren-the-gioi-cua-nga-du-suc-cap-dien-cho-100000-dan-co-buoc-tien-moi-188261221212420476.chn"
   },
   {
+   "t": "GDP Campuchia bất ngờ tăng 15%",
+   "u": "https://cafef.vn/gdp-campuchia-bat-ngo-tang-15-188261223112211646.chn"
+  },
+  {
    "t": "Thị trấn mất tích 700 năm dưới đáy biển, hé lộ truyền thuyết tiếng chuông bí ẩn",
    "u": "https://cafef.vn/thi-tran-mat-tich-700-nam-duoi-day-bien-he-lo-truyen-thuyet-tieng-chuong-bi-an-188261223102405328.chn"
   },
@@ -460,17 +464,13 @@
   {
    "t": "Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Iran và Triều Tiên",
    "u": "https://cafef.vn/nghich-ly-20000-lenh-trung-phat-ma-my-ap-dat-len-nga-trung-quoc-iran-va-trieu-tien-188261222155106925.chn"
-  },
-  {
-   "t": "Lãnh đạo Greenland chuẩn bị cho tình huống bị quân đội Mỹ bắt",
-   "u": "https://cafef.vn/lanh-dao-greenland-chuan-bi-cho-tinh-huong-bi-quan-doi-my-bat-188261222153235223.chn"
   }
  ],
  "hh": {
   "brent": -2.5,
-  "brent_px": 90.54,
-  "gas": 2.0,
-  "gas_px": 3.161,
+  "brent_px": 90.56,
+  "gas": 2.2,
+  "gas_px": 3.169,
   "act": [],
   "v10": false,
   "picks": []
