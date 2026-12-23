@@ -611,16 +611,16 @@ function drawTin() {
 function drawToday() {
   const el = $('#today'); if (!el) return;
   const L = TIN.L || [], acts = (SC.acts || []), vu = vniUp();
-  const BL = TIN.BL || [];
-  const buys = [...L.filter((x) => x.st[0] === 'buy').map((x) => ({s: x.s, b: x.st, src: 'Cổ tức', what: x.st[2], px: x.px})), ...BL.filter((x) => x.st[0] === 'buy').map((x) => ({s: x.s, b: ['buy', 'MUA'], src: 'Cổ thưởng', what: x.st[2], px: x.px})),
+  const BL = TIN.BL || [], P2 = TIN.P2 || {buys: [], sells: []};
+  const buys = [...L.filter((x) => x.st[0] === 'buy').map((x) => ({s: x.s, b: x.st, src: 'Cổ tức', what: x.st[2], px: x.px})), ...P2.buys, ...BL.filter((x) => x.st[0] === 'buy').map((x) => ({s: x.s, b: ['buy', 'MUA'], src: 'Cổ thưởng', what: x.st[2], px: x.px})),
     ...acts.filter((a) => a.g[0] === 'buy').map((a) => ({s: a.s, b: a.g, src: 'Kỹ thuật', what: `Mua quanh ${fmtP(a.pl.buy)} · cắt lỗ ${fmtP(a.pl.sl)} · chốt lời ${fmtP(a.pl.tp2)}`, px: a.px}))];
-  const sells = [...L.filter((x) => x.st[0] === 'sell' || x.st[0] === 'hold').map((x) => ({s: x.s, b: x.st, src: 'Cổ tức', what: x.st[2], px: x.px})), ...BL.filter((x) => x.st[0] === 'sell').map((x) => ({s: x.s, b: ['sell', 'BÁN hôm nay'], src: 'Cổ thưởng', what: x.st[2], px: x.px})),
+  const sells = [...L.filter((x) => x.st[0] === 'sell' || x.st[0] === 'hold').map((x) => ({s: x.s, b: x.st, src: 'Cổ tức', what: x.st[2], px: x.px})), ...P2.sells, ...BL.filter((x) => x.st[0] === 'sell').map((x) => ({s: x.s, b: ['sell', 'BÁN hôm nay'], src: 'Cổ thưởng', what: x.st[2], px: x.px})),
     ...acts.filter((a) => a.g[0] === 'sell').map((a) => ({s: a.s, b: a.g, src: 'Kỹ thuật', what: `Đã đạt chốt lời ${fmtP(a.pl.tp2)}`, px: a.px}))];
   const up = (TIN.upc || []).filter((u) => u.dy >= ((TIN.d && TIN.d.rule.dy) || 5)).slice(0, 5);
   const near = acts.filter((a) => a.g[1] === 'CHỜ VƯỢT').map((a) => ({...a, gap: (a.pl.buy / a.px - 1) * 100})).sort((a, b) => a.gap - b.gap).slice(0, 4);
   const row = (x) => `<div class="row"><b>${esc(x.s)}</b><span><span class="b ${x.b[0]}">${x.b[1]}</span> <span class="sub">${x.src}</span></span><span class="what">${x.what}</span><span class="px">${fmtP(x.px)}</span></div>`;
   alertNew(buys, sells);
-  const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src !== 'Kỹ thuật' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><span class="lb">${((s) => s.charAt(0) + s.slice(1).toLowerCase())(x.b[1].replace(' (cổ tức)', ''))}</span><b class="sy">${esc(x.s)}</b></a>`;
+  const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src === 'PP2' ? 'pp2' : x.src !== 'Kỹ thuật' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><span class="lb">${((s) => s.charAt(0) + s.slice(1).toLowerCase())(x.b[1].replace(' (cổ tức)', ''))}</span><b class="sy">${esc(x.s)}</b></a>`;
   el.innerHTML = `<div class="card sum"><b class="h">Việc hôm nay</b>
     ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : '<span class="sub">Không có lệnh mới</span>'}
     <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50</span></div>`;
@@ -894,12 +894,16 @@ async function drawMacro() {
     return `<tr class="r-${st[0]}"><td><b>${esc(x.s)}</b></td><td class="l"><span class="b ${st[0]}">${st[1]}</span></td><td>${fmtP(px)}</td><td class="l">${st[2]}${t0 ? `<br><span class="sub">T+0: bán chờ ${t0} → khớp thì mua lại ATC</span>` : ''}</td><td class="l">${esc(x.g)}</td><td>${sg(x.r20)}</td></tr>`; };
   let rows = '', head;
   if (!P.reb) head = '<span class="b wait">CHƯA ĐỦ DỮ LIỆU</span>';
-  else if (!P.ok) head = `<span class="b ${P.act ? 'sell' : 'wait'}">${P.act ? 'BÁN HẾT ATC hôm nay' : 'ĐỨNG NGOÀI'}</span> VN-Index dưới MA50 · không mua mới · xét lại ATC ${dmy(nx)}`;
+  else if (!P.ok) { head = `<span class="b ${P.act && (P.drop || []).length ? 'sell' : 'wait'}">${P.act && (P.drop || []).length ? 'BÁN HẾT ATC hôm nay' : 'ĐỨNG NGOÀI'}</span> VN-Index dưới MA50 · không mua mới · xét lại ATC ${dmy(nx)}`;
+    rows = P.act ? (P.drop || []).map((x) => row(x, ['sell', 'BÁN ATC hôm nay', 'VN-Index dưới MA50'])).join('') : ''; }
   else {
     head = `<span class="b buy">ĐƯỢC VÀO</span> ${P.act ? 'hôm nay là phiên xét lại · đặt lệnh ATC' : `đang cầm · xét lại ATC ${dmy(nx)}`}`;
-    rows = (P.hold || []).map((x) => row(x, P.act && P.new.includes(x.s) ? ['buy', 'MUA ATC hôm nay', `1/5 vốn PP2 · giữ tới phiên xét lại ${dmy(nx)}`] : ['hold', 'GIỮ', `cầm từ ${dmy(P.since[x.s])} · xét lại ATC ${dmy(nx)}`])).join('')
+    rows = (P.hold || []).map((x) => row(x, P.act && P.new.includes(x.s) ? ['buy', 'MUA ATC hôm nay', `1/10 vốn PP2 · giữ tới phiên xét lại ${dmy(nx)}`] : ['hold', 'GIỮ', `cầm từ ${dmy(P.since[x.s])} · xét lại ATC ${dmy(nx)}`])).join('')
       + (P.drop || []).map((x) => row(x, ['sell', 'BÁN ATC hôm nay', 'rời top 10'])).join('');
   }
+  TIN.P2 = {buys: P.act && P.ok ? (P.hold || []).filter((x) => P.new.includes(x.s)).map((x) => ({s: x.s, b: ['buy', 'MUA'], src: 'PP2', what: 'MUA ATC hôm nay', px: (RF[x.s] || x).px})) : [],
+    sells: P.act ? (P.drop || []).map((x) => ({s: x.s, b: ['sell', 'BÁN hôm nay'], src: 'PP2', what: 'BÁN ATC hôm nay', px: (RF[x.s] || x).px})) : []};
+  drawToday();
   const el2 = document.querySelector('#pp2');
   if (el2) { el2.innerHTML = `<h2><span class="mt m2">Phương pháp 2</span><span class="ttl">Cổ phiếu dẫn sóng</span> <span>VN-Index trên MA50 · 10 mã tăng mạnh nhất 20 phiên toàn thị trường (GTGD ≥ 1 tỷ) · xét lại mỗi 5 phiên, đặt ATC · lướt T+0 bán chờ +1/2/3%</span></h2>
     <div style="margin:4px 0 8px">${head}</div>${rows ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th class="l">Nhóm</th><th>20 phiên</th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}`; el2.hidden = false; }
@@ -917,7 +921,12 @@ async function drawMacro() {
     ${(A.theo_doi || []).length ? `<b>Cần canh</b><ul>${A.theo_doi.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     <p><b>Kết luận:</b> ${esc(A.ket_luan || '')}</p>`; })()
   : `${(m.long || []).length ? `<b>Suy luận dài hạn</b><ul>${m.long.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`}
-  <b>Nhóm ngách mạnh nhất 10 phiên</b><table><tbody>${G}</tbody></table>`;
+  <b>Nhóm ngách mạnh nhất 10 phiên</b><table><tbody>${G}</tbody></table>
+  <b>Hiệu quả backtest</b><table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
+  <tr><td class="l">PP1 Lướt cổ tức + T+0 (2022+)</td><td class="up">+50,7%</td><td class="dn">−11,4%</td></tr>
+  <tr><td class="l">PP1 + Cổ thưởng (2022+)</td><td class="up">+69,9%</td><td class="dn">−13,9%</td></tr>
+  <tr><td class="l">PP2 Dẫn sóng + T+0 (2022+)</td><td class="up">+39,4%</td><td class="dn">−16,4%</td></tr>
+  <tr><td class="l">VN-Index (2022+)</td><td>+1,2%</td><td class="dn">−40%</td></tr></tbody></table>`;
   el.hidden = false;
 }
 drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
