@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 89.54,
-  "c20": -6.8,
+  "px": 88.5,
+  "c20": -7.9,
   "ma50": false
  },
  "vni": {
@@ -142,10 +142,26 @@
   "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
-  "Dịch bệnh: dịch lan rộng → du lịch, hàng không giảm ngay; dược, thiết bị y tế tăng cầu.",
-  "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
+  "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
+  "Điện / năng lượng: cơ chế giá điện/DPPA → dòng tiền ổn định hơn cho điện tái tạo; thủy văn thuận lợi (La Nina) → thủy điện lãi lớn trong mùa mưa."
  ],
  "news": [
+  {
+   "t": "Dự án đường Vành đai 2,5 qua Khương Đình: Vượt tiến độ nhiều mốc quan trọng",
+   "u": "https://cafef.vn/du-an-duong-vanh-dai-25-qua-khuong-dinh-vuot-tien-do-nhieu-moc-quan-trong-188261223163057535.chn"
+  },
+  {
+   "t": "Vì sao doanh nghiệp \"bỏ địa chỉ\" không có ngưỡng nợ thuế khi tạm hoãn xuất cảnh?",
+   "u": "https://cafef.vn/vi-sao-doanh-nghiep-bo-dia-chi-khong-co-nguong-no-thue-khi-tam-hoan-xuat-canh-18826122316380657.chn"
+  },
+  {
+   "t": "Lùi thời điểm tăng giá dịch vụ sử dụng đường bộ tại 5 tuyến cao tốc BOT",
+   "u": "https://cafef.vn/lui-thoi-diem-tang-gia-dich-vu-su-dung-duong-bo-tai-5-tuyen-cao-toc-bot-188261223150745445.chn"
+  },
+  {
+   "t": "Siêu sân bay lớn nhất Việt Nam đón tin vui mới",
+   "u": "https://cafef.vn/sieu-san-bay-lon-nhat-viet-nam-don-tin-vui-moi-188261223142542416.chn"
+  },
   {
    "t": "Thủ tướng: Kịp thời thay cán bộ yếu kém, tuyển dụng nhân tài",
    "u": "https://cafef.vn/thu-tuong-kip-thoi-thay-can-bo-yeu-kem-tuyen-dung-nhan-tai-188261223143545165.chn"
@@ -331,20 +347,24 @@
    "u": "https://cafef.vn/ha-noi-lay-y-kien-quy-hoach-moi-tai-6-phuong-nam-giua-song-to-lich-va-song-nhue-188261222090949556.chn"
   },
   {
-   "t": "Tin cực vui: Từ 3/2/2027, khoảng 4,4 triệu người dân thuộc trường hợp sau sẽ được hỗ trợ đóng BHYT",
-   "u": "https://cafef.vn/tin-cuc-vui-tu-3-2-2027-khoang-44-trieu-nguoi-dan-thuoc-truong-hop-sau-se-duoc-ho-tro-dong-bhyt-188261222100530901.chn"
+   "t": "Quét X-quang ở cửa hải quan, phát hiện 2 hành khách giấu 1,6kg vàng trị giá hơn 5 tỷ đồng trong trực tràng",
+   "u": "https://cafef.vn/quet-x-quang-o-cua-hai-quan-phat-hien-2-hanh-khach-giau-16kg-vang-tri-gia-hon-5-ty-dong-trong-truc-trang-188261223140209666.chn"
   },
   {
-   "t": "Bộ Nội vụ nêu định hướng mới về tiền lương, phụ cấp cán bộ, công chức",
-   "u": "https://cafef.vn/bo-noi-vu-neu-dinh-huong-moi-ve-tien-luong-phu-cap-can-bo-cong-chuc-188261222085125905.chn"
+   "t": "Ukraine tạm dừng thúc giục EU dùng tài sản Nga bị đóng băng",
+   "u": "https://cafef.vn/ukraine-tam-dung-thuc-giuc-eu-dung-tai-san-nga-bi-dong-bang-188261223152038195.chn"
   },
   {
-   "t": "Thông tin mới về dự án cao tốc dài hơn 57km, trị giá 13.500 tỷ đồng, xây dựng tại tỉnh rộng và đông dân nhất đồng bằng sông Cửu Long",
-   "u": "https://cafef.vn/thong-tin-moi-ve-du-an-cao-toc-dai-hon-57km-tri-gia-13500-ty-dong-xay-dung-tai-tinh-rong-va-dong-dan-nhat-dong-bang-song-cuu-long-188261222083252912.chn"
+   "t": "Gia đình giàu nhất thế giới năm 2026",
+   "u": "https://cafef.vn/gia-dinh-giau-nhat-the-gioi-nam-2026-188261223145156083.chn"
   },
   {
-   "t": "Diện mạo mới cầu đường gần 6.300 tỷ đồng nối trung tâm với cửa ngõ TP.HCM",
-   "u": "https://cafef.vn/dien-mao-moi-cau-duong-gan-6300-ty-dong-noi-trung-tam-voi-cua-ngo-tphcm-188261222073307543.chn"
+   "t": "Xuất hiện “hòn đảo token\" rộng hơn 6 km2, du khách được sử dụng AI miễn phí trong 1 năm kể cả khi rời đi",
+   "u": "https://cafef.vn/xuat-hien-hon-dao-token-rong-hon-6-km2-du-khach-duoc-su-dung-ai-mien-phi-trong-1-nam-ke-ca-khi-roi-di-188261223151951221.chn"
+  },
+  {
+   "t": "Nợ công vượt 100% GDP, giấu nợ suốt 5 năm, một quốc gia vẫn được IMF cho vay 2 tỷ USD, miễn nghĩa vụ trả trước 882 triệu USD",
+   "u": "https://cafef.vn/no-cong-vuot-100-gdp-giau-no-suot-5-nam-mot-quoc-gia-van-duoc-imf-cho-vay-2-ty-usd-mien-nghia-vu-tra-truoc-882-trieu-usd-188261223145848603.chn"
   },
   {
    "t": "Nga ra tối hậu thư cho Armenia",
@@ -445,33 +465,13 @@
   {
    "t": "Hé lộ dinh thự hầm trú ẩn hơn 30 triệu USD của nhà sáng lập OpenAI",
    "u": "https://cafef.vn/he-lo-dinh-thu-ham-tru-an-hon-30-trieu-usd-cua-nha-sang-lap-openai-18826122307161223.chn"
-  },
-  {
-   "t": "Tỷ lệ ủng hộ tại Ukraine: Tổng thống Zelensky giảm lợi thế; một nhân vật đặc biệt vừa thu hẹp khoảng cách",
-   "u": "https://cafef.vn/ty-le-ung-ho-tai-ukraine-tong-thong-zelensky-giam-loi-the-mot-nhan-vat-dac-biet-vua-thu-hep-khoang-cach-188261223070638793.chn"
-  },
-  {
-   "t": "Mua xe điện Trung Quốc giá rẻ ở Hàn Quốc, màn hình thiếu bản đồ quen dùng, tự cài thêm thì nhận email của hãng: có thể mất bảo hành",
-   "u": "https://cafef.vn/mua-xe-dien-trung-quoc-gia-re-o-han-quoc-man-hinh-thieu-ban-do-quen-dung-tu-cai-them-thi-nhan-email-cua-hang-co-the-mat-bao-hanh-188261222215107367.chn"
-  },
-  {
-   "t": "Sếp Samsung thừa nhận điện thoại dùng 3 năm vẫn ổn, vậy đổi máy làm gì?",
-   "u": "https://cafef.vn/sep-samsung-thua-nhan-dien-thoai-dung-3-nam-van-on-vay-doi-may-lam-gi-188261222214912388.chn"
-  },
-  {
-   "t": "Startup chiêm tinh tỷ đô Ấn Độ tuyển dụng bằng...lá số tử vi",
-   "u": "https://cafef.vn/startup-chiem-tinh-ty-do-an-do-tuyen-dung-bangla-so-tu-vi-188261222214550783.chn"
-  },
-  {
-   "t": "Chuyện gì cũng có thể xảy ra: Khách đi xe công nghệ bỏ quên cả...bình tro cốt",
-   "u": "https://cafef.vn/chuyen-gi-cung-co-the-xay-ra-khach-di-xe-cong-nghe-bo-quen-cabinh-tro-cot-188261222213901059.chn"
   }
  ],
  "hh": {
-  "brent": -6.8,
-  "brent_px": 89.57,
-  "gas": -3.6,
-  "gas_px": 3.172,
+  "brent": -7.9,
+  "brent_px": 88.5,
+  "gas": -3.2,
+  "gas_px": 3.186,
   "act": [
    "Nhựa"
   ],
@@ -480,20 +480,20 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (12 bài, vd: “Cao tốc Biên Hòa - Vũng Tàu: 3 lần sửa chữa sau 7 tháng đưa vào khai t”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (14 bài, vd: “Dự án đường Vành đai 2,5 qua Khương Đình: Vượt tiến độ nhiều mốc quan ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Tổng thống Mỹ Trump ủng hộ Israel tấn công Hamas nếu không giải giáp”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
-  "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -6,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Tin khối ngoại mua ròng (1 bài, vd: “Phiên 22/12: Khối ngoại đảo chiều mua ròng gần 400 tỷ đồng, gom mạnh m”) Dòng tiền ngoại hỗ trợ thị trường chung.",
+  "Brent -7,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 12,
-   "ex": "Cao tốc Biên Hòa - Vũng Tàu: 3 lần sửa chữa sau 7 tháng đưa vào khai thác",
-   "u": "https://cafef.vn/cao-toc-bien-hoa-vung-tau-3-lan-sua-chua-sau-7-thang-dua-vao-khai-thac-188261223132912864.chn",
+   "n": 14,
+   "ex": "Dự án đường Vành đai 2,5 qua Khương Đình: Vượt tiến độ nhiều mốc quan trọng",
+   "u": "https://cafef.vn/du-an-duong-vanh-dai-25-qua-khuong-dinh-vuot-tien-do-nhieu-moc-quan-trong-188261223163057535.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
@@ -515,19 +515,6 @@
     "Dịch vụ hàng không"
    ],
    "ch": "nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên"
-  },
-  {
-   "th": "Dịch bệnh",
-   "n": 2,
-   "ex": "Điểm bất thường trong ba ca mắc MERS ở Trung Quốc",
-   "u": "https://cafef.vn/diem-bat-thuong-trong-ba-ca-mac-mers-o-trung-quoc-188261222135825135.chn",
-   "plus": [
-    "Dược phẩm"
-   ],
-   "minus": [
-    "Dịch vụ hàng không"
-   ],
-   "ch": "dịch lan rộng → du lịch, hàng không giảm ngay; dược, thiết bị y tế tăng cầu"
   },
   {
    "th": "FDI / khu công nghiệp",
@@ -556,6 +543,14 @@
    "n": 1,
    "ex": "Phiên 22/12: Khối ngoại đảo chiều mua ròng gần 400 tỷ đồng, gom mạnh một cổ phiếu \"hot\"",
    "u": "https://cafef.vn/phien-22-12-khoi-ngoai-dao-chieu-mua-rong-gan-400-ty-dong-gom-manh-mot-co-phieu-hot-188261222151556006.chn",
+   "plus": [],
+   "minus": []
+  },
+  {
+   "th": "Khối ngoại bán ròng",
+   "n": 1,
+   "ex": "Phiên 23/12: Khối ngoại lại bán ròng, \"xả\" 200 tỷ đồng tại hai mã ngân hàng",
+   "u": "https://cafef.vn/phien-23-12-khoi-ngoai-lai-ban-rong-xa-200-ty-dong-tai-hai-ma-ngan-hang-188261223153648305.chn",
    "plus": [],
    "minus": []
   }
