@@ -1,6 +1,6 @@
 # PP1 · tiền nhàn rỗi: lãi đột biến (backtest 2016–2026, scripts trong phòng nghiên cứu):
 # quý vừa báo lãi tăng > 50% và doanh thu tăng > 20% so cùng kỳ, cùng kỳ năm trước của quý đang chạy < 60% lãi TB 8 quý
-# → mua 8 mã (lãi tăng mạnh nhất, GTGD ≥ 1 tỷ) phiên đầu sau ngày 31 kể từ hết quý, bán sau 25 phiên. -> data/earn.json
+# lãi quý ≥ 10 tỷ → mua 8 mã (lãi tăng mạnh nhất, GTGD trung vị 20 phiên ≥ 1 tỷ, ≥ 18/20 phiên có khớp) phiên đầu sau ngày 31 kể từ hết quý, bán sau 25 phiên. -> data/earn.json
 import json, sys, time, datetime, statistics, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
@@ -59,13 +59,14 @@ for s, v in F.items():
     avg = statistics.mean(hist); rc, rb = rv.get((Ly, Lq)), rv.get((Ly - 1, Lq))
     pg, rg = pc / pb - 1, (rc / rb - 1) if rc and rb and rb > 0 else 0
     bs = base / avg if avg > 0 else 9
-    if pg > 0.5 and rg > 0.2 and bs < 0.6: cand.append({"s": s, "pg": round(pg * 100), "rg": round(rg * 100), "base": round(bs * 100), "ni": round(pc / 1e9, 1), "nib": round(pb / 1e9, 1)})
+    if pg > 0.5 and rg > 0.2 and bs < 0.6 and pc >= 10e9: cand.append({"s": s, "pg": round(pg * 100), "rg": round(rg * 100), "base": round(bs * 100), "ni": round(pc / 1e9, 1), "nib": round(pb / 1e9, 1)})
 def px(c):
     d = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={c['s']}&startDate={(today - datetime.timedelta(days=45)).isoformat()}&endDate={today.isoformat()}")
     if not isinstance(d, list) or not d: return None
     qq = sorted((r["Date"][:10], r["Close"], r.get("Volume") or 0) for r in d)
     ref = [r for r in qq if r[0] < b] or qq
-    c["val"] = round(statistics.mean(r[1] * r[2] for r in ref[-20:]) / 1e9, 2); c["px"] = qq[-1][1]
+    c["val"] = round(statistics.median(r[1] * r[2] for r in ref[-20:]) / 1e9, 2); c["px"] = qq[-1][1]
+    if sum(1 for r in ref[-20:] if r[2] > 0) < 18: return None
     if b in [r[0] for r in qq]: c["pb"] = next(r[1] for r in qq if r[0] == b)
     return c if c["val"] >= 1 else None
 with ThreadPoolExecutor(8) as ex: cand = [c for c in ex.map(px, cand) if c]
