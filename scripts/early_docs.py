@@ -80,7 +80,7 @@ def read_doc(page_url, d):
     if page_url in PC: return PC[page_url]
     res = {"d": d, "amt": [], "snip": "", "when": "", "rd": ""}
     p = get(page_url, raw=True) or ""
-    for u in list(dict.fromkeys("https://" + x for x in re.findall(r"(?:https?:)?//(cafefnew\.mediacdn\.vn/download/[^\"'\s<>?]+?\.(?:pdf|PDF))", p)))[:3]:
+    for u in list(dict.fromkeys("https://" + x for x in re.findall(r"(?:https?:)?//((?:cafefnew|cafef1)\.mediacdn\.vn/download/[^\"'\s<>?]+?\.(?:pdf|PDF))", p)))[:3]:
         t = " ".join(pdf_text(u).split())
         tl = t.lower()
         for m in re.finditer(r"cổ tức", tl):
