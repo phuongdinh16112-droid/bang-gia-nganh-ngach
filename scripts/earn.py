@@ -1,0 +1,76 @@
+# PP1 · tiền nhàn rỗi: lãi đột biến (backtest 2016–2026, scripts trong phòng nghiên cứu):
+# quý vừa báo lãi tăng > 50% và doanh thu tăng > 20% so cùng kỳ, cùng kỳ năm trước của quý đang chạy < 60% lãi TB 8 quý
+# → mua 8 mã (lãi tăng mạnh nhất, GTGD ≥ 1 tỷ) phiên đầu sau ngày 31 kể từ hết quý, bán sau 25 phiên. -> data/earn.json
+import json, sys, time, datetime, statistics, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from groups import UA
+OUT = sys.argv[1] if len(sys.argv) > 1 else "data/earn.json"
+today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date()
+def get(u):
+    for i in range(3):
+        try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40))
+        except Exception: time.sleep(2 + 2 * i)
+    return None
+def qend(y, q): return datetime.date(y, 3 * q, 31 if q in (1, 4) else 30)
+def prevq(y, q): return (y, q - 1) if q > 1 else (y - 1, 4)
+# quý đã kết thúc gần nhất
+y, q = today.year, (today.month - 1) // 3 + 1
+Ly, Lq = prevq(y, q)
+vni = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol=VNINDEX&startDate={(today - datetime.timedelta(days=200)).isoformat()}&endDate={today.isoformat()}") or []
+SESS = sorted({r["Date"][:10] for r in vni})
+def nth_after(d, n):  # phiên thứ n tính từ phiên đầu tiên sau ngày d (ngày tương lai: tính ngày làm việc, dự kiến)
+    ds = [x for x in SESS if x > d.isoformat()]
+    k = datetime.date.fromisoformat(SESS[-1]) if SESS else today
+    while len(ds) <= n:
+        k += datetime.timedelta(days=1)
+        if k.weekday() < 5 and k.isoformat() > d.isoformat() and k.isoformat() not in ds: ds.append(k.isoformat())
+    return ds[n]
+def window(y, q):
+    pub = qend(y, q) + datetime.timedelta(days=31)
+    return nth_after(pub, 0), nth_after(pub, 25)
+b, e = window(Ly, Lq)
+import os as _os
+if _os.environ.get("EQ"): Ly, Lq = map(int, _os.environ["EQ"].split(",")); b, e = window(Ly, Lq)
+elif today.isoformat() > e:  # đợt này đã xong → đợt kế tiếp sau khi hết quý đang chạy
+    Ly, Lq = y, q; b, e = window(Ly, Lq)
+Ty, Tq = (Ly, Lq + 1) if Lq < 4 else (Ly + 1, 1)  # quý đang chạy lúc cầm hàng
+lst = (get("https://api-finfo.vndirect.com.vn/v4/stocks?q=type:STOCK~status:LISTED&fields=code&size=3000") or {}).get("data", [])
+codes = [x["code"] for x in lst if len(x["code"]) == 3]
+if not codes:  # dự phòng khi VNDirect chặn: danh sách mã trong data/screen.json
+    import os
+    codes = (os.environ.get("CODES") or "").split(",") if os.environ.get("CODES") else []
+def fin(s):
+    d = get(f"https://www.fireant.vn/api/Data/Finance/LastestFinancialReports?symbol={s}&type=2&year={Ly}&quarter={Lq}&count=12")
+    if not isinstance(d, list): return s, None
+    rows = [r for r in d if "lợi nhuận sau thuế" in (r.get("Name") or "").lower()]
+    ni = [r for r in rows if "công ty mẹ" in r["Name"].lower()] or [r for r in rows if "không kiểm soát" not in r["Name"].lower()]
+    rv = [r for r in d if "doanh thu thuần" in (r.get("Name") or "").lower()]
+    if not ni: return s, None
+    f = lambda r: {(v["Year"], v["Quarter"]): v["Value"] for v in r["Values"] if v.get("Value") is not None}
+    return s, (f(ni[0]), f(rv[0]) if rv else {})
+with ThreadPoolExecutor(10) as ex: F = dict(ex.map(fin, codes))
+cand = []
+for s, v in F.items():
+    if not v: continue
+    ni, rv = v
+    pc, pb = ni.get((Ly, Lq)), ni.get((Ly - 1, Lq)); base = ni.get((Ty - 1, Tq))
+    hist = [ni[(yy, qq)] for yy in (Ty - 1, Ty - 2) for qq in (1, 2, 3, 4) if (yy, qq) in ni]
+    if None in (pc, pb, base) or pb <= 0 or base <= 0 or len(hist) < 5: continue
+    avg = statistics.mean(hist); rc, rb = rv.get((Ly, Lq)), rv.get((Ly - 1, Lq))
+    pg, rg = pc / pb - 1, (rc / rb - 1) if rc and rb and rb > 0 else 0
+    bs = base / avg if avg > 0 else 9
+    if pg > 0.5 and rg > 0.2 and bs < 0.6: cand.append({"s": s, "pg": round(pg * 100), "rg": round(rg * 100), "base": round(bs * 100), "ni": round(pc / 1e9, 1), "nib": round(pb / 1e9, 1)})
+def px(c):
+    d = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={c['s']}&startDate={(today - datetime.timedelta(days=45)).isoformat()}&endDate={today.isoformat()}")
+    if not isinstance(d, list) or not d: return None
+    qq = sorted((r["Date"][:10], r["Close"], r.get("Volume") or 0) for r in d)
+    ref = [r for r in qq if r[0] < b] or qq
+    c["val"] = round(statistics.mean(r[1] * r[2] for r in ref[-20:]) / 1e9, 2); c["px"] = qq[-1][1]
+    if b in [r[0] for r in qq]: c["pb"] = next(r[1] for r in qq if r[0] == b)
+    return c if c["val"] >= 1 else None
+with ThreadPoolExecutor(8) as ex: cand = [c for c in ex.map(px, cand) if c]
+cand.sort(key=lambda c: -c["pg"])
+st = "hold" if b <= today.isoformat() <= e else "wait" if today.isoformat() < b else "done"
+out = {"at": today.isoformat(), "q": f"Q{Lq}/{Ly}", "buy": b, "sell": e, "st": st, "n": len([1 for v in F.values() if v and (Ly, Lq) in v[0]]), "picks": cand[:8]}
+json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
+print(json.dumps(out, ensure_ascii=False)[:600])
