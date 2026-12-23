@@ -489,7 +489,7 @@ function addSess(a, k) { let d = new Date(a + 'T00:00:00Z'), n = 0; const s = k 
 function drawDip() {
   const el = $('#dip'), d = TIN.d; if (!el || !d) return;
   const today = vnToday(), r = d.rule || {};
-  const L = d.ev.filter((e) => e.sx === 'UPCOM' && e.val >= 0.05 && e.val < (r.val || 0.5) && e.z === 0 && !(e.fl && e.fl.length > (r.flags ?? 1))).map((e) => {
+  const L = d.ev.filter((e) => e.sx === 'UPCOM' && e.val >= 0.05 && e.val < 0.5 && e.z === 0 && !(e.fl && e.fl.length > (r.flags ?? 1))).map((e) => {
     const px = TIN.px[e.s] || e.px, dy = e.d / px * 100, hi = dy >= 8 ? 10 : 7;
     let a = addSess(e.ex, -hi); const pub = e.pub ? addSess(e.pub, 1) : null; if (pub && pub > a) a = pub;
     return {...e, px, dy, a, last: addSess(e.ex, -5), sd: addSess(e.ex, -3), lim: lvDn((TIN.rf[e.s] || [e.px])[0], 5, 'UPCOM', (TIN.rf[e.s] || [])[2])};
@@ -568,7 +568,7 @@ function drawTin() {
     const sd = dmy(x.sd); let st;
     if (x.got && today > x.sd && !x.own) continue;   // đã bán
     if (x.got && (x.got < today || x.own)) st = today >= x.sd ? ['sell', today === x.sd ? 'BÁN hôm nay' : 'BÁN ngay', `ATC ${today === x.sd ? 'hôm nay' : 'ngay (đã qua ngày bán ' + sd + ')'}, trước GDKHQ ${dmy(x.ex)}`] : ['hold', 'GIỮ', `${x.own ? 'Đã mua' : 'Mua từ'} ${dmy(x.got)} · bán ATC ${sd}${t0(x, today)}`];
-    else if (x.got === today) st = ['buy', 'MUA', `${++k > 1 || C.filter((y) => y.got === today).length > 1 ? 'Ưu tiên ' + k + ' · ' : ''}Mua đến ${dmy(x.b)} · bán ATC ${sd}`];
+    else if (x.got === today) st = ['buy', 'MUA', `${++k > 1 || C.filter((y) => y.got === today).length > 1 ? 'Ưu tiên ' + k + ' · ' : ''}Mua đến ${dmy(x.b)} · bán ATC ${sd}${x.val < 0.5 ? ` · <span class="sub">ít thanh khoản: mỗi phiên ≤ ~${fmtN(x.val * 100, 0)} tr, rải nhiều phiên</span>` : ''}`];
     else if (x.a <= today && today <= x.b) st = ['wait', 'DỰ PHÒNG', `Đã đủ 3 mã · có chỗ trước ${dmy(x.b)} thì mua`];
     else if (useMine) continue;
     else if (today < x.a) st = ['wait', 'CHỜ', `Mua từ ${dmy(x.a)} · bán ATC ${sd}`];
@@ -923,10 +923,10 @@ async function drawMacro() {
   : `${(m.long || []).length ? `<b>Suy luận dài hạn</b><ul>${m.long.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`}
   <b>Nhóm ngách mạnh nhất 10 phiên</b><table><tbody>${G}</tbody></table>
   <b>Hiệu quả backtest</b><table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">PP1 Lướt cổ tức + T+0 (2022+)</td><td class="up">+50,7%</td><td class="dn">−11,4%</td></tr>
-  <tr><td class="l">PP1 + Cổ thưởng (2022+)</td><td class="up">+69,9%</td><td class="dn">−13,9%</td></tr>
-  <tr><td class="l">PP2 Dẫn sóng + T+0 (2022+)</td><td class="up">+39,4%</td><td class="dn">−16,4%</td></tr>
-  <tr><td class="l">VN-Index (2022+)</td><td>+1,2%</td><td class="dn">−40%</td></tr></tbody></table>`;
+  <tr><td class="l">PP1 Lướt cổ tức + T+0</td><td class="up">+58% <span class="sub">2022+</span><br>+50% <span class="sub">2016+</span></td><td class="dn">−13%<br>−25%</td></tr>
+  <tr><td class="l">PP1 + Cổ thưởng</td><td class="up">+70% <span class="sub">2022+</span></td><td class="dn">−14%</td></tr>
+  <tr><td class="l">PP2 Dẫn sóng + T+0</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
+  <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table>`;
   el.hidden = false;
 }
 drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
