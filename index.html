@@ -554,7 +554,7 @@ function drawTin() {
   const r = {min: 5, run: 5, ...d.rule}, today = vnToday(), L = [];
   const have = new Set(d.ev.map((e) => e.s));
   const extra = (TIN.e || []).filter((x) => x.ex && !have.has(x.s)).map((x) => ({s: x.s, ex: x.ex, d: x.amt, px: x.px, val: 1, fl: null, board: false, nq: true}));
-  // Chạy lại quy tắc từng phiên (tối đa 2 mã, ưu tiên mã biên độ dao động 20 phiên lớn nhất) để biết mã nào thật sự được mua.
+  // Chạy lại quy tắc từng phiên (tối đa 2 mã, ưu tiên cổ tức cao nhất) để biết mã nào thật sự được mua.
   const C = [];
   for (const e of [...d.ev, ...extra]) {
     const px = TIN.px[e.s] || e.px, dy = e.d / px * 100;
@@ -562,7 +562,7 @@ function drawTin() {
     const n = sessions(today, e.ex); if (n < 1) continue;
     const hi = dy >= 8 ? (t0Mode() ? 25 : 15) : (t0Mode() ? 20 : r.win), lo = dy >= 8 ? 7 : r.min;
     let a = addSess(e.ex, -hi); const pub = e.pub ? addSess(e.pub, 1) : null; if (pub && pub > a) a = pub;
-    C.push({...e, ref: e.px, px, dy, n, a, b: addSess(e.ex, -lo), sd: addSess(e.ex, -SOFF), score: dy - (e.val > 10 ? 5 : 0) + 50 * (e.rg || 0)});
+    C.push({...e, ref: e.px, px, dy, n, a, b: addSess(e.ex, -lo), sd: addSess(e.ex, -SOFF), score: dy - (e.val > 10 ? 5 : 0)});
   }
   // Điểm mua theo lịch các năm trước (d.pre): mã chia cổ tức >= 5% cùng mùa 2 năm liền được mua từ 10 phiên trước ngày dự kiến công bố,
   // có tin thì giữ như thường, quá 5 phiên chưa có tin thì bán. Chỉ dùng chỗ trống, tối đa 1 mã mua sớm cùng lúc.
@@ -572,7 +572,7 @@ function drawTin() {
     const a = addSess(p.P, -10), x = C.find((y) => y.s === p.s);
     if (x) { const lim = addSess(x.ex, x.dy >= 8 ? -25 : -20), na = a > lim ? a : lim; if (na < x.a) { x.preTo = x.a; x.a = na; x.P = p.P; } continue; }
     const sd = addSess(p.P, 5); if (sd < today) continue;
-    C.push({...p, ex: null, ref: p.px, px, dy, n: sessions(today, sd), a, b: addSess(p.P, 3), sd, pre: true, score: dy - (p.val > 10 ? 5 : 0) + 50 * (p.rg || 0)});
+    C.push({...p, ex: null, ref: p.px, px, dy, n: sessions(today, sd), a, b: addSess(p.P, 3), sd, pre: true, score: dy - (p.val > 10 ? 5 : 0)});
   }
   const isPre = (x, day) => x.pre || (x.preTo && day < x.preTo);
   const pos = new Map();   // mã -> ngày mua
@@ -606,7 +606,7 @@ function drawTin() {
       L.push({...x, st}); continue;
     }
     if (x.got && today > x.sd && !x.own) continue;   // đã bán
-    if (x.got && (x.got < today || x.own)) st = today >= x.sd ? ['sell', today === x.sd ? 'BÁN hôm nay' : 'BÁN ngay', `ATC ${today === x.sd ? 'hôm nay' : 'ngay (đã qua ngày bán ' + sd + ')'}, trước GDKHQ ${dmy(x.ex)}`] : ['hold', 'GIỮ', `${x.own ? 'Đã mua' : 'Mua từ'} ${dmy(x.got)} · ${((rf) => { const w = addSess(x.sd, -4); return today >= w ? `<b>đặt chờ bán ${fmtP(lvUp(rf[0], 5, x.sx || 'HOSE', rf[1]))}</b> (+5% tham chiếu) hoặc giá vốn +10% nếu thấp hơn · không khớp thì ATC ${sd}` : `<b>đặt chờ bán giá vốn +10%</b> · từ ${dmy(w)} hạ xuống +5% tham chiếu · không khớp thì ATC ${sd}`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0])}${today <= x.b ? ((rf) => ` · <b>chưa khớp thì đặt chờ ${today >= addSess(x.b, -5) ? fmtP(rf[0]) + ' (tham chiếu)' : fmtP(lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]))}</b>`)(TIN.rf[x.s] || [x.ref || x.px, 0, 0]) : ''}${t0(x, today)}`];
+    if (x.got && (x.got < today || x.own)) st = today >= x.sd ? ['sell', today === x.sd ? 'BÁN hôm nay' : 'BÁN ngay', `ATC ${today === x.sd ? 'hôm nay' : 'ngay (đã qua ngày bán ' + sd + ')'}, trước GDKHQ ${dmy(x.ex)}`] : ['hold', 'GIỮ', `${x.own ? 'Đã mua' : 'Mua từ'} ${dmy(x.got)} · ${((rf) => { const w = addSess(x.sd, -4); return today >= w ? `<b>đặt chờ bán ${fmtP(lvUp(rf[0], 4.5, x.sx || 'HOSE', rf[1]))}</b> (+4,5% tham chiếu) hoặc giá vốn +10% nếu thấp hơn · không khớp thì ATC ${sd}` : `<b>đặt chờ bán giá vốn +10%</b> · từ ${dmy(w)} hạ xuống +4,5% tham chiếu · không khớp thì ATC ${sd}`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0])}${today <= x.b ? ((rf) => ` · <b>chưa khớp thì đặt chờ ${today >= addSess(x.b, -5) ? fmtP(rf[0]) + ' (tham chiếu)' : fmtP(lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]))}</b>`)(TIN.rf[x.s] || [x.ref || x.px, 0, 0]) : ''}${t0(x, today)}`];
     else if (x.got === today) st = ['buy', 'MUA', `${++k > 1 || C.filter((y) => y.got === today).length > 1 ? 'Ưu tiên ' + k + ' · ' : ''}${((rf) => { const lim = lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]), atc = addSess(x.b, -5); return today < atc ? `<b>Đặt chờ mua ${fmtP(lim)}</b> (−2% tham chiếu), không khớp thì mai đặt lại · từ ${dmy(atc)} đặt chờ giá tham chiếu` : `<b>Đặt chờ mua ${fmtP(rf[0])}</b> (giá tham chiếu)`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0])} · mua đến ${dmy(x.b)} · bán ATC ${sd} · <b>${x.sx === 'HOSE' && x.val >= 1 ? (x.solo ? '104' : '65') + '% NAV (margin TK đuôi 8)' : (x.solo ? '80' : '50') + '% NAV, tiền mặt'}</b>${x.val < 0.5 ? ` · <span class="sub">ít thanh khoản: mỗi phiên ≤ ~${fmtN(x.val * 100, 0)} tr, rải nhiều phiên</span>` : ''}`];
     else if (x.a <= today && today <= x.b) st = ['wait', 'DỰ PHÒNG', `Đã đủ 2 mã · có chỗ trước ${dmy(x.b)} thì mua`];
     else if (useMine) continue;
@@ -978,7 +978,7 @@ async function drawMacro() {
   : `${(m.long || []).length ? `<details class="lg2"><summary><b>Suy luận dài hạn</b> <span class="sub">${m.long.map((x) => esc(x.split(':')[0])).join(' · ')}</span></summary><ul>${m.long.map((x) => { const i = x.indexOf(':'); return `<li>${i > 0 ? `<b>${esc(x.slice(0, i))}</b>${esc(x.slice(i))}` : esc(x)}</li>`; }).join('')}</ul></details>` : ''}`}
   </div><div><b>Nhóm ngách mạnh nhất 10 phiên</b><table><tbody>${G}</tbody></table></div>
   <div><b>Hiệu quả backtest</b><table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">PP1 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</td><td class="up">+143% <span class="sub">2022+</span><br>+139% <span class="sub">2016+</span></td><td class="dn">−21%<br>−22%</td></tr><tr><td class="l">PP1 riêng <span class="sub">cổ tức + cổ thưởng + T+0 + margin 1,3</span></td><td class="up">+111% <span class="sub">2022+</span><br>+105% <span class="sub">2016+</span></td><td class="dn">−20%<br>−24%</td></tr>
+  <tr><td class="l">PP1 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</td><td class="up">+152% <span class="sub">2022+</span><br>+146% <span class="sub">2016+</span></td><td class="dn">−19%<br>−20%</td></tr><tr><td class="l">PP1 riêng <span class="sub">cổ tức + cổ thưởng + T+0 + margin 1,3</span></td><td class="up">+116% <span class="sub">2022+</span><br>+108% <span class="sub">2016+</span></td><td class="dn">−17%<br>−24%</td></tr>
   <tr><td class="l">PP2 Dẫn sóng + T+0</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
   <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table></div></div>`;
   el.hidden = false;
@@ -1034,7 +1034,7 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
   const path = (k) => C.map((c, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(c[k]).toFixed(1)).join('');
   let grid = ''; C.forEach((c, i) => { if (i && c[0].slice(0, 4) !== C[i - 1][0].slice(0, 4)) grid += `<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H - 18}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><text x="${X(i) + 6}" y="${H - 4}" fill="var(--mut)" font-size="13">${c[0].slice(2, 4)}</text>`; });
   const mx = Math.max(...d.years.map((y) => Math.abs(y[1])));
-  el.innerHTML = `<h2>Hiệu suất PP1 so với VN-Index <span class="sub" style="font-size:13px;font-weight:400">2 mã ưu tiên biên độ, chờ bán +10%/+5% · cổ tức + cổ thưởng + T+0 + margin 1,3 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</span></h2>
+  el.innerHTML = `<h2>Hiệu suất PP1 so với VN-Index <span class="sub" style="font-size:13px;font-weight:400">2 mã ưu tiên cổ tức cao, chờ bán +10%/+4,5% · cổ tức + cổ thưởng + T+0 + margin 1,3 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</span></h2>
    <div class="ch"><div class="lg"><b class="up">Tài khoản ${f1((L[1] - 1) * 100)} · ${f1(d.k ? d.k.c16 : cg(L[1]))}/năm · sụt tối đa ${f1(d.dd ?? dd(1))}</b><br><span class="sub">VN-Index ${f1((L[2] - 1) * 100)} · ${f1(cg(L[2]))}/năm · sụt tối đa ${f1(d.idd ?? dd(2))}</span></div>
    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}<path d="${path(2)}" fill="none" stroke="#8b9bab" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${path(1)}" fill="none" stroke="var(--up)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
    <div class="yr">${d.years.map(([y, a, b]) => `<b>${y}${d.exact && y < d.exact.from ? '*' : ''}</b><div class="bar ${a < 0 ? 'n' : ''}" style="width:${Math.max(1, Math.abs(a) / mx * 100)}%"></div><span><b class="${a >= 0 ? 'up' : 'dn'}">${f1(a)}</b> · VN-Index ${f1(b)}</span>`).join('')}</div>`;
