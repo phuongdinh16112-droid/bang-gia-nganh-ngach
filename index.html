@@ -939,10 +939,10 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
   for (const x of T) (Y[x[1].slice(0, 4)] ||= []).push(x);
   const pc = (v) => `<span class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${fmtN(v, 1)}%</span>`;
   const w = T.filter((x) => x[8] > 0).length;
-  el.innerHTML = `<details><summary>Nhật ký lệnh PP1 <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh từ ${T[T.length - 1][0].slice(0, 4)} · thắng ${Math.round(w / T.length * 100)}% · TB ${pc(T.reduce((a, x) => a + x[8], 0) / T.length)} / lệnh gồm lướt T+0</span></summary>
+  el.innerHTML = `<details><summary>Nhật ký lệnh PP1 <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh từ ${T[T.length - 1][0].slice(0, 4)} · thắng ${Math.round(w / T.length * 100)}%</span></summary>
   <div class="scroll"><table><thead><tr><th class="l">Mã</th><th>Mua</th><th>Bán</th><th>GDKHQ</th><th>Cổ tức</th><th>Giá mua</th><th>Giá bán</th><th>Cổ phiếu</th><th>Gồm T+0</th></tr></thead><tbody>
   ${Object.keys(Y).sort().reverse().map((y) => { const r = Y[y], ww = r.filter((x) => x[8] > 0).length, tb = r.reduce((a, x) => a + x[8], 0) / r.length;
-    return `<tr class="yh"><td colspan="9">${y} · ${r.length} lệnh · thắng ${Math.round(ww / r.length * 100)}% · TB ${pc(tb)}</td></tr>` + r.map((x) => `<tr><td class="l"><b>${esc(x[2])}</b></td><td>${dmy(x[0])}</td><td>${dmy(x[1])}</td><td>${dmy(x[5])}</td><td>${fmtN(x[4], 1)}%</td><td>${fmtN(x[6], 2)}</td><td>${fmtN(x[7], 2)}</td><td>${pc(x[3])}</td><td><b>${pc(x[8])}</b></td></tr>`).join(''); }).join('')}
+    return `<tr class="yh"><td colspan="9">${y} · ${r.length} lệnh · thắng ${Math.round(ww / r.length * 100)}%</td></tr>` + r.map((x) => `<tr><td class="l"><b>${esc(x[2])}</b></td><td>${dmy(x[0])}</td><td>${dmy(x[1])}</td><td>${dmy(x[5])}</td><td>${fmtN(x[4], 1)}%</td><td>${fmtN(x[6], 2)}</td><td>${fmtN(x[7], 2)}</td><td>${pc(x[3])}</td><td><b>${pc(x[8])}</b></td></tr>`).join(''); }).join('')}
   </tbody></table></div></details>`;
   el.hidden = false;
 })();
