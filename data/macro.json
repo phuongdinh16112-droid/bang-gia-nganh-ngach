@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 88.25,
-  "c20": -8.2,
+  "px": 88.71,
+  "c20": -7.7,
   "ma50": false
  },
  "vni": {
@@ -347,6 +347,10 @@
    "u": "https://cafef.vn/ha-noi-lay-y-kien-quy-hoach-moi-tai-6-phuong-nam-giua-song-to-lich-va-song-nhue-188261222090949556.chn"
   },
   {
+   "t": "Ngành chiến lược của Trung Quốc nguy cơ ‘hụt hơi’ sau đòn của Mỹ",
+   "u": "https://cafef.vn/nganh-chien-luoc-cua-trung-quoc-nguy-co-hut-hoi-sau-don-cua-my-188261223190859848.chn"
+  },
+  {
    "t": "Con trai của tỷ phú truyền thông từ chối thừa kế 133.000 tỷ đồng",
    "u": "https://cafef.vn/con-trai-cua-ty-phu-truyen-thong-tu-choi-thua-ke-133000-ty-dong-188261223145855917.chn"
   },
@@ -461,17 +465,13 @@
   {
    "t": "Tổng thống Ukraine bổ nhiệm nhiều đại sứ mới trong đợt cải tổ ngoại giao quy mô lớn",
    "u": "https://cafef.vn/tong-thong-ukraine-bo-nhiem-nhieu-dai-su-moi-trong-dot-cai-to-ngoai-giao-quy-mo-lon-188261223071909089.chn"
-  },
-  {
-   "t": "IMF: Ukraine mất khả năng thanh toán",
-   "u": "https://cafef.vn/imf-ukraine-mat-kha-nang-thanh-toan-188261223072120518.chn"
   }
  ],
  "hh": {
-  "brent": -8.2,
-  "brent_px": 88.25,
-  "gas": -3.6,
-  "gas_px": 3.172,
+  "brent": -7.7,
+  "brent_px": 88.68,
+  "gas": -3.5,
+  "gas_px": 3.174,
   "act": [
    "Nhựa"
   ],
@@ -485,7 +485,7 @@
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Phiên 22/12: Khối ngoại đảo chiều mua ròng gần 400 tỷ đồng, gom mạnh m”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -8,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -7,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
