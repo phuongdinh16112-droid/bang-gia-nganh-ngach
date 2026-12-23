@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.51,
-  "c20": -5.8,
+  "px": 90.43,
+  "c20": -5.9,
   "ma50": false
  },
  "vni": {
@@ -145,6 +145,18 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Thông tin mới tại tuyến cao tốc hơn 18.900 tỷ đồng, rút ngắn thời gian di chuyển TP. HCM – Đà Lạt từ 6 giờ còn 3 giờ",
+   "u": "https://cafef.vn/thong-tin-moi-tai-tuyen-cao-toc-hon-18900-ty-dong-rut-ngan-thoi-gian-di-chuyen-tp-hcm-da-lat-tu-6-gio-con-3-gio-188261223125911142.chn"
+  },
+  {
+   "t": "Đề xuất thu hẹp diện bị hoãn xuất cảnh, Bộ Tài chính nói gì?",
+   "u": "https://cafef.vn/de-xuat-thu-hep-dien-bi-hoan-xuat-canh-bo-tai-chinh-noi-gi-188261223133149418.chn"
+  },
+  {
+   "t": "Chung tay vì nguồn nước bền vững",
+   "u": "https://cafef.vn/chung-tay-vi-nguon-nuoc-ben-vung-188261223132835308.chn"
+  },
   {
    "t": "Quy định về khiếu nại và giải quyết khiếu nại trong lĩnh vực lao động",
    "u": "https://cafef.vn/quy-dinh-ve-khieu-nai-va-giai-quyet-khieu-nai-trong-linh-vuc-lao-dong-188261223101938272.chn"
@@ -334,18 +346,6 @@
    "u": "https://cafef.vn/bo-cong-an-cong-bo-7-thu-tuc-moi-nguoi-dung-flycam-can-biet-188261221223531369.chn"
   },
   {
-   "t": "Thủ tướng nói về đàm phán thương mại Việt - Mỹ: Có những cuộc gọi lúc nửa đêm",
-   "u": "https://cafef.vn/thu-tuong-noi-ve-qua-trinh-dam-phan-thue-quan-voi-my-188261221224746734.chn"
-  },
-  {
-   "t": "WB phê duyệt hai khoản vay mới hỗ trợ Việt Nam thúc đẩy tăng trưởng bền vững",
-   "u": "https://cafef.vn/wb-phe-duyet-hai-khoan-vay-moi-ho-tro-viet-nam-thuc-day-tang-truong-ben-vung-188261221223841235.chn"
-  },
-  {
-   "t": "Nhà máy điện hạt nhân nổi duy nhất trên thế giới của Nga đủ sức cấp điện cho 100.000 dân, có bước tiến mới",
-   "u": "https://cafef.vn/nha-may-dien-hat-nhan-noi-duy-nhat-tren-the-gioi-cua-nga-du-suc-cap-dien-cho-100000-dan-co-buoc-tien-moi-188261221212420476.chn"
-  },
-  {
    "t": "GDP Campuchia bất ngờ tăng 15%",
    "u": "https://cafef.vn/gdp-campuchia-bat-ngo-tang-15-188261223112211646.chn"
   },
@@ -468,29 +468,29 @@
  ],
  "hh": {
   "brent": -2.6,
-  "brent_px": 90.51,
-  "gas": 2.1,
-  "gas_px": 3.166,
+  "brent_px": 90.43,
+  "gas": 1.9,
+  "gas_px": 3.158,
   "act": [],
   "v10": false,
   "picks": []
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (12 bài, vd: “Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (13 bài, vd: “Thông tin mới tại tuyến cao tốc hơn 18.900 tỷ đồng, rút ngắn thời gian”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Tổng thống Mỹ Trump ủng hộ Israel tấn công Hamas nếu không giải giáp”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -5,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -5,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 12,
-   "ex": "Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4 làn xe 80km/h, do các kỹ sư Việt làm chủ",
-   "u": "https://cafef.vn/viet-nam-lam-cao-toc-29000-ty-dong-co-93-cay-cau-3-ham-xuyen-nui-4-lan-xe-80km-h-do-cac-ky-su-viet-lam-chu-1882612221947264.chn",
+   "n": 13,
+   "ex": "Thông tin mới tại tuyến cao tốc hơn 18.900 tỷ đồng, rút ngắn thời gian di chuyển TP. HCM – Đà Lạt từ 6 giờ còn 3 giờ",
+   "u": "https://cafef.vn/thong-tin-moi-tai-tuyen-cao-toc-hon-18900-ty-dong-rut-ngan-thoi-gian-di-chuyen-tp-hcm-da-lat-tu-6-gio-con-3-gio-188261223125911142.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
