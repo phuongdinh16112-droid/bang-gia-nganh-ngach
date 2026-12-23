@@ -610,7 +610,7 @@ function drawTin() {
     }
   }
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday); setTimeout(drawHH);
-  el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% · đặt chờ −2% tham chiếu, 5 phiên cuối chờ giá tham chiếu, không mua ATC · mua trước GDKHQ ${t0Mode() ? '5–20 phiên (≥ 8%: 7–25)' : `${r.min}–${r.win} phiên (≥ 8%: 7–15)`} · bán ATC trước GDKHQ 3 phiên nếu chưa khớp · tối đa 2 mã, ưu tiên biên độ dao động lớn, chỉ 1 mã đủ điều kiện thì vào 80% · đặt chờ bán giá vốn +10%, 4 phiên cuối +5% tham chiếu · margin 1,3 lần chỉ mã HOSE GTGD ≥ 1 tỷ</span></h2><div id="hh"></div>
+  el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span></h2><div id="hh"></div>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th><th title="10% giá trị giao dịch trung bình 1 phiên, để khớp ATC không bị trượt giá">Tối đa/lệnh</th></tr></thead><tbody>
   ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}${bonusHTML(today)}`;
 }
@@ -619,7 +619,7 @@ function drawHH() {
   const el = $('#hh'), h = TIN.hh; if (!el || !h) return;
   const pc = (v) => `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${sgn(v)}</span>`;
   const st = !h.act.length ? 'chưa có tín hiệu, để tiền mặt' : !h.v10 ? `tín hiệu ${h.act.join(', ')} nhưng VN-Index dưới MA10: để tiền mặt` : h.picks.length ? 'giữ ' + h.picks.map((x) => `<b>${esc(x.s)}</b> <span class="sub">${fmtP(x.px)} · ${esc(x.g)}</span>`).join(', ') : 'không mã đủ thanh khoản';
-  el.innerHTML = `<p class="hh"><b>Tiền nhàn rỗi</b> (chưa đủ 2 mã cổ tức) → ${st} · Brent ${pc(h.brent)}, khí ${pc(h.gas)} /20 phiên <span class="sub">· khí +5% → Phân bón · dầu +5% → Cao su, Vận tải biển · dầu −5% → Nhựa · 4 mã mạnh nhất, xét lại 2 tuần/lần · bán khi VN-Index thủng MA10 hoặc cần tiền mua mã cổ tức</span></p>`;
+  el.innerHTML = `<p class="hh"><b>Tiền nhàn rỗi</b> (chưa đủ 2 mã cổ tức) → ${st}</p>`;
 }
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
@@ -921,7 +921,7 @@ async function drawMacro() {
     sells: P.act ? (P.drop || []).map((x) => ({s: x.s, b: ['sell', 'BÁN hôm nay'], src: 'PP2', what: 'BÁN ATC hôm nay', px: (RF[x.s] || x).px})) : []};
   drawToday();
   const el2 = document.querySelector('#pp2');
-  if (el2) { el2.innerHTML = `<h2><span class="mt m2">Phương pháp 2</span><span class="ttl">Cổ phiếu dẫn sóng</span> <span>VN-Index trên MA50 · 10 mã tăng mạnh nhất 20 phiên toàn thị trường (GTGD ≥ 1 tỷ) · xét lại mỗi 5 phiên, đặt ATC · lướt T+0 bán chờ +1/2/3%</span></h2>
+  if (el2) { el2.innerHTML = `<h2><span class="mt m2">Phương pháp 2</span><span class="ttl">Cổ phiếu dẫn sóng</span></h2>
     <div style="margin:4px 0 8px">${head}</div>${rows ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th class="l">Nhóm</th><th>20 phiên</th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}`; el2.hidden = false; }
   // Thông tin vĩ mô tổng hợp (chỉ để đọc)
   const el = document.querySelector('#macro'); if (!el) return;
