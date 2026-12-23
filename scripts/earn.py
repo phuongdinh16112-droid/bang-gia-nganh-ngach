@@ -36,6 +36,8 @@ elif today.isoformat() > e:  # đợt này đã xong → đợt kế tiếp sau 
 Ty, Tq = (Ly, Lq + 1) if Lq < 4 else (Ly + 1, 1)  # quý đang chạy lúc cầm hàng
 lst = (get("https://api-finfo.vndirect.com.vn/v4/stocks?q=type:STOCK~status:LISTED&fields=code&size=3000") or {}).get("data", [])
 codes = [x["code"] for x in lst if len(x["code"]) == 3]
+if not codes:  # VNDirect chặn → danh sách toàn sàn của VPS
+    codes = sorted({x["stock_code"] for x in (get("https://bgapidatafeed.vps.com.vn/getlistallstock") or []) if x.get("type") == "S" and len(x.get("stock_code", "")) == 3})
 if not codes:  # dự phòng khi VNDirect chặn: danh sách mã trong data/screen.json
     import os
     codes = (os.environ.get("CODES") or "").split(",") if os.environ.get("CODES") else []
