@@ -23,7 +23,7 @@ h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:700;app-
 #rs .hm td{min-width:64px;text-align:center;font-size:13px}#rs .hm td b{display:block;font-size:14px}#rs .key{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
 #rs .key div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 12px}#rs .key b{display:block;margin-bottom:2px}
 #tin,#sc,#big,#pp2{margin:0;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-#tin h2{font-size:17px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}#tin h2 span{font-size:13px;color:var(--mut);font-weight:400}
+#tin h2,#pp2 h2{font-size:17px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}#tin h2 span,#pp2 h2 span{font-size:13px;color:var(--mut);font-weight:400}
 #tin table{border-collapse:collapse;width:auto;font-variant-numeric:tabular-nums;font-size:14px}#tin td,#tin th{padding:6px 12px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 #tin th{color:var(--mut);font-weight:500;border-top:0}#tin td:first-child,#tin th:first-child,#tin td.l,#tin th.l{text-align:left}
 @media (max-width:560px){#tin th:nth-child(3),#tin td:nth-child(3),#tin th:nth-child(n+5),#tin td:nth-child(n+5),#tin td:not(.l) .sub{display:none}#tin .upc th:nth-child(4),#tin .upc td:nth-child(4){display:table-cell}#tin td,#tin th{padding:6px 5px}#tin td.l{white-space:normal}#tin table{font-size:13px}}
@@ -122,7 +122,7 @@ body:not([data-t=sig]) #two,body:not([data-t=sig]) #big,body:not([data-t=sig]) #
 #tt th:nth-child(n+8),#tt td:nth-child(n+8){display:none}#two td .sub,#two td.src,#two td.src a{white-space:nowrap}#two table{font-size:13.5px}#two h2>span:not(.mt):not(.b):not(.ttl){display:block;margin-top:6px}}
 #tin h2 .mt,#sc h2 .mt,#pp2 h2 .mt{font-size:12.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;border:0;border-radius:6px;padding:3px 9px;margin-right:10px;vertical-align:4px}
 #tin h2 .m1{background:#12351f;color:var(--up)}#sc h2 .m2,#pp2 h2 .m2{background:#132a4a;color:#60a5fa}
-#tin h2 .ttl,#sc h2 .ttl{font-size:22px;font-weight:800;color:var(--fg,#f1f3f6);margin-right:6px}
+#tin h2 .ttl,#sc h2 .ttl,#pp2 h2 .ttl{font-size:22px;font-weight:800;color:var(--fg,#f1f3f6);margin-right:6px}
 #two>#tin{border-top:3px solid var(--up)}#two>#pp2{border-top:3px solid #60a5fa}#two>#sc{border-top:3px solid #60a5fa}
 #tin>h2,#sc>h2{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
 tr.r-buy td{background:rgba(34,197,94,.09)}tr.r-sell td{background:rgba(239,68,68,.10)}tr.r-hold td{background:rgba(234,179,8,.06)}
@@ -500,7 +500,7 @@ function drawDip() {
   ${L.map((x) => `<tr><td><b>${esc(x.s)}</b>${x.a <= today ? ' <span class="b buy">ĐẶT CHỜ</span>' : ''}</td><td>${fmtN(x.dy, 1)}%</td><td>${fmtP(x.px)}</td><td class="up">${fmtP(x.lim)}</td><td>${dmy(x.a)}</td><td>${dmy(x.last)}</td><td>${dmy(x.sd)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Hiện chưa có mã UPCoM nào đạt điều kiện.</p>'}`;
 }
 const SOFF = 3;
-const t0Mode = () => localStorage.getItem('t0m') === '1';   // lướt T+0: mở cửa sổ mua sớm hơn (≥ 8%: 25 phiên, 5–8%: 20 phiên)
+const t0Mode = () => true;   // lướt T+0: mở cửa sổ mua sớm hơn (≥ 8%: 25 phiên, 5–8%: 20 phiên)
 // T+0 bằng hàng có sẵn (lượng giữ không đổi): mua chờ −1/−2/−3% khớp thì bán ATC phần cổ cũ; bán chờ +1/+2/+3% khớp thì mua lại ATC.
 // Backtest tài khoản (được hoàn phí, chỉ thuế bán 0,1%) từ 2022: nấc gần +37,8%/năm, sụt −11%; rải 4 nấc 15–30–60–90% biên độ +35,6%, sụt −11,2%
 // (không T+0: +32,6%, sụt −13,5%).
@@ -583,7 +583,7 @@ function drawTin() {
     }
   }
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
-  el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <button id="t0m" class="b ${t0Mode() ? 'buy' : 'wait'}" style="font-size:13px;cursor:pointer;border:0" title="Bật nếu anh lướt T+0 mỗi phiên: mua sớm hơn để có thêm phiên lướt. Backtest từ 2022 (hoàn phí): +50,6%/năm, sụt −11%; không lướt thì không nên bật (sụt −19%).">Chế độ lướt T+0: ${t0Mode() ? 'BẬT' : 'TẮT'}</button> <span>Cổ tức ≥ ${r.dy}% · mua trước GDKHQ ${t0Mode() ? '5–20 phiên (≥ 8%: 7–25)' : `${r.min}–${r.win} phiên (≥ 8%: 7–15)`} · bán ATC trước GDKHQ 3 phiên · tối đa 3 mã</span></h2>
+  el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% · mua trước GDKHQ ${t0Mode() ? '5–20 phiên (≥ 8%: 7–25)' : `${r.min}–${r.win} phiên (≥ 8%: 7–15)`} · bán ATC trước GDKHQ 3 phiên · tối đa 3 mã</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th><th title="10% giá trị giao dịch trung bình 1 phiên, để khớp ATC không bị trượt giá">Tối đa/lệnh</th></tr></thead><tbody>
   ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
 }
@@ -874,7 +874,7 @@ async function drawMacro() {
     return `<tr class="r-${st[0]}"><td><b>${esc(x.s)}</b></td><td class="l"><span class="b ${st[0]}">${st[1]}</span></td><td>${fmtP(px)}</td><td class="l">${st[2]}${t0 ? `<br><span class="sub">T+0: bán chờ ${t0} → khớp thì mua lại ATC</span>` : ''}</td><td class="l">${esc(x.g)}</td><td>${sg(x.r20)}</td></tr>`; };
   let rows = '', head;
   if (!P.reb) head = '<span class="b wait">CHƯA ĐỦ DỮ LIỆU</span>';
-  else if (!P.ok) head = `<span class="b ${P.act ? 'sell' : 'wait'}">${P.act ? 'BÁN HẾT ATC hôm nay' : 'ĐỨNG NGOÀI'}</span> VN-Index dưới MA50 · không mua mã ngách · xét lại ATC ${dmy(nx)}`;
+  else if (!P.ok) head = `<span class="b ${P.act ? 'sell' : 'wait'}">${P.act ? 'BÁN HẾT ATC hôm nay' : 'ĐỨNG NGOÀI'}</span> VN-Index dưới MA50 · không mua mới · xét lại ATC ${dmy(nx)}`;
   else {
     head = `<span class="b buy">ĐƯỢC VÀO</span> ${P.act ? 'hôm nay là phiên xét lại · đặt lệnh ATC' : `đang cầm · xét lại ATC ${dmy(nx)}`}`;
     rows = (P.hold || []).map((x) => row(x, P.act && P.new.includes(x.s) ? ['buy', 'MUA ATC hôm nay', `1/5 vốn PP2 · giữ tới phiên xét lại ${dmy(nx)}`] : ['hold', 'GIỮ', `cầm từ ${dmy(P.since[x.s])} · xét lại ATC ${dmy(nx)}`])).join('')
@@ -890,7 +890,14 @@ async function drawMacro() {
   el.innerHTML = `<h2>Thông tin vĩ mô tổng hợp <span class="sub" style="font-size:13px;font-weight:400">${m.asof.split('-').reverse().join('/')}</span></h2>
   <div class="kv">${v ? `<span>VN-Index ${fmtN(v.px, 1)} · 20 phiên ${sg(v.c20)} · ${v.up ? '<b class="up">trên MA50</b>' : '<b class="dn">dưới MA50</b>'}</span>` : ''}
   ${b ? `<span>Dầu Brent ${fmtN(b.px, 2)} USD (${b.d.split('-').reverse().slice(0, 2).join('/')}) · 20 phiên ${sg(b.c20)}</span>` : ''}</div>
-  <b>Nhận định chuyên gia</b><ul>${(m.expert || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+  ${m.ai ? (() => { const A = m.ai, L = (a) => (a || []).map(esc).join(', ');
+    return `<b>Nhận định chuyên gia</b><p class="ai">${esc(A.boi_canh || '')}</p>
+    <b>Chuỗi suy luận</b><ul>${(A.chuoi || []).map((c) => `<li><b>${esc(c.su_kien)}</b> <span class="sub">(${esc(c.ky_han || '')})</span><br>${esc(c.suy_luan)}${c.loi && c.loi.length ? `<br><span class="up">Lợi: ${L(c.loi)}</span>` : ''}${c.hai && c.hai.length ? ` · <span class="dn">Hại: ${L(c.hai)}</span>` : ''}</li>`).join('')}</ul>
+    ${(A.kich_ban || []).length ? `<b>Kịch bản</b><ul>${A.kich_ban.map((k) => `<li><b>${esc(k.ten)}</b> ${esc(k.xac_suat || '')} · dấu hiệu: ${esc(k.dau_hieu || '')} → ${esc(k.hanh_dong || '')}</li>`).join('')}</ul>` : ''}
+    ${(A.theo_doi || []).length ? `<b>Cần canh</b><ul>${A.theo_doi.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    <p><b>Kết luận:</b> ${esc(A.ket_luan || '')}</p>`; })()
+  : `<b>Nhận định chuyên gia</b><ul>${(m.expert || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+  ${(m.long || []).length ? `<b>Suy luận dài hạn</b><ul>${m.long.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`}
   <b>Nhóm ngách mạnh nhất 10 phiên</b><table><tbody>${G}</tbody></table>`;
   el.hidden = false;
 }
