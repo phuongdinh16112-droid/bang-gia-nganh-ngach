@@ -33,7 +33,20 @@ def runup(q, pub, ex):
     if k is not None: i = max(i, k - 10)
     i = min(i, len(ds) - 1)
     return round((q[i][1] / q[i - 20][1] - 1) * 100, 1) if i >= 20 else None
-with ThreadPoolExecutor(8) as ex: H = dict(ex.map(hist, sorted({e["code"] for e in ev})))
+# Cổ phiếu thưởng / cổ tức bằng cổ phiếu (backtest 2022–2026: tỷ lệ ≥ 20%, GTGD ≥ 1 tỷ, mua ATC trước GDKHQ 7 phiên, bán cổ cũ ATC phiên GDKHQ)
+bev = (get(f"https://api-finfo.vndirect.com.vn/v4/events?q=type:STOCKDIV,KINDDIV~locale:VN~effectiveDate:gte:{(today - datetime.timedelta(days=30)).isoformat()}~effectiveDate:lte:{b}&size=1000&sort=effectiveDate:asc") or {}).get("data", [])
+bev = [e for e in bev if len(e["code"]) == 3 and e.get("ratio")]
+with ThreadPoolExecutor(8) as ex: H = dict(ex.map(hist, sorted({e["code"] for e in ev} | {e["code"] for e in bev})))
+_bm = {}
+for e in bev:
+    k = (e["code"], e["effectiveDate"]); x = _bm.setdefault(k, {"s": e["code"], "ex": e["effectiveDate"], "r": 0, "pub": (e.get("disclosureDate") or e["effectiveDate"])[:10], "kind": []})
+    x["r"] += e["ratio"]; x["kind"].append(e.get("typeDesc") or e["type"])
+bonus = []
+for x in _bm.values():
+    h = H.get(x["s"])
+    if not h or not h["px"] or x["r"] < 20 or h["val"] < 1: continue
+    bonus.append({**x, "kind": " + ".join(dict.fromkeys(x["kind"])), "px": h["px"], "val": h["val"], "sx": FLOOR.get(x["s"]), "fl": flags.get(x["s"])})
+bonus.sort(key=lambda x: x["ex"])
 seen, out = set(), []
 for e in ev:
     k = (e["code"], e["effectiveDate"], e["dividend"], (e.get("note") or "")[:40])
@@ -175,7 +188,7 @@ else:
     plan, big = prev.get("fc", []), prev.get("big", [])
     print("dùng lại lịch dự kiến + cổ tức khủng từ lần chạy sáng")
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-           "rule": {"dy": 5, "val": 0.5, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan, "big": big},
+           "rule": {"dy": 5, "val": 0.5, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan, "big": big, "bonus": bonus},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 if FULL: print("cổ tức khủng:", [(c["s"], c["dyT"], c["dy3"], c["spike"]) for c in big])
 ok = [x for x in out if x["dy"] >= 5 and x["val"] >= 0.5]

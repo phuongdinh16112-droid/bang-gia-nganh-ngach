@@ -514,6 +514,24 @@ function t0(x, today) {
   return `<br><span class="sub">T+0 (tham chiếu ${fmtP(ref)}) ±1/2/3%: mua ${d1} · bán ${u1}</span>` +
     `<br><span class="sub">T+0 rải 4 nấc: mua ${d2} · bán ${u2}</span>`;
 }
+function bonusHTML(today) {
+  const B = (TIN.d && TIN.d.bonus) || [], R = [];
+  for (const x of B) {
+    const a0 = addSess(x.ex, -7), a = a0 > x.pub ? a0 : addSess(x.pub, 1), b = addSess(x.ex, -2), nw = addSess(x.ex, 15), px = TIN.px[x.s] || x.px; let st;
+    if (today > nw) continue;
+    if (today < a) st = ['wait', 'CHỜ', `Mua ATC ${dmy(a)} · bán cổ cũ ATC ${dmy(x.ex)}`];
+    else if (today <= b) st = ['buy', 'MUA', `<b>Mua ATC hôm nay</b> (hạn ${dmy(b)}) · bán cổ cũ ATC ${dmy(x.ex)}`];
+    else if (today < x.ex) st = ['hold', 'GIỮ', `Bán cổ cũ ATC ${dmy(x.ex)}`];
+    else if (today === x.ex) st = ['sell', 'BÁN hôm nay', 'Bán cổ cũ ATC hôm nay · cổ mới về thì bán'];
+    else st = ['hold', 'CHỜ CỔ VỀ', 'Cổ mới về tài khoản thì bán ngay'];
+    R.push({...x, px, st});
+  }
+  if (!R.length) return '';
+  return `<h3 class="dn2">Cổ thưởng <span class="sub">tỷ lệ ≥ 20% · GTGD ≥ 1 tỷ · dùng tiền rảnh, ≤ 1/3 vốn/mã</span></h3>
+  <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Tỷ lệ</th></tr></thead><tbody>
+  ${R.map((x) => `<tr class="r-${x.st[0]}"><td><b>${esc(x.s)}</b></td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)}</td><td class="up">${fmtN(x.r, 0)}% <span class="sub">${esc(x.kind)}</span></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
 function drawTin() {
   const d = TIN.d; if (!d) return;
   const r = {min: 5, run: 5, ...d.rule}, today = vnToday(), L = [];
@@ -585,7 +603,7 @@ function drawTin() {
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday);
   el.innerHTML = `<h2><span class="mt m1">Phương pháp 1</span><span class="ttl">Lướt cổ tức</span> <span>Cổ tức ≥ ${r.dy}% · mua trước GDKHQ ${t0Mode() ? '5–20 phiên (≥ 8%: 7–25)' : `${r.min}–${r.win} phiên (≥ 8%: 7–15)`} · bán ATC trước GDKHQ 3 phiên · tối đa 3 mã</span></h2>
   ${L.length ? `<div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Cổ tức</th><th title="10% giá trị giao dịch trung bình 1 phiên, để khớp ATC không bị trượt giá">Tối đa/lệnh</th></tr></thead><tbody>
-  ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}`;
+  ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)} <span class="sub">còn ${x.n}</span></td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}${bonusHTML(today)}`;
 }
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
