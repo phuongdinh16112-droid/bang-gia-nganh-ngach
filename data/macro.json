@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.93,
-  "c20": -5.4,
+  "px": 90.73,
+  "c20": -5.6,
   "ma50": false
  },
  "vni": {
@@ -145,6 +145,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Hà Nội quy hoạch loạt trục giao thông phía Tây rộng tới gần 70m",
+   "u": "https://cafef.vn/ha-noi-quy-hoach-loat-truc-giao-thong-phia-tay-rong-toi-gan-70m-188261223094215172.chn"
+  },
   {
    "t": "Đề xuất gia hạn dự án nâng cấp đường tỉnh 422 đến năm 2027",
    "u": "https://cafef.vn/de-xuat-gia-han-du-an-nang-cap-duong-tinh-422-den-nam-2027-18826122308530841.chn"
@@ -342,8 +346,8 @@
    "u": "https://cafef.vn/quoc-lo-6-doan-ba-la-xuan-mai-dat-hon-32-khoi-luong-thi-cong-188261221133344089.chn"
   },
   {
-   "t": "Thông tin quan trọng về 186 triệu thùng dầu của Việt Nam",
-   "u": "https://cafef.vn/thong-tin-quan-trong-ve-186-trieu-thung-dau-cua-viet-nam-188261221143913657.chn"
+   "t": "Bố mẹ cắm ruộng cho sang Anh du học, con trai không tìm được việc, về quê làm với lương chưa tới 10 triệu đồng",
+   "u": "https://cafef.vn/bo-me-cam-ruong-cho-sang-anh-du-hoc-con-trai-khong-tim-duoc-viec-ve-que-lam-voi-luong-chua-toi-10-trieu-dong-188261223101848855.chn"
   },
   {
    "t": "Khoảnh khắc gây kinh ngạc khi siêu tên lửa của tỷ phú Elon Musk lập kỳ tích",
@@ -460,17 +464,13 @@
   {
    "t": "Bị nước EU đòi trả lại hơn 91 tấn vàng gửi giữ từ thế kỷ trước, Nga nói gì?",
    "u": "https://cafef.vn/bi-nuoc-eu-doi-tra-lai-hon-91-tan-vang-gui-giu-tu-the-ky-truoc-nga-noi-gi-188261222143933689.chn"
-  },
-  {
-   "t": "Điểm bất thường trong ba ca mắc MERS ở Trung Quốc",
-   "u": "https://cafef.vn/diem-bat-thuong-trong-ba-ca-mac-mers-o-trung-quoc-188261222135825135.chn"
   }
  ],
  "hh": {
-  "brent": -2.1,
-  "brent_px": 90.93,
-  "gas": 1.8,
-  "gas_px": 3.157,
+  "brent": -2.3,
+  "brent_px": 90.73,
+  "gas": 1.5,
+  "gas_px": 3.145,
   "act": [],
   "v10": false,
   "picks": []
@@ -482,7 +482,7 @@
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -5,4%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -5,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
