@@ -1,5 +1,5 @@
 # Canh bảng: báo lệnh MUA / BÁN của Phương pháp 1 (lướt cổ tức) về điện thoại qua ntfy.
-# Cùng quy tắc với trang (drawTin): cổ tức tiền >= 5%, mua trong cửa sổ trước GDKHQ, tối đa 3 mã, bán ATC trước GDKHQ 3 phiên.
+# Cùng quy tắc với trang (drawTin): cổ tức tiền >= 5%, mua trong cửa sổ trước GDKHQ, tối đa 2 mã, bán ATC trước GDKHQ 3 phiên.
 # Mỗi lệnh báo một lần (lưu ở data/alert_state.json). Chỉ gửi trong phiên 8:30–14:30 giờ VN.
 import json, os, sys, datetime, urllib.request
 VN = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)
@@ -48,7 +48,7 @@ if C:
     while day <= today:
         for s in [s for s in pos if next(x for x in C if x["s"] == s)["sd"] < day]: del pos[s]
         for x in sorted([x for x in C if x["s"] not in pos and x["a"] <= day <= x["b"] and not x["got"]], key=lambda x: -x["score"]):
-            if len(pos) < 3: pos[x["s"]] = day; x["got"] = day
+            if len(pos) < 2: pos[x["s"]] = day; x["got"] = day
         day = add(day, 1)
 f = lambda v: f"{v:,.0f}".replace(",", ".")
 dm = lambda s: s[8:10] + "/" + s[5:7]
