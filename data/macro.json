@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.87,
-  "c20": -5.5,
+  "px": 90.97,
+  "c20": -5.3,
   "ma50": false
  },
  "vni": {
@@ -145,6 +145,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Đề xuất gia hạn dự án nâng cấp đường tỉnh 422 đến năm 2027",
+   "u": "https://cafef.vn/de-xuat-gia-han-du-an-nang-cap-duong-tinh-422-den-nam-2027-18826122308530841.chn"
+  },
   {
    "t": "Tiền công chăn nuôi gia công có phải nộp thuế?",
    "u": "https://cafef.vn/tien-cong-chan-nuoi-gia-cong-co-phai-nop-thue-188261223080429084.chn"
@@ -342,10 +346,6 @@
    "u": "https://cafef.vn/thong-tin-quan-trong-ve-186-trieu-thung-dau-cua-viet-nam-188261221143913657.chn"
   },
   {
-   "t": "Thế giới chạy đua về chip 1nm nhưng Việt Nam lại chọn chế tạo chip 32nm, chuyên gia nói gì?",
-   "u": "https://cafef.vn/the-gioi-chay-dua-ve-chip-1nm-nhung-viet-nam-lai-chon-che-tao-chip-32nm-chuyen-gia-noi-gi-188261221153651607.chn"
-  },
-  {
    "t": "Phát hiện tàu Trung Quốc có người lái liên tục di chuyển ở độ sâu hơn 7.000 m dưới biển, 22 lần lặp lại một nhiệm vụ đặc biệt",
    "u": "https://cafef.vn/phat-hien-tau-trung-quoc-co-nguoi-lai-lien-tuc-di-chuyen-o-do-sau-hon-7000-m-duoi-bien-22-lan-lap-lai-mot-nhiem-vu-dac-biet-188261223084030166.chn"
   },
@@ -467,8 +467,8 @@
   }
  ],
  "hh": {
-  "brent": -2.2,
-  "brent_px": 90.88,
+  "brent": -2.1,
+  "brent_px": 90.97,
   "gas": 1.5,
   "gas_px": 3.146,
   "act": [],
@@ -482,7 +482,7 @@
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -5,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -5,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
