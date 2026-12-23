@@ -2,7 +2,7 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.95,
+  "px": 90.94,
   "c20": -5.4,
   "ma50": false
  },
@@ -346,6 +346,10 @@
    "u": "https://cafef.vn/thong-tin-quan-trong-ve-186-trieu-thung-dau-cua-viet-nam-188261221143913657.chn"
   },
   {
+   "t": "Khoảnh khắc gây kinh ngạc khi siêu tên lửa của tỷ phú Elon Musk lập kỳ tích",
+   "u": "https://cafef.vn/khoanh-khac-gay-kinh-ngac-khi-sieu-ten-lua-cua-ty-phu-elon-musk-lap-ky-tich-188261223090308444.chn"
+  },
+  {
    "t": "Phát hiện tàu Trung Quốc có người lái liên tục di chuyển ở độ sâu hơn 7.000 m dưới biển, 22 lần lặp lại một nhiệm vụ đặc biệt",
    "u": "https://cafef.vn/phat-hien-tau-trung-quoc-co-nguoi-lai-lien-tuc-di-chuyen-o-do-sau-hon-7000-m-duoi-bien-22-lan-lap-lai-mot-nhiem-vu-dac-biet-188261223084030166.chn"
   },
@@ -460,17 +464,13 @@
   {
    "t": "Điểm bất thường trong ba ca mắc MERS ở Trung Quốc",
    "u": "https://cafef.vn/diem-bat-thuong-trong-ba-ca-mac-mers-o-trung-quoc-188261222135825135.chn"
-  },
-  {
-   "t": "Nga nhắc lại lời mời Tổng thống Ukraine Zelensky đến Mátxcơva, không xem xét địa điểm khác",
-   "u": "https://cafef.vn/nga-nhac-lai-loi-moi-tong-thong-ukraine-zelensky-den-matxcova-khong-xem-xet-dia-diem-khac-188261222135925811.chn"
   }
  ],
  "hh": {
   "brent": -2.1,
-  "brent_px": 90.95,
+  "brent_px": 90.93,
   "gas": 1.5,
-  "gas_px": 3.146,
+  "gas_px": 3.148,
   "act": [],
   "v10": false,
   "picks": []
