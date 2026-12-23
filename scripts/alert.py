@@ -42,20 +42,42 @@ for e in d["ev"]:
     a = add(e["ex"], -hi)
     if e.get("pub") and add(e["pub"], 1) > a: a = add(e["pub"], 1)
     C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -3), "score": dy - (5 if e["val"] > 10 else 0) + 50 * (e.get("rg") or 0), "got": None})
+# Mua sớm trước công bố (signals.json → pre): cùng quy tắc với trang — chỉ dùng chỗ trống, tối đa 1 mã mua sớm
+for q in d.get("pre") or []:
+    p = px.get(q["s"]) or q["px"]; dy = q["d"] / p * 100
+    if dy < r["dy"] or q["val"] < r["val"] or (q.get("fl") and len(q["fl"]) > r["flags"]): continue
+    a = add(q["P"], -10); x = next((y for y in C if y["s"] == q["s"]), None)
+    if x:
+        lim = add(x["ex"], -25 if x["dy"] >= 8 else -20); na = max(a, lim)
+        if na < x["a"]: x["preTo"] = x["a"]; x["a"] = na; x["P"] = q["P"]
+        continue
+    sd = add(q["P"], 5)
+    if sd < today: continue
+    C.append({**q, "ex": None, "p": p, "dy": dy, "a": a, "b": add(q["P"], 3), "sd": sd, "pre": True, "score": dy - (5 if q["val"] > 10 else 0) + 50 * (q.get("rg") or 0), "got": None})
+isp = lambda x, day: x.get("pre") or (x.get("preTo") and day < x["preTo"])
 pos = {}
 if C:
     day = min([x["a"] for x in C] + [today])
     while day <= today:
         for s in [s for s in pos if next(x for x in C if x["s"] == s)["sd"] < day]: del pos[s]
-        for x in sorted([x for x in C if x["s"] not in pos and x["a"] <= day <= x["b"] and not x["got"]], key=lambda x: -x["score"]):
-            if len(pos) < 2: pos[x["s"]] = day; x["got"] = day
+        for x in sorted([x for x in C if x["s"] not in pos and x["a"] <= day <= x["b"] and not x["got"]], key=lambda x: (bool(isp(x, day)), -x["score"])):
+            if len(pos) >= 2: break
+            if isp(x, day) and any(isp(next(y for y in C if y["s"] == s_), day) for s_ in pos): continue
+            pos[x["s"]] = day; x["got"] = day; x["early"] = bool(isp(x, day))
         day = add(day, 1)
 f = lambda v: f"{v:,.0f}".replace(",", ".")
 dm = lambda s: s[8:10] + "/" + s[5:7]
 msgs = []
 for x in C:
+    if x.get("pre"):   # mua sớm, chưa có công bố
+        why = f"năm trước công bố {dm(x['qpub'][:10])}, chia {f(x['d'])}đ ({x['dy']:.1f}% giá) · dự kiến công bố ~{dm(x['P'])}"
+        if x["got"] == today:
+            msgs.append((f"pre-buy:{x['s']}:{today}", f"MUA SỚM {x['s']}", f"Mua trước khi công bố cổ tức: đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}) · {why} · có tin thì giữ tới trước GDKHQ 3 phiên, tới {dm(x['sd'])} chưa có tin thì bán ATC"))
+        elif x["got"] and x["got"] < today and x["sd"] == today:
+            msgs.append((f"pre-sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Mua sớm nhưng tới {dm(today)} chưa công bố cổ tức → bán ATC hôm nay"))
+        continue
     if x["got"] == today:
-        msgs.append((f"buy:{x['s']}:{today}", f"MUA {x['s']}", f"Đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} đặt chờ giá tham chiếu, không mua ATC · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
+        msgs.append((f"buy:{x['s']}:{today}", f"{'MUA SỚM' if x.get('early') else 'MUA'} {x['s']}", f"Đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} đặt chờ giá tham chiếu, không mua ATC · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
     elif x["got"] and x["got"] < today and x["sd"] == today:
         msgs.append((f"sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Đặt bán ATC hôm nay {dm(today)}, trước GDKHQ {dm(x['ex'])} (không nhận cổ tức). Giá ~{f(x['p'])}"))
 st_f = "data/alert_state.json"

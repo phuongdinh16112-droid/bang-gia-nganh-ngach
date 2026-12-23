@@ -185,14 +185,43 @@ if FULL:
                        "d": round(statistics.median(w[2] for w in grp))}
         big.append({**c, "val": h["val"], "fl": flags.get(c["s"]), "nx": nx.get(c["s"]), "fc": fcx, "board": c["s"] in SYMS})
     big.sort(key=lambda c: -min(c["dyT"], c["dy3"] * 1.5))
+    # ---- Mua sớm trước công bố (backtest 2016–2026, ngày công bố thật HOSE/CafeF) ----
+    # Mã trả cổ tức tiền >= 5% giá cùng mùa 2 năm liền: mua từ 10 phiên trước ngày dự kiến công bố (= ngày công bố năm trước + 1 năm),
+    # có tin thì giữ như PP1 thường; quá 5 phiên chưa có tin thì bán. Chỉ dùng chỗ trống, tối đa 1 mã mua sớm (trang + alert.py).
+    pubm = {}
+    for x in past:
+        if x.get("disclosureDate"): pubm.setdefault((x["code"], x["effectiveDate"][:10]), x["disclosureDate"][:16].replace("T", " "))
+    try:   # giờ đăng thật trên HOSE / CafeF (chính xác hơn VNDirect)
+        for s_, m_ in json.load(open("data/pubcal.json")).items():
+            for ex_, p_ in m_.items(): pubm[(s_, ex_)] = p_
+    except Exception: pass
+    D_ = datetime.date.fromisoformat
+    pre = []
+    for s, evs in by.items():
+        p0 = Q.get(s)
+        if not p0: continue
+        for exq, dq in evs.items():
+            pq = pubm.get((s, exq))
+            if not pq or dq / p0 * 100 < 5: continue
+            P = D_(pq[:10]) + datetime.timedelta(days=365)
+            if not (today - datetime.timedelta(days=12) <= P <= today + datetime.timedelta(days=30)): continue
+            if not any(300 <= (D_(exq) - D_(z)).days <= 430 and v / p0 * 100 >= 5 for z, v in evs.items()): continue   # năm trước nữa cũng chia >= 5%
+            if any((D_(z) - D_(exq)).days >= 300 and z < today.isoformat() for z in evs): continue   # mùa này đã chia xong
+            pre.append({"s": s, "qex": exq, "qpub": pq, "P": P.isoformat(), "d": dq, "px": p0})
+    with ThreadPoolExecutor(8) as ex: H4 = dict(ex.map(hist, sorted({p["s"] for p in pre} - set(H3))))
+    H4.update(H3)
+    pre = [{**p, "val": H4[p["s"]]["val"], "rg": H4[p["s"]]["rg"], "dy": round(p["d"] / p["px"] * 100, 2), "fl": flags.get(p["s"]), "sx": FLOOR.get(p["s"]), "board": p["s"] in SYMS}
+           for p in pre if H4.get(p["s"]) and H4[p["s"]]["val"] >= 0.2]
+    pre.sort(key=lambda p: p["P"])
 
 else:
-    plan, big = prev.get("fc", []), prev.get("big", [])
+    plan, big, pre = prev.get("fc", []), prev.get("big", []), prev.get("pre", [])
     print("dùng lại lịch dự kiến + cổ tức khủng từ lần chạy sáng")
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-           "rule": {"dy": 5, "val": 0.2, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan, "big": big, "bonus": bonus},
+           "rule": {"dy": 5, "val": 0.2, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan, "big": big, "bonus": bonus, "pre": pre},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 if FULL: print("cổ tức khủng:", [(c["s"], c["dyT"], c["dy3"], c["spike"]) for c in big])
 ok = [x for x in out if x["dy"] >= 5 and x["val"] >= 0.5]
+if FULL: print("mua sớm:", [(p["s"], p["P"], p["dy"]) for p in pre])
 if FULL: print("dự kiến:", [(f["s"], f["mid"], f["dy"], len(f["past"]), f["of"]) for f in plan])
 print(len(out), "sự kiện,", len(ok), "đạt:", [(x["s"], x["ex"], x["dy"]) for x in ok])
