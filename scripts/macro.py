@@ -198,6 +198,30 @@ out["long"] = [f"{h['th']}: {h['ch']}." for h in hits[:4] if h.get("ch")]
 if b.get("c20", 0) < -5: out["long"].insert(0, "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.")
 if b.get("c20", 0) > 5: out["long"].insert(0, "Dầu tăng mạnh: chi phí đầu vào và lạm phát tăng → lãi suất khó giảm → 3–6 tháng: dầu khí, cao su, phân bón lợi; hàng không, nhựa, vận tải bộ chịu chi phí.")
 out["news"] = news[:80]
+# PP1 · tiền nhàn rỗi theo giá hàng hóa (backtest: khí +5%/20 phiên → Phân bón; Brent +5% → Cao su, Vận tải biển; Brent −5% → Nhựa;
+# 4 mã tăng mạnh nhất 20 phiên, thanh khoản ≥ 1 tỷ; bán hết khi VN-Index dưới MA10). Ghép vào PP1: 2022+ +137 → +163%/năm, sụt giữ −15%.
+try:
+    import re as _re
+    try: _cf = url("https://cafef.vn/du-lieu/hang-hoa.chn", 40).decode("utf-8", "ignore")
+    except Exception: _cf = ""
+    def _c20(csvu, name):
+        rows = [r for r in csv.reader(io.StringIO(url(csvu, 60).decode())) if r and r[0][:1].isdigit() and r[1]]
+        q = [(r[0], float(r[1])) for r in rows[-60:]]
+        m = _re.search(r'"material":"' + name + r'","last":([\d.]+).*?"lastUpdate":"(\d{4}-\d{2}-\d{2})', _cf)
+        if m and float(m.group(1)) > 0: q = [x for x in q if x[0] < m.group(2)] + [(m.group(2), float(m.group(1)))]
+        return round((q[-1][1] / q[-21][1] - 1) * 100, 1), q[-1][1]
+    cb, pb = _c20("https://raw.githubusercontent.com/datasets/oil-prices/main/data/brent-daily.csv", "Dầu Brent")
+    cg, pg = _c20("https://raw.githubusercontent.com/datasets/natural-gas/main/data/daily.csv", "Khí Tự nhiên")
+    act = (["Phân bón & hóa chất"] if cg >= 5 else []) + (["Cao su tự nhiên", "Vận tải biển"] if cb >= 5 else []) + (["Nhựa"] if cb <= -5 else [])
+    vc = [x[1] for x in v]; v10 = len(vc) >= 10 and vc[-1] >= sum(vc[-10:]) / 10
+    cand = []
+    for g in act:
+        for s_ in G.get(g, []):
+            h = [x for x in (H.get(s_) or []) if x[0] < today.isoformat()] or (H.get(s_) or [])
+            if len(h) > 21 and sum(x[2] for x in h[-20:]) / 20 >= 1e9: cand.append({"s": s_, "g": g, "r20": round((h[-1][1] / h[-21][1] - 1) * 100, 1), "px": h[-1][1]})
+    cand.sort(key=lambda x: -x["r20"])
+    out["hh"] = {"brent": cb, "brent_px": pb, "gas": cg, "gas_px": pg, "act": act, "v10": v10, "picks": cand[:4] if v10 else []}
+except Exception as e: print("hh lỗi", e)
 out["expert"] = ex; out["themes"] = hits[:8]
 json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False)[:800])
