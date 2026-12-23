@@ -185,9 +185,9 @@ if FULL:
                        "d": round(statistics.median(w[2] for w in grp))}
         big.append({**c, "val": h["val"], "fl": flags.get(c["s"]), "nx": nx.get(c["s"]), "fc": fcx, "board": c["s"] in SYMS})
     big.sort(key=lambda c: -min(c["dyT"], c["dy3"] * 1.5))
-    # ---- Mua sớm trước công bố (backtest 2016–2026, ngày công bố thật HOSE/CafeF) ----
+    # ---- PP1: điểm mua theo lịch công bố các năm trước (backtest 2016–2026, ngày công bố thật HOSE/CafeF) ----
     # Mã trả cổ tức tiền >= 5% giá cùng mùa 2 năm liền: mua từ 10 phiên trước ngày dự kiến công bố (= ngày công bố năm trước + 1 năm),
-    # có tin thì giữ như PP1 thường; quá 5 phiên chưa có tin thì bán. Chỉ dùng chỗ trống, tối đa 1 mã mua sớm (trang + alert.py).
+    # có tin thì giữ như PP1 thường; quá 5 phiên chưa có tin thì bán. Chỉ dùng chỗ trống, tối đa 1 mã chưa công bố (trang + alert.py).
     pubm = {}
     for x in past:
         if x.get("disclosureDate"): pubm.setdefault((x["code"], x["effectiveDate"][:10]), x["disclosureDate"][:16].replace("T", " "))
@@ -222,6 +222,6 @@ json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 if FULL: print("cổ tức khủng:", [(c["s"], c["dyT"], c["dy3"], c["spike"]) for c in big])
 ok = [x for x in out if x["dy"] >= 5 and x["val"] >= 0.5]
-if FULL: print("mua sớm:", [(p["s"], p["P"], p["dy"]) for p in pre])
+if FULL: print("PP1 theo lịch năm trước:", [(p["s"], p["P"], p["dy"]) for p in pre])
 if FULL: print("dự kiến:", [(f["s"], f["mid"], f["dy"], len(f["past"]), f["of"]) for f in plan])
 print(len(out), "sự kiện,", len(ok), "đạt:", [(x["s"], x["ex"], x["dy"]) for x in ok])

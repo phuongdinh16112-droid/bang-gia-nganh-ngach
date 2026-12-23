@@ -42,7 +42,7 @@ for e in d["ev"]:
     a = add(e["ex"], -hi)
     if e.get("pub") and add(e["pub"], 1) > a: a = add(e["pub"], 1)
     C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -3), "score": dy - (5 if e["val"] > 10 else 0) + 50 * (e.get("rg") or 0), "got": None})
-# Mua sớm trước công bố (signals.json → pre): cùng quy tắc với trang — chỉ dùng chỗ trống, tối đa 1 mã mua sớm
+# Điểm mua theo lịch các năm trước (signals.json → pre): cùng quy tắc với trang — chỉ dùng chỗ trống, tối đa 1 mã chưa công bố
 for q in d.get("pre") or []:
     p = px.get(q["s"]) or q["px"]; dy = q["d"] / p * 100
     if dy < r["dy"] or q["val"] < r["val"] or (q.get("fl") and len(q["fl"]) > r["flags"]): continue
@@ -69,15 +69,15 @@ f = lambda v: f"{v:,.0f}".replace(",", ".")
 dm = lambda s: s[8:10] + "/" + s[5:7]
 msgs = []
 for x in C:
-    if x.get("pre"):   # mua sớm, chưa có công bố
+    if x.get("pre"):   # chưa có công bố, mua theo lịch năm trước
         why = f"năm trước công bố {dm(x['qpub'][:10])}, chia {f(x['d'])}đ ({x['dy']:.1f}% giá) · dự kiến công bố ~{dm(x['P'])}"
         if x["got"] == today:
-            msgs.append((f"pre-buy:{x['s']}:{today}", f"MUA SỚM {x['s']}", f"Mua trước khi công bố cổ tức: đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}) · {why} · có tin thì giữ tới trước GDKHQ 3 phiên, tới {dm(x['sd'])} chưa có tin thì bán ATC"))
+            msgs.append((f"pre-buy:{x['s']}:{today}", f"MUA {x['s']}", f"Chưa công bố cổ tức, mua theo lịch năm trước: đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}) · {why} · có tin thì giữ tới trước GDKHQ 3 phiên, tới {dm(x['sd'])} chưa có tin thì bán ATC"))
         elif x["got"] and x["got"] < today and x["sd"] == today:
-            msgs.append((f"pre-sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Mua sớm nhưng tới {dm(today)} chưa công bố cổ tức → bán ATC hôm nay"))
+            msgs.append((f"pre-sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Tới {dm(today)} chưa công bố cổ tức → bán ATC hôm nay"))
         continue
     if x["got"] == today:
-        msgs.append((f"buy:{x['s']}:{today}", f"{'MUA SỚM' if x.get('early') else 'MUA'} {x['s']}", f"Đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} đặt chờ giá tham chiếu, không mua ATC · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
+        msgs.append((f"buy:{x['s']}:{today}", f"MUA {x['s']}", f"Đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} đặt chờ giá tham chiếu, không mua ATC · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
     elif x["got"] and x["got"] < today and x["sd"] == today:
         msgs.append((f"sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Đặt bán ATC hôm nay {dm(today)}, trước GDKHQ {dm(x['ex'])} (không nhận cổ tức). Giá ~{f(x['p'])}"))
 st_f = "data/alert_state.json"
