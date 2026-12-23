@@ -347,10 +347,12 @@ const COLS = [
     <div class="sub">${S.sort === 'def' && g.def != null ? 'Điểm PT ' + Math.round(g.def) + ' · ' : ''}${S.vni != null ? 'so VNI ' + sgn(g.avg - S.vni) + ' · ' : ''}${g.ratio == null ? '—' : fmtN(g.ratio, 2) + '× TB20'} · ${g.up}↑ ${g.dn}↓</div>
     <div class="chips">${g.rs.slice().sort((a, b) => b.chg - a.chg).map((r) => `<i class="${cls(r)}">${esc(r.sym)} ${sgn(r.chg).replace('%', '')}</i>`).join('')}</div>
   </button>`).join('');
-  { const R = Object.values(S.rows), ce = R.filter((r) => cls(r) === 'ce'), fl = R.filter((r) => cls(r) === 'fl'), act = R.filter((r) => r.vol > 0).length;
+  { const R = Object.values(S.rows).filter((r) => r.chg != null && r.vol > 0);
+    const ups = R.filter((r) => r.chg > 0.001).sort((a, b) => b.chg - a.chg).slice(0, 8), dns = R.filter((r) => r.chg < -0.001).sort((a, b) => a.chg - b.chg).slice(0, 8);
     const top = L.filter((x) => x.avg > 0.001).slice().sort((a, b) => b.avg - a.avg).slice(0, 4);
     const sg = (l, h) => `<div class="g"><div class="l">${l}</div><div class="chips">${h}</div></div>`;
-    $('#sum').innerHTML = $('#sum2').innerHTML = `<h3>Tóm tắt phiên</h3>${ce.length ? sg('Đang trần', ce.map((r) => `<i class="ce" data-sym="${esc(r.sym)}">${esc(r.sym)} ${fmtP(r.px)}</i>`).join('')) : ''}${fl.length ? sg('Đang sàn', fl.map((r) => `<i class="fl" data-sym="${esc(r.sym)}">${esc(r.sym)} ${fmtP(r.px)}</i>`).join('')) : ''}${top.length ? sg('Ngành tăng mạnh', top.map((x) => `<i class="up" data-sec="${esc(x.name)}">${esc(x.name)} ${sgn(x.avg)}</i>`).join('')) : ''}${sg('Khớp lệnh', `<span class="n">${act}/${R.length} mã</span>`)}`; }
+    const ch = (r) => `<i class="${cls(r)}" data-sym="${esc(r.sym)}">${esc(r.sym)} ${sgn(r.chg)}</i>`;
+    $('#sum').innerHTML = $('#sum2').innerHTML = `<h3>Tóm tắt phiên</h3>${ups.length ? sg('Tăng mạnh', ups.map(ch).join('')) : ''}${dns.length ? sg('Giảm mạnh', dns.map(ch).join('')) : ''}${top.length ? sg('Ngành tăng mạnh', top.map((x) => `<i class="up" data-sec="${esc(x.name)}">${esc(x.name)} ${sgn(x.avg)}</i>`).join('')) : ''}`; }
   const g = L.find((x) => x.name === S.sec);
   $('#dt').textContent = g.name;
   $('#hint').textContent = '';
