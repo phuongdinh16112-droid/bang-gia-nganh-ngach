@@ -518,7 +518,7 @@ function bonusHTML(today) {
   const B = (TIN.d && TIN.d.bonus) || [], R = [];
   for (const x of B) {
     const a0 = addSess(x.ex, -7), a = a0 > x.pub ? a0 : addSess(x.pub, 1), b = addSess(x.ex, -2), nw = addSess(x.ex, 15), px = TIN.px[x.s] || x.px; let st;
-    if (today > nw) continue;
+    if (today > nw || (x.fl && x.fl.length > 1)) continue;
     if (today < a) st = ['wait', 'CHỜ', `Mua ATC ${dmy(a)} · bán cổ cũ ATC ${dmy(x.ex)}`];
     else if (today <= b) st = ['buy', 'MUA', `<b>Mua ATC hôm nay</b> (hạn ${dmy(b)}) · bán cổ cũ ATC ${dmy(x.ex)}`];
     else if (today < x.ex) st = ['hold', 'GIỮ', `Bán cổ cũ ATC ${dmy(x.ex)}`];
@@ -526,6 +526,7 @@ function bonusHTML(today) {
     else st = ['hold', 'CHỜ CỔ VỀ', 'Cổ mới về tài khoản thì bán ngay'];
     R.push({...x, px, st});
   }
+  TIN.BL = R;
   if (!R.length) return '';
   return `<h3 class="dn2">Cổ thưởng <span class="sub">tỷ lệ ≥ 20% · GTGD ≥ 1 tỷ · dùng tiền rảnh, ≤ 1/3 vốn/mã</span></h3>
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Tỷ lệ</th></tr></thead><tbody>
@@ -596,7 +597,7 @@ function drawTin() {
     if (u.dy < r.dy) u.plan = `<span class="sub">Cổ tức &lt; ${r.dy}%: không vào</span>`;
     else if (!u.ex) u.plan = '<span class="sub">Chờ ngày ĐKCC</span>';
     else {
-      const a = dmy(addSess(u.ex, -r.win)), b = dmy(addSess(u.ex, -r.min)), s = dmy(addSess(u.ex, -1));
+      const a = dmy(addSess(u.ex, u.dy >= 8 ? -25 : -20)), b = dmy(addSess(u.ex, u.dy >= 8 ? -7 : -r.min)), s = dmy(addSess(u.ex, -3));
       u.plan = u.sure ? `<b>Mua ${a}–${b} · bán ATC ${s}</b>` : `Mua ~${a}–${b} · bán ~${s} <span class="sub">(dự kiến)</span>`;
     }
   }
@@ -610,15 +611,16 @@ function drawTin() {
 function drawToday() {
   const el = $('#today'); if (!el) return;
   const L = TIN.L || [], acts = (SC.acts || []), vu = vniUp();
-  const buys = [...L.filter((x) => x.st[0] === 'buy').map((x) => ({s: x.s, b: x.st, src: 'Cổ tức', what: x.st[2], px: x.px})),
+  const BL = TIN.BL || [];
+  const buys = [...L.filter((x) => x.st[0] === 'buy').map((x) => ({s: x.s, b: x.st, src: 'Cổ tức', what: x.st[2], px: x.px})), ...BL.filter((x) => x.st[0] === 'buy').map((x) => ({s: x.s, b: ['buy', 'MUA'], src: 'Cổ thưởng', what: x.st[2], px: x.px})),
     ...acts.filter((a) => a.g[0] === 'buy').map((a) => ({s: a.s, b: a.g, src: 'Kỹ thuật', what: `Mua quanh ${fmtP(a.pl.buy)} · cắt lỗ ${fmtP(a.pl.sl)} · chốt lời ${fmtP(a.pl.tp2)}`, px: a.px}))];
-  const sells = [...L.filter((x) => x.st[0] === 'sell' || x.st[0] === 'hold').map((x) => ({s: x.s, b: x.st, src: 'Cổ tức', what: x.st[2], px: x.px})),
+  const sells = [...L.filter((x) => x.st[0] === 'sell' || x.st[0] === 'hold').map((x) => ({s: x.s, b: x.st, src: 'Cổ tức', what: x.st[2], px: x.px})), ...BL.filter((x) => x.st[0] === 'sell').map((x) => ({s: x.s, b: ['sell', 'BÁN hôm nay'], src: 'Cổ thưởng', what: x.st[2], px: x.px})),
     ...acts.filter((a) => a.g[0] === 'sell').map((a) => ({s: a.s, b: a.g, src: 'Kỹ thuật', what: `Đã đạt chốt lời ${fmtP(a.pl.tp2)}`, px: a.px}))];
   const up = (TIN.upc || []).filter((u) => u.dy >= ((TIN.d && TIN.d.rule.dy) || 5)).slice(0, 5);
   const near = acts.filter((a) => a.g[1] === 'CHỜ VƯỢT').map((a) => ({...a, gap: (a.pl.buy / a.px - 1) * 100})).sort((a, b) => a.gap - b.gap).slice(0, 4);
   const row = (x) => `<div class="row"><b>${esc(x.s)}</b><span><span class="b ${x.b[0]}">${x.b[1]}</span> <span class="sub">${x.src}</span></span><span class="what">${x.what}</span><span class="px">${fmtP(x.px)}</span></div>`;
   alertNew(buys, sells);
-  const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src === 'Cổ tức' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><span class="lb">${((s) => s.charAt(0) + s.slice(1).toLowerCase())(x.b[1].replace(' (cổ tức)', ''))}</span><b class="sy">${esc(x.s)}</b></a>`;
+  const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src !== 'Kỹ thuật' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><span class="lb">${((s) => s.charAt(0) + s.slice(1).toLowerCase())(x.b[1].replace(' (cổ tức)', ''))}</span><b class="sy">${esc(x.s)}</b></a>`;
   el.innerHTML = `<div class="card sum"><b class="h">Việc hôm nay</b>
     ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : '<span class="sub">Không có lệnh mới</span>'}
     <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50</span></div>`;
@@ -710,7 +712,7 @@ function drawBig() {
   const inL = new Set((TIN.L || []).map((l) => l.s));
   const R = [...M.values()].filter((x) => !inL.has(x.s)).map((x) => {
     const px = TIN.px[x.s] || x.px0, dy = x.d ? x.d / px * 100 : null, yr = x.big ? x.big.ttm / px * 100 : null;
-    const [hi, lo] = dy >= 8 ? [15, 7] : [10, 5];
+    const [hi, lo] = dy >= 8 ? [25, 7] : [20, 5];
     let plan = '', st = '';
     if (!x.ex) plan = '<span class="sub">Chưa có ngày · chờ công bố</span>';
     else if (dy != null && dy < 5) plan = `<span class="sub">Đợt này &lt; 5% giá: không lướt</span>`;
