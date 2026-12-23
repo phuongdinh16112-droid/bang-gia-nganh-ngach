@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 89.75,
-  "c20": -6.6,
+  "px": 89.54,
+  "c20": -6.8,
   "ma50": false
  },
  "vni": {
@@ -146,6 +146,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Thủ tướng: Kịp thời thay cán bộ yếu kém, tuyển dụng nhân tài",
+   "u": "https://cafef.vn/thu-tuong-kip-thoi-thay-can-bo-yeu-kem-tuyen-dung-nhan-tai-188261223143545165.chn"
+  },
   {
    "t": "Cao tốc Biên Hòa - Vũng Tàu: 3 lần sửa chữa sau 7 tháng đưa vào khai thác",
    "u": "https://cafef.vn/cao-toc-bien-hoa-vung-tau-3-lan-sua-chua-sau-7-thang-dua-vao-khai-thac-188261223132912864.chn"
@@ -343,8 +347,12 @@
    "u": "https://cafef.vn/dien-mao-moi-cau-duong-gan-6300-ty-dong-noi-trung-tam-voi-cua-ngo-tphcm-188261222073307543.chn"
   },
   {
-   "t": "Các khoản hỗ trợ người bị thu hồi đất được hưởng từ 2027, người dân cần lưu ý",
-   "u": "https://cafef.vn/cac-khoan-ho-tro-nguoi-bi-thu-hoi-dat-duoc-huong-tu-2027-nguoi-dan-can-luu-y-188261222073806323.chn"
+   "t": "Nga ra tối hậu thư cho Armenia",
+   "u": "https://cafef.vn/nga-ra-toi-hau-thu-cho-armenia-188261223141933899.chn"
+  },
+  {
+   "t": "Nước láng giềng Việt Nam dùng 400.000 m³ băng dựng siêu công viên mùa Đông lớn nhất thế giới rộng 1,25 triệu m², huy động 10.000 công nhân lần đầu đưa cả lâu đài Frozen ra đời thực",
+   "u": "https://cafef.vn/nuoc-lang-gieng-viet-nam-dung-400000-m-bang-dung-sieu-cong-vien-mua-dong-lon-nhat-the-gioi-rong-125-trieu-m-huy-dong-10000-cong-nhan-lan-dau-dua-ca-lau-dai-frozen-ra-doi-thuc-188261223135031014.chn"
   },
   {
    "t": "Hungary phản bác cáo buộc của Thụy Điển về viện trợ cho Ukraine",
@@ -457,21 +465,13 @@
   {
    "t": "Chuyện gì cũng có thể xảy ra: Khách đi xe công nghệ bỏ quên cả...bình tro cốt",
    "u": "https://cafef.vn/chuyen-gi-cung-co-the-xay-ra-khach-di-xe-cong-nghe-bo-quen-cabinh-tro-cot-188261222213901059.chn"
-  },
-  {
-   "t": "Ukraine chi 35 triệu euro, thao luyện đánh cầu Crimea ở châu Âu",
-   "u": "https://cafef.vn/ukraine-chi-35-trieu-euro-thao-luyen-danh-cau-crimea-o-chau-au-18826122216191355.chn"
-  },
-  {
-   "t": "Elon Musk đăng ảnh 2 cổ phiếu SpaceX trị giá 308 USD trong tài khoản trẻ em, tuyên bố tiếp tục tặng hàng tháng",
-   "u": "https://cafef.vn/elon-musk-dang-anh-2-co-phieu-spacex-tri-gia-308-usd-trong-tai-khoan-tre-em-tuyen-bo-tiep-tuc-tang-hang-thang-188261222190922963.chn"
   }
  ],
  "hh": {
-  "brent": -6.6,
-  "brent_px": 89.75,
-  "gas": -4.1,
-  "gas_px": 3.156,
+  "brent": -6.8,
+  "brent_px": 89.57,
+  "gas": -3.6,
+  "gas_px": 3.172,
   "act": [
    "Nhựa"
   ],
@@ -480,18 +480,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Cao tốc Biên Hòa - Vũng Tàu: 3 lần sửa chữa sau 7 tháng đưa vào khai t”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (12 bài, vd: “Cao tốc Biên Hòa - Vũng Tàu: 3 lần sửa chữa sau 7 tháng đưa vào khai t”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Tổng thống Mỹ Trump ủng hộ Israel tấn công Hamas nếu không giải giáp”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -6,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -6,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 13,
+   "n": 12,
    "ex": "Cao tốc Biên Hòa - Vũng Tàu: 3 lần sửa chữa sau 7 tháng đưa vào khai thác",
    "u": "https://cafef.vn/cao-toc-bien-hoa-vung-tau-3-lan-sua-chua-sau-7-thang-dua-vao-khai-thac-188261223132912864.chn",
    "plus": [
