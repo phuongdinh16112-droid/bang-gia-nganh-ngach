@@ -146,6 +146,10 @@
  ],
  "news": [
   {
+   "t": "Quy định về khiếu nại và giải quyết khiếu nại trong lĩnh vực lao động",
+   "u": "https://cafef.vn/quy-dinh-ve-khieu-nai-va-giai-quyet-khieu-nai-trong-linh-vuc-lao-dong-188261223101938272.chn"
+  },
+  {
    "t": "Quy định mới về TÁI ĐỊNH CƯ",
    "u": "https://cafef.vn/quy-dinh-moi-ve-tai-dinh-cu-188261223111209246.chn"
   },
@@ -342,10 +346,6 @@
    "u": "https://cafef.vn/nha-may-dien-hat-nhan-noi-duy-nhat-tren-the-gioi-cua-nga-du-suc-cap-dien-cho-100000-dan-co-buoc-tien-moi-188261221212420476.chn"
   },
   {
-   "t": "Xóa nợ cho 2,5 triệu người nộp thuế: Hướng dẫn tra cứu mới nhất",
-   "u": "https://cafef.vn/xoa-no-cho-25-trieu-nguoi-nop-thue-huong-dan-tra-cuu-moi-nhat-188261221212121338.chn"
-  },
-  {
    "t": "Nga bất ngờ báo tin không vui",
    "u": "https://cafef.vn/nga-bat-ngo-bao-tin-khong-vui-188261223090149869.chn"
   },
@@ -469,8 +469,8 @@
  "hh": {
   "brent": -2.3,
   "brent_px": 90.75,
-  "gas": 1.8,
-  "gas_px": 3.157,
+  "gas": 1.7,
+  "gas_px": 3.154,
   "act": [],
   "v10": false,
   "picks": []
