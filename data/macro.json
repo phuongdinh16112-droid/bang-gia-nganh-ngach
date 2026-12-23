@@ -146,6 +146,10 @@
  ],
  "news": [
   {
+   "t": "Hai tuyến metro Hà Nội đổi giờ chạy 5 ngày Tết như thế nào?",
+   "u": "https://cafef.vn/hai-tuyen-metro-ha-noi-doi-gio-chay-5-ngay-tet-nhu-the-nao-188261223080634623.chn"
+  },
+  {
    "t": "Một thành phố lớn của Việt Nam vừa \"chốt\" loạt khu vực chính thức cấm chăn nuôi",
    "u": "https://cafef.vn/mot-thanh-pho-lon-cua-viet-nam-vua-chot-loat-khu-vuc-chinh-thuc-cam-chan-nuoi-188261223075757922.chn"
   },
@@ -342,8 +346,8 @@
    "u": "https://cafef.vn/doanh-nghiep-ngung-hoat-dong-chua-dong-ma-so-thue-nguoi-dai-dien-co-bi-tam-hoan-xuat-canh-188261221133450321.chn"
   },
   {
-   "t": "Thông báo mới từ cơ quan Thuế tới hàng triệu cá nhân, hộ kinh doanh ngừng hoạt động trước 23/10/2026",
-   "u": "https://cafef.vn/thong-bao-moi-tu-co-quan-thue-toi-hang-trieu-ca-nhan-ho-kinh-doanh-ngung-hoat-dong-truoc-23-10-2026-188261221150748097.chn"
+   "t": "Tổng thống Ukraine bổ nhiệm nhiều đại sứ mới trong đợt cải tổ ngoại giao quy mô lớn",
+   "u": "https://cafef.vn/tong-thong-ukraine-bo-nhiem-nhieu-dai-su-moi-trong-dot-cai-to-ngoai-giao-quy-mo-lon-188261223071909089.chn"
   },
   {
    "t": "IMF: Ukraine mất khả năng thanh toán",
@@ -460,16 +464,12 @@
   {
    "t": "Có bằng tiến sĩ Singapore, thạc sĩ Oxford nhưng vẫn phải làm shipper kiếm sống",
    "u": "https://cafef.vn/co-bang-tien-si-singapore-thac-si-oxford-nhung-van-phai-lam-shipper-kiem-song-188261222105212229.chn"
-  },
-  {
-   "t": "Chọn nhà thầu Trung Quốc xây tuyến đường sắt cao tốc 22 km nối thẳng đến sân bay, tháng 1/2027 khởi công, giá trị hợp đồng hơn 1.000 tỷ đồng",
-   "u": "https://cafef.vn/chon-nha-thau-trung-quoc-xay-tuyen-duong-sat-cao-toc-22-km-noi-thang-den-san-bay-thang-1-2027-khoi-cong-gia-tri-hop-dong-hon-1000-ty-dong-188261222001010286.chn"
   }
  ],
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (12 bài, vd: “Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Ira”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Ira”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
@@ -491,7 +491,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 3,
+   "n": 2,
    "ex": "Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Iran và Triều Tiên",
    "u": "https://cafef.vn/nghich-ly-20000-lenh-trung-phat-ma-my-ap-dat-len-nga-trung-quoc-iran-va-trieu-tien-188261222155106925.chn",
    "plus": [
