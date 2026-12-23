@@ -38,7 +38,7 @@ for e in d["ev"]:
     if dy < r["dy"] or e["val"] < r["val"] or (e.get("fl") and len(e["fl"]) > r["flags"]): continue
     n = sess(today, e["ex"])
     if n < 1: continue
-    hi, lo = (15, 7) if dy >= 8 else (r["win"], r["min"])
+    hi, lo = (25, 7) if dy >= 8 else (20, r["min"])   # chế độ lướt T+0
     a = add(e["ex"], -hi)
     if e.get("pub") and add(e["pub"], 1) > a: a = add(e["pub"], 1)
     C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -3), "score": dy - (5 if e["val"] > 10 else 0), "got": None})

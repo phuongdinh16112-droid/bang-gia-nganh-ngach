@@ -188,7 +188,7 @@ else:
     plan, big = prev.get("fc", []), prev.get("big", [])
     print("dùng lại lịch dự kiến + cổ tức khủng từ lần chạy sáng")
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-           "rule": {"dy": 5, "val": 0.5, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan, "big": big, "bonus": bonus},
+           "rule": {"dy": 5, "val": 0.2, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan, "big": big, "bonus": bonus},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 if FULL: print("cổ tức khủng:", [(c["s"], c["dyT"], c["dy3"], c["spike"]) for c in big])
 ok = [x for x in out if x["dy"] >= 5 and x["val"] >= 0.5]
