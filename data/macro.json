@@ -2,7 +2,7 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 89.79,
+  "px": 89.78,
   "c20": -6.6,
   "ma50": false
  },
@@ -146,6 +146,14 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Từ nền kinh tế nghèo đến quy mô hàng trăm tỷ USD",
+   "u": "https://cafef.vn/tu-nen-kinh-te-ngheo-den-quy-mo-hang-tram-ty-usd-188261223133405372.chn"
+  },
+  {
+   "t": "Trưởng đoàn thanh tra tiết lộ việc 'truy vết' hàng chục nghìn tỷ của doanh nghiệp xăng dầu",
+   "u": "https://cafef.vn/truong-doan-thanh-tra-tiet-lo-viec-truy-vet-hang-chuc-nghin-ty-cua-doanh-nghiep-xang-dau-188261223142048998.chn"
+  },
   {
    "t": "Công trình 36.000 tỷ đầu tiên của Việt Nam cán mốc 4,9 tỷ kWh: Đúng lúc ấy, \"vị khách lớn\" xuất hiện!",
    "u": "https://cafef.vn/cong-trinh-36000-ty-dau-tien-cua-viet-nam-can-moc-49-ty-kwh-dung-luc-ay-vi-khach-lon-xuat-hien-188261223133744581.chn"
@@ -339,14 +347,6 @@
    "u": "https://cafef.vn/tu-1-3-2027-thi-bang-lai-xe-thay-doi-nhung-gi-188261221154418289.chn"
   },
   {
-   "t": "Thủ tướng: Lấy đời sống người dân làm thước đo chất lượng tăng trưởng",
-   "u": "https://cafef.vn/thu-tuong-lay-doi-song-nguoi-dan-lam-thuoc-do-chat-luong-tang-truong-188261222071739415.chn"
-  },
-  {
-   "t": "Cục Quản lý đất đai thông tin loạt chính sách mới của Luật Đất đai 2026",
-   "u": "https://cafef.vn/cuc-quan-ly-dat-dai-thong-tin-loat-chinh-sach-moi-cua-luat-dat-dai-2026-188261221223441362.chn"
-  },
-  {
    "t": "Trúng số 3,3 tỷ đồng năm 18 tuổi, chàng trai tiêu gần hết tiền rồi vào tù",
    "u": "https://cafef.vn/trung-so-33-ty-dong-nam-18-tuoi-chang-trai-tieu-gan-het-tien-roi-vao-tu-188261223134044227.chn"
   },
@@ -469,13 +469,14 @@
  ],
  "hh": {
   "brent": -6.6,
-  "brent_px": 89.79,
-  "gas": -4.0,
-  "gas_px": 3.157,
+  "brent_px": 89.78,
+  "gas": -4.1,
+  "gas_px": 3.154,
   "act": [
    "Nhựa"
   ],
   "v10": false,
+  "v20": false,
   "picks": []
  },
  "expert": [
