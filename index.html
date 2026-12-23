@@ -116,7 +116,7 @@ body:not([data-t=board]) #lay{display:none!important}
 html{scroll-padding-top:110px}
 @media (max-width:560px){#today .vn{margin-left:0;flex-basis:100%}}
 #two{display:grid;gap:14px;margin-bottom:14px}#two>section{margin:0;min-width:0}
-body:not([data-t=sig]) #two,body:not([data-t=sig]) #big,body:not([data-t=sig]) #perf{display:none!important}
+body:not([data-t=sig]) #two,body:not([data-t=sig]) #big,body:not([data-t=jr]) #perf{display:none!important}
 @media (min-width:1100px){#two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 #two td.l{white-space:normal}#two .b{white-space:nowrap}#two td,#two th{padding:6px 7px}
 #tt th:nth-child(n+8),#tt td:nth-child(n+8){display:none}#two td .sub,#two td.src,#two td.src a{white-space:nowrap}#two table{font-size:13.5px}#two h2>span:not(.mt):not(.b):not(.ttl){display:block;margin-top:6px}}
@@ -157,7 +157,7 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #perf .ch{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}#perf .lg{font-size:14px;line-height:1.6}#perf svg{width:100%;height:240px;display:block}
 #perf .yr{display:grid;grid-template-columns:52px 1fr;gap:2px 12px;align-items:center;font-variant-numeric:tabular-nums}#perf .yr b{font-size:16px}#perf .bar{height:14px;border-radius:7px;background:var(--up)}#perf .bar.n{background:var(--dn)}#perf .yr span{grid-column:2;font-size:14px;margin-bottom:8px}
 #two.one{grid-template-columns:minmax(0,1fr)!important}
-body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=sig]) #jr{display:none!important}
+body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=jr]) #jr{display:none!important}
 #jr summary{cursor:pointer;font-weight:700;font-size:16px}#jr table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}#jr td,#jr th{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#jr th{color:var(--mut);font-weight:500}#jr .yh td{text-align:left;font-weight:700;background:rgba(255,255,255,.03)}
 #pp2 table{border-collapse:collapse;font-variant-numeric:tabular-nums}#pp2 td,#pp2 th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#pp2 th{color:var(--mut);font-weight:500}#pp2 td:first-child,#pp2 th:first-child,#pp2 .l{text-align:left}#pp2 .scroll{overflow-x:auto}#pp2 h2{font-size:17px;margin:0 0 4px}
 #macro{margin:14px 0 0;padding:12px 14px}#macro h2{font-size:17px;margin:0 0 6px}#macro ul{margin:6px 0;padding-left:18px}#macro li{margin:3px 0}#macro .kv{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:4px 0}#macro .up{color:#16a34a}#macro .dn{color:#dc2626}#macro table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}#macro td,#macro th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}#macro td:first-child,#macro th:first-child{text-align:left}#macro th{color:var(--mut);font-weight:500}#macro .scroll{overflow-x:auto}#macro .mg{display:grid;grid-template-columns:1.5fr 1fr 1.3fr;gap:8px 22px;align-items:start;margin-top:6px}#macro .mg>div{min-width:0}#macro .mg>div>b{display:block;margin-bottom:2px}#macro .mg ul{font-size:13.5px;line-height:1.45}#macro .mg table{width:100%}#macro .mg td.l,#macro .mg th.l{white-space:normal}@media(max-width:900px){#macro .mg{grid-template-columns:1fr}}
@@ -174,7 +174,7 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=sig])
   <button id="rf" hidden>Cập nhật</button>
   <button id="ntf" title="Báo khi có lệnh MUA/BÁN mới (trang cần đang mở, tab nền vẫn được)">🔔 Bật thông báo</button>
   <nav id="tabs" role="tablist" aria-label="Mục">
-    <button data-t="sig">Tín hiệu<span class="lg"> mua/bán</span></button><button data-t="board">Bảng giá ngành<span class="lg"> &amp; tin tức</span></button>
+    <button data-t="sig">Tín hiệu<span class="lg"> mua/bán</span></button><button data-t="board">Bảng giá ngành<span class="lg"> &amp; tin tức</span></button><button data-t="jr">Nhật ký lệnh</button>
   </nav>
 </header>
 <main>
@@ -186,9 +186,9 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=sig])
   </div>
   <section id="macro" class="card" aria-label="Thông tin vĩ mô" hidden></section>
   <section id="dip" class="card" aria-label="UPCoM lệnh chờ" hidden></section>
-  <section id="jr" class="card" aria-label="Nhật ký lệnh" hidden></section>
   <section id="big" aria-label="Cổ tức khủng" hidden></section>
-<section id="perf" class="card" hidden></section>
+  <section id="perf" class="card" hidden></section>
+  <section id="jr" class="card" aria-label="Nhật ký lệnh" hidden></section>
   <div id="ex" hidden></div>
   <div id="lay">
   <div id="tcol">
@@ -682,11 +682,11 @@ function setTab(k) {
   try { localStorage.setItem('tab', k); } catch {}
   if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
 }
-addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['sig', 'board'].includes(k)) setTab(k); });
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['sig', 'board', 'jr'].includes(k)) setTab(k); });
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setTab(b.dataset.t); scrollTo(0, 0); } });
 $('#today').addEventListener('click', (e) => { const k = e.target.closest('[data-go]'); if (k) setTab(k.dataset.go); });
 if (['#news', '#today', '#div', '#good'].includes(location.hash)) location.hash = location.hash === '#news' ? '#board' : '#sig';
-setTab(['sig', 'board'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (localStorage.getItem('tab') === 'board' ? 'board' : 'sig'));
+setTab(['sig', 'board', 'jr'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (['board', 'jr'].includes(localStorage.getItem('tab')) ? localStorage.getItem('tab') : 'sig'));
 async function loadTin() {
   try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
   try { const d = await getJSON('signals.json'); if (d && d.ev) { TIN.d = d; drawTin(); drawSC(); drawBig(); } } catch {}
@@ -939,7 +939,7 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
   for (const x of T) (Y[x[1].slice(0, 4)] ||= []).push(x);
   const pc = (v) => `<span class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${fmtN(v, 1)}%</span>`;
   const w = T.filter((x) => x[8] > 0).length;
-  el.innerHTML = `<details><summary>Nhật ký lệnh PP1 <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh từ ${T[T.length - 1][0].slice(0, 4)}${j.y ? ((ys) => { const g = ys.reduce((a, v) => a * (1 + v / 100), 1); return ` · tổng lãi tài khoản <b>${pc((g - 1) * 100).replace(/,\d%/, '%')}</b> (${pc((g ** (1 / ys.length) - 1) * 100)}/năm)`; })(Object.values(j.y)) : ''}</span></summary>
+  el.innerHTML = `<details open><summary>Nhật ký lệnh PP1 <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh từ ${T[T.length - 1][0].slice(0, 4)}${j.y ? ((ys) => { const g = ys.reduce((a, v) => a * (1 + v / 100), 1); return ` · tổng lãi tài khoản <b>${pc((g - 1) * 100).replace(/,\d%/, '%')}</b> (${pc((g ** (1 / ys.length) - 1) * 100)}/năm)`; })(Object.values(j.y)) : ''}</span></summary>
   <div class="scroll"><table><thead><tr><th class="l">Mã</th><th>Mua</th><th>Bán</th><th>GDKHQ</th><th>Cổ tức</th><th>Giá mua</th><th>Giá bán</th><th>Cổ phiếu</th><th>Gồm T+0</th></tr></thead><tbody>
   ${Object.keys(Y).sort().reverse().map((y) => { const r = Y[y], ww = r.filter((x) => x[8] > 0).length, tb = r.reduce((a, x) => a + x[8], 0) / r.length;
     return `<tr class="yh"><td colspan="9">${y} · ${r.length} lệnh${j.y && j.y[y] != null ? ` · lãi tài khoản ${pc(j.y[y])}` : ''}</td></tr>` + r.map((x) => `<tr><td class="l"><b>${esc(x[2])}</b></td><td>${dmy(x[0])}</td><td>${dmy(x[1])}</td><td>${dmy(x[5])}</td><td>${fmtN(x[4], 1)}%</td><td>${fmtN(x[6], 2)}</td><td>${fmtN(x[7], 2)}</td><td>${pc(x[3])}</td><td><b>${pc(x[8])}</b></td></tr>`).join(''); }).join('')}
