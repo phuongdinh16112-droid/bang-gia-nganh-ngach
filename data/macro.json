@@ -141,10 +141,18 @@
   "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
-  "Điện / năng lượng: cơ chế giá điện/DPPA → dòng tiền ổn định hơn cho điện tái tạo; thủy văn thuận lợi (La Nina) → thủy điện lãi lớn trong mùa mưa.",
-  "Dịch bệnh: dịch lan rộng → du lịch, hàng không giảm ngay; dược, thiết bị y tế tăng cầu."
+  "Dịch bệnh: dịch lan rộng → du lịch, hàng không giảm ngay; dược, thiết bị y tế tăng cầu.",
+  "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Từ ngày 1/1/2027, miễn thuế 3 năm cho doanh nghiệp nhỏ và vừa: Điều kiện thế nào?",
+   "u": "https://cafef.vn/tu-ngay-1-1-2027-mien-thue-3-nam-cho-doanh-nghiep-nho-va-vua-dieu-kien-the-nao-1882612220731325.chn"
+  },
+  {
+   "t": "Thị trường lao động đang xuất hiện diễn biến đáng chú ý",
+   "u": "https://cafef.vn/thi-truong-lao-dong-dang-xuat-hien-dien-bien-dang-chu-y-188261223001311569.chn"
+  },
   {
    "t": "Thay đổi đáng lưu ý về kỳ chi trả lương hưu tháng 1/2027: Người nhận lương hưu, trợ cấp BHXH cần biết",
    "u": "https://cafef.vn/thay-doi-dang-luu-y-ve-ky-chi-tra-luong-huu-thang-1-2027-nguoi-nhan-luong-huu-tro-cap-bhxh-can-biet-188261222231116562.chn"
@@ -338,14 +346,6 @@
    "u": "https://cafef.vn/san-bay-long-thanh-du-kien-khai-thac-tu-thang-10-2027-18826122113324681.chn"
   },
   {
-   "t": "Năm 2027, EVN dự kiến đầu tư hơn 146.600 tỷ đồng để đảm bảo cung ứng điện",
-   "u": "https://cafef.vn/nam-2027-evn-du-kien-dau-tu-hon-146600-ty-dong-de-dam-bao-cung-ung-dien-188261221131502405.chn"
-  },
-  {
-   "t": "Việt Nam sẽ có siêu công viên biển đầu tiên rộng gấp 5.000 lần SVĐ Mỹ Đình, nằm liền kề bên Vịnh di sản?",
-   "u": "https://cafef.vn/viet-nam-se-co-sieu-cong-vien-bien-dau-tien-rong-gap-5000-lan-svd-my-dinh-nam-lien-ke-ben-vinh-di-san-188261221135504282.chn"
-  },
-  {
    "t": "Tỷ lệ ủng hộ tại Ukraine: Tổng thống Zelensky giảm lợi thế; một nhân vật đặc biệt vừa thu hẹp khoảng cách",
    "u": "https://cafef.vn/ty-le-ung-ho-tai-ukraine-tong-thong-zelensky-giam-loi-the-mot-nhan-vat-dac-biet-vua-thu-hep-khoang-cach-188261223070638793.chn"
   },
@@ -470,9 +470,9 @@
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (13 bài, vd: “Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Ira”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
-  "Tin điện / năng lượng (2 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
   "Brent -10,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
@@ -505,17 +505,6 @@
    "ch": "nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên"
   },
   {
-   "th": "Điện / năng lượng",
-   "n": 2,
-   "ex": "Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?",
-   "u": "https://cafef.vn/tham-gia-dppa-doanh-nghiep-can-tinh-gi-ngoai-gia-dien-188261222135953006.chn",
-   "plus": [
-    "Điện tái tạo & thủy điện"
-   ],
-   "minus": [],
-   "ch": "cơ chế giá điện/DPPA → dòng tiền ổn định hơn cho điện tái tạo; thủy văn thuận lợi (La Nina) → thủy điện lãi lớn trong mùa mưa"
-  },
-  {
    "th": "Dịch bệnh",
    "n": 2,
    "ex": "Điểm bất thường trong ba ca mắc MERS ở Trung Quốc",
@@ -538,6 +527,17 @@
    ],
    "minus": [],
    "ch": "vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động"
+  },
+  {
+   "th": "Điện / năng lượng",
+   "n": 1,
+   "ex": "Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?",
+   "u": "https://cafef.vn/tham-gia-dppa-doanh-nghiep-can-tinh-gi-ngoai-gia-dien-188261222135953006.chn",
+   "plus": [
+    "Điện tái tạo & thủy điện"
+   ],
+   "minus": [],
+   "ch": "cơ chế giá điện/DPPA → dòng tiền ổn định hơn cho điện tái tạo; thủy văn thuận lợi (La Nina) → thủy điện lãi lớn trong mùa mưa"
   },
   {
    "th": "Khối ngoại mua ròng",
