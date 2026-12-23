@@ -215,13 +215,14 @@ try:
     cg, pg = _c20("https://raw.githubusercontent.com/datasets/natural-gas/main/data/daily.csv", "Khí Tự nhiên")
     act = (["Phân bón & hóa chất"] if cg >= 5 else []) + (["Cao su tự nhiên", "Vận tải biển"] if cb >= 5 else []) + (["Nhựa"] if cb <= -5 else [])
     vc = [x[1] for x in v]; v10 = len(vc) >= 10 and vc[-1] >= sum(vc[-10:]) / 10
+    v20 = len(vc) >= 21 and vc[-1] > sum(vc[-21:-1]) / 20   # trên MA20 → tiền nhàn rỗi được vay margin tới tổng 1,3 lần
     cand = []
     for g in act:
         for s_ in G.get(g, []):
             h = [x for x in (H.get(s_) or []) if x[0] < today.isoformat()] or (H.get(s_) or [])
             if len(h) > 21 and sum(x[2] for x in h[-20:]) / 20 >= 1e9: cand.append({"s": s_, "g": g, "r20": round((h[-1][1] / h[-21][1] - 1) * 100, 1), "px": h[-1][1]})
     cand.sort(key=lambda x: -x["r20"])
-    out["hh"] = {"brent": cb, "brent_px": pb, "gas": cg, "gas_px": pg, "act": act, "v10": v10, "picks": cand[:4] if v10 else []}
+    out["hh"] = {"brent": cb, "brent_px": pb, "gas": cg, "gas_px": pg, "act": act, "v10": v10, "v20": v20, "picks": cand[:4] if v10 else []}
 except Exception as e: print("hh lỗi", e)
 out["expert"] = ex; out["themes"] = hits[:8]
 json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
