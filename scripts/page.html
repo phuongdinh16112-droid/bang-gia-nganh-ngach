@@ -925,9 +925,7 @@ async function drawMacro() {
   : `${(m.long || []).length ? `<b>Suy luận dài hạn</b><ul>${m.long.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`}
   <b>Nhóm ngách mạnh nhất 10 phiên</b><table><tbody>${G}</tbody></table>
   <b>Hiệu quả backtest</b><table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">PP1 Lướt cổ tức + T+0</td><td class="up">+60–71% <span class="sub">2022+</span><br>+77–85% <span class="sub">2016+</span></td><td class="dn">−11%<br>−23%</td></tr>
-  <tr><td class="l">PP1 + margin 1,3 (mã HOSE)</td><td class="up">~+80% <span class="sub">2022+</span><br>~+90% <span class="sub">2016+</span></td><td class="dn">−12%<br>−27%</td></tr>
-  <tr><td class="l">PP1 + Cổ thưởng</td><td class="up">+70% <span class="sub">2022+</span></td><td class="dn">−14%</td></tr>
+  <tr><td class="l">PP1 <span class="sub">cổ tức + cổ thưởng + T+0 + margin 1,3</span></td><td class="up">+85–93% <span class="sub">2022+</span><br>~+90% <span class="sub">2016+</span></td><td class="dn">−15%<br>−27%</td></tr>
   <tr><td class="l">PP2 Dẫn sóng + T+0</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
   <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table>`;
   el.hidden = false;
