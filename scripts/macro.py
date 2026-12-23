@@ -209,7 +209,8 @@ try:
         q = [(r[0], float(r[1])) for r in rows[-60:]]
         m = _re.search(r'"material":"' + name + r'","last":([\d.]+).*?"lastUpdate":"(\d{4}-\d{2}-\d{2})', _cf)
         if m and float(m.group(1)) > 0: q = [x for x in q if x[0] < m.group(2)] + [(m.group(2), float(m.group(1)))]
-        return round((q[-1][1] / q[-21][1] - 1) * 100, 1), q[-1][1]
+        d0 = (datetime.date.fromisoformat(q[-1][0]) - datetime.timedelta(days=28)).isoformat()   # 20 phiên ≈ 28 ngày lịch (bộ CSV chậm ~1 tuần, không đếm theo dòng)
+        return round((q[-1][1] / [x[1] for x in q if x[0] <= d0][-1] - 1) * 100, 1), q[-1][1]
     cb, pb = _c20("https://raw.githubusercontent.com/datasets/oil-prices/main/data/brent-daily.csv", "Dầu Brent")
     cg, pg = _c20("https://raw.githubusercontent.com/datasets/natural-gas/main/data/daily.csv", "Khí Tự nhiên")
     act = (["Phân bón & hóa chất"] if cg >= 5 else []) + (["Cao su tự nhiên", "Vận tải biển"] if cb >= 5 else []) + (["Nhựa"] if cb <= -5 else [])
