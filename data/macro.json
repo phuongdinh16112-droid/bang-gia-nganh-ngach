@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.77,
-  "c20": -5.6,
+  "px": 90.87,
+  "c20": -5.5,
   "ma50": false
  },
  "vni": {
@@ -346,6 +346,10 @@
    "u": "https://cafef.vn/the-gioi-chay-dua-ve-chip-1nm-nhung-viet-nam-lai-chon-che-tao-chip-32nm-chuyen-gia-noi-gi-188261221153651607.chn"
   },
   {
+   "t": "Phát hiện tàu Trung Quốc có người lái liên tục di chuyển ở độ sâu hơn 7.000 m dưới biển, 22 lần lặp lại một nhiệm vụ đặc biệt",
+   "u": "https://cafef.vn/phat-hien-tau-trung-quoc-co-nguoi-lai-lien-tuc-di-chuyen-o-do-sau-hon-7000-m-duoi-bien-22-lan-lap-lai-mot-nhiem-vu-dac-biet-188261223084030166.chn"
+  },
+  {
    "t": "Dừng xây dựng dự án đường sắt gần 26.000 tỷ đồng dù đã hoàn thành 42%, nhà thầu bị yêu cầu rút khỏi công trường, chuẩn bị đấu thầu lại",
    "u": "https://cafef.vn/dung-xay-dung-du-an-duong-sat-gan-26000-ty-dong-du-da-hoan-thanh-42-nha-thau-bi-yeu-cau-rut-khoi-cong-truong-chuan-bi-dau-thau-lai-188261223092750962.chn"
   },
@@ -460,26 +464,31 @@
   {
    "t": "Nga nhắc lại lời mời Tổng thống Ukraine Zelensky đến Mátxcơva, không xem xét địa điểm khác",
    "u": "https://cafef.vn/nga-nhac-lai-loi-moi-tong-thong-ukraine-zelensky-den-matxcova-khong-xem-xet-dia-diem-khac-188261222135925811.chn"
-  },
-  {
-   "t": "Lần đầu tiên trong lịch sử Liên hợp quốc không thể bầu tổng thư ký đúng hạn",
-   "u": "https://cafef.vn/lan-dau-tien-trong-lich-su-lien-hop-quoc-khong-the-bau-tong-thu-ky-dung-han-188261222134944218.chn"
   }
  ],
+ "hh": {
+  "brent": -2.2,
+  "brent_px": 90.88,
+  "gas": 1.5,
+  "gas_px": 3.146,
+  "act": [],
+  "v10": false,
+  "picks": []
+ },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (12 bài, vd: “Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (11 bài, vd: “Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Ira”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -5,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -5,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 12,
+   "n": 11,
    "ex": "Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4 làn xe 80km/h, do các kỹ sư Việt làm chủ",
    "u": "https://cafef.vn/viet-nam-lam-cao-toc-29000-ty-dong-co-93-cay-cau-3-ham-xuyen-nui-4-lan-xe-80km-h-do-cac-ky-su-viet-lam-chu-1882612221947264.chn",
    "plus": [
