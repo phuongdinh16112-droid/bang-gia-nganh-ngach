@@ -134,7 +134,8 @@
   "hold": [],
   "drop": [],
   "new": [],
-  "since": {}
+  "since": {},
+  "full": 1
  },
  "season": [],
  "long": [
@@ -145,6 +146,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Công trình 36.000 tỷ đầu tiên của Việt Nam cán mốc 4,9 tỷ kWh: Đúng lúc ấy, \"vị khách lớn\" xuất hiện!",
+   "u": "https://cafef.vn/cong-trinh-36000-ty-dau-tien-cua-viet-nam-can-moc-49-ty-kwh-dung-luc-ay-vi-khach-lon-xuat-hien-188261223133744581.chn"
+  },
   {
    "t": "Thông tin mới tại tuyến cao tốc hơn 18.900 tỷ đồng, rút ngắn thời gian di chuyển TP. HCM – Đà Lạt từ 6 giờ còn 3 giờ",
    "u": "https://cafef.vn/thong-tin-moi-tai-tuyen-cao-toc-hon-18900-ty-dong-rut-ngan-thoi-gian-di-chuyen-tp-hcm-da-lat-tu-6-gio-con-3-gio-188261223125911142.chn"
@@ -342,8 +347,16 @@
    "u": "https://cafef.vn/cuc-quan-ly-dat-dai-thong-tin-loat-chinh-sach-moi-cua-luat-dat-dai-2026-188261221223441362.chn"
   },
   {
-   "t": "Bộ Công an công bố 7 thủ tục mới, người dùng flycam cần biết",
-   "u": "https://cafef.vn/bo-cong-an-cong-bo-7-thu-tuc-moi-nguoi-dung-flycam-can-biet-188261221223531369.chn"
+   "t": "Trúng số 3,3 tỷ đồng năm 18 tuổi, chàng trai tiêu gần hết tiền rồi vào tù",
+   "u": "https://cafef.vn/trung-so-33-ty-dong-nam-18-tuoi-chang-trai-tieu-gan-het-tien-roi-vao-tu-188261223134044227.chn"
+  },
+  {
+   "t": "Những phát biểu ấn tượng nhất năm 2026 của các chính trị gia hàng đầu thế giới",
+   "u": "https://cafef.vn/nhung-phat-bieu-an-tuong-nhat-nam-2026-cua-cac-chinh-tri-gia-hang-dau-the-gioi-188261223074259871.chn"
+  },
+  {
+   "t": "Giá vàng có 'lội ngược dòng' trong năm 2027?",
+   "u": "https://cafef.vn/gia-vang-co-loi-nguoc-dong-trong-nam-2027-188261223114148822.chn"
   },
   {
    "t": "Giá vàng có 'lội ngược dòng' trong năm 2027?",
