@@ -1,5 +1,5 @@
 # Văn bản sớm về cổ tức tiền (trước khi có lịch GDKHQ chính thức) -> data/early.json
-# Nguồn: tin công bố + toàn văn VNDirect (nghị quyết, lấy ý kiến cổ đông, ĐHĐCĐ, tin DN) và tiêu đề tin CafeF.
+# Nguồn chính thức: văn bản công bố thông tin của DN (nghị quyết, lấy ý kiến cổ đông, ĐHĐCĐ, thông báo) qua VNDirect và bản PDF gốc. Không dùng tiêu đề báo.
 # Mã quét: mã từng chia cổ tức tiền >= 3% giá từ 2024. Chỉ giữ văn bản sau đợt GDKHQ gần nhất của mã, có số tiền/tỷ lệ cạnh cụm "cổ tức".
 # Backtest (scripts/div_bt.py + thử nghiệm): mua sớm theo văn bản không hơn mua theo lịch chính thức, nên đây là phần THEO DÕI, không phải lệnh mua.
 import json, re, sys, os, html, time, datetime, urllib.request, subprocess, shutil, tempfile
@@ -103,20 +103,22 @@ def read_doc(page_url, d):
     try: json.dump(PC, open(CACHE_F, "w"), ensure_ascii=False, separators=(",", ":"))
     except Exception: pass
     return res
+OFFI = re.compile(r"^[A-Z0-9]{3,4}\s*:|nghị quyết|thông báo|quyết định|công bố|tài liệu|biên bản|tờ trình|ngày đăng ký cuối cùng", re.I)
 def txt(h): return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", h or "")).split())
 def scan(s):
     since = max(last_ex.get(s, "2000"), (today - datetime.timedelta(days=75)).isoformat())
     docs, pdfs = [], []
     r = get(f"https://api-finfo.vndirect.com.vn/v4/news?q=tagCodes:{s}~newsDate:gt:{since}&size=200&sort=newsDate:desc")
     for x in (r or {}).get("data", []):
-        docs.append((x["newsDate"][:10], "VNDirect", x.get("newsTitle") or "", txt(x.get("newsContent"))[:4000]))
+        ti_ = x.get("newsTitle") or ""
+        if not OFFI.search(ti_): continue   # chỉ văn bản công bố thông tin, bỏ bài báo
+        docs.append((x["newsDate"][:10], "CBTT", ti_, txt(x.get("newsContent"))[:4000]))
     p = get(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=60&Type=1", raw=True)
     for m in re.finditer(r'timeTitle">([^<]+)</span>.*?href="([^"]+)" title="([^"]*)"', p or "", re.S):
         try: d = datetime.datetime.strptime(m.group(1).strip(), "%d/%m/%Y %H:%M").date().isoformat()
         except ValueError: continue
         if d <= since: continue
         ti = html.unescape(m.group(3)); href = m.group(2)
-        docs.append((d, "CafeF", ti, ""))
         if HAVE and "/du-lieu/" in href and DOCT.search(ti) and not OFFICIAL.search(ti):
             u = (href if href.startswith("http") else "https://cafef.vn" + href).split("?")[0]
             pdfs.append((d, ti, u))
