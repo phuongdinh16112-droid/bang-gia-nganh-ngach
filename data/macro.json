@@ -146,6 +146,10 @@
  ],
  "news": [
   {
+   "t": "Lưu ý những chính sách thuế thay đổi từ năm 2027",
+   "u": "https://cafef.vn/luu-y-nhung-chinh-sach-thue-thay-doi-tu-nam-2027-188261223073054724.chn"
+  },
+  {
    "t": "Từ ngày 1/1/2027, miễn thuế 3 năm cho doanh nghiệp nhỏ và vừa: Điều kiện thế nào?",
    "u": "https://cafef.vn/tu-ngay-1-1-2027-mien-thue-3-nam-cho-doanh-nghiep-nho-va-vua-dieu-kien-the-nao-1882612220731325.chn"
   },
@@ -342,10 +346,6 @@
    "u": "https://cafef.vn/viet-nam-so-huu-mot-cong-trinh-vuot-bien-co-tru-cao-bang-toa-nha-48-tang-rut-ngan-thoi-gian-di-chuyen-con-9-phut-188261221135406172.chn"
   },
   {
-   "t": "Sân bay Long Thành dự kiến khai thác từ tháng 10-2027",
-   "u": "https://cafef.vn/san-bay-long-thanh-du-kien-khai-thac-tu-thang-10-2027-18826122113324681.chn"
-  },
-  {
    "t": "Quốc hội Mỹ muốn bán thêm 100 chiếc F-16 cho Ukraine",
    "u": "https://cafef.vn/quoc-hoi-my-muon-ban-them-100-chiec-f-16-cho-ukraine-188261223071917735.chn"
   },
@@ -468,7 +468,7 @@
  ],
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (12 bài, vd: “Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nghịch lý 20.000 lệnh trừng phạt mà Mỹ áp đặt lên Nga, Trung Quốc, Ira”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -479,7 +479,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 13,
+   "n": 12,
    "ex": "Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4 làn xe 80km/h, do các kỹ sư Việt làm chủ",
    "u": "https://cafef.vn/viet-nam-lam-cao-toc-29000-ty-dong-co-93-cay-cau-3-ham-xuyen-nui-4-lan-xe-80km-h-do-cac-ky-su-viet-lam-chu-1882612221947264.chn",
    "plus": [
