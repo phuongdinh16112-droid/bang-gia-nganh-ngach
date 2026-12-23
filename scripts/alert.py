@@ -41,7 +41,7 @@ for e in d["ev"]:
     hi, lo = (25, 7) if dy >= 8 else (20, r["min"])   # chế độ lướt T+0
     a = add(e["ex"], -hi)
     if e.get("pub") and add(e["pub"], 1) > a: a = add(e["pub"], 1)
-    C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -3), "score": dy - (5 if e["val"] > 10 else 0) + 50 * (e.get("rg") or 0), "got": None})
+    C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -3), "score": dy - (5 if e["val"] > 10 else 0), "got": None})
 # Điểm mua theo lịch các năm trước (signals.json → pre): cùng quy tắc với trang — chỉ dùng chỗ trống, tối đa 1 mã chưa công bố
 for q in d.get("pre") or []:
     p = px.get(q["s"]) or q["px"]; dy = q["d"] / p * 100
@@ -53,7 +53,7 @@ for q in d.get("pre") or []:
         continue
     sd = add(q["P"], 5)
     if sd < today: continue
-    C.append({**q, "ex": None, "p": p, "dy": dy, "a": a, "b": add(q["P"], 3), "sd": sd, "pre": True, "score": dy - (5 if q["val"] > 10 else 0) + 50 * (q.get("rg") or 0), "got": None})
+    C.append({**q, "ex": None, "p": p, "dy": dy, "a": a, "b": add(q["P"], 3), "sd": sd, "pre": True, "score": dy - (5 if q["val"] > 10 else 0), "got": None})
 isp = lambda x, day: x.get("pre") or (x.get("preTo") and day < x["preTo"])
 pos = {}
 if C:
