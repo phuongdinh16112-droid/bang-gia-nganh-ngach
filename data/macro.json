@@ -2,7 +2,7 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.7,
+  "px": 90.73,
   "c20": -5.6,
   "ma50": false
  },
@@ -145,6 +145,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Việt Nam thành công đón được đại bàng lớn nhất thế giới",
+   "u": "https://cafef.vn/viet-nam-thanh-cong-don-duoc-dai-bang-lon-nhat-the-gioi-18826122310554443.chn"
+  },
   {
    "t": "Đề xuất quy định mới về ưu đãi trong đấu thầu",
    "u": "https://cafef.vn/de-xuat-quy-dinh-moi-ve-uu-dai-trong-dau-thau-188261223102054808.chn"
@@ -342,8 +346,8 @@
    "u": "https://cafef.vn/chi-dao-moi-cua-thu-tuong-lien-quan-den-cac-de-an-ve-tien-luong-viec-lam-188261221165558945.chn"
   },
   {
-   "t": "Phó Thủ tướng Thường trực Phạm Gia Túc: Tự chủ về năng lượng để nâng cao năng lực tự chủ của nền kinh tế",
-   "u": "https://cafef.vn/pho-thu-tuong-thuong-truc-pham-gia-tuc-tu-chu-ve-nang-luong-de-nang-cao-nang-luc-tu-chu-cua-nen-kinh-te-188261221155822266.chn"
+   "t": "Nga bất ngờ báo tin không vui",
+   "u": "https://cafef.vn/nga-bat-ngo-bao-tin-khong-vui-188261223090149869.chn"
   },
   {
    "t": "Elon Musk dùng \"chỉ số kẻ ngốc\" để quản trị, kết quả bất ngờ",
@@ -460,17 +464,13 @@
   {
    "t": "Lộ diện khối đá 600 mét ẩn trong ánh chói Mặt Trời, bám theo Sao Kim suốt 300.000 năm",
    "u": "https://cafef.vn/lo-dien-khoi-da-600-met-an-trong-anh-choi-mat-troi-bam-theo-sao-kim-suot-300000-nam-188261222151638302.chn"
-  },
-  {
-   "t": "Phát hiện con cá khổng lồ to bằng 1 người lớn trưởng thành nổi lên trên đập nước",
-   "u": "https://cafef.vn/phat-hien-con-ca-khong-lo-to-bang-1-nguoi-lon-truong-thanh-noi-len-tren-dap-nuoc-188261222121201273.chn"
   }
  ],
  "hh": {
   "brent": -2.3,
-  "brent_px": 90.7,
-  "gas": 1.7,
-  "gas_px": 3.152,
+  "brent_px": 90.73,
+  "gas": 1.8,
+  "gas_px": 3.156,
   "act": [],
   "v10": false,
   "picks": []
