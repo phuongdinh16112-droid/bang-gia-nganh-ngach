@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 89.52,
-  "c20": -6.9,
+  "px": 89.75,
+  "c20": -6.6,
   "ma50": false
  },
  "vni": {
@@ -347,6 +347,10 @@
    "u": "https://cafef.vn/cac-khoan-ho-tro-nguoi-bi-thu-hoi-dat-duoc-huong-tu-2027-nguoi-dan-can-luu-y-188261222073806323.chn"
   },
   {
+   "t": "Hungary phản bác cáo buộc của Thụy Điển về viện trợ cho Ukraine",
+   "u": "https://cafef.vn/hungary-phan-bac-cao-buoc-cua-thuy-dien-ve-vien-tro-cho-ukraine-188261223134404166.chn"
+  },
+  {
    "t": "Người muốn nhập tịch Mỹ cần đặc biệt chú ý: Quy định mới yêu cầu khai báo một thông tin trong 5 năm qua",
    "u": "https://cafef.vn/nguoi-muon-nhap-tich-my-can-dac-biet-chu-y-quy-dinh-moi-yeu-cau-khai-bao-mot-thong-tin-trong-5-nam-qua-188261223135612973.chn"
   },
@@ -461,17 +465,13 @@
   {
    "t": "Elon Musk đăng ảnh 2 cổ phiếu SpaceX trị giá 308 USD trong tài khoản trẻ em, tuyên bố tiếp tục tặng hàng tháng",
    "u": "https://cafef.vn/elon-musk-dang-anh-2-co-phieu-spacex-tri-gia-308-usd-trong-tai-khoan-tre-em-tuyen-bo-tiep-tuc-tang-hang-thang-188261222190922963.chn"
-  },
-  {
-   "t": "Các cường quốc suy yếu, trật tự thế giới mới đi về đâu?",
-   "u": "https://cafef.vn/cac-cuong-quoc-suy-yeu-trat-tu-the-gioi-moi-di-ve-dau-188261222191252263.chn"
   }
  ],
  "hh": {
-  "brent": -6.8,
-  "brent_px": 89.61,
-  "gas": -4.4,
-  "gas_px": 3.146,
+  "brent": -6.6,
+  "brent_px": 89.75,
+  "gas": -4.1,
+  "gas_px": 3.156,
   "act": [
    "Nhựa"
   ],
@@ -485,7 +485,7 @@
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -6,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -6,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
