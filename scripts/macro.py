@@ -100,6 +100,10 @@ if not os.environ.get("MACRO_FULL"):      # chạy 30 phút: giữ danh sách đ
     except Exception: pass
 else: pp2["full"] = 1
 out["pp2"] = pp2
+try:
+    _o = json.load(open(OUT)).get("ai")
+    if _o: out["ai"] = _o
+except Exception: pass
 # Mùa vụ: cặp nhóm–tháng mạnh 2016–2021 và vẫn vượt VN-Index 2022–2026 (backtest scripts/season_bt.py)
 SEA = {2: [("Đường mía", "+2,4%")], 3: [("Phân bón & hóa chất", "+2,5%"), ("Chăn nuôi", "+1,7%")], 6: [("Thủy sản", "+3,5%"), ("Dịch vụ hàng không", "+3,0%")], 9: [("Dầu khí thượng nguồn", "+3,5%")]}
 out["season"] = SEA.get(today.month, [])
@@ -163,6 +167,28 @@ focus = [g for g in dict.fromkeys(focus) if g not in avoid]
 top = [g["g"] for g in grp[:3] if g["r10"] > 0 and g["g"] not in avoid]
 if vu: focus = list(dict.fromkeys(focus + top))
 ex.append("Kết luận: " + ("tập trung " + ", ".join(focus[:3]) if focus and vu else "đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0" if not vu else "chưa có nhóm nổi bật") + (f"; tránh {', '.join(dict.fromkeys(avoid))}" if avoid else "") + ".")
+CH = {
+ "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu": "nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên",
+ "Giá dầu": "giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất",
+ "Fed / lãi suất giảm": "lãi suất thế giới giảm → USD yếu → áp lực tỷ giá giảm → NHNN có dư địa nới lỏng → 3–6 tháng: tín dụng tăng, chi phí vốn giảm → BĐS, KCN, VLXD, chứng khoán hưởng lợi rõ nhất",
+ "Fed / lãi suất tăng": "USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại",
+ "Đầu tư công / hạ tầng": "giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý",
+ "Thuế quan / thương mại Mỹ": "Mỹ là thị trường xuất khẩu lớn nhất → thuế tăng làm biên lợi nhuận và đơn hàng thủy sản, dệt may, gỗ giảm 1–2 quý sau; ngược lại nếu được miễn/giảm thuế thì nhóm này bật mạnh",
+ "FDI / khu công nghiệp": "vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động",
+ "Cao su": "giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau",
+ "Phân bón / ure": "giá urê theo giá khí và mùa vụ → giá tăng trước vụ Đông Xuân/Hè Thu → lợi nhuận DN phân bón quý kế tiếp",
+ "Cước vận tải / container": "cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn",
+ "Điện / năng lượng": "cơ chế giá điện/DPPA → dòng tiền ổn định hơn cho điện tái tạo; thủy văn thuận lợi (La Nina) → thủy điện lãi lớn trong mùa mưa",
+ "Thủy sản / cá tra / tôm": "giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý",
+ "Dệt may / đơn hàng": "đơn hàng phục hồi → doanh thu dệt may tăng 1–2 quý sau; phụ thuộc tồn kho của nhà bán lẻ Mỹ",
+ "Dịch bệnh": "dịch lan rộng → du lịch, hàng không giảm ngay; dược, thiết bị y tế tăng cầu",
+}
+for h in hits:
+    if CH.get(h["th"]): h["ch"] = CH[h["th"]]
+out["long"] = [f"{h['th']}: {h['ch']}." for h in hits[:4] if h.get("ch")]
+if b.get("c20", 0) < -5: out["long"].insert(0, "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.")
+if b.get("c20", 0) > 5: out["long"].insert(0, "Dầu tăng mạnh: chi phí đầu vào và lạm phát tăng → lãi suất khó giảm → 3–6 tháng: dầu khí, cao su, phân bón lợi; hàng không, nhựa, vận tải bộ chịu chi phí.")
+out["news"] = news[:80]
 out["expert"] = ex; out["themes"] = hits[:8]
 json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False)[:800])
