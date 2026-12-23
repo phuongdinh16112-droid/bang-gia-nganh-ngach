@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 88.67,
-  "c20": -7.7,
+  "px": 88.93,
+  "c20": -7.5,
   "ma50": false
  },
  "vni": {
@@ -468,10 +468,10 @@
   }
  ],
  "hh": {
-  "brent": -7.7,
-  "brent_px": 88.67,
-  "gas": -3.7,
-  "gas_px": 3.168,
+  "brent": -7.5,
+  "brent_px": 88.93,
+  "gas": -3.6,
+  "gas_px": 3.17,
   "act": [
    "Nhựa"
   ],
@@ -485,7 +485,7 @@
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Phiên 22/12: Khối ngoại đảo chiều mua ròng gần 400 tỷ đồng, gom mạnh m”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -7,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -7,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
