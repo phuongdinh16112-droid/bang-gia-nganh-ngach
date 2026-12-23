@@ -2,7 +2,7 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.94,
+  "px": 90.96,
   "c20": -5.4,
   "ma50": false
  },
@@ -145,6 +145,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Tiền công chăn nuôi gia công có phải nộp thuế?",
+   "u": "https://cafef.vn/tien-cong-chan-nuoi-gia-cong-co-phai-nop-thue-188261223080429084.chn"
+  },
   {
    "t": "Hai tuyến metro Hà Nội đổi giờ chạy 5 ngày Tết như thế nào?",
    "u": "https://cafef.vn/hai-tuyen-metro-ha-noi-doi-gio-chay-5-ngay-tet-nhu-the-nao-188261223080634623.chn"
@@ -340,10 +344,6 @@
   {
    "t": "Thế giới chạy đua về chip 1nm nhưng Việt Nam lại chọn chế tạo chip 32nm, chuyên gia nói gì?",
    "u": "https://cafef.vn/the-gioi-chay-dua-ve-chip-1nm-nhung-viet-nam-lai-chon-che-tao-chip-32nm-chuyen-gia-noi-gi-188261221153651607.chn"
-  },
-  {
-   "t": "Doanh nghiệp ngừng hoạt động, chưa đóng mã số thuế: Người đại diện có bị tạm hoãn xuất cảnh?",
-   "u": "https://cafef.vn/doanh-nghiep-ngung-hoat-dong-chua-dong-ma-so-thue-nguoi-dai-dien-co-bi-tam-hoan-xuat-canh-188261221133450321.chn"
   },
   {
    "t": "Điện Kremlin hé lộ thời gian tổ chức vòng đàm phán 3 bên về Ukraine",
