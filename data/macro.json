@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.21,
-  "c20": -6.1,
+  "px": 89.87,
+  "c20": -6.5,
   "ma50": false
  },
  "vni": {
@@ -469,21 +469,13 @@
   {
    "t": "Vụ lừa dối gây chấn động Đan Mạch: Show truyền hình bị gỡ bỏ, CEO đài lớn từ chức sau màn kịch lừa một danh hài suốt 4 tháng",
    "u": "https://cafef.vn/vu-lua-doi-gay-chan-dong-dan-mach-show-truyen-hinh-bi-go-bo-ceo-dai-lon-tu-chuc-sau-man-kich-lua-mot-danh-hai-suot-4-thang-188261222190756387.chn"
-  },
-  {
-   "t": "Chuyện gì đang xảy ra ở Moscow? Vượt 5 siêu đô thị biểu tượng trong cuộc đua toàn cầu",
-   "u": "https://cafef.vn/chuyen-gi-dang-xay-ra-o-moscow-vuot-5-sieu-do-thi-bieu-tuong-trong-cuoc-dua-toan-cau-188261222064727313.chn"
-  },
-  {
-   "t": "Chuyến bay trình diễn của tiêm kích J-35A gây thất vọng lớn",
-   "u": "https://cafef.vn/chuyen-bay-trinh-dien-cua-tiem-kich-j-35a-gay-that-vong-lon-188261222190023773.chn"
   }
  ],
  "hh": {
-  "brent": -6.1,
-  "brent_px": 90.21,
+  "brent": -6.5,
+  "brent_px": 89.87,
   "gas": -4.0,
-  "gas_px": 3.16,
+  "gas_px": 3.159,
   "act": [
    "Nhựa"
   ],
@@ -497,7 +489,7 @@
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -6,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -6,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
