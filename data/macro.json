@@ -2,7 +2,7 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 90.73,
+  "px": 90.74,
   "c20": -5.6,
   "ma50": false
  },
@@ -145,6 +145,14 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Quy định mới về TÁI ĐỊNH CƯ",
+   "u": "https://cafef.vn/quy-dinh-moi-ve-tai-dinh-cu-188261223111209246.chn"
+  },
+  {
+   "t": "TOÀN VĂN LUẬT ĐẤT ĐAI số 47/2026/QH16",
+   "u": "https://cafef.vn/toan-van-luat-dat-dai-so-47-2026-qh16-188261223110418852.chn"
+  },
   {
    "t": "Việt Nam thành công đón được đại bàng lớn nhất thế giới",
    "u": "https://cafef.vn/viet-nam-thanh-cong-don-duoc-dai-bang-lon-nhat-the-gioi-18826122310554443.chn"
@@ -338,14 +346,6 @@
    "u": "https://cafef.vn/xoa-no-cho-25-trieu-nguoi-nop-thue-huong-dan-tra-cuu-moi-nhat-188261221212121338.chn"
   },
   {
-   "t": "Cận cảnh đường ven biển ở Gia Lai sắp đưa vào khai thác",
-   "u": "https://cafef.vn/can-canh-duong-ven-bien-o-gia-lai-sap-dua-vao-khai-thac-188261221163729642.chn"
-  },
-  {
-   "t": "Chỉ đạo mới của Thủ tướng liên quan đến các đề án về tiền lương, việc làm",
-   "u": "https://cafef.vn/chi-dao-moi-cua-thu-tuong-lien-quan-den-cac-de-an-ve-tien-luong-viec-lam-188261221165558945.chn"
-  },
-  {
    "t": "Nga bất ngờ báo tin không vui",
    "u": "https://cafef.vn/nga-bat-ngo-bao-tin-khong-vui-188261223090149869.chn"
   },
@@ -468,9 +468,9 @@
  ],
  "hh": {
   "brent": -2.3,
-  "brent_px": 90.73,
+  "brent_px": 90.74,
   "gas": 1.8,
-  "gas_px": 3.156,
+  "gas_px": 3.157,
   "act": [],
   "v10": false,
   "picks": []
