@@ -1,4 +1,4 @@
-# Canh bảng: báo lệnh MUA / BÁN của Phương pháp 1 (lướt cổ tức) về điện thoại qua ntfy.
+# Canh bảng: báo lệnh MUA / BÁN về điện thoại qua ntfy: Phương pháp 1 (lướt cổ tức) và tiền nhàn rỗi (lãi đột biến, hàng hóa).
 # Cùng quy tắc với trang (drawTin): cổ tức tiền >= 5%, mua trong cửa sổ trước GDKHQ, tối đa 2 mã, bán ATC trước GDKHQ 3 phiên.
 # Mỗi lệnh báo một lần (lưu ở data/alert_state.json). Chỉ gửi trong phiên 8:30–14:30 giờ VN.
 import json, os, sys, datetime, urllib.request
@@ -61,13 +61,33 @@ for x in C:
 st_f = "data/alert_state.json"
 st = json.load(open(st_f)) if os.path.exists(st_f) else {}
 st = {k: v for k, v in st.items() if v >= add(today, -30)}
+# Tiền nhàn rỗi: lãi đột biến (mua/bán theo đợt) và hàng hóa (mua khi có tín hiệu, bán khi hết)
+ln_on = False
+try:
+    E = json.load(open("data/earn.json")); pk = [x["s"] for x in E.get("picks") or []]
+    ln_on = bool(pk) and E.get("buy", "9") <= today < E.get("sell", "0")   # đang cầm lãi đột biến: tiền nhàn rỗi không sang hàng hóa
+    if pk and E.get("buy") == today:
+        msgs.append((f"ln-buy:{E['q']}", "MUA lãi đột biến " + ", ".join(pk), f"Đợt {E['q']}: chia đều tiền nhàn rỗi, cầm 35 phiên, lướt T+0 (chờ mua −1/2/3%, chờ bán +1/2/3%), bán ATC {dm(E['sell'])}"))
+    if pk and E.get("sell") == today:
+        msgs.append((f"ln-sell:{E['q']}", "BÁN lãi đột biến " + ", ".join(pk), f"Đợt {E['q']}: bán ATC hôm nay {dm(today)}, trước khi báo cáo quý tới ra"))
+except Exception as e: print("lãi đột biến lỗi", e)
+try:
+    H = (json.load(open("data/macro.json")).get("hh") or {}); hp = [] if ln_on else sorted(x["s"] for x in H.get("picks") or [])
+    prev = sorted(((v, k) for k, v in st.items() if k.startswith("hh-buy:")), reverse=True)
+    held = prev[0][1][7:] if prev and f"hh-sell:{prev[0][1][7:]}" not in st else ""
+    if hp and ",".join(hp) != held:
+        msgs.append((f"hh-buy:{','.join(hp)}", "MUA hàng hóa " + ", ".join(hp), "Tín hiệu " + ", ".join(H.get("act") or []) + ": mua bằng tiền nhàn rỗi (khi không có đợt lãi đột biến), bán khi hết tín hiệu hoặc VN-Index dưới MA10"))
+        if held: st[f"hh-sell:{held}"] = today
+    elif not hp and held:
+        msgs.append((f"hh-sell:{held}", "BÁN hàng hóa " + held.replace(",", ", "), "Chuyển tiền sang lãi đột biến: bán ATC hôm nay" if ln_on else "Hết tín hiệu hàng hóa hoặc VN-Index dưới MA10: bán ATC hôm nay"))
+except Exception as e: print("hàng hóa lỗi", e)
 topic = os.environ.get("NTFY_TOPIC")
 for key, title, body in msgs:
     if key in st: continue
     print(title, "|", body)
     if not topic: continue
     try:
-        payload = {"topic": topic, "title": "Cổ tức · " + title, "message": body, "priority": 4,
+        payload = {"topic": topic, "title": ("" if "lãi đột biến" in title or "hàng hóa" in title else "Cổ tức · ") + title, "message": body, "priority": 4,
                    "tags": ["moneybag" if title.startswith("MUA") else "bell"], "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#sig"}
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps(payload).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         st[key] = today
