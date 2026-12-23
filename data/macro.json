@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "brent": {
   "d": "2026-12-23",
-  "px": 89.78,
-  "c20": -6.6,
+  "px": 89.52,
+  "c20": -6.9,
   "ma50": false
  },
  "vni": {
@@ -146,6 +146,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Cao tốc Biên Hòa - Vũng Tàu: 3 lần sửa chữa sau 7 tháng đưa vào khai thác",
+   "u": "https://cafef.vn/cao-toc-bien-hoa-vung-tau-3-lan-sua-chua-sau-7-thang-dua-vao-khai-thac-188261223132912864.chn"
+  },
   {
    "t": "Từ nền kinh tế nghèo đến quy mô hàng trăm tỷ USD",
    "u": "https://cafef.vn/tu-nen-kinh-te-ngheo-den-quy-mo-hang-tram-ty-usd-188261223133405372.chn"
@@ -343,8 +347,12 @@
    "u": "https://cafef.vn/cac-khoan-ho-tro-nguoi-bi-thu-hoi-dat-duoc-huong-tu-2027-nguoi-dan-can-luu-y-188261222073806323.chn"
   },
   {
-   "t": "Từ 1/3/2027, thi bằng lái xe thay đổi những gì?",
-   "u": "https://cafef.vn/tu-1-3-2027-thi-bang-lai-xe-thay-doi-nhung-gi-188261221154418289.chn"
+   "t": "Người muốn nhập tịch Mỹ cần đặc biệt chú ý: Quy định mới yêu cầu khai báo một thông tin trong 5 năm qua",
+   "u": "https://cafef.vn/nguoi-muon-nhap-tich-my-can-dac-biet-chu-y-quy-dinh-moi-yeu-cau-khai-bao-mot-thong-tin-trong-5-nam-qua-188261223135612973.chn"
+  },
+  {
+   "t": "Nga đào tạo 300 chuyên gia trong lĩnh vực quan trọng cho Việt Nam",
+   "u": "https://cafef.vn/nga-dao-tao-300-chuyen-gia-trong-linh-vuc-quan-trong-cho-viet-nam-188261223133934166.chn"
   },
   {
    "t": "Trúng số 3,3 tỷ đồng năm 18 tuổi, chàng trai tiêu gần hết tiền rồi vào tù",
@@ -457,44 +465,35 @@
   {
    "t": "Các cường quốc suy yếu, trật tự thế giới mới đi về đâu?",
    "u": "https://cafef.vn/cac-cuong-quoc-suy-yeu-trat-tu-the-gioi-moi-di-ve-dau-188261222191252263.chn"
-  },
-  {
-   "t": "6h sáng ở ngôi làng lạnh nhất thế giới: -50 độ C, người dân không dám tắt máy xe ô tô, ăn sashimi đông lạnh",
-   "u": "https://cafef.vn/6h-sang-o-ngoi-lang-lanh-nhat-the-gioi-50-do-c-nguoi-dan-khong-dam-tat-may-xe-o-to-an-sashimi-dong-lanh-188261222190135714.chn"
-  },
-  {
-   "t": "Vụ lừa dối gây chấn động Đan Mạch: Show truyền hình bị gỡ bỏ, CEO đài lớn từ chức sau màn kịch lừa một danh hài suốt 4 tháng",
-   "u": "https://cafef.vn/vu-lua-doi-gay-chan-dong-dan-mach-show-truyen-hinh-bi-go-bo-ceo-dai-lon-tu-chuc-sau-man-kich-lua-mot-danh-hai-suot-4-thang-188261222190756387.chn"
   }
  ],
  "hh": {
-  "brent": -6.6,
-  "brent_px": 89.78,
-  "gas": -4.1,
-  "gas_px": 3.154,
+  "brent": -6.9,
+  "brent_px": 89.52,
+  "gas": -4.2,
+  "gas_px": 3.152,
   "act": [
    "Nhựa"
   ],
   "v10": false,
-  "v20": false,
   "picks": []
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (12 bài, vd: “Thông tin mới tại tuyến cao tốc hơn 18.900 tỷ đồng, rút ngắn thời gian”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (13 bài, vd: “Cao tốc Biên Hòa - Vũng Tàu: 3 lần sửa chữa sau 7 tháng đưa vào khai t”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Tổng thống Mỹ Trump ủng hộ Israel tấn công Hamas nếu không giải giáp”) → giá đã xác nhận ở Vận tải biển (+0,4%): đáng chú ý. Bất lợi cho Dịch vụ hàng không.",
   "Tin dịch bệnh (2 bài, vd: “Điểm bất thường trong ba ca mắc MERS ở Trung Quốc”) Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin điện / năng lượng (1 bài, vd: “Tham gia DPPA: Doanh nghiệp cần tính gì ngoài giá điện?”) → giá đã xác nhận ở Điện tái tạo & thủy điện (+1,1%): đáng chú ý.",
-  "Brent -6,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -6,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 12,
-   "ex": "Thông tin mới tại tuyến cao tốc hơn 18.900 tỷ đồng, rút ngắn thời gian di chuyển TP. HCM – Đà Lạt từ 6 giờ còn 3 giờ",
-   "u": "https://cafef.vn/thong-tin-moi-tai-tuyen-cao-toc-hon-18900-ty-dong-rut-ngan-thoi-gian-di-chuyen-tp-hcm-da-lat-tu-6-gio-con-3-gio-188261223125911142.chn",
+   "n": 13,
+   "ex": "Cao tốc Biên Hòa - Vũng Tàu: 3 lần sửa chữa sau 7 tháng đưa vào khai thác",
+   "u": "https://cafef.vn/cao-toc-bien-hoa-vung-tau-3-lan-sua-chua-sau-7-thang-dua-vao-khai-thac-188261223132912864.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
