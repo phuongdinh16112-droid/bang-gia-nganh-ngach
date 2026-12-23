@@ -1,6 +1,6 @@
 # PP1 · tiền nhàn rỗi: lãi đột biến (backtest 2016–2026, scripts trong phòng nghiên cứu):
 # quý vừa báo lãi tăng > 50% và doanh thu tăng so cùng kỳ, người mua trả trước < 10% tổng tài sản, cùng kỳ năm trước của quý đang chạy < 60% lãi TB 8 quý
-# lãi quý ≥ 10 tỷ, ≥ 30% phần lãi tăng đến từ hoạt động chính (không phải tài chính/liên kết/thanh lý) → mua 8 mã (lãi tăng mạnh nhất, GTGD trung vị 20 phiên ≥ 1 tỷ, ≥ 18/20 phiên có khớp) phiên đầu sau ngày 31 kể từ hết quý, bán sau 35 phiên. -> data/earn.json
+# P/E dự phóng < 15, lãi quý ≥ 10 tỷ, ≥ 30% phần lãi tăng đến từ hoạt động chính (không phải tài chính/liên kết/thanh lý) → mua 8 mã (lãi tăng mạnh nhất, GTGD trung vị 20 phiên ≥ 1 tỷ, ≥ 18/20 phiên có khớp) phiên đầu sau ngày 31 kể từ hết quý, bán sau 35 phiên. -> data/earn.json
 import json, sys, time, datetime, statistics, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
@@ -67,8 +67,10 @@ for s, v in F.items():
     tot = g("15", Ly) - g("15", Ly - 1); sh = dl["chính"] / tot if tot > 0 else 0
     # backtest 2016–2026: lãi tăng chủ yếu từ tài chính / liên kết thì giá không theo → chỉ lấy mã có ≥ 30% phần tăng từ hoạt động chính
     if pg > 0.5 and rg > 0 and bs < 0.6 and pc >= 10e9 and sh >= 0.3:
+        ttm = [ni.get(k) for k in [(Ly, Lq), prevq(Ly, Lq), prevq(*prevq(Ly, Lq)), prevq(*prevq(*prevq(Ly, Lq)))]]
+        fwd = sum(ttm) - base + pc if None not in ttm else None   # lãi 4 quý tới (dự phóng): thay cùng kỳ năm trước của quý đang chạy bằng mức lãi quý vừa báo
         cand.append({"s": s, "pg": round(pg * 100), "rg": round(rg * 100), "base": round(bs * 100), "ni": round(pc / 1e9, 1), "nib": round(pb / 1e9, 1),
-                     "sh": round(sh * 100), "src": max(dl, key=dl.get)})
+                     "sh": round(sh * 100), "src": max(dl, key=dl.get), "fwd": fwd})
 def px(c):
     d = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={c['s']}&startDate={(today - datetime.timedelta(days=45)).isoformat()}&endDate={today.isoformat()}")
     if not isinstance(d, list) or not d: return None
@@ -86,7 +88,14 @@ def adv(c):
     v = {str(r.get("ID")): {(x["Year"], x["Quarter"]): x["Value"] for x in r["Values"] if x.get("Value") is not None} for r in d}
     a, t = (v.get("3010104") or {}).get((Ly, Lq)), (v.get("2") or {}).get((Ly, Lq))
     if a is not None and t: c["adv"] = round(a / t * 100)
-    return None if c.get("adv", 0) >= 10 else c
+    if c.get("adv", 0) >= 10: return None
+    # P/E dự phóng < 15: đoán trúng lãi tăng nhưng giá đã đắt thì không còn đường lên (backtest 2016–2026)
+    cap = max(((k, x) for k, x in (v.get("3020101") or {}).items()), default=(None, None))[1]
+    if cap and c.get("fwd") and c["fwd"] > 0 and c.get("px"):
+        c["pe"] = round(c["px"] * cap / 1e4 / c["fwd"], 1)
+        if c["pe"] >= 15: return None
+    c.pop("fwd", None)
+    return c
 with ThreadPoolExecutor(8) as ex: cand = [c for c in ex.map(adv, cand) if c]
 cand.sort(key=lambda c: -c["pg"])
 st = "hold" if b <= today.isoformat() <= e else "wait" if today.isoformat() < b else "done"
