@@ -81,3 +81,8 @@ jobs:
       - id: deploy
         if: steps.pages.outcome == 'success'
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+      - if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
