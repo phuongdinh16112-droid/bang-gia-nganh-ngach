@@ -626,8 +626,8 @@ function drawTin() {
     else { TIN.skip.add(x.s); continue; }   // hết cửa sổ mua mà không có chỗ -> bỏ qua
     L.push({...x, st});
   }
-  // Dấu hiệu lãi đậm (backtest 2016–26: +5,5% / +7,1% mỗi lệnh so với ~+2,3%): biên độ 20 phiên ≥ 12%, giá ở nửa dưới biên, còn ≥ 10 phiên tới GDKHQ. Chỉ để tham khảo.
-  for (const x of L) if (x.st[0] === 'buy' && !x.pre && x.bd >= 12 && x.vt != null && x.vt <= 0.5 && x.ex && sessions(today, x.ex) >= 10) x.st = [x.st[0], x.st[1], x.st[2] + ' · <b class="up">Dấu hiệu lãi đậm</b>'];
+  // Dự báo tiềm năng (backtest 2016–26, 1.018 đợt cổ tức: 32–43% chạm +8% so với 10–15%; lệnh PP1 +5,5% / +7,1% so với ~+2,3%): biên độ 20 phiên ≥ 12%, giá ở nửa dưới biên, còn ≥ 10 phiên tới GDKHQ. Chỉ để tham khảo.
+  for (const x of L) if (x.st[0] === 'buy' && !x.pre && x.bd >= 12 && x.vt != null && x.vt <= 0.5 && x.ex && sessions(today, x.ex) >= 10) x.st = [x.st[0], x.st[1], x.st[2] + ' · <b class="up">Tiềm năng cao: ~4/10 mã chạm +8% trước ngày bán (thường ~1,5/10)</b>'];
   TIN.st = Object.fromEntries(L.map((x) => [x.s, x.st])); TIN.L = L; TIN.C = C; drawDip();
   const ord = {sell: 0, buy: 1, hold: 2, wait: 3};
   L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || (a.ex || a.sd).localeCompare(b.ex || b.sd));
