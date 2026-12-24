@@ -117,6 +117,8 @@ for x in C:
         elif x["got"] and x["got"] < today and x["sd"] == today:
             msgs.append((f"pre-sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Tới {dm(today)} chưa công bố cổ tức → bán ATC hôm nay"))
         continue
+    if x["got"] and today < x["sd"] and today == max(add(x["sd"], -5), add(x["got"], 2)):   # 5 phiên cuối (giữ ≥ 2 phiên): hạ lệnh chờ bán từ giá vốn +10% xuống +4,5% tham chiếu
+        msgs.append((f"sellup:{x['s']}:{x['sd']}", f"ĐẶT CHỜ BÁN {x['s']} +4,5%", f"Từ hôm nay tới {dm(add(x['sd'], -1))}: mỗi phiên đặt chờ bán +4,5% tham chiếu (hoặc giá vốn +10% nếu thấp hơn). Không khớp thì bán ATC {dm(x['sd'])}, trước GDKHQ {dm(x['ex'])}"))
     if x["got"] == today:
         msgs.append((f"buy:{x['s']}:{today}", f"MUA {x['s']} · {x.get('pct', 0.5) * 100:.0f}% vốn", f"Đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} đặt chờ giá tham chiếu, không mua ATC · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
     elif x["got"] and x["got"] < today and x["sd"] == today:
