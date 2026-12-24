@@ -2,8 +2,8 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.94,
-  "c20": -10.4,
+  "px": 87.84,
+  "c20": -10.5,
   "ma50": false
  },
  "vni": {
@@ -150,6 +150,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Từ ngày 25-12: Hà Nội rào chắn 1,25km đường Cổ Linh phục vụ thi công đường trên cao",
+   "u": "https://cafef.vn/tu-ngay-25-12-ha-noi-rao-chan-125km-duong-co-linh-phuc-vu-thi-cong-duong-tren-cao-188261224093523698.chn"
+  },
   {
    "t": "Việt Nam thành công lách qua 'khe cửa hẹp' của năm 2026, sẵn sàng cho 2027",
    "u": "https://cafef.vn/viet-nam-thanh-cong-lach-qua-khe-cua-hep-cua-nam-2026-san-sang-cho-2027-188261224085654865.chn"
@@ -347,8 +351,12 @@
    "u": "https://cafef.vn/quy-dinh-moi-ve-cap-so-do-giay-chung-nhan-quyen-su-dung-dat-quyen-so-huu-tai-san-gan-lien-voi-dat-188261222151913885.chn"
   },
   {
-   "t": "Chính sách mới mở rộng cơ hội an cư cho hàng triệu người dân",
-   "u": "https://cafef.vn/chinh-sach-moi-mo-rong-co-hoi-an-cu-cho-hang-trieu-nguoi-dan-188261222135721422.chn"
+   "t": "“Chạy đi, chạy đi, chạy mau!”: Cô bé 12 tuổi lao lên núi sau tiếng gọi thất thanh của người mẹ, trước khi dòng lũ cuốn phăng cả gia đình cùng hàng nghìn người trong cơn thảm họa",
+   "u": "https://cafef.vn/chay-di-chay-di-chay-mau-co-be-12-tuoi-lao-len-nui-sau-tieng-goi-that-thanh-cua-nguoi-me-truoc-khi-dong-lu-cuon-phang-ca-gia-dinh-cung-hang-nghin-nguoi-trong-con-tham-hoa-188261224101633033.chn"
+  },
+  {
+   "t": "Liên Hợp Quốc làm điều chưa từng có trong hơn 60 năm",
+   "u": "https://cafef.vn/lien-hop-quoc-lam-dieu-chua-tung-co-trong-hon-60-nam-188261224090224924.chn"
   },
   {
    "t": "Cơn khát linh kiện phơi bày mặt tối của Microsoft",
@@ -461,21 +469,13 @@
   {
    "t": "Quét X-quang ở cửa hải quan, phát hiện 2 hành khách giấu 1,6kg vàng trị giá hơn 5 tỷ đồng trong trực tràng",
    "u": "https://cafef.vn/quet-x-quang-o-cua-hai-quan-phat-hien-2-hanh-khach-giau-16kg-vang-tri-gia-hon-5-ty-dong-trong-truc-trang-188261223140209666.chn"
-  },
-  {
-   "t": "Ukraine tạm dừng thúc giục EU dùng tài sản Nga bị đóng băng",
-   "u": "https://cafef.vn/ukraine-tam-dung-thuc-giuc-eu-dung-tai-san-nga-bi-dong-bang-188261223152038195.chn"
-  },
-  {
-   "t": "Gia đình giàu nhất thế giới năm 2026",
-   "u": "https://cafef.vn/gia-dinh-giau-nhat-the-gioi-nam-2026-188261223145156083.chn"
   }
  ],
  "hh": {
-  "brent": -10.4,
-  "brent_px": 87.94,
-  "gas": -4.1,
-  "gas_px": 3.155,
+  "brent": -10.5,
+  "brent_px": 87.84,
+  "gas": -3.7,
+  "gas_px": 3.167,
   "act": [
    "Nhựa"
   ],
@@ -489,7 +489,7 @@
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,4%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
