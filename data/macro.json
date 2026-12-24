@@ -2,7 +2,7 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.73,
+  "px": 87.76,
   "c20": -10.6,
   "ma50": false
  },
@@ -352,6 +352,10 @@
    "u": "https://cafef.vn/thi-truong-lao-dong-dang-xuat-hien-dien-bien-dang-chu-y-188261223001311569.chn"
   },
   {
+   "t": "Thiếu tướng Mikhailov Tư lệnh Sư đoàn 144 bị thương nặng sau đòn tấn công",
+   "u": "https://cafef.vn/thieu-tuong-mikhailov-tu-lenh-su-doan-144-bi-thuong-nang-sau-don-tan-cong-188261224194733924.chn"
+  },
+  {
    "t": "Cha con 'vua rác' gốc Việt David Duong có thể đối mặt 90 năm tù",
    "u": "https://cafef.vn/cha-con-vua-rac-goc-viet-david-duong-co-the-doi-mat-90-nam-tu-18826122419522948.chn"
   },
@@ -466,17 +470,13 @@
   {
    "t": "Ô tô bất ngờ lao khỏi bãi đỗ xe, rơi từ độ cao 20m xuống đường khiến tài xế 62 tuổi tử vong",
    "u": "https://cafef.vn/o-to-bat-ngo-lao-khoi-bai-do-xe-roi-tu-do-cao-20m-xuong-duong-khien-tai-xe-62-tuoi-tu-vong-188261223153553016.chn"
-  },
-  {
-   "t": "Nổ nhà máy hoá chất Trung Quốc, nhiều người thương vong và mất tích",
-   "u": "https://cafef.vn/no-nha-may-hoa-chat-trung-quoc-nhieu-nguoi-thuong-vong-va-mat-tich-188261224085905692.chn"
   }
  ],
  "hh": {
   "brent": -10.6,
-  "brent_px": 87.73,
-  "gas": -5.5,
-  "gas_px": 3.108,
+  "brent_px": 87.76,
+  "gas": -6.0,
+  "gas_px": 3.092,
   "act": [
    "Nhựa"
   ],
@@ -486,7 +486,7 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (10 bài, vd: “Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Mỹ phong tỏa, Iran siết Hormuz: Ai đang kẹt trong cuộc đấu sức ở vùng ”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Thiếu tướng Mikhailov Tư lệnh Sư đoàn 144 bị thương nặng sau đòn tấn c”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -508,9 +508,9 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 2,
-   "ex": "Mỹ phong tỏa, Iran siết Hormuz: Ai đang kẹt trong cuộc đấu sức ở vùng Vịnh?",
-   "u": "https://cafef.vn/my-phong-toa-iran-siet-hormuz-ai-dang-ket-trong-cuoc-dau-suc-o-vung-vinh-188261224075539983.chn",
+   "n": 3,
+   "ex": "Thiếu tướng Mikhailov Tư lệnh Sư đoàn 144 bị thương nặng sau đòn tấn công",
+   "u": "https://cafef.vn/thieu-tuong-mikhailov-tu-lenh-su-doan-144-bi-thuong-nang-sau-don-tan-cong-188261224194733924.chn",
    "plus": [
     "Dầu khí thượng nguồn",
     "Vận tải biển",
