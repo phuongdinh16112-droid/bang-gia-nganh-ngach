@@ -2,8 +2,8 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.84,
-  "c20": -10.5,
+  "px": 87.56,
+  "c20": -10.8,
   "ma50": false
  },
  "vni": {
@@ -351,6 +351,10 @@
    "u": "https://cafef.vn/quy-dinh-moi-ve-cap-so-do-giay-chung-nhan-quyen-su-dung-dat-quyen-so-huu-tai-san-gan-lien-voi-dat-188261222151913885.chn"
   },
   {
+   "t": "Châu Âu đã liên hệ với Nga để nối lại đối thoại an ninh?",
+   "u": "https://cafef.vn/chau-au-da-lien-he-voi-nga-de-noi-lai-doi-thoai-an-ninh-188261224095741208.chn"
+  },
+  {
    "t": "“Chạy đi, chạy đi, chạy mau!”: Cô bé 12 tuổi lao lên núi sau tiếng gọi thất thanh của người mẹ, trước khi dòng lũ cuốn phăng cả gia đình cùng hàng nghìn người trong cơn thảm họa",
    "u": "https://cafef.vn/chay-di-chay-di-chay-mau-co-be-12-tuoi-lao-len-nui-sau-tieng-goi-that-thanh-cua-nguoi-me-truoc-khi-dong-lu-cuon-phang-ca-gia-dinh-cung-hang-nghin-nguoi-trong-con-tham-hoa-188261224101633033.chn"
   },
@@ -465,17 +469,13 @@
   {
    "t": "Chọn nhà thầu Trung Quốc, sân vận động tiêu chuẩn quốc tế lớn gấp gần 1,5 Mỹ Đình dự kiến tháng 1/2027 mở cửa, vốn đầu tư 9.100 tỷ đồng",
    "u": "https://cafef.vn/chon-nha-thau-trung-quoc-san-van-dong-tieu-chuan-quoc-te-lon-gap-gan-15-my-dinh-du-kien-thang-1-2027-mo-cua-von-dau-tu-9100-ty-dong-18826122316460756.chn"
-  },
-  {
-   "t": "Quét X-quang ở cửa hải quan, phát hiện 2 hành khách giấu 1,6kg vàng trị giá hơn 5 tỷ đồng trong trực tràng",
-   "u": "https://cafef.vn/quet-x-quang-o-cua-hai-quan-phat-hien-2-hanh-khach-giau-16kg-vang-tri-gia-hon-5-ty-dong-trong-truc-trang-188261223140209666.chn"
   }
  ],
  "hh": {
-  "brent": -10.5,
-  "brent_px": 87.84,
-  "gas": -3.7,
-  "gas_px": 3.167,
+  "brent": -10.8,
+  "brent_px": 87.56,
+  "gas": -3.6,
+  "gas_px": 3.173,
   "act": [
    "Nhựa"
   ],
@@ -489,7 +489,7 @@
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
