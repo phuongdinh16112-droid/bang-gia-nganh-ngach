@@ -616,6 +616,10 @@ function drawTin() {
     if (!x) { if (today > sd) continue; x = {s, ex, sd, a: got, b: got, px: TIN.px[s] || p0, ref: p0, d: 0, dy: 0, score: 0, stub: 1}; C.push(x); }
     x.bk = got; x.bpct = bp;
   }
+  // ngày mã ngừng giao dịch (data/halt.json: sàn chuyển hệ thống, mã bị tạm ngừng): không mua; ngày bán dời sang phiên giao dịch kế tiếp
+  const haltOn = (x, day) => { const h = ((TIN.halt || {}).d || {})[day]; return !!h && (h.includes(x.s) || h.includes(x.sx || 'HOSE')); };
+  const nextOpen = (x, d) => { while (haltOn(x, d)) d = addSess(d, 1); return d; };
+  for (const x of C) x.sd = nextOpen(x, x.sd);
   const isPre = (x, day) => x.pre || (x.pd && day < x.pd);
   const inWin = (x, day) => x.pd && day < x.pd ? x.pa <= day && day <= x.pb : x.a <= day && day <= x.b;
   const sc = (x, day) => x.pd && day < x.pd ? x.ps : x.score;
@@ -634,7 +638,7 @@ function drawTin() {
       for (const [s, x] of pos) if (x.sd < day) pos.delete(s);
       for (const x of C) if (x.bk === day && !pos.has(x.s)) { x.pct = x.bpct ?? sz(x, false, day); pos.set(x.s, x); x.got = day; }
       if (day > BK.upto || day === today) {   // ngày đã ghi sổ thì không chọn lại
-        const cand = C.filter((x) => !pos.has(x.s) && !x.bk && !x.stub && inWin(x, day) && !x.got).sort((p, q) => (isPre(p, day) - isPre(q, day)) || sc(q, day) - sc(p, day));
+        const cand = C.filter((x) => !pos.has(x.s) && !x.bk && !x.stub && inWin(x, day) && !x.got && !haltOn(x, day)).sort((p, q) => (isPre(p, day) - isPre(q, day)) || sc(q, day) - sc(p, day));
         for (const x of cand) if (pos.size < 2) {
           if (isPre(x, day) && [...pos.values()].some((y) => isPre(y, day))) continue;
           const pc_ = sz(x, !pos.size && cand.length === 1, day); if (pc_ < 0.05 && day >= '2026-12-25') break;   // như backtest: hết sức mua thì không mua (từ 25/12/2026)
@@ -646,12 +650,15 @@ function drawTin() {
   }
   // lệnh chờ bán như backtest (cả lệnh mua sớm): giá vốn +10%; 5 phiên cuối (giữ ≥ 2 phiên) hạ xuống +4,5% tham chiếu; không khớp thì ATC ngày bán
   const sp = (x, sd) => ((rf) => { const w = [addSess(x.sd, -5), addSess(x.got, 2)].sort()[1]; return today >= w ? `<b>đặt chờ bán ${fmtP(lvUp(rf[0], 4.5, x.sx || 'HOSE', rf[1]))}</b> (+4,5% tham chiếu) hoặc giá vốn +10% nếu thấp hơn · không khớp thì ATC ${sd}` : `<b>đặt chờ bán giá vốn +10%</b> · từ ${dmy(w)} hạ xuống +4,5% tham chiếu · không khớp thì ATC ${sd}`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0]);
+  const hz = (x, st) => { if (!st || !haltOn(x, today)) return st; const w = ((TIN.halt || {}).w || {})[today] || 'Mã tạm ngừng giao dịch hôm nay';
+    if (x.got && x.got < today) return ['hold', 'NGỪNG GD', `${w} · hôm nay không đặt lệnh được · bán ATC ${dmy(x.sd)}${x.ex ? ', trước GDKHQ ' + dmy(x.ex) : ''}`];
+    return !x.got && inWin(x, today) ? ['wait', 'NGỪNG GD', `${w} · không mua hôm nay · từ ${dmy(nextOpen(x, today))} mua nếu còn chỗ, hạn ${dmy(x.b)}`] : st; };
   let k = 0; TIN.skip = new Set();
   for (const x of C.sort((p, q) => q.score - p.score)) {
     const sd = dmy(x.sd); let st;
     if (x.stub) {   // mã trong sổ lệnh đã rời danh sách (giá đổi, hết lịch): vẫn giữ và báo bán đúng ngày
       if (!x.got || today > x.sd) continue;
-      L.push({...x, st: today >= x.sd ? ['sell', 'BÁN hôm nay', `ATC hôm nay · mua từ ${dmy(x.got)}`] : ['hold', 'GIỮ', `Mua từ ${dmy(x.got)} · ${sp(x, sd)}`]}); continue;
+      L.push({...x, st: hz(x, today >= x.sd ? ['sell', 'BÁN hôm nay', `ATC hôm nay · mua từ ${dmy(x.got)}`] : ['hold', 'GIỮ', `Mua từ ${dmy(x.got)} · ${sp(x, sd)}`])}); continue;
     }
     if (x.pre) {   // chưa có công bố, mua theo lịch năm trước
       if (x.got && today > x.sd) continue;
@@ -660,7 +667,7 @@ function drawTin() {
       else if (x.got === today) st = ['buy', 'MUA', `${((rf) => { const atc = addSess(x.b, -5); return today < atc ? `<b>Đặt chờ mua ${fmtP(lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]))}</b> (−2% tham chiếu), không khớp thì mai đặt lại · từ ${dmy(atc)} chờ giá tham chiếu` : `<b>Đặt chờ mua ${fmtP(rf[0])}</b> (giá tham chiếu)`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0])} · mua đến ${dmy(x.b)} · ${why} · chưa có tin tới ${dmy(x.sd)} thì bán ATC · ${(x.sx || 'HOSE') === 'HOSE' && x.val >= 1 ? 'dùng margin TK đuôi 8' : 'tiền mặt'}`];
       else if (today < x.a) st = ['wait', 'CHỜ', `Mua từ ${dmy(x.a)} nếu còn chỗ · ${why}`];
       else continue;
-      L.push({...x, st}); continue;
+      L.push({...x, st: hz(x, st)}); continue;
     }
     if (x.got && today > x.sd && !x.own) continue;   // đã bán
     if (x.got && (x.got < today || x.own)) st = today >= x.sd ? ['sell', today === x.sd ? 'BÁN hôm nay' : 'BÁN ngay', `ATC ${today === x.sd ? 'hôm nay' : 'ngay (đã qua ngày bán ' + sd + ')'}, trước GDKHQ ${dmy(x.ex)}`] : ['hold', 'GIỮ', `${x.own ? 'Đã mua' : 'Mua từ'} ${dmy(x.got)} · ${sp(x, sd)}${today <= x.b ? ((rf) => ` · <b>chưa khớp thì đặt chờ ${today >= addSess(x.b, -5) ? fmtP(rf[0]) + ' (tham chiếu)' : fmtP(lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]))}</b>`)(TIN.rf[x.s] || [x.ref || x.px, 0, 0]) : ''}${t0(x, today)}`];
@@ -669,7 +676,7 @@ function drawTin() {
     else if (useMine) continue;
     else if (today < x.a) st = ['wait', 'CHỜ', `Mua từ ${dmy(x.a)} · bán ATC ${sd}`];
     else { TIN.skip.add(x.s); continue; }   // hết cửa sổ mua mà không có chỗ -> bỏ qua
-    L.push({...x, st});
+    L.push({...x, st: hz(x, st)});
   }
   // Dự báo tiềm năng (backtest 2016–26, 1.018 đợt cổ tức: 32–43% chạm +8% so với 10–15%; lệnh PP1 +5,5% / +7,1% so với ~+2,3%): biên độ 20 phiên ≥ 12%, giá ở nửa dưới biên, còn ≥ 10 phiên tới GDKHQ. Chỉ để tham khảo.
   for (const x of L) if (x.st[0] === 'buy' && !x.pre && x.bd >= 12 && x.vt != null && x.vt <= 0.5 && x.ex && sessions(today, x.ex) >= 10) x.st = [x.st[0], x.st[1], x.st[2] + ' · <b class="up">Tiềm năng cao: ~4/10 mã chạm +8% trước ngày bán (thường ~1,5/10)</b>'];
@@ -724,6 +731,7 @@ const TEAM = [
   ['ng', 'Nghiên cứu', 'Kỹ tính', '🧪', 'Backtest lại PP1, cổ thưởng, tiền nhàn rỗi trên dữ liệu từ 2014', '8:30 mỗi sáng', 'day'],
   ['sig', 'Tín hiệu', 'Canh lệnh', '🎯', 'Lập lệnh mua/bán PP1 theo lịch GDKHQ, giá chờ T+0', '30 phút/lần', 'news'],
   ['vm', 'Vĩ mô', 'Nhìn xa', '🌏', 'Giá dầu, VN-Index, dòng tiền nhóm ngành, hàng hóa', '30 phút/lần', 'news'],
+  ['gs', 'Giám sát', 'Soi lệnh', '🛡️', 'Soát mã có lệnh còn giao dịch được không (ngừng GD, chuyển sàn); đọc tin thị trường, có biến báo ngay', '5 phút/lần', 'ses'],
   ['bao', 'Báo điện thoại', 'Nhắc việc', '🔔', 'Đẩy lệnh mua/bán về điện thoại (ntfy), mỗi lệnh 1 lần', '8:30–14:30', 'ses'],
 ];
 let TM = null;
@@ -754,6 +762,7 @@ function drawTeam() {
   const rep = [`<li><b>Việc hôm nay:</b> ${job}</li>`,
     ea.length ? `<li><b>Đọc sớm:</b> ${esc([...new Set(ea)].join(', '))} có cổ tức trong tài liệu, chờ công bố ngày GDKHQ</li>` : '',
     S.tin ? `<li><b>Tin:</b> ${esc(S.tin.n)}</li>` : '',
+    S.gs && S.gs.ev && S.gs.ev.length ? `<li><b>Tin thị trường:</b> ${esc(S.gs.ev.slice(0, 3).join(' · '))}</li>` : '',
     `<li><b>Soát lỗi:</b> ${stop ? 'GitHub chưa chạy lượt mới, các bạn đang chờ lượt' + (prob.length ? ' · ' + esc(prob.join('; ')) : '') : prob.length ? esc(prob.join('; ')) : `cả ${TEAM.length} bạn đúng giờ, không lỗi`}</li>`,
     S.bao && S.bao.key === false ? '<li class="todo"><b>Boss cần làm:</b> thêm khóa NTFY_TOPIC (GitHub → Settings → Secrets and variables → Actions) để bạn Báo điện thoại gửi được lệnh.</li>' : ''].join('');
   el.innerHTML = `<div class="boss"><span class="cr">👑</span><div><b>Boss</b><span>Người duy nhất bấm lệnh mua/bán.</span></div></div><div class="vl"></div>
@@ -852,6 +861,7 @@ setTab(['sig', 'board', 'jr', 'team'].includes(location.hash.slice(1)) ? locatio
 async function loadTin() {
   try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
   try { const k = await getJSON('book.json'); if (k && k.buys) TIN.book = k; } catch {}
+  try { TIN.halt = await getJSON('halt.json'); } catch {}
   try { const d = await getJSON('signals.json'); if (d && d.ev) { TIN.d = d; drawTin(); drawSC(); drawBig(); } } catch {}
   await tinPx(true);
 }

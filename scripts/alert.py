@@ -80,6 +80,14 @@ for b_ in BK["buys"]:
         if today > sd: continue
         x = {"s": s_, "ex": ex, "sd": sd, "a": got, "b": got, "p": px.get(s_) or p0, "d": 0, "dy": 0, "score": 0, "stub": True, "got": None}; C.append(x)
     x["bk"] = got; x["bpct"] = b_[6] if len(b_) > 6 else None
+# Ngày mã ngừng giao dịch (data/halt.json, trưởng phòng tự ghi khi cả sàn không khớp lệnh): không mua; ngày bán dời sang phiên giao dịch kế tiếp
+try: HALT = json.load(open("data/halt.json"))
+except Exception: HALT = {}
+hl = lambda x, day: bool(set((HALT.get("d") or {}).get(day) or []) & {x["s"], x.get("sx") or "HOSE"})
+def nopen(x, d_):
+    while hl(x, d_): d_ = add(d_, 1)
+    return d_
+for x in C: x["sd"] = nopen(x, x["sd"])
 isp = lambda x, day: bool(x.get("pre") or (x.get("pd") and day < x["pd"]))
 inw = lambda x, day: (x["pa"] <= day <= x["pb"]) if x.get("pd") and day < x["pd"] else (x["a"] <= day <= x["b"])
 sc = lambda x, day: x["ps"] if x.get("pd") and day < x["pd"] else x["score"]
@@ -94,7 +102,7 @@ if C:
         for x in C:
             if x.get("bk") == day and x["s"] not in pos: x["pct"] = x["bpct"] if x.get("bpct") is not None else sz(x, False, day); pos[x["s"]] = x; x["got"] = day
         if day > BK["upto"] or day == today:   # ngày đã ghi sổ thì không chọn lại
-            cl_ = sorted([x for x in C if x["s"] not in pos and not x.get("bk") and not x.get("stub") and inw(x, day) and not x["got"]], key=lambda x: (isp(x, day), -sc(x, day)))
+            cl_ = sorted([x for x in C if x["s"] not in pos and not x.get("bk") and not x.get("stub") and inw(x, day) and not x["got"] and not hl(x, day)], key=lambda x: (isp(x, day), -sc(x, day)))
             for x in cl_:
                 if len(pos) >= 2: break
                 if isp(x, day) and any(isp(y, day) for y in pos.values()): continue
@@ -105,6 +113,9 @@ if C:
 f = lambda v: f"{v:,.0f}".replace(",", ".")
 dm = lambda s: s[8:10] + "/" + s[5:7]
 msgs = []
+for x in C:   # mã đang giữ bị ngừng giao dịch hôm nay: báo dời lệnh bán
+    if x["got"] and x["got"] < today <= x["sd"] and hl(x, today):
+        msgs.append((f"halt:{x['s']}:{today}", f"{x['s']} ngừng giao dịch hôm nay", ((HALT.get("w") or {}).get(today) or "Mã tạm ngừng giao dịch") + f". Không đặt lệnh hôm nay, bán ATC {dm(x['sd'])}" + (f", trước GDKHQ {dm(x['ex'])}" if x.get("ex") else "")))
 for x in C:
     if x["got"] and today < x["sd"] and today == max(add(x["sd"], -5), add(x["got"], 2)):   # 5 phiên cuối (giữ ≥ 2 phiên): hạ lệnh chờ bán từ giá vốn +10% xuống +4,5% tham chiếu (cả lệnh mua sớm, như backtest)
         msgs.append((f"sellup:{x['s']}:{x['sd']}", f"ĐẶT CHỜ BÁN {x['s']} +4,5%", f"Từ hôm nay tới {dm(add(x['sd'], -1))}: mỗi phiên đặt chờ bán +4,5% tham chiếu (hoặc giá vốn +10% nếu thấp hơn). Không khớp thì bán ATC {dm(x['sd'])}" + (f", trước GDKHQ {dm(x['ex'])}" if x.get("ex") else " nếu vẫn chưa có tin cổ tức")))
@@ -169,8 +180,10 @@ for e in d["ev"]:
     if today == sd and f"dip-buy:{e['s']}:{e['ex']}" in st:   # chỉ nhắc bán mã đã báo đặt chờ
         msgs.append((f"dip-sell:{e['s']}:{e['ex']}", f"BÁN UPCoM {e['s']} hôm nay (nếu đã khớp)", f"Lệnh chờ giá đạp {e['s']} đã khớp thì bán ATC hôm nay, trước GDKHQ {dm(e['ex'])}"))
 topic = os.environ.get("NTFY_TOPIC")
+SXH = {e["s"]: e.get("sx") for e in d.get("ev") or []}
 for key, title, body in msgs:
     if key in st: continue
+    if not key.startswith("halt:") and key.count(":") >= 2 and hl({"s": key.split(":")[1], "sx": SXH.get(key.split(":")[1])}, today): continue   # mã ngừng giao dịch hôm nay: không báo mua/bán
     print(title, "|", body)
     if not topic: continue
     try:

@@ -1,5 +1,5 @@
 {
-"at": "2026-12-24T16:47:39Z",
+"at": "2026-12-24T16:57:07Z",
 "s": {
 "gia": {
 "at": "2026-12-24T08:40:06Z",
@@ -34,15 +34,23 @@
 "n": "Brent 88.03 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-24T16:47:39Z",
+"at": "2026-12-24T16:57:07Z",
 "n": "0 lệnh đã báo hôm nay",
 "key": false,
 "err": "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
+},
+"gs": {
+"at": "2026-12-24T16:57:07Z",
+"n": "1 tin thị trường cần xem · ngày ngừng giao dịch đã ghi: 24/12, 25/12",
+"ev": [
+"Hôm nay, 299 cổ phiếu sàn HNX sẽ chuyển sang HoSE"
+]
 }
 },
 "bad": [
 "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
 ],
 "open": {},
-"hi": null
+"hi": null,
+"ev": []
 }

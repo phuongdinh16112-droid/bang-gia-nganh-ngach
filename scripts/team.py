@@ -1,7 +1,7 @@
 # Trưởng phòng: sau mỗi lượt chạy, soát lại các bước tự động (giờ chạy cuối, kết quả) -> data/team.json
 # Trang (tab Bộ máy) so giờ chạy cuối với lịch từng bạn để báo đúng giờ / trễ / lỗi.
 # Có bạn trễ hoặc lỗi -> báo về điện thoại qua ntfy (mỗi sự cố 1 lần), chạy lại bình thường -> báo đã ổn.
-import json, os, sys, urllib.request, datetime as dt
+import json, os, sys, re, html, urllib.request, datetime as dt
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/team.json"
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -64,9 +64,42 @@ key = bool(os.environ.get("NTFY_TOPIC"))
 S["bao"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": f"{sum(1 for v in st.values() if v == TODAY)} lệnh đã báo hôm nay", "key": key}
 if not key: S["bao"]["err"] = "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"; bad.append(S["bao"]["err"])
 
+# ---- Giám sát: mã có lệnh còn giao dịch được không; tin thị trường (ngừng giao dịch, chuyển sàn, nghỉ lễ) ----
+UA = {"User-Agent": "Mozilla/5.0"}; gw = []; gev = []
+HJ = load("halt.json") or {}; HJ.setdefault("d", {}); HJ.setdefault("w", {})
+if is_s(VN.date()) and 570 <= MIN <= 870:   # 9:30–14:30: sàn có ≥ 5 mã theo dõi mà không mã nào khớp lệnh, trong khi sàn khác có khớp -> sàn đó ngừng giao dịch hôm nay
+    try:
+        sy = sorted(set((b or {}).get("base") or {}) | {e_["s"] for e_ in (g or {}).get("ev") or []} | {b_[0] for b_ in bk})
+        Q = []
+        for i in range(0, len(sy), 60):
+            Q += json.load(urllib.request.urlopen(urllib.request.Request("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(sy[i:i + 60]), headers=UA), timeout=20))
+        by = {}
+        for q_ in Q: by.setdefault({"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q_.get("mc"), "?"), []).append(q_)
+        live = {k_ for k_, v_ in by.items() if any((x_.get("lot") or 0) > 0 for x_ in v_)}
+        for k_, v_ in by.items():
+            if live and k_ != "?" and len(v_) >= 5 and k_ not in live:
+                gw.append(f"Sàn {k_} không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn {k_} dời sang phiên sau")
+                if k_ not in (HJ["d"].get(TODAY) or []):
+                    HJ["d"][TODAY] = sorted(set(HJ["d"].get(TODAY) or []) | {k_} | {x_["sym"] for x_ in v_}); HJ["w"].setdefault(TODAY, f"Sàn {k_} ngừng giao dịch hôm nay")
+                    json.dump(HJ, open(os.path.join(os.path.dirname(OUT) or ".", "halt.json"), "w"), ensure_ascii=False)
+    except Exception as e_: print("giám sát: không kiểm được giao dịch", e_)
+KW = r"ngừng giao dịch|tạm ngừng|chuyển sàn|chuyển sang HoSE|chuyển niêm yết|nghỉ giao dịch|lịch nghỉ|hủy niêm yết|đình chỉ|hệ thống giao dịch|KRX"
+try:   # tin thị trường 3 ngày gần nhất (CafeF)
+    xml = urllib.request.urlopen(urllib.request.Request("https://cafef.vn/thi-truong-chung-khoan.rss", headers=UA), timeout=20).read().decode("utf-8", "ignore")
+    for it_ in re.findall(r"<item>(.*?)</item>", xml, re.S):
+        t_ = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", (re.search(r"<title>(.*?)</title>", it_, re.S) or [None, ""])[1])).strip()
+        try: p_ = dt.datetime.strptime(re.search(r"<pubDate>\s*\w+, (\d+ \w+ \d{4})", it_).group(1), "%d %b %Y")
+        except Exception: p_ = None
+        if re.search(KW, t_, re.I) and (not p_ or (NOW.replace(tzinfo=None) - p_).days <= 3) and t_ not in gev: gev.append(t_)
+except Exception as e_: print("giám sát: không đọc được tin thị trường", e_)
+act = {b_[0] for b_ in bk} | {e_["s"] for e_ in (g or {}).get("ev") or []}   # mã đang có lệnh: tin ngừng giao dịch, đình chỉ, hủy niêm yết của chính mã đó
+gev += [f"{x['s']}: {x['t']}" for x in it if x.get("s") in act and ts(x.get("p", "")) >= d24 - 2 * 86400 and re.search(r"ngừng giao dịch|đình chỉ|hủy niêm yết|hạn chế giao dịch", x.get("t") or "", re.I)][:5]
+S["gs"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": (f"{len(gev)} tin thị trường cần xem" if gev else "Không có tin ngừng giao dịch, chuyển sàn") + (f" · ngày ngừng giao dịch đã ghi: {', '.join(d_[8:10] + '/' + d_[5:7] for d_ in sorted(HJ['d']) if d_ >= TODAY)}" if any(d_ >= TODAY for d_ in HJ["d"]) else ""), "ev": gev[:6]}
+if gw: S["gs"]["err"] = "; ".join(gw); bad.append(S["gs"]["err"])
+
 # ---- Soát giờ: cùng luật với trang (teamSt trong page.html) ----
-NAME = {"gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "doc": "Đọc tài liệu", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô"}
-KIND = {"gia": "ses", "nen": "day", "tin": "news", "doc": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news"}
+NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "doc": "Đọc tài liệu", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô"}
+KIND = {"gs": "ses", "gia": "ses", "nen": "day", "tin": "news", "doc": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news"}
 ago = lambda m: f"{m:.0f} phút" if m < 60 else f"{m / 60:.0f} giờ"
 def late(kind, at):
     if not at: return "chưa chạy lần nào"
@@ -95,7 +128,9 @@ def ntfy(title, body, pri, tag):
             "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#team"}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         return True
     except Exception as e: print("ntfy lỗi", e); return False
-hi = _t0.get("hi")   # lần đầu có khóa: gửi tin chào để anh biết điện thoại đã kết nối
+hi = _t0.get("hi")
+seen = _t0.get("ev") or []; nev = [t_ for t_ in gev if t_ not in seen]   # tin thị trường mới: báo 1 lần
+if nev and ntfy("Trưởng phòng: tin thị trường cần xem", "\n".join(nev[:5]), 4, "rotating_light"): seen = (nev + seen)[:50]   # lần đầu có khóa: gửi tin chào để anh biết điện thoại đã kết nối
 if topic and not hi and ntfy("Trưởng phòng: đã kết nối điện thoại", "Từ giờ lệnh mua/bán và báo lỗi của cả phòng sẽ về máy này.", 3, "white_check_mark"): hi = TODAY
 new = {k: v for k, v in cur.items() if k not in prev}
 fix = [k for k in prev if k not in cur]
@@ -104,6 +139,6 @@ if new and ntfy(f"Trưởng phòng: {len(new)} bạn có vấn đề", "\n".join
     opened.update({k: TODAY for k in new})
 if fix and not ntfy("Trưởng phòng: đã ổn lại", "\n".join(f"{NAME[k]} chạy lại bình thường" for k in fix), 3, "white_check_mark"):
     opened.update({k: prev[k] for k in fix})   # chưa báo được thì lần sau báo lại
-json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "s": S, "bad": bad + [f"{NAME[k]}: {v}" for k, v in cur.items() if k in NAME and not S[k].get("err")], "open": opened, "hi": hi},
+json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "s": S, "bad": bad + [f"{NAME[k]}: {v}" for k, v in cur.items() if k in NAME and not S[k].get("err")], "open": opened, "hi": hi, "ev": seen},
           open(OUT, "w"), ensure_ascii=False, indent=0)
 print("trưởng phòng:", "; ".join(f"{NAME[k]}: {v}" for k, v in cur.items()) or "ổn", "| chưa có khóa ntfy" if not topic else "")
