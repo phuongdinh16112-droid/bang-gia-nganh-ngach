@@ -2,7 +2,7 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.86,
+  "px": 87.87,
   "c20": -10.5,
   "ma50": false
  },
@@ -352,6 +352,10 @@
    "u": "https://cafef.vn/thi-truong-lao-dong-dang-xuat-hien-dien-bien-dang-chu-y-188261223001311569.chn"
   },
   {
+   "t": "'Vụ ly hôn thế kỷ' tại Hàn Quốc khép lại với thỏa thuận 700 triệu USD",
+   "u": "https://cafef.vn/vu-ly-hon-the-ky-tai-han-quoc-khep-lai-voi-thoa-thuan-700-trieu-usd-188261224194213394.chn"
+  },
+  {
    "t": "Kinh hoàng cảnh xe buýt “điên” húc 45 ô tô ngay trước Giáng Sinh",
    "u": "https://cafef.vn/kinh-hoang-canh-xe-buyt-dien-huc-45-o-to-ngay-truoc-giang-sinh-188261224155313204.chn"
   },
@@ -466,17 +470,13 @@
   {
    "t": "Trung Quốc khai trừ Đảng cựu Thị trưởng Trùng Khánh",
    "u": "https://cafef.vn/trung-quoc-khai-tru-dang-cuu-thi-truong-trung-khanh-188261224072938473.chn"
-  },
-  {
-   "t": "Mỹ - Trung gia hạn thỏa thuận ngừng chiến thương mại thêm 6 tháng",
-   "u": "https://cafef.vn/my-trung-gia-han-thoa-thuan-ngung-chien-thuong-mai-them-6-thang-188261224093553147.chn"
   }
  ],
  "hh": {
   "brent": -10.4,
-  "brent_px": 87.91,
-  "gas": -5.3,
-  "gas_px": 3.115,
+  "brent_px": 87.93,
+  "gas": -5.6,
+  "gas_px": 3.107,
   "act": [
    "Nhựa"
   ],
