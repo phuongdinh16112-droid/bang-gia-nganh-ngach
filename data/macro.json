@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-24",
- "at": "2026-12-24T15:46:41Z",
+ "at": "2026-12-24T16:02:07Z",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.93,
-  "c20": -10.4,
+  "px": 88.04,
+  "c20": -10.3,
   "ma50": false
  },
  "vni": {
@@ -353,6 +353,10 @@
    "u": "https://cafef.vn/tu-ngay-1-1-2027-mien-thue-3-nam-cho-doanh-nghiep-nho-va-vua-dieu-kien-the-nao-1882612220731325.chn"
   },
   {
+   "t": "Thung lũng Silicon cũng mê tín: Nhân viên OpenAI và Meta thuê cả nhà chiêm tinh, thầy bói, phù thủy cầu tài lộc cho văn phòng?",
+   "u": "https://cafef.vn/thung-lung-silicon-cung-me-tin-nhan-vien-openai-va-meta-thue-ca-nha-chiem-tinh-thay-boi-phu-thuy-cau-tai-loc-cho-van-phong-188261224200023501.chn"
+  },
+  {
    "t": "Trung tâm huấn luyện robot rửa bát khiến dân công nghệ rùng mình vì giống như phim khoa học viễn tưởng",
    "u": "https://cafef.vn/trung-tam-huan-luyen-robot-rua-bat-khien-dan-cong-nghe-rung-minh-vi-giong-nhu-phim-khoa-hoc-vien-tuong-188261224195834586.chn"
   },
@@ -467,17 +471,13 @@
   {
    "t": "Châu Âu đã liên hệ với Nga để nối lại đối thoại an ninh?",
    "u": "https://cafef.vn/chau-au-da-lien-he-voi-nga-de-noi-lai-doi-thoai-an-ninh-188261224095741208.chn"
-  },
-  {
-   "t": "“Chạy đi, chạy đi, chạy mau!”: Cô bé 12 tuổi lao lên núi sau tiếng gọi thất thanh của người mẹ, trước khi dòng lũ cuốn phăng cả gia đình cùng hàng nghìn người trong cơn thảm họa",
-   "u": "https://cafef.vn/chay-di-chay-di-chay-mau-co-be-12-tuoi-lao-len-nui-sau-tieng-goi-that-thanh-cua-nguoi-me-truoc-khi-dong-lu-cuon-phang-ca-gia-dinh-cung-hang-nghin-nguoi-trong-con-tham-hoa-188261224101633033.chn"
   }
  ],
  "hh": {
-  "brent": -10.4,
-  "brent_px": 87.93,
-  "gas": -6.2,
-  "gas_px": 3.085,
+  "brent": -10.3,
+  "brent_px": 88.04,
+  "gas": -6.5,
+  "gas_px": 3.077,
   "act": [
    "Nhựa"
   ],
@@ -495,7 +495,7 @@
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,4%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
