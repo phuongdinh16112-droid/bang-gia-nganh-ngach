@@ -86,7 +86,7 @@ for k in KIND:
     w = S[k].get("err") or late(KIND[k], S[k]["at"])   # chạy ngay sau các bước của lượt này: còn cũ nghĩa là bước đó hỏng, không phải GitHub trễ
     if w: cur[k] = w
     if w and not S[k].get("err"): S[k]["w"] = w
-prev = (load("team.json") or {}).get("open") or {}   # sự cố đã báo về điện thoại
+_t0 = load("team.json") or {}; prev = _t0.get("open") or {}   # sự cố đã báo về điện thoại
 topic = os.environ.get("NTFY_TOPIC")
 def ntfy(title, body, pri, tag):
     if not topic: return False
@@ -95,6 +95,8 @@ def ntfy(title, body, pri, tag):
             "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#team"}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         return True
     except Exception as e: print("ntfy lỗi", e); return False
+hi = _t0.get("hi")   # lần đầu có khóa: gửi tin chào để anh biết điện thoại đã kết nối
+if topic and not hi and ntfy("Trưởng phòng: đã kết nối điện thoại", "Từ giờ lệnh mua/bán và báo lỗi của cả phòng sẽ về máy này.", 3, "white_check_mark"): hi = TODAY
 new = {k: v for k, v in cur.items() if k not in prev}
 fix = [k for k in prev if k not in cur]
 opened = {k: v for k, v in prev.items() if k in cur}
@@ -102,6 +104,6 @@ if new and ntfy(f"Trưởng phòng: {len(new)} bạn có vấn đề", "\n".join
     opened.update({k: TODAY for k in new})
 if fix and not ntfy("Trưởng phòng: đã ổn lại", "\n".join(f"{NAME[k]} chạy lại bình thường" for k in fix), 3, "white_check_mark"):
     opened.update({k: prev[k] for k in fix})   # chưa báo được thì lần sau báo lại
-json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "s": S, "bad": bad + [f"{NAME[k]}: {v}" for k, v in cur.items() if k in NAME and not S[k].get("err")], "open": opened},
+json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "s": S, "bad": bad + [f"{NAME[k]}: {v}" for k, v in cur.items() if k in NAME and not S[k].get("err")], "open": opened, "hi": hi},
           open(OUT, "w"), ensure_ascii=False, indent=0)
 print("trưởng phòng:", "; ".join(f"{NAME[k]}: {v}" for k, v in cur.items()) or "ổn", "| chưa có khóa ntfy" if not topic else "")
