@@ -99,6 +99,27 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
 #tabs button[aria-selected=true]{color:var(--fg,#e6e9ee);border-bottom-color:#4ade80;font-weight:600}
 body:not([data-t=sig]) #today,body:not([data-t=sig]) #tin,body:not([data-t=sig]) #sc{display:none!important}
 body:not([data-t=board]) #lay{display:none!important}
+body:not([data-t=team]) #team{display:none!important}
+#team{display:grid;max-width:1100px}
+#team .boss{justify-self:center;display:flex;gap:12px;align-items:center;background:#2f55d4;color:#fff;border-radius:14px;padding:10px 22px 10px 12px;width:min(440px,100%);box-sizing:border-box}
+#team .boss .cr{font-size:28px;width:50px;height:50px;border-radius:50%;background:#ffffff22;display:grid;place-items:center;flex-shrink:0}
+#team .boss b{font-size:19px;display:block}#team .boss span{opacity:.85;font-size:14px}
+#team .vl{width:2px;height:16px;background:var(--line);justify-self:center}
+#team .tp{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:start}
+#team h3{margin:0;font-size:17px;color:#7aa2ff;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#team .tp>div>p{margin:2px 0 0;color:var(--mut);font-size:14px}
+#team .rep{margin:8px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.5}#team .rep li{padding:5px 0;border-top:1px solid var(--line)}#team .rep .todo{color:#eab308}
+#team .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;border-top:2px solid var(--line);padding-top:14px}
+#team .m{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;display:grid;gap:3px;align-content:start}
+#team .m.late{border-color:#a16207}#team .m.bad{border-color:var(--dn)}
+#team .m b{color:#7aa2ff;font-size:15.5px}#team .m i{font-style:normal;color:var(--mut);font-size:13px;font-weight:600}
+#team .m p{margin:2px 0;font-size:13px;line-height:1.4}#team .m .sch{color:var(--mut);font-size:12px}
+#team .m .res{font-size:12.5px;background:var(--bg);border-radius:8px;padding:4px 6px;margin-top:4px}
+#team .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;justify-self:center;white-space:nowrap}
+#team .pill::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+#team .pill.ok{background:#12351f;color:var(--up)}#team .pill.late{background:#3a2e0a;color:#eab308}#team .pill.bad{background:#3a1518;color:var(--dn)}#team .pill.off{background:var(--line);color:var(--mut)}
+#team .bot{position:relative;width:60px;height:66px;justify-self:center}#team .bot svg{width:60px;height:66px;display:block}#team .bot .ic{position:absolute;right:-10px;bottom:0;font-size:20px}
+#team .foot{text-align:center;color:#7aa2ff;font-weight:600;margin:14px 0 0}
+@media(max-width:600px){#team .grid{grid-template-columns:1fr 1fr;gap:8px}#team .tp{grid-template-columns:1fr}#team .tp .bot{display:none}}
 
 
 #today{display:grid;gap:14px}
@@ -176,7 +197,7 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=jr]) 
   <button id="rf" hidden>Cập nhật</button>
   <button id="ntf" title="Báo khi có lệnh MUA/BÁN mới (trang cần đang mở, tab nền vẫn được)">🔔 Bật thông báo</button>
   <nav id="tabs" role="tablist" aria-label="Mục">
-    <button data-t="sig">Tín hiệu<span class="lg"> mua/bán</span></button><button data-t="board">Bảng giá ngành<span class="lg"> &amp; tin tức</span></button><button data-t="jr">Nhật ký lệnh</button>
+    <button data-t="sig">Tín hiệu<span class="lg"> mua/bán</span></button><button data-t="board">Bảng giá<span class="lg"> ngành &amp; tin tức</span></button><button data-t="jr">Nhật ký<span class="lg"> lệnh</span></button><button data-t="team">Bộ máy</button>
   </nav>
 </header>
 <main>
@@ -191,6 +212,7 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=jr]) 
   <section id="big" aria-label="Cổ tức khủng" hidden></section>
   <section id="perf" class="card" hidden></section>
   <section id="jr" class="card" aria-label="Nhật ký lệnh" hidden></section>
+  <section id="team" aria-label="Bộ máy"></section>
   <div id="ex" hidden></div>
   <div id="lay">
   <div id="tcol">
@@ -668,7 +690,54 @@ function drawHH() {
   const ln = !E ? '' : E.st === 'hold' ? `đang cầm ${ps || '—'} · lướt T+0 chờ mua −1/2/3%, chờ bán +1/2/3% · bán ATC ${dmy(E.sell)}` : `đợt ${E.q}: mua ${dmy(E.buy)}, bán ${dmy(E.sell)}${ps ? ' · đang đạt: ' + ps : ''}`;
   el.innerHTML = `<p class="hh"><b>Tiền nhàn rỗi</b> (chưa đủ 2 mã cổ tức)</p><p class="hh">1. Lãi đột biến → ${ln || '—'}</p><p class="hh">2. Hàng hóa → ${st}</p>`;
 }
-// ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
+// ---------- Bộ máy: trưởng phòng soát các bước tự động sau mỗi lượt chạy (data/team.json, scripts/team.py) ----------
+const TEAM = [
+  ['gia', 'Báo giá', 'Nhanh tay', '📈', 'Giá cả bảng, khối lượng, khối ngoại', '5 phút/lần trong phiên', 'ses'],
+  ['nen', 'Dữ liệu', 'Cẩn thận', '🗂️', 'Giá lịch sử điều chỉnh, sàn niêm yết, bước giá', '8:30 mỗi sáng', 'day'],
+  ['tin', 'Tin tức', 'Hóng chuyện', '📰', 'Tin doanh nghiệp từ sở GDCK; gắn nhãn hợp đồng, thoái vốn, sáp nhập', '30 phút/lần, tối mỗi giờ tới 22h', 'news'],
+  ['doc', 'Đọc tài liệu', 'Ham đọc', '🔍', 'Mở PDF nghị quyết ĐHCĐ, HĐQT (cả bản scan) tìm cổ tức trước khi công bố', '8:30 mỗi sáng', 'day'],
+  ['loc', 'Lọc cờ', 'Đa nghi', '🚩', 'Soát báo cáo tài chính: lãi ảo, phải thu, tồn kho, pha loãng', '8:30 mỗi sáng', 'day'],
+  ['ng', 'Nghiên cứu', 'Kỹ tính', '🧪', 'Backtest lại PP1, cổ thưởng, tiền nhàn rỗi trên dữ liệu từ 2014', '8:30 mỗi sáng', 'day'],
+  ['sig', 'Tín hiệu', 'Canh lệnh', '🎯', 'Lập lệnh mua/bán PP1 theo lịch GDKHQ, giá chờ T+0', '30 phút/lần', 'news'],
+  ['vm', 'Vĩ mô', 'Nhìn xa', '🌏', 'Giá dầu, VN-Index, dòng tiền nhóm ngành, hàng hóa', '30 phút/lần', 'news'],
+  ['bao', 'Báo điện thoại', 'Nhắc việc', '🔔', 'Đẩy lệnh mua/bán về điện thoại (ntfy), mỗi lệnh 1 lần', '8:30–14:30', 'ses'],
+];
+let TM = null;
+async function loadTeam() { try { TM = await getJSON('team.json'); } catch {} drawTeam(); }
+const tmAgo = (m) => m < 60 ? Math.round(m) + ' phút' : m < 2880 ? Math.round(m / 60) + ' giờ' : Math.round(m / 1440) + ' ngày';
+const tmAt = (at) => { const t = new Date(Date.parse(at) + 7 * 36e5).toISOString(); return (t.slice(0, 10) === vnToday() ? '' : t.slice(8, 10) + '/' + t.slice(5, 7) + ' ') + t.slice(11, 16); };
+function teamSt(kind, x) {
+  if (!x || !x.at) return ['bad', 'Chưa chạy'];
+  if (x.err) return ['bad', x.key === false ? 'Chưa có khóa' : 'Lỗi'];
+  const now = vnNow(), td = vnToday(), m = now.getUTCHours() * 60 + now.getUTCMinutes(), ss = isSess(now);
+  const age = (Date.now() - Date.parse(x.at)) / 6e4, ok = ['ok', 'Đúng giờ'], late = ['late', 'Trễ ' + tmAgo(age)];
+  if (kind === 'ses') return ss && m >= 540 && m <= 900 ? (age <= 20 ? ok : late) : ['off', 'Nghỉ'];
+  if (kind === 'news') return ss && m >= 510 && m <= 1335 ? (age <= 75 ? ok : late) : ['off', 'Nghỉ'];
+  const d = new Date(Date.parse(x.at) + 7 * 36e5).toISOString().slice(0, 10);
+  return d < (ss && m >= 600 ? td : addSess(td, -1)) ? late : ok;   // chạy mỗi sáng: sau 10:00 phải có bản hôm nay, trước đó bản phiên trước là đủ
+}
+const tmBot = (ic, boss) => `<div class="bot"><svg viewBox="0 0 64 70" aria-hidden="true"><line x1="32" y1="5" x2="32" y2="13" stroke="#94a3b8" stroke-width="2.5"/><circle cx="32" cy="5" r="3.5" fill="#ef4444"/><rect x="11" y="13" width="42" height="30" rx="10" fill="#e5e9f0"/><rect x="16" y="19" width="32" height="18" rx="7" fill="#1e2a3a"/><circle cx="25" cy="27" r="2.8" fill="#5eead4"/><circle cx="39" cy="27" r="2.8" fill="#5eead4"/><path d="M27 32q5 3.5 10 0" stroke="#5eead4" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="15" y="45" width="34" height="23" rx="8" fill="#2f55d4"/>${boss ? '<path d="M32 46l-4 5 4 13 4-13z" fill="#ef4444"/>' : '<circle cx="32" cy="56" r="3.5" fill="#fbbf24"/>'}</svg><span class="ic">${ic}</span></div>`;
+function drawTeam() {
+  const el = $('#team'); if (!el || document.body.dataset.t !== 'team') return;
+  const S = (TM && TM.s) || {}, now = vnNow(), m = now.getUTCHours() * 60 + now.getUTCMinutes();
+  const st = TEAM.map((r) => [r, teamSt(r[6], S[r[0]]), S[r[0]] || {}]);
+  const prob = st.filter(([, z]) => z[0] === 'late' || z[0] === 'bad').map(([r, z, x]) => `${r[1]}: ${x.err || z[1].toLowerCase()}`);
+  const tage = TM ? (Date.now() - Date.parse(TM.at)) / 6e4 : 1e9, stop = !TM || (isSess(now) && m >= 540 && m <= 900 && tage > 20);
+  const boss = stop ? ['bad', TM ? 'Cả phòng chưa chạy từ ' + tmAt(TM.at) : 'Chưa có báo cáo'] : prob.length ? ['late', prob.length + ' bạn cần xem'] : ['ok', 'Cả phòng ổn'];
+  const A = window.__acts || {buys: [], sells: []}, nm = (a) => [...new Set(a.map((x) => x.s))].join(', ');
+  const sl = A.sells.filter((x) => x.b[0] === 'sell'), hd = A.sells.filter((x) => x.b[0] === 'hold');
+  const job = [A.buys.length && `<b class="up">MUA</b> ${esc(nm(A.buys))}`, sl.length && `<b class="dn">BÁN</b> ${esc(nm(sl))}`, hd.length && `GIỮ ${esc(nm(hd))}`].filter(Boolean).join(' · ') || 'không có lệnh mới';
+  const ea = (TIN.e || []).map((x) => x.s);
+  const rep = [`<li><b>Việc hôm nay:</b> ${job}</li>`,
+    ea.length ? `<li><b>Đọc sớm:</b> ${esc([...new Set(ea)].join(', '))} có cổ tức trong tài liệu, chờ công bố ngày GDKHQ</li>` : '',
+    S.tin ? `<li><b>Tin:</b> ${esc(S.tin.n)}</li>` : '',
+    `<li><b>Soát lỗi:</b> ${stop ? 'GitHub chưa chạy lượt mới, các bạn đang chờ' : prob.length ? esc(prob.join('; ')) : `cả ${TEAM.length} bạn đúng giờ, không lỗi`}</li>`,
+    S.bao && S.bao.key === false ? '<li class="todo"><b>Boss cần làm:</b> thêm khóa NTFY_TOPIC (GitHub → Settings → Secrets and variables → Actions) để bạn Báo điện thoại gửi được lệnh.</li>' : ''].join('');
+  el.innerHTML = `<div class="boss"><span class="cr">👑</span><div><b>Boss</b><span>Người duy nhất bấm lệnh mua/bán.</span></div></div><div class="vl"></div>
+    <div class="tp">${tmBot('📋', true)}<div><h3>Trưởng phòng <span class="pill ${boss[0]}">${boss[1]}</span></h3><p>Soát ${TEAM.length} bạn sau mỗi lượt chạy${TM ? ' · lần soát cuối ' + tmAt(TM.at) : ''}. Sai ở đâu thì đỏ ở đó.</p><ul class="rep">${rep}</ul></div></div><div class="vl"></div>
+    <div class="grid">${st.map(([r, z, x]) => `<div class="m ${z[0]}">${tmBot(r[3])}<b>${r[1]}</b><i>${r[2]}</i><p>${r[4]}</p><span class="sch">${r[5]}</span><span class="pill ${z[0]}">${z[1]}${x.at ? ' · ' + tmAt(x.at) : ''}</span>${x.n ? `<span class="res">${esc(x.n)}</span>` : ''}</div>`).join('')}</div>
+    <p class="foot">Lệnh mua/bán: máy lập, Boss quyết.</p>`;
+}
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
 function drawToday() {
   const el = $('#today'); if (!el) return;
@@ -686,7 +755,7 @@ function drawToday() {
   const up = (TIN.upc || []).filter((u) => u.dy >= ((TIN.d && TIN.d.rule.dy) || 5)).slice(0, 5);
   const near = acts.filter((a) => a.g[1] === 'CHỜ VƯỢT').map((a) => ({...a, gap: (a.pl.buy / a.px - 1) * 100})).sort((a, b) => a.gap - b.gap).slice(0, 4);
   const row = (x) => `<div class="row"><b>${esc(x.s)}</b><span><span class="b ${x.b[0]}">${x.b[1]}</span> <span class="sub">${x.src}</span></span><span class="what">${x.what}</span><span class="px">${fmtP(x.px)}</span></div>`;
-  alertNew(buys, sells);
+  alertNew(buys, sells); window.__acts = {buys, sells}; drawTeam();
   const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src === 'PP2' ? 'pp2' : x.src !== 'Kỹ thuật' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><span class="lb">${((s) => s.charAt(0) + s.slice(1).toLowerCase())(x.b[1].replace(' (cổ tức)', ''))}</span><b class="sy">${esc(x.s)}</b></a>`;
   el.innerHTML = `<div class="card sum"><b class="h">Việc hôm nay</b>
     ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : '<span class="sub">Không có lệnh mới</span>'}
@@ -744,13 +813,14 @@ function setTab(k) {
   document.body.dataset.t = k;
   for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-selected', b.dataset.t === k);
   try { localStorage.setItem('tab', k); } catch {}
+  if (k === 'team') loadTeam();
   if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
 }
-addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['sig', 'board', 'jr'].includes(k)) setTab(k); });
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['sig', 'board', 'jr', 'team'].includes(k)) setTab(k); });
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setTab(b.dataset.t); scrollTo(0, 0); } });
 $('#today').addEventListener('click', (e) => { const k = e.target.closest('[data-go]'); if (k) setTab(k.dataset.go); });
 if (['#news', '#today', '#div', '#good'].includes(location.hash)) location.hash = location.hash === '#news' ? '#board' : '#sig';
-setTab(['sig', 'board', 'jr'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (['board', 'jr'].includes(localStorage.getItem('tab')) ? localStorage.getItem('tab') : 'sig'));
+setTab(['sig', 'board', 'jr', 'team'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (['board', 'jr', 'team'].includes(localStorage.getItem('tab')) ? localStorage.getItem('tab') : 'sig'));
 async function loadTin() {
   try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
   try { const d = await getJSON('signals.json'); if (d && d.ev) { TIN.d = d; drawTin(); drawSC(); drawBig(); } } catch {}
@@ -943,7 +1013,7 @@ async function vps() {
 const _status = status;
 status = function () { if (Date.now() - liveAt > 30000) _status(); };
 load().then(vps); loadBT(); loadRS(); loadSC(); loadTin(); setInterval(() => { if (!document.hidden) loadTin(); }, 60000); setInterval(() => { if (!document.hidden && inSession()) tinPx(); }, 5000); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); loadSC(); } }, 600000);
-setInterval(() => { if (!document.hidden) load(); }, 60000);
+setInterval(() => { if (!document.hidden) load(); if (!document.hidden && document.body.dataset.t === 'team') loadTeam(); }, 60000);
 setInterval(() => { if (!document.hidden && inSession()) vps(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) vps(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });

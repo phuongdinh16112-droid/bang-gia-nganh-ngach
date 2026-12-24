@@ -14,7 +14,7 @@ def hist(s, days=260):
             return s, [(r["Date"][:10], r["Close"], r["Close"] * r["Volume"]) for r in q if r["Close"]]
         except Exception: pass
     return s, []
-out = {"asof": today.isoformat()}
+out = {"asof": today.isoformat(), "at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 # Brent
 try:
     rows = [r for r in csv.DictReader(io.StringIO(url("https://raw.githubusercontent.com/datasets/oil-prices/main/data/brent-daily.csv", 60).decode())) if r["Price"]]

@@ -1,0 +1,46 @@
+{
+"at": "2026-12-24T15:24:56Z",
+"s": {
+"gia": {
+"at": "2026-12-24T08:40:06Z",
+"n": "94 mã"
+},
+"nen": {
+"at": "2026-12-24T01:30:00Z",
+"n": "94 mã"
+},
+"tin": {
+"at": "2026-12-24T14:44:14Z",
+"n": "10 tin 24 giờ · 23 mã có tin đáng chú ý"
+},
+"doc": {
+"at": "2026-12-24T12:28:14Z",
+"n": "4 mã có cổ tức trong tài liệu"
+},
+"loc": {
+"at": "2026-12-24T12:14:09Z",
+"n": "592 mã đã soát, 418 mã có cờ"
+},
+"ng": {
+"at": "2026-12-24T12:06:30Z",
+"n": "1.058 đợt cổ tức từ 2014"
+},
+"sig": {
+"at": "2026-12-24T14:44:23Z",
+"n": "33 mã sắp GDKHQ đang theo dõi"
+},
+"vm": {
+"at": "2026-12-24T01:30:00Z",
+"n": "Brent 87.76 USD · VN-Index dưới MA50"
+},
+"bao": {
+"at": "2026-12-24T15:24:56Z",
+"n": "0 lệnh đã báo hôm nay",
+"key": false,
+"err": "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
+}
+},
+"bad": [
+"Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
+]
+}

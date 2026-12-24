@@ -61,6 +61,11 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python3 scripts/alert.py || echo "::warning::Không báo được ntfy"
 
+      - name: Trưởng phòng soát lại các bước
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 scripts/team.py data/team.json || echo "::warning::Trưởng phòng lỗi"
+
       - name: Lưu dữ liệu
         run: |
           git config user.name "github-actions[bot]"
