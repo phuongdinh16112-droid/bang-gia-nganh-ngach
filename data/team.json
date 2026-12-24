@@ -1,5 +1,5 @@
 {
-"at": "2026-12-24T15:34:19Z",
+"at": "2026-12-24T15:39:45Z",
 "s": {
 "gia": {
 "at": "2026-12-24T08:40:06Z",
@@ -34,7 +34,7 @@
 "n": "Brent — USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-24T15:34:19Z",
+"at": "2026-12-24T15:39:45Z",
 "n": "0 lệnh đã báo hôm nay",
 "key": false,
 "err": "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"

@@ -27,7 +27,7 @@ if not is_s(VN.date()) or not (830 <= hm <= 1430):
 d = json.load(open("data/signals.json")); r = {"min": 5, "run": 5, **d["rule"]}
 have = {e["s"] for e in d["ev"]}
 try:   # như trang: mã đã có GDKHQ từ tài liệu đọc sớm (early.json) nhưng chưa có trong danh sách sự kiện
-    extra = [{"s": x["s"], "ex": x["ex"], "d": x["amt"], "px": x["px"], "val": 1, "fl": None, "board": False, "nq": True}
+    extra = [{"s": x["s"], "ex": x["ex"], "d": x["amt"], "px": x["px"], "val": 1, "fl": None, "board": False, "nq": True, "pub": x.get("first")}   # pub = ngày tài liệu: không mua trước khi có tài liệu
              for x in json.load(open("data/early.json")).get("items") or [] if x.get("ex") and x["s"] not in have]
 except Exception: extra = []
 px = {}
@@ -37,6 +37,8 @@ try:
         p = q.get("lastPrice") or q.get("r")
         if p: px[q["sym"]] = p * 1000
 except Exception as e: print("không lấy được giá", e)
+try: EF = {x["s"]: x for x in json.load(open("data/early.json")).get("items") or [] if x.get("first")}
+except Exception: EF = {}
 C = []
 for e in d["ev"] + extra:
     p = px.get(e["s"]) or e["px"]; dy = e["d"] / p * 100
@@ -45,7 +47,9 @@ for e in d["ev"] + extra:
     if n < 1: continue
     hi, lo = (25, 7) if dy >= 8 else (20, r["min"])   # chế độ lướt T+0
     a = add(e["ex"], -hi)
-    if e.get("pub") and add(e["pub"][:10], 1) > a: a = add(e["pub"][:10], 1)
+    pb = (e.get("pub") or "")[:10]; q = EF.get(e["s"])
+    if q and abs((q.get("amt") or 0) - e["d"]) < 1 and (not pb or q["first"] < pb): pb = q["first"]   # đã đọc được trong tài liệu trước ngày công bố: tính từ ngày tài liệu
+    if pb and add(pb, 1) > a: a = add(pb, 1)
     C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -3), "score": dy - (5 if e["val"] > 10 else 0), "got": None})
 # Điểm mua theo lịch các năm trước (signals.json → pre): cùng quy tắc với trang — chỉ dùng chỗ trống, tối đa 1 mã chưa công bố
 for q in d.get("pre") or []:
@@ -58,23 +62,39 @@ for q in d.get("pre") or []:
         if pd > a: x.update(pa=a, pb=b if b < pd else add(pd, -1), pd=pd, ps=dy - (5 if q["val"] > 10 else 0), P=q["P"])
         continue
     C.append({**q, "ex": None, "p": p, "dy": dy, "a": a, "b": b, "sd": sd, "pre": True, "score": dy - (5 if q["val"] > 10 else 0), "got": None})
+# Sổ lệnh (data/book.json): lệnh đã báo giữ nguyên, không tính lại theo giá mới (giá vượt/rớt ngưỡng 5% không làm mất mã đang giữ)
+bk_f = "data/book.json"
+BK = json.load(open(bk_f)) if os.path.exists(bk_f) else {"upto": "", "buys": []}
+for s_, got, sd, ex, pre, p0 in BK["buys"]:
+    x = next((y for y in C if y["s"] == s_ and bool(y.get("pre")) == bool(pre)), None) or next((y for y in C if y["s"] == s_), None)
+    if not x:
+        if today > sd: continue
+        x = {"s": s_, "ex": ex, "sd": sd, "a": got, "b": got, "p": px.get(s_) or p0, "d": 0, "dy": 0, "score": 0, "stub": True, "got": None}; C.append(x)
+    x["bk"] = got
 isp = lambda x, day: bool(x.get("pre") or (x.get("pd") and day < x["pd"]))
 inw = lambda x, day: (x["pa"] <= day <= x["pb"]) if x.get("pd") and day < x["pd"] else (x["a"] <= day <= x["b"])
 sc = lambda x, day: x["ps"] if x.get("pd") and day < x["pd"] else x["score"]
 pos = {}
 if C:
-    day = min([x.get("pa") or x["a"] for x in C] + [today])
+    day = min([x.get("bk") or x.get("pa") or x["a"] for x in C] + [today])
     while day <= today:
         for s_ in [s_ for s_, x in pos.items() if x["sd"] < day]: del pos[s_]
-        for x in sorted([x for x in C if x["s"] not in pos and inw(x, day) and not x["got"]], key=lambda x: (isp(x, day), -sc(x, day))):
-            if len(pos) >= 2: break
-            if isp(x, day) and any(isp(y, day) for y in pos.values()): continue
-            pos[x["s"]] = x; x["got"] = day
+        for x in C:
+            if x.get("bk") == day and x["s"] not in pos: pos[x["s"]] = x; x["got"] = day
+        if day > BK["upto"] or day == today:   # ngày đã ghi sổ thì không chọn lại
+            for x in sorted([x for x in C if x["s"] not in pos and not x.get("bk") and not x.get("stub") and inw(x, day) and not x["got"]], key=lambda x: (isp(x, day), -sc(x, day))):
+                if len(pos) >= 2: break
+                if isp(x, day) and any(isp(y, day) for y in pos.values()): continue
+                pos[x["s"]] = x; x["got"] = day
         day = add(day, 1)
 f = lambda v: f"{v:,.0f}".replace(",", ".")
 dm = lambda s: s[8:10] + "/" + s[5:7]
 msgs = []
 for x in C:
+    if x.get("stub"):   # mã trong sổ lệnh đã rời danh sách (giá đổi, hết lịch): vẫn báo bán đúng ngày
+        if x["got"] and x["got"] < today and x["sd"] == today:
+            msgs.append((f"sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Đặt bán ATC hôm nay {dm(today)} (mua từ {dm(x['got'])}). Giá ~{f(x['p'])}"))
+        continue
     if x.get("pre"):   # chưa có công bố, mua theo lịch năm trước
         why = f"năm trước công bố {dm(x['qpub'][:10])}, chia {f(x['d'])}đ ({x['dy']:.1f}% giá) · dự kiến công bố ~{dm(x['P'])}"
         if x["got"] == today:
@@ -124,4 +144,8 @@ for key, title, body in msgs:
         st[key] = today
     except Exception as e: print("ntfy lỗi", e)
 json.dump(st, open(st_f, "w"), ensure_ascii=False, indent=0)
+keep = add(today, -60); nb = {(b_[0], b_[1]): b_ for b_ in BK["buys"]}
+for x in C:
+    if x.get("got") and x["got"] >= keep: nb[(x["s"], x["got"])] = [x["s"], x["got"], x["sd"], x.get("ex"), 1 if x.get("pre") else 0, round(x.get("p") or 0)]
+json.dump({"upto": today, "buys": sorted((b_ for b_ in nb.values() if b_[2] >= keep), key=lambda b_: b_[1])}, open(bk_f, "w"), ensure_ascii=False, indent=0)
 print("đã xét", len(C), "mã, đang giữ", list(pos))
