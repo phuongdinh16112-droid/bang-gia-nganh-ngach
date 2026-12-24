@@ -2,7 +2,7 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.72,
+  "px": 87.76,
   "c20": -10.6,
   "ma50": false
  },
@@ -151,6 +151,10 @@
   "Cao su: giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau."
  ],
  "news": [
+  {
+   "t": "Tuyến cao tốc gần 30.000 tỷ ở Việt Nam: Khoét 3 ngọn núi, bắc 93 cây cầu, chưa đầy 1 km lại có một cầu",
+   "u": "https://cafef.vn/tuyen-cao-toc-gan-30000-ty-o-viet-nam-khoet-3-ngon-nui-bac-93-cay-cau-chua-day-1-km-lai-co-mot-cau-188261224102609993.chn"
+  },
   {
    "t": "Phê duyệt Danh mục 36 công trình lưới điện cấp bách giai đoạn 2026-2030",
    "u": "https://cafef.vn/phe-duyet-danh-muc-36-cong-trinh-luoi-dien-cap-bach-giai-doan-2026-2030-188261224171440139.chn"
@@ -348,10 +352,6 @@
    "u": "https://cafef.vn/tu-ngay-1-1-2027-mien-thue-3-nam-cho-doanh-nghiep-nho-va-vua-dieu-kien-the-nao-1882612220731325.chn"
   },
   {
-   "t": "Thị trường lao động đang xuất hiện diễn biến đáng chú ý",
-   "u": "https://cafef.vn/thi-truong-lao-dong-dang-xuat-hien-dien-bien-dang-chu-y-188261223001311569.chn"
-  },
-  {
    "t": "'Không có chiếc áo này con sẽ không có bạn': Khi nỗi lo con bị lạc lõng tạo nên cơn sốt tiêu dùng gây tranh cãi nhất Hàn Quốc",
    "u": "https://cafef.vn/khong-co-chiec-ao-nay-con-se-khong-co-ban-khi-noi-lo-con-bi-lac-long-tao-nen-con-sot-tieu-dung-gay-tranh-cai-nhat-han-quoc-188261224195531305.chn"
   },
@@ -474,7 +474,7 @@
  ],
  "hh": {
   "brent": -10.6,
-  "brent_px": 87.72,
+  "brent_px": 87.75,
   "gas": -6.9,
   "gas_px": 3.064,
   "act": [
@@ -485,7 +485,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (10 bài, vd: “Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (11 bài, vd: “Tuyến cao tốc gần 30.000 tỷ ở Việt Nam: Khoét 3 ngọn núi, bắc 93 cây c”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Thiếu tướng Mikhailov Tư lệnh Sư đoàn 144 bị thương nặng sau đòn tấn c”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -496,9 +496,9 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 10,
-   "ex": "Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậm tiến độ",
-   "u": "https://cafef.vn/chu-tich-phuong-khuong-dinh-du-an-duong-vanh-dai-25-ha-noi-khong-cham-tien-do-188261224133514664.chn",
+   "n": 11,
+   "ex": "Tuyến cao tốc gần 30.000 tỷ ở Việt Nam: Khoét 3 ngọn núi, bắc 93 cây cầu, chưa đầy 1 km lại có một cầu",
+   "u": "https://cafef.vn/tuyen-cao-toc-gan-30000-ty-o-viet-nam-khoet-3-ngon-nui-bac-93-cay-cau-chua-day-1-km-lai-co-mot-cau-188261224102609993.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
