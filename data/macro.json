@@ -2,8 +2,8 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 88.16,
-  "c20": -10.2,
+  "px": 88.39,
+  "c20": -9.9,
   "ma50": false
  },
  "vni": {
@@ -151,6 +151,26 @@
   "Cao su: giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau."
  ],
  "news": [
+  {
+   "t": "Phê duyệt Danh mục 36 công trình lưới điện cấp bách giai đoạn 2026-2030",
+   "u": "https://cafef.vn/phe-duyet-danh-muc-36-cong-trinh-luoi-dien-cap-bach-giai-doan-2026-2030-188261224171440139.chn"
+  },
+  {
+   "t": "Cục Thuế gửi thông báo mới tới toàn bộ cá nhân, hộ kinh doanh đang có doanh thu trên 3 tỷ đồng/năm",
+   "u": "https://cafef.vn/cuc-thue-gui-thong-bao-moi-toi-toan-bo-ca-nhan-ho-kinh-doanh-dang-co-doanh-thu-tren-3-ty-dong-nam-188261224170112232.chn"
+  },
+  {
+   "t": "Tỉnh rộng nhất Việt Nam đang xây hồ chứa nước giữa rừng, dung tích trên 51 triệu m3, thời gian thực hiện trong 10 năm",
+   "u": "https://cafef.vn/tinh-rong-nhat-viet-nam-dang-xay-ho-chua-nuoc-giua-rung-dung-tich-tren-51-trieu-m3-thoi-gian-thuc-hien-trong-10-nam-188261224155911539.chn"
+  },
+  {
+   "t": "Đề xuất giảm mức phạt vi phạm hóa đơn với hộ kinh doanh",
+   "u": "https://cafef.vn/de-xuat-giam-muc-phat-vi-pham-hoa-don-voi-ho-kinh-doanh-188261224153531259.chn"
+  },
+  {
+   "t": "Hủy lệnh hoãn xuất cảnh 3-5 phút, sắp ứng dụng trên VNeID",
+   "u": "https://cafef.vn/huy-lenh-hoan-xuat-canh-3-5-phut-sap-ung-dung-tren-vneid-188261224152510931.chn"
+  },
   {
    "t": "TPHCM đầu tư gần 7.000 tỷ đồng làm đường trên cao ở cửa ngõ phía Nam",
    "u": "https://cafef.vn/tphcm-dau-tu-gan-7000-ty-dong-lam-duong-tren-cao-o-cua-ngo-phia-nam-188261224141701141.chn"
@@ -332,28 +352,40 @@
    "u": "https://cafef.vn/thi-truong-lao-dong-dang-xuat-hien-dien-bien-dang-chu-y-188261223001311569.chn"
   },
   {
-   "t": "Thay đổi đáng lưu ý về kỳ chi trả lương hưu tháng 1/2027: Người nhận lương hưu, trợ cấp BHXH cần biết",
-   "u": "https://cafef.vn/thay-doi-dang-luu-y-ve-ky-chi-tra-luong-huu-thang-1-2027-nguoi-nhan-luong-huu-tro-cap-bhxh-can-biet-188261222231116562.chn"
+   "t": "Hứa viện trợ Ukraine thêm 3,5 tỷ USD, một nước châu Á nhận chỉ trích gay gắt từ Nga",
+   "u": "https://cafef.vn/hua-vien-tro-ukraine-them-35-ty-usd-mot-nuoc-chau-a-nhan-chi-trich-gay-gat-tu-nga-18826122415521646.chn"
   },
   {
-   "t": "Việt Nam làm cao tốc 29.000 tỷ đồng: Có 93 cây cầu, 3 hầm xuyên núi, 4 làn xe 80km/h, do các kỹ sư Việt làm chủ",
-   "u": "https://cafef.vn/viet-nam-lam-cao-toc-29000-ty-dong-co-93-cay-cau-3-ham-xuyen-nui-4-lan-xe-80km-h-do-cac-ky-su-viet-lam-chu-1882612221947264.chn"
+   "t": "Một nước châu Á chốt mua 20 tiêm kích Trung Quốc, được đánh giá ngang tầm F-16 của Mỹ, mỗi chiếc giá hơn 1.600 tỷ đồng",
+   "u": "https://cafef.vn/mot-nuoc-chau-a-chot-mua-20-tiem-kich-trung-quoc-duoc-danh-gia-ngang-tam-f-16-cua-my-moi-chiec-gia-hon-1600-ty-dong-188261224162552345.chn"
   },
   {
-   "t": "Chung tay “khoác áo mới” cho gia đình chính sách",
-   "u": "https://cafef.vn/chung-tay-khoac-ao-moi-cho-gia-dinh-chinh-sach-188261222181544478.chn"
+   "t": "Điện Kremlin: Tổng thống Putin sẵn sàng đàm phán với châu Âu",
+   "u": "https://cafef.vn/dien-kremlin-tong-thong-putin-san-sang-dam-phan-voi-chau-au-188261224112150694.chn"
   },
   {
-   "t": "Hà Nội lấy ý kiến quy hoạch hơn 2.600ha đô thị B2, ưu tiên trường học và hồ điều hòa",
-   "u": "https://cafef.vn/ha-noi-lay-y-kien-quy-hoach-hon-2600ha-do-thi-b2-uu-tien-truong-hoc-va-ho-dieu-hoa-188261222160528691.chn"
+   "t": "Tướng Mỹ kêu gọi Lầu Năm Góc mua sắm 'các loại vũ khí của tương lai'",
+   "u": "https://cafef.vn/tuong-my-keu-goi-lau-nam-goc-mua-sam-cac-loai-vu-khi-cua-tuong-lai-18826122412283674.chn"
   },
   {
-   "t": "Quy định mới về giá đất",
-   "u": "https://cafef.vn/quy-dinh-moi-ve-gia-dat-188261222152035555.chn"
+   "t": "DN Mỹ chia định mức đất hiếm, rút dự trữ đệm, ráo riết tìm cách thoát bóng Trung Quốc trước \"hiểm cảnh\"",
+   "u": "https://cafef.vn/dn-my-chia-dinh-muc-dat-hiem-rut-du-tru-dem-rao-riet-tim-cach-thoat-bong-trung-quoc-truoc-hiem-canh-18826122413405057.chn"
+  },
+  {
+   "t": "Phá vây cho Kaliningrad, Nga mở rộng tiền đồn trên biển Baltic",
+   "u": "https://cafef.vn/pha-vay-cho-kaliningrad-nga-mo-rong-tien-don-tren-bien-baltic-188261224134343007.chn"
+  },
+  {
+   "t": "Đội kỹ sư lão luyện của Nga vừa \"tạo đột phá khó tin\" cho dòng tiêm kích Sukhoi trứ danh",
+   "u": "https://cafef.vn/doi-ky-su-lao-luyen-cua-nga-vua-tao-dot-pha-kho-tin-cho-dong-tiem-kich-sukhoi-tru-danh-188261224143722509.chn"
   },
   {
    "t": "Có bằng Đại học Oxford, thạc sĩ Cambridge vẫn phải dắt thú cưng thuê kiếm sống",
    "u": "https://cafef.vn/co-bang-dai-hoc-oxford-thac-si-cambridge-van-phai-dat-thu-cung-thue-kiem-song-188261224150430788.chn"
+  },
+  {
+   "t": "Từng chê học y là 'vô nghĩa', tỷ phú Elon Musk nay lại cần tuyển bác sĩ: Trả thù lao lên tới hơn 1,4 triệu đồng/giờ",
+   "u": "https://cafef.vn/tung-che-hoc-y-la-vo-nghia-ty-phu-elon-musk-nay-lai-can-tuyen-bac-si-tra-thu-lao-len-toi-hon-14-trieu-dong-gio-188261224142104166.chn"
   },
   {
    "t": "Nga tuyên bố đáp trả ngay lập tức nếu Ukraine vi phạm thỏa thuận ngừng bắn",
@@ -438,41 +470,13 @@
   {
    "t": "Lòng sông cạn nước trong quá trình nạo vét, người dân cả thành phố đổ xô chạy ra tìm kho báu",
    "u": "https://cafef.vn/long-song-can-nuoc-trong-qua-trinh-nao-vet-nguoi-dan-ca-thanh-pho-do-xo-chay-ra-tim-kho-bau-188261224085508204.chn"
-  },
-  {
-   "t": "Vòng tay và đồng hồ của Đệ nhất phu nhân Hàn Quốc gây 'bão' mạng xã hội",
-   "u": "https://cafef.vn/vong-tay-va-dong-ho-cua-de-nhat-phu-nhan-han-quoc-gay-bao-mang-xa-hoi-188261224085017558.chn"
-  },
-  {
-   "t": "96 tỷ USD viện trợ, tiêm kích Gripen sắp tới: Tổng thống Zelensky hé lộ kế hoạch lớn của Ukraine năm 2027",
-   "u": "https://cafef.vn/96-ty-usd-vien-tro-tiem-kich-gripen-sap-toi-tong-thong-zelensky-he-lo-ke-hoach-lon-cua-ukraine-nam-2027-188261224075816735.chn"
-  },
-  {
-   "t": "Mỹ phong tỏa, Iran siết Hormuz: Ai đang kẹt trong cuộc đấu sức ở vùng Vịnh?",
-   "u": "https://cafef.vn/my-phong-toa-iran-siet-hormuz-ai-dang-ket-trong-cuoc-dau-suc-o-vung-vinh-188261224075539983.chn"
-  },
-  {
-   "t": "Iran tuyên bố chiếm quyền điều khiển và ép drone của Mỹ hạ cánh",
-   "u": "https://cafef.vn/iran-tuyen-bo-chiem-quyen-dieu-khien-va-ep-drone-cua-my-ha-canh-188261224075357152.chn"
-  },
-  {
-   "t": "Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lãi suất trong năm 2027?",
-   "u": "https://cafef.vn/thuoc-do-lam-phat-quan-trong-lap-ky-luc-3-nam-fed-se-tiep-tuc-tang-lai-suat-trong-nam-2027-188261224001701835.chn"
-  },
-  {
-   "t": "Phát hiện nhẫn vàng hàng trăm năm tuổi trong vườn, trị giá gần 500 triệu đồng",
-   "u": "https://cafef.vn/phat-hien-nhan-vang-hang-tram-nam-tuoi-trong-vuon-tri-gia-gan-500-trieu-dong-188261223192657982.chn"
-  },
-  {
-   "t": "Tin tuyển người rửa bát lương gần 75 triệu đồng, cần bằng đại học gây xôn xao",
-   "u": "https://cafef.vn/tin-tuyen-nguoi-rua-bat-luong-gan-75-trieu-dong-can-bang-dai-hoc-gay-xon-xao-188261223193108425.chn"
   }
  ],
  "hh": {
-  "brent": -10.2,
-  "brent_px": 88.16,
-  "gas": -6.2,
-  "gas_px": 3.087,
+  "brent": -10.0,
+  "brent_px": 88.36,
+  "gas": -5.3,
+  "gas_px": 3.116,
   "act": [
    "Nhựa"
   ],
@@ -481,18 +485,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (11 bài, vd: “Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (10 bài, vd: “Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Mỹ phong tỏa, Iran siết Hormuz: Ai đang kẹt trong cuộc đấu sức ở vùng ”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -9,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 11,
+   "n": 10,
    "ex": "Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậm tiến độ",
    "u": "https://cafef.vn/chu-tich-phuong-khuong-dinh-du-an-duong-vanh-dai-25-ha-noi-khong-cham-tien-do-188261224133514664.chn",
    "plus": [
