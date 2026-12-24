@@ -1107,7 +1107,7 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
       const d = x[0], open = !x[1] || x[1] > today;
       if (d.slice(0, 4) !== yr) { yr = d.slice(0, 4); h += `<div class="fy"><b>${yr}</b><span>cả tài khoản ${pc(j.y && j.y[yr])}</span><span class="sub">VN-Index ${pc(j.vy && j.vy[yr])}</span></div>`; }
       if (d.slice(0, 7) !== mo) { mo = d.slice(0, 7); h += `<div class="fm">Tháng ${+mo.slice(5)}</div>`; }
-      h += `<div class="fr"><span class="sub">${dmy(d).slice(0, 5)} → ${open ? '…' : dmy(x[1]).slice(0, 5)}</span><b>${esc(x[2])}</b><span class="w">${why(x)}</span><span class="sub p">${fmtN(x[6], 2)} → ${open ? '…' : fmtN(x[7], 2)}</span><span>${open ? '<span class="sub">đang giữ</span>' : pc(x[8])}</span></div>`;
+      h += `<div class="fr"><span class="sub">${dmy(d).slice(0, 5)} → ${open ? '…' : dmy(x[1]).slice(0, 5)}</span><b>${esc(x[2])}</b><span class="w">${why(x)}${x[10] != null ? ` · <b>${x[9] === 'HH' ? '~' : ''}${Math.round(x[10] * 100)}% vốn</b>` : ''}</span><span class="sub p">${fmtN(x[6], 2)} → ${open ? '…' : fmtN(x[7], 2)}</span><span>${open ? '<span class="sub">đang giữ</span>' : pc(x[8])}</span></div>`;
     }
     n += m; return h; };
   el.innerHTML = `<details open id="fd"><summary>Nhật ký lệnh <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh cổ tức, hàng hóa · cả tài khoản <b>${pc(K.c16)}</b>/năm · từ 2022 <b>${pc(K.c22)}</b>/năm · sụt tối đa ${pc(K.d16)}</span></summary><div class="fh"><span>Mua → bán</span><span>Mã</span><span>Lý do</span><span>Giá mua → bán</span><span>Lãi/lỗ</span></div><div class="fdl">${draw(60)}</div><button type="button" class="more">Xem thêm</button></details><div id="jr2"></div>`;
