@@ -139,7 +139,8 @@
   "hold": [],
   "drop": [],
   "new": [],
-  "since": {}
+  "since": {},
+  "full": 1
  },
  "season": [],
  "long": [
@@ -347,8 +348,8 @@
    "u": "https://cafef.vn/quy-dinh-moi-ve-gia-dat-188261222152035555.chn"
   },
   {
-   "t": "TPHCM đề xuất phụ cấp đến 8 lần lương cơ sở cho người hoạt động ở khu phố",
-   "u": "https://cafef.vn/tphcm-de-xuat-phu-cap-den-8-lan-luong-co-so-cho-nguoi-hoat-dong-o-khu-pho-188261222150517482.chn"
+   "t": "Có bằng Đại học Oxford, thạc sĩ Cambridge vẫn phải dắt thú cưng thuê kiếm sống",
+   "u": "https://cafef.vn/co-bang-dai-hoc-oxford-thac-si-cambridge-van-phai-dat-thu-cung-thue-kiem-song-188261224150430788.chn"
   },
   {
    "t": "Nga tuyên bố đáp trả ngay lập tức nếu Ukraine vi phạm thỏa thuận ngừng bắn",
@@ -553,6 +554,14 @@
    ],
    "minus": [],
    "ch": "cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn"
+  },
+  {
+   "th": "Khối ngoại mua ròng",
+   "n": 1,
+   "ex": "Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một \"cổ phiếu quốc dân\"",
+   "u": "https://cafef.vn/khoi-ngoai-tro-lai-mua-rong-phien-vn-index-roi-34-diem-gom-manh-mot-co-phieu-quoc-dan-188261224154227915.chn",
+   "plus": [],
+   "minus": []
   },
   {
    "th": "Khối ngoại bán ròng",
