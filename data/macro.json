@@ -2,8 +2,8 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.92,
-  "c20": -10.4,
+  "px": 88.16,
+  "c20": -10.2,
   "ma50": false
  },
  "vni": {
@@ -151,6 +151,10 @@
   "Cao su: giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau."
  ],
  "news": [
+  {
+   "t": "TPHCM đầu tư gần 7.000 tỷ đồng làm đường trên cao ở cửa ngõ phía Nam",
+   "u": "https://cafef.vn/tphcm-dau-tu-gan-7000-ty-dong-lam-duong-tren-cao-o-cua-ngo-phia-nam-188261224141701141.chn"
+  },
   {
    "t": "Hộ kinh doanh, cá nhân kinh doanh có doanh thu dưới 1 tỷ đồng/năm chú ý thông báo từ Cơ quan Thuế",
    "u": "https://cafef.vn/ho-kinh-doanh-ca-nhan-kinh-doanh-co-doanh-thu-duoi-1-ty-dong-nam-chu-y-thong-bao-tu-co-quan-thue-188261224145140293.chn"
@@ -462,21 +466,13 @@
   {
    "t": "Tin tuyển người rửa bát lương gần 75 triệu đồng, cần bằng đại học gây xôn xao",
    "u": "https://cafef.vn/tin-tuyen-nguoi-rua-bat-luong-gan-75-trieu-dong-can-bang-dai-hoc-gay-xon-xao-188261223193108425.chn"
-  },
-  {
-   "t": "Cô dâu được tặng 5 căn hộ, 3kg vàng, xe Porsche và gần 8 tỷ đồng tiền mặt",
-   "u": "https://cafef.vn/co-dau-duoc-tang-5-can-ho-3kg-vang-xe-porsche-va-gan-8-ty-dong-tien-mat-188261223192919329.chn"
-  },
-  {
-   "t": "Phát hiện vật đựng nước hoa bằng vàng, ước tính trị giá hơn 1,3 tỷ đồng",
-   "u": "https://cafef.vn/phat-hien-vat-dung-nuoc-hoa-bang-vang-uoc-tinh-tri-gia-hon-13-ty-dong-188261223192437067.chn"
   }
  ],
  "hh": {
-  "brent": -10.4,
-  "brent_px": 87.92,
-  "gas": -6.3,
-  "gas_px": 3.082,
+  "brent": -10.2,
+  "brent_px": 88.16,
+  "gas": -6.2,
+  "gas_px": 3.087,
   "act": [
    "Nhựa"
   ],
@@ -490,7 +486,7 @@
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,4%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
