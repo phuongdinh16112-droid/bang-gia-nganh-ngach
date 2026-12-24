@@ -2,7 +2,7 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.82,
+  "px": 87.81,
   "c20": -10.5,
   "ma50": false
  },
@@ -147,9 +147,21 @@
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
   "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại.",
-  "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
+  "Cao su: giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau."
  ],
  "news": [
+  {
+   "t": "Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậm tiến độ",
+   "u": "https://cafef.vn/chu-tich-phuong-khuong-dinh-du-an-duong-vanh-dai-25-ha-noi-khong-cham-tien-do-188261224133514664.chn"
+  },
+  {
+   "t": "Hôm nay (24/12), sân bay tại tỉnh cực Nam của Tổ quốc thực hiện nghi thức phun vòi rồng đón một máy bay đặc biệt hạ cánh",
+   "u": "https://cafef.vn/hom-nay-24-12-san-bay-tai-tinh-cuc-nam-cua-to-quoc-thuc-hien-nghi-thuc-phun-voi-rong-don-mot-may-bay-dac-biet-ha-canh-188261224131555161.chn"
+  },
+  {
+   "t": "Người dân vỡ òa khi được gỡ tạm hoãn xuất cảnh vì vướng nợ thuế",
+   "u": "https://cafef.vn/nguoi-dan-vo-oa-khi-duoc-go-tam-hoan-xuat-canh-vi-vuong-no-thue-188261224133400488.chn"
+  },
   {
    "t": "Doanh nghiệp Việt đối mặt bài toán tiết kiệm năng lượng khi sản xuất công nghiệp mở rộng",
    "u": "https://cafef.vn/doanh-nghiep-viet-doi-mat-bai-toan-tiet-kiem-nang-luong-khi-san-xuat-cong-nghiep-mo-rong-188261224134040303.chn"
@@ -339,16 +351,24 @@
    "u": "https://cafef.vn/duong-dan-cao-toc-vua-thu-phi-hon-2-thang-da-chi-chit-o-ga-188261222141159594.chn"
   },
   {
-   "t": "Quy định về bảng giá đất, hệ số điều chỉnh giá đất",
-   "u": "https://cafef.vn/quy-dinh-ve-bang-gia-dat-he-so-dieu-chinh-gia-dat-18826122215231485.chn"
+   "t": "Nguyên do ECB kêu gọi người dân châu Âu tích trữ tiền mặt",
+   "u": "https://cafef.vn/nguyen-do-ecb-keu-goi-nguoi-dan-chau-au-tich-tru-tien-mat-18826122414174308.chn"
   },
   {
-   "t": "Hà Nội Metro công bố lịch chạy tàu năm 2027, điều chỉnh giờ hoạt động dịp Tết",
-   "u": "https://cafef.vn/ha-noi-metro-cong-bo-lich-chay-tau-nam-2027-dieu-chinh-gio-hoat-dong-dip-tet-1882612221439379.chn"
+   "t": "Bưng bê lẩu tại Haidilao, một nhân viên được thưởng tới 44 chỉ vàng trị giá gần 600 triệu đồng",
+   "u": "https://cafef.vn/bung-be-lau-tai-haidilao-mot-nhan-vien-duoc-thuong-toi-44-chi-vang-tri-gia-gan-600-trieu-dong-188261224142744495.chn"
   },
   {
-   "t": "Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều công nghệ hiện đại",
-   "u": "https://cafef.vn/mot-nha-may-san-xuat-lon-nhat-the-gioi-dat-tai-viet-nam-so-huu-nhieu-cong-nghe-hien-dai-188261222145755698.chn"
+   "t": "Giấc mơ thị thành: Quay 1.100 chuyến bay cất cánh mỗi ngày, nhiếp ảnh gia vô tình dệt nên cả bầu trời đêm",
+   "u": "https://cafef.vn/giac-mo-thi-thanh-quay-1100-chuyen-bay-cat-canh-moi-ngay-nhiep-anh-gia-vo-tinh-det-nen-ca-bau-troi-dem-188261224104127756.chn"
+  },
+  {
+   "t": "Nga tính vay Trung Quốc 12 tỷ USD xây tuyến đường sắt dài 2.300 km, trả nợ bằng cách đặc biệt",
+   "u": "https://cafef.vn/nga-tinh-vay-trung-quoc-12-ty-usd-xay-tuyen-duong-sat-dai-2300-km-tra-no-bang-tai-nguyen-thien-nhien-188261224113337966.chn"
+  },
+  {
+   "t": "Ông Zelensky chỉ trích động thái đòi từ chức của ông Zaluzhny",
+   "u": "https://cafef.vn/ong-zelensky-chi-trich-dong-thai-doi-tu-chuc-cua-ong-zaluzhny-18826122409222813.chn"
   },
   {
    "t": "Khoan thêm giếng giữa biển, phát hiện 17 triệu thùng dầu, kéo dài khai thác đến sau năm 2045",
@@ -449,33 +469,13 @@
   {
    "t": "Kịch bản tài chính đắt đỏ nhất Phố Wall năm 2026: Nvidia, SpaceX, Alphabet mất gần 5.800 tỷ USD vốn hóa",
    "u": "https://cafef.vn/kich-ban-tai-chinh-dat-do-nhat-pho-wall-nam-2026-nvidia-spacex-alphabet-mat-gan-5800-ty-usd-von-hoa-188261223191639527.chn"
-  },
-  {
-   "t": "Nga ra đòn quy mô lớn, kênh tin tức Văn phòng Tổng thống Ukraine gián đoạn – Nhiều nghị sĩ Nga tìm đến Chủ tịch Duma",
-   "u": "https://cafef.vn/nga-ra-don-quy-mo-lon-kenh-tin-tuc-van-phong-tong-thong-ukraine-gian-doan-nhieu-nghi-si-nga-tim-den-chu-tich-duma-188261223191435194.chn"
-  },
-  {
-   "t": "Năm 2026 và những phát ngôn đáng nhớ nhất của Tổng thống Nga Putin",
-   "u": "https://cafef.vn/nam-2026-va-nhung-phat-ngon-dang-nho-nhat-cua-tong-thong-nga-putin-188261223191315047.chn"
-  },
-  {
-   "t": "Dự luật của Mỹ khiến cả đồng minh và đối thủ đồng loạt phản ứng",
-   "u": "https://cafef.vn/du-luat-cua-my-khien-ca-dong-minh-va-doi-thu-dong-loat-phan-ung-188261223191001543.chn"
-  },
-  {
-   "t": "Nga muốn hợp tác sản xuất trực thăng Ka-226 tại Việt Nam",
-   "u": "https://cafef.vn/nga-muon-hop-tac-san-xuat-truc-thang-ka-226-tai-viet-nam-18826122319073075.chn"
-  },
-  {
-   "t": "Ngành chiến lược của Trung Quốc nguy cơ ‘hụt hơi’ sau đòn của Mỹ",
-   "u": "https://cafef.vn/nganh-chien-luoc-cua-trung-quoc-nguy-co-hut-hoi-sau-don-cua-my-188261223190859848.chn"
   }
  ],
  "hh": {
   "brent": -10.5,
-  "brent_px": 87.8,
-  "gas": -4.5,
-  "gas_px": 3.142,
+  "brent_px": 87.81,
+  "gas": -4.8,
+  "gas_px": 3.133,
   "act": [
    "Nhựa"
   ],
@@ -484,20 +484,20 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (11 bài, vd: “Đường Vành đai 1 tăng tốc về đích đúng hẹn cuối năm 2026”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mỹ phong tỏa, Iran siết Hormuz: Ai đang kẹt trong cuộc đấu sức ở vùng ”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin đầu tư công / hạ tầng (13 bài, vd: “Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Mỹ phong tỏa, Iran siết Hormuz: Ai đang kẹt trong cuộc đấu sức ở vùng ”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
-  "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin cước vận tải / container (1 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 11,
-   "ex": "Đường Vành đai 1 tăng tốc về đích đúng hẹn cuối năm 2026",
-   "u": "https://cafef.vn/duong-vanh-dai-1-tang-toc-ve-dich-dung-hen-cuoi-nam-2026-188261224075620537.chn",
+   "n": 13,
+   "ex": "Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậm tiến độ",
+   "u": "https://cafef.vn/chu-tich-phuong-khuong-dinh-du-an-duong-vanh-dai-25-ha-noi-khong-cham-tien-do-188261224133514664.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
@@ -507,7 +507,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 3,
+   "n": 2,
    "ex": "Mỹ phong tỏa, Iran siết Hormuz: Ai đang kẹt trong cuộc đấu sức ở vùng Vịnh?",
    "u": "https://cafef.vn/my-phong-toa-iran-siet-hormuz-ai-dang-ket-trong-cuoc-dau-suc-o-vung-vinh-188261224075539983.chn",
    "plus": [
@@ -530,17 +530,6 @@
     "Khu công nghiệp"
    ],
    "ch": "USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại"
-  },
-  {
-   "th": "FDI / khu công nghiệp",
-   "n": 1,
-   "ex": "Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều công nghệ hiện đại",
-   "u": "https://cafef.vn/mot-nha-may-san-xuat-lon-nhat-the-gioi-dat-tai-viet-nam-so-huu-nhieu-cong-nghe-hien-dai-188261222145755698.chn",
-   "plus": [
-    "Khu công nghiệp"
-   ],
-   "minus": [],
-   "ch": "vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động"
   },
   {
    "th": "Cao su",
