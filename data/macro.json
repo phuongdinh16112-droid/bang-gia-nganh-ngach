@@ -2,8 +2,8 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 88.13,
-  "c20": -10.2,
+  "px": 88.24,
+  "c20": -10.1,
   "ma50": false
  },
  "vni": {
@@ -150,6 +150,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Tất cả người dân đang sử dụng điện trên cả nước lưu ý thay đổi quan trọng sẽ áp dụng trong năm 2027",
+   "u": "https://cafef.vn/tat-ca-nguoi-dan-dang-su-dung-dien-tren-ca-nuoc-luu-y-thay-doi-quan-trong-se-ap-dung-trong-nam-2027-188261224095833474.chn"
+  },
   {
    "t": "Doanh nghiệp, hộ kinh doanh kiến nghị giảm áp lực xử phạt thuế, hóa đơn",
    "u": "https://cafef.vn/doanh-nghiep-ho-kinh-doanh-kien-nghi-giam-ap-luc-xu-phat-thue-hoa-don-18826122407582546.chn"
@@ -347,8 +351,20 @@
    "u": "https://cafef.vn/sap-hop-long-cau-duong-bo-vuot-song-hong-1500-ty-dong-bien-gioi-viet-nam-trung-quoc-188261222133646593.chn"
   },
   {
-   "t": "Hé lộ bên trong công trường sân bay gần 58.000 tỷ đồng đón APEC 2027: Một chính sách đặc biệt dành cho hàng nghìn công nhân",
-   "u": "https://cafef.vn/he-lo-ben-trong-cong-truong-san-bay-gan-58000-ty-dong-don-apec-2027-mot-chinh-sach-dac-biet-danh-cho-hang-nghin-cong-nhan-188261222134734773.chn"
+   "t": "Nổ nhà máy hoá chất Trung Quốc, nhiều người thương vong và mất tích",
+   "u": "https://cafef.vn/no-nha-may-hoa-chat-trung-quoc-nhieu-nguoi-thuong-vong-va-mat-tich-188261224085905692.chn"
+  },
+  {
+   "t": "Đặt mua 1 kg hạt mắc ca qua mạng, cụ ông 70 tuổi nhận về đúng 1 hạt",
+   "u": "https://cafef.vn/dat-mua-1-kg-hat-mac-ca-qua-mang-cu-ong-70-tuoi-nhan-ve-dung-1-hat-188261224100644899.chn"
+  },
+  {
+   "t": "Nga đón kỷ lục buồn chưa từng có trong 6 năm",
+   "u": "https://cafef.vn/nga-don-ky-luc-buon-chua-tung-co-trong-6-nam-188261224090517914.chn"
+  },
+  {
+   "t": "Trung Quốc khai trừ Đảng cựu Thị trưởng Trùng Khánh",
+   "u": "https://cafef.vn/trung-quoc-khai-tru-dang-cuu-thi-truong-trung-khanh-188261224072938473.chn"
   },
   {
    "t": "Mỹ - Trung gia hạn thỏa thuận ngừng chiến thương mại thêm 6 tháng",
@@ -453,27 +469,11 @@
   {
    "t": "Nợ công vượt 100% GDP, giấu nợ suốt 5 năm, một quốc gia vẫn được IMF cho vay 2 tỷ USD, miễn nghĩa vụ trả trước 882 triệu USD",
    "u": "https://cafef.vn/no-cong-vuot-100-gdp-giau-no-suot-5-nam-mot-quoc-gia-van-duoc-imf-cho-vay-2-ty-usd-mien-nghia-vu-tra-truoc-882-trieu-usd-188261223145848603.chn"
-  },
-  {
-   "t": "Nga ra tối hậu thư cho Armenia",
-   "u": "https://cafef.vn/nga-ra-toi-hau-thu-cho-armenia-188261223141933899.chn"
-  },
-  {
-   "t": "Nước láng giềng Việt Nam dùng 400.000 m³ băng dựng siêu công viên mùa Đông lớn nhất thế giới rộng 1,25 triệu m², huy động 10.000 công nhân lần đầu đưa cả lâu đài Frozen ra đời thực",
-   "u": "https://cafef.vn/nuoc-lang-gieng-viet-nam-dung-400000-m-bang-dung-sieu-cong-vien-mua-dong-lon-nhat-the-gioi-rong-125-trieu-m-huy-dong-10000-cong-nhan-lan-dau-dua-ca-lau-dai-frozen-ra-doi-thuc-188261223135031014.chn"
-  },
-  {
-   "t": "Hungary phản bác cáo buộc của Thụy Điển về viện trợ cho Ukraine",
-   "u": "https://cafef.vn/hungary-phan-bac-cao-buoc-cua-thuy-dien-ve-vien-tro-cho-ukraine-188261223134404166.chn"
-  },
-  {
-   "t": "Người muốn nhập tịch Mỹ cần đặc biệt chú ý: Quy định mới yêu cầu khai báo một thông tin trong 5 năm qua",
-   "u": "https://cafef.vn/nguoi-muon-nhap-tich-my-can-dac-biet-chu-y-quy-dinh-moi-yeu-cau-khai-bao-mot-thong-tin-trong-5-nam-qua-188261223135612973.chn"
   }
  ],
  "hh": {
-  "brent": -10.2,
-  "brent_px": 88.15,
+  "brent": -10.1,
+  "brent_px": 88.24,
   "gas": -4.3,
   "gas_px": 3.149,
   "act": [
@@ -484,18 +484,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Đường Vành đai 1 tăng tốc về đích đúng hẹn cuối năm 2026”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (12 bài, vd: “Đường Vành đai 1 tăng tốc về đích đúng hẹn cuối năm 2026”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mỹ phong tỏa, Iran siết Hormuz: Ai đang kẹt trong cuộc đấu sức ở vùng ”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 13,
+   "n": 12,
    "ex": "Đường Vành đai 1 tăng tốc về đích đúng hẹn cuối năm 2026",
    "u": "https://cafef.vn/duong-vanh-dai-1-tang-toc-ve-dich-dung-hen-cuoi-nam-2026-188261224075620537.chn",
    "plus": [
