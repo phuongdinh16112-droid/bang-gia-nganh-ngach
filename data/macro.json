@@ -1,147 +1,146 @@
 {
- "asof": "2026-12-24",
- "at": "2026-12-24T16:58:17Z",
+ "asof": "2026-12-25",
+ "at": "2026-12-24T17:13:30Z",
  "brent": {
-  "d": "2026-12-24",
-  "px": 88.02,
-  "c20": -10.3,
+  "d": "2026-12-25",
+  "px": 88.25,
+  "c20": -11.7,
   "ma50": false
  },
  "vni": {
-  "px": 1605.59,
-  "c20": -4.9,
-  "ma50": 1695.6,
+  "px": 1571.11,
+  "c20": -3.6,
+  "ma50": 1692.9,
   "up": false
  },
  "groups": [
   {
    "g": "Than",
-   "r10": 19.8,
+   "r10": 19.7,
    "n": 2
   },
   {
-   "g": "Thủy sản",
-   "r10": 0.4,
-   "n": 3
-  },
-  {
-   "g": "Vận tải biển",
-   "r10": -0.3,
-   "n": 3
-  },
-  {
    "g": "Đường mía",
-   "r10": -0.4,
+   "r10": -0.8,
    "n": 2
   },
   {
    "g": "Điện tái tạo & thủy điện",
-   "r10": -0.4,
+   "r10": -1.8,
    "n": 5
   },
   {
-   "g": "Phân bón & hóa chất",
-   "r10": -0.5,
-   "n": 6
-  },
-  {
-   "g": "Đá & VLXD",
-   "r10": -2.6,
-   "n": 3
-  },
-  {
-   "g": "Dệt may & sợi",
-   "r10": -2.9,
+   "g": "Thủy sản",
+   "r10": -4.0,
    "n": 3
   },
   {
    "g": "Nhựa",
-   "r10": -2.9,
+   "r10": -4.1,
+   "n": 3
+  },
+  {
+   "g": "Vận tải biển",
+   "r10": -4.4,
+   "n": 3
+  },
+  {
+   "g": "Đá & VLXD",
+   "r10": -4.4,
+   "n": 2
+  },
+  {
+   "g": "Dệt may & sợi",
+   "r10": -4.9,
+   "n": 3
+  },
+  {
+   "g": "Phân bón & hóa chất",
+   "r10": -5.3,
+   "n": 6
+  },
+  {
+   "g": "Chăn nuôi",
+   "r10": -5.4,
    "n": 3
   },
   {
    "g": "Dịch vụ hàng không",
-   "r10": -3.0,
+   "r10": -5.9,
    "n": 2
   },
   {
-   "g": "Chăn nuôi",
-   "r10": -3.6,
-   "n": 3
-  },
-  {
-   "g": "Cao su tự nhiên",
-   "r10": -3.9,
-   "n": 6
-  },
-  {
    "g": "Khu công nghiệp",
-   "r10": -5.1,
+   "r10": -7.4,
    "n": 5
   },
   {
+   "g": "Cao su tự nhiên",
+   "r10": -8.3,
+   "n": 6
+  },
+  {
    "g": "Dầu khí thượng nguồn",
-   "r10": -8.1,
+   "r10": -11.2,
    "n": 4
   },
   {
    "g": "Cảng biển",
-   "r10": -10.7,
+   "r10": -14.3,
    "n": 4
   }
  ],
  "top": [
   {
+   "s": "TMB",
+   "g": "Than",
+   "r20": 40.3,
+   "liq": 1.1,
+   "ma20": true,
+   "px": 25900.0
+  },
+  {
    "s": "TNC",
    "g": "Cao su tự nhiên",
-   "r20": 46.9,
+   "r20": 37.4,
    "liq": 4.5,
    "ma20": true,
    "px": 47900.0
   },
   {
-   "s": "TMB",
-   "g": "Than",
-   "r20": 38.4,
-   "liq": 1.2,
+   "s": "VCP",
+   "g": "Điện tái tạo & thủy điện",
+   "r20": 17.4,
+   "liq": 8.8,
    "ma20": true,
-   "px": 25900.0
-  },
-  {
-   "s": "BFC",
-   "g": "Phân bón & hóa chất",
-   "r20": 13.0,
-   "liq": 6.6,
-   "ma20": true,
-   "px": 67800.0
+   "px": 37800.0
   },
   {
    "s": "CST",
    "g": "Than",
-   "r20": 12.1,
-   "liq": 1.8,
+   "r20": 14.5,
+   "liq": 1.7,
    "ma20": true,
    "px": 15800.0
   },
   {
-   "s": "CSV",
-   "g": "Phân bón & hóa chất",
-   "r20": 11.2,
-   "liq": 13.0,
+   "s": "HAH",
+   "g": "Vận tải biển",
+   "r20": 4.2,
+   "liq": 11.7,
    "ma20": true,
-   "px": 22750.0
+   "px": 46350.0
   }
  ],
  "pp2": {
-  "reb": "2026-12-18",
+  "reb": "2026-12-21",
   "act": false,
   "ok": false,
   "next_in": 2,
   "hold": [],
   "drop": [],
   "new": [],
-  "since": {},
-  "full": 1
+  "since": {}
  },
  "season": [],
  "long": [
@@ -353,6 +352,10 @@
    "u": "https://cafef.vn/tu-ngay-1-1-2027-mien-thue-3-nam-cho-doanh-nghiep-nho-va-vua-dieu-kien-the-nao-1882612220731325.chn"
   },
   {
+   "t": "Chuyên gia Mỹ: Nhiều doanh nghiệp Đức muốn tự sửa đường ống công suất 110 tỷ m3, nối lại nhập khẩu khí đốt từ Nga",
+   "u": "https://cafef.vn/chuyen-gia-my-nhieu-doanh-nghiep-duc-muon-tu-sua-duong-ong-cong-suat-110-ty-m3-noi-lai-nhap-khau-khi-dot-tu-nga-188261224232713339.chn"
+  },
+  {
    "t": "Thung lũng Silicon cũng mê tín: Nhân viên OpenAI và Meta thuê cả nhà chiêm tinh, thầy bói, phù thủy cầu tài lộc cho văn phòng?",
    "u": "https://cafef.vn/thung-lung-silicon-cung-me-tin-nhan-vien-openai-va-meta-thue-ca-nha-chiem-tinh-thay-boi-phu-thuy-cau-tai-loc-cho-van-phong-188261224200023501.chn"
   },
@@ -467,17 +470,13 @@
   {
    "t": "Quốc gia láng giềng của Việt Nam giới thiệu cỗ máy nội địa 100% chưa từng có, tiếp tục chạy đua với Mỹ",
    "u": "https://cafef.vn/quoc-gia-lang-gieng-cua-viet-nam-gioi-thieu-co-may-noi-dia-100-chua-tung-co-tiep-tuc-chay-dua-voi-my-188261222104952423.chn"
-  },
-  {
-   "t": "Châu Âu đã liên hệ với Nga để nối lại đối thoại an ninh?",
-   "u": "https://cafef.vn/chau-au-da-lien-he-voi-nga-de-noi-lai-doi-thoai-an-ninh-188261224095741208.chn"
   }
  ],
  "hh": {
-  "brent": -10.3,
-  "brent_px": 88.03,
-  "gas": -5.9,
-  "gas_px": 3.096,
+  "brent": -11.7,
+  "brent_px": 88.25,
+  "gas": -5.4,
+  "gas_px": 3.112,
   "act": [
    "Nhựa"
   ],
@@ -495,7 +494,7 @@
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -11,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [

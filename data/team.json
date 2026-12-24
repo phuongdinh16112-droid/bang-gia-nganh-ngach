@@ -1,5 +1,5 @@
 {
-"at": "2026-12-24T16:58:47Z",
+"at": "2026-12-24T17:13:58Z",
 "s": {
 "gia": {
 "at": "2026-12-24T08:40:06Z",
@@ -10,8 +10,8 @@
 "n": "94 mã"
 },
 "tin": {
-"at": "2026-12-24T16:58:07Z",
-"n": "10 tin 24 giờ · 23 mã có tin đáng chú ý"
+"at": "2026-12-24T17:13:20Z",
+"n": "11 tin 24 giờ · 23 mã có tin đáng chú ý"
 },
 "doc": {
 "at": "2026-12-24T12:28:14Z",
@@ -26,25 +26,23 @@
 "n": "1.058 đợt cổ tức từ 2014"
 },
 "sig": {
-"at": "2026-12-24T16:58:17Z",
-"n": "33 mã sắp GDKHQ đang theo dõi"
+"at": "2026-12-24T17:13:30Z",
+"n": "28 mã sắp GDKHQ đang theo dõi"
 },
 "vm": {
-"at": "2026-12-24T16:58:17Z",
-"n": "Brent 88.02 USD · VN-Index dưới MA50"
+"at": "2026-12-24T17:13:30Z",
+"n": "Brent 88.25 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-24T16:58:47Z",
+"at": "2026-12-24T17:13:58Z",
 "n": "0 lệnh đã báo hôm nay",
 "key": false,
 "err": "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
 },
 "gs": {
-"at": "2026-12-24T16:58:47Z",
-"n": "1 tin thị trường cần xem · ngày ngừng giao dịch đã ghi: 24/12, 25/12",
-"ev": [
-"Hôm nay, 299 cổ phiếu sàn HNX sẽ chuyển sang HoSE"
-]
+"at": "2026-12-24T17:13:58Z",
+"n": "Không có tin ngừng giao dịch, chuyển sàn · ngày ngừng giao dịch đã ghi: 25/12",
+"ev": []
 }
 },
 "bad": [
