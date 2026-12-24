@@ -539,7 +539,7 @@ function t0(x, today) {
 function bonusHTML(today) {
   const B = (TIN.d && TIN.d.bonus) || [], R = [];
   for (const x of B) {
-    const a0 = addSess(x.ex, -12), a = a0 > x.pub ? a0 : addSess(x.pub, 1), b = addSess(x.ex, -2), nw = addSess(x.ex, 15), px = TIN.px[x.s] || x.px; let st;
+    const a0 = addSess(x.ex, -16), a = a0 > x.pub ? a0 : addSess(x.pub, 1), b = addSess(x.ex, -2), nw = addSess(x.ex, 15), px = TIN.px[x.s] || x.px; let st;
     if (today > nw || (x.fl && x.fl.length > 1)) continue;
     const rf = TIN.rf[x.s] || [px, 0, 0], lim = lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]), z = addSess(x.ex, -5);
     if (today < a) st = ['wait', 'CHỜ', `Từ ${dmy(a)} đặt chờ mua −2% tham chiếu · bán cổ cũ ATC ${dmy(x.ex)}`];
@@ -551,7 +551,7 @@ function bonusHTML(today) {
   }
   TIN.BL = R;
   if (!R.length) return '';
-  return `<h3 class="dn2">Cổ thưởng <span class="sub">tỷ lệ ≥ 20% · GTGD ≥ 1 tỷ · chờ −2% từ trước GDKHQ 12 phiên, 5 phiên cuối chờ tham chiếu · tiền rảnh, ≤ 1/3 vốn/mã</span></h3>
+  return `<h3 class="dn2">Cổ thưởng <span class="sub">tỷ lệ ≥ 20% · GTGD ≥ 1 tỷ · chờ −2% từ trước GDKHQ 16 phiên, 5 phiên cuối chờ tham chiếu · tiền rảnh, ≤ 1/3 vốn/mã</span></h3>
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Tỷ lệ</th></tr></thead><tbody>
   ${R.map((x) => `<tr class="r-${x.st[0]}"><td><b>${esc(x.s)}</b></td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)}</td><td class="up">${fmtN(x.r, 0)}% <span class="sub">${esc(x.kind)}</span></td></tr>`).join('')}
   </tbody></table></div>`;
@@ -990,7 +990,7 @@ async function drawMacro() {
   : `${(m.long || []).length ? `<details class="lg2"><summary><b>Suy luận dài hạn</b> <span class="sub">${m.long.map((x) => esc(x.split(':')[0])).join(' · ')}</span></summary><ul>${m.long.map((x) => { const i = x.indexOf(':'); return `<li>${i > 0 ? `<b>${esc(x.slice(0, i))}</b>${esc(x.slice(i))}` : esc(x)}</li>`; }).join('')}</ul></details>` : ''}`}
   </div><div><b>Nhóm ngách mạnh nhất 10 phiên</b><table><tbody>${G}</tbody></table></div>
   <div><b>Hiệu quả backtest</b><table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">PP1 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</td><td class="up">+148% <span class="sub">2022+</span><br>+144% <span class="sub">2016+</span></td><td class="dn">−19%<br>−20%</td></tr><tr><td class="l">PP1 riêng <span class="sub">cổ tức + cổ thưởng + T+0 + margin 1,3</span></td><td class="up">+119% <span class="sub">2022+</span><br>+110% <span class="sub">2016+</span></td><td class="dn">−17%<br>−24%</td></tr>
+  <tr><td class="l">PP1 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</td><td class="up">+152% <span class="sub">2022+</span><br>+146% <span class="sub">2016+</span></td><td class="dn">−19%<br>−20%</td></tr><tr><td class="l">PP1 riêng <span class="sub">cổ tức + cổ thưởng + T+0 + margin 1,3</span></td><td class="up">+122% <span class="sub">2022+</span><br>+111% <span class="sub">2016+</span></td><td class="dn">−17%<br>−24%</td></tr>
   <tr><td class="l">PP2 Dẫn sóng + T+0</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
   <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table></div></div>`;
   el.hidden = false;
