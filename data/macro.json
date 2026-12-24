@@ -2,8 +2,8 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.87,
-  "c20": -10.5,
+  "px": 87.73,
+  "c20": -10.6,
   "ma50": false
  },
  "vni": {
@@ -352,6 +352,18 @@
    "u": "https://cafef.vn/thi-truong-lao-dong-dang-xuat-hien-dien-bien-dang-chu-y-188261223001311569.chn"
   },
   {
+   "t": "Cha con 'vua rác' gốc Việt David Duong có thể đối mặt 90 năm tù",
+   "u": "https://cafef.vn/cha-con-vua-rac-goc-viet-david-duong-co-the-doi-mat-90-nam-tu-18826122419522948.chn"
+  },
+  {
+   "t": "Ông già Noel đang đến rồi đây!",
+   "u": "https://cafef.vn/ong-gia-noel-dang-den-roi-day-188261224195059089.chn"
+  },
+  {
+   "t": "Hợp đồng cực lớn mua 108 máy bay MS-21 đã được ký kết",
+   "u": "https://cafef.vn/hop-dong-cuc-lon-mua-108-may-bay-ms-21-da-duoc-ky-ket-188261224194430526.chn"
+  },
+  {
    "t": "'Vụ ly hôn thế kỷ' tại Hàn Quốc khép lại với thỏa thuận 700 triệu USD",
    "u": "https://cafef.vn/vu-ly-hon-the-ky-tai-han-quoc-khep-lai-voi-thoa-thuan-700-trieu-usd-188261224194213394.chn"
   },
@@ -458,25 +470,13 @@
   {
    "t": "Nổ nhà máy hoá chất Trung Quốc, nhiều người thương vong và mất tích",
    "u": "https://cafef.vn/no-nha-may-hoa-chat-trung-quoc-nhieu-nguoi-thuong-vong-va-mat-tich-188261224085905692.chn"
-  },
-  {
-   "t": "Đặt mua 1 kg hạt mắc ca qua mạng, cụ ông 70 tuổi nhận về đúng 1 hạt",
-   "u": "https://cafef.vn/dat-mua-1-kg-hat-mac-ca-qua-mang-cu-ong-70-tuoi-nhan-ve-dung-1-hat-188261224100644899.chn"
-  },
-  {
-   "t": "Nga đón kỷ lục buồn chưa từng có trong 6 năm",
-   "u": "https://cafef.vn/nga-don-ky-luc-buon-chua-tung-co-trong-6-nam-188261224090517914.chn"
-  },
-  {
-   "t": "Trung Quốc khai trừ Đảng cựu Thị trưởng Trùng Khánh",
-   "u": "https://cafef.vn/trung-quoc-khai-tru-dang-cuu-thi-truong-trung-khanh-188261224072938473.chn"
   }
  ],
  "hh": {
-  "brent": -10.4,
-  "brent_px": 87.93,
-  "gas": -5.6,
-  "gas_px": 3.107,
+  "brent": -10.6,
+  "brent_px": 87.73,
+  "gas": -5.5,
+  "gas_px": 3.108,
   "act": [
    "Nhựa"
   ],
@@ -490,7 +490,7 @@
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
