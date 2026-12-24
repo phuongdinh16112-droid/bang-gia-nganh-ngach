@@ -2,8 +2,8 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.56,
-  "c20": -10.8,
+  "px": 87.82,
+  "c20": -10.5,
   "ma50": false
  },
  "vni": {
@@ -150,6 +150,18 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Doanh nghiệp Việt đối mặt bài toán tiết kiệm năng lượng khi sản xuất công nghiệp mở rộng",
+   "u": "https://cafef.vn/doanh-nghiep-viet-doi-mat-bai-toan-tiet-kiem-nang-luong-khi-san-xuat-cong-nghiep-mo-rong-188261224134040303.chn"
+  },
+  {
+   "t": "Hà Nội thí điểm làn xe đạp, giới hạn tốc độ 30km/h quanh trường học",
+   "u": "https://cafef.vn/ha-noi-thi-diem-lan-xe-dap-gioi-han-toc-do-30km-h-quanh-truong-hoc-188261224133231046.chn"
+  },
+  {
+   "t": "Tin mới nhất từ hầm đường bộ 3.300 tỷ đồng cao nhất Việt Nam, chỉ mất 11 phút chinh phục 'vua đèo Tây Bắc'",
+   "u": "https://cafef.vn/tin-moi-nhat-tu-ham-duong-bo-3300-ty-dong-cao-nhat-viet-nam-chi-mat-11-phut-chinh-phuc-vua-deo-tay-bac-188261224100811493.chn"
+  },
   {
    "t": "Từ ngày 25-12: Hà Nội rào chắn 1,25km đường Cổ Linh phục vụ thi công đường trên cao",
    "u": "https://cafef.vn/tu-ngay-25-12-ha-noi-rao-chan-125km-duong-co-linh-phuc-vu-thi-cong-duong-tren-cao-188261224093523698.chn"
@@ -339,16 +351,12 @@
    "u": "https://cafef.vn/mot-nha-may-san-xuat-lon-nhat-the-gioi-dat-tai-viet-nam-so-huu-nhieu-cong-nghe-hien-dai-188261222145755698.chn"
   },
   {
-   "t": "Phát hiện Việt Nam sở hữu một báu vật lớn nhất Đông Nam Á",
-   "u": "https://cafef.vn/phat-hien-viet-nam-so-huu-mot-bau-vat-lon-nhat-dong-nam-a-188261222142651171.chn"
+   "t": "Khoan thêm giếng giữa biển, phát hiện 17 triệu thùng dầu, kéo dài khai thác đến sau năm 2045",
+   "u": "https://cafef.vn/khoan-them-gieng-giua-bien-phat-hien-17-trieu-thung-dau-keo-dai-khai-thac-den-sau-nam-2045-188261224102945008.chn"
   },
   {
-   "t": "Từ 1/1/2027, Hà Nội mở rộng vùng phát thải thấp, cấm xe máy công nghệ chạy xăng",
-   "u": "https://cafef.vn/tu-1-1-2027-ha-noi-mo-rong-vung-phat-thai-thap-cam-xe-may-cong-nghe-chay-xang-188261222144827357.chn"
-  },
-  {
-   "t": "Quy định mới về cấp sổ đỏ (Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất)",
-   "u": "https://cafef.vn/quy-dinh-moi-ve-cap-so-do-giay-chung-nhan-quyen-su-dung-dat-quyen-so-huu-tai-san-gan-lien-voi-dat-188261222151913885.chn"
+   "t": "Quốc gia láng giềng của Việt Nam giới thiệu cỗ máy nội địa 100% chưa từng có, tiếp tục chạy đua với Mỹ",
+   "u": "https://cafef.vn/quoc-gia-lang-gieng-cua-viet-nam-gioi-thieu-co-may-noi-dia-100-chua-tung-co-tiep-tuc-chay-dua-voi-my-188261222104952423.chn"
   },
   {
    "t": "Châu Âu đã liên hệ với Nga để nối lại đối thoại an ninh?",
@@ -461,21 +469,13 @@
   {
    "t": "Ngành chiến lược của Trung Quốc nguy cơ ‘hụt hơi’ sau đòn của Mỹ",
    "u": "https://cafef.vn/nganh-chien-luoc-cua-trung-quoc-nguy-co-hut-hoi-sau-don-cua-my-188261223190859848.chn"
-  },
-  {
-   "t": "Con trai của tỷ phú truyền thông từ chối thừa kế 133.000 tỷ đồng",
-   "u": "https://cafef.vn/con-trai-cua-ty-phu-truyen-thong-tu-choi-thua-ke-133000-ty-dong-188261223145855917.chn"
-  },
-  {
-   "t": "Chọn nhà thầu Trung Quốc, sân vận động tiêu chuẩn quốc tế lớn gấp gần 1,5 Mỹ Đình dự kiến tháng 1/2027 mở cửa, vốn đầu tư 9.100 tỷ đồng",
-   "u": "https://cafef.vn/chon-nha-thau-trung-quoc-san-van-dong-tieu-chuan-quoc-te-lon-gap-gan-15-my-dinh-du-kien-thang-1-2027-mo-cua-von-dau-tu-9100-ty-dong-18826122316460756.chn"
   }
  ],
  "hh": {
-  "brent": -10.8,
-  "brent_px": 87.56,
-  "gas": -3.6,
-  "gas_px": 3.173,
+  "brent": -10.5,
+  "brent_px": 87.8,
+  "gas": -4.5,
+  "gas_px": 3.142,
   "act": [
    "Nhựa"
   ],
@@ -489,7 +489,7 @@
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Một nhà máy sản xuất lớn nhất thế giới đặt tại Việt Nam, sở hữu nhiều ”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
@@ -564,14 +564,6 @@
    ],
    "minus": [],
    "ch": "cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn"
-  },
-  {
-   "th": "Khối ngoại mua ròng",
-   "n": 1,
-   "ex": "Phiên 22/12: Khối ngoại đảo chiều mua ròng gần 400 tỷ đồng, gom mạnh một cổ phiếu \"hot\"",
-   "u": "https://cafef.vn/phien-22-12-khoi-ngoai-dao-chieu-mua-rong-gan-400-ty-dong-gom-manh-mot-co-phieu-hot-188261222151556006.chn",
-   "plus": [],
-   "minus": []
   },
   {
    "th": "Khối ngoại bán ròng",
