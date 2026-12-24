@@ -38,7 +38,7 @@ for s in SYMS:
     sl = rd(max(buy - 2 * atr, buy * 0.92))
     if sl >= buy: sl = buy - tk
     risk = buy - sl
-    base[s] = [SECTOR[s], round(av20, 2), trend, buy, sl, rd(buy + 1.5 * risk), rd(buy + 3 * risk), round(c[-1]), round((c[-1] / c[-2] - 1) * 100, 2), round(val[-1], 2), round(c[-2])]
+    base[s] = [SECTOR[s], round(av20, 2), trend, buy, sl, rd(buy + 1.5 * risk), rd(buy + 3 * risk), round(c[-1]), round((c[-1] / c[-2] - 1) * 100, 2), round(val[-1], 2), round(c[-2]), round((max(c[-40:]) / min(c[-40:]) - 1) * 100, 1)]
 if len(base) < 80: sys.exit("Thiếu mã: %d" % len(base))
 
 # ---------- Độ phòng thủ so với VN-Index ----------

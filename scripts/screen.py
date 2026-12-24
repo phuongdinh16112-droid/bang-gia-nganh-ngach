@@ -324,4 +324,7 @@ if vq and len(vq) > 50:
     m50 = sum(x[1] for x in vq[-50:]) / 50
     out["vni"] = {"d": vq[-1][0], "px": round(vq[-1][1], 2), "ma50": round(m50, 2), "up": vq[-1][1] > m50}
 print("tinh túy:", [(b["s"], b["n"], b.get("plan", {}).get("tr")) for b in out["best"]])
+try:   # lãi quý gần nhất so cùng kỳ (%), quý gần nhất có lãi không -> nhãn "Cơ hội ngoài PP1"
+    out["gq"] = {k: [round((f["q"][-1] / f["q"][-5] - 1) * 100), f["q"][-1] > 0] for k, f in F.items() if f.get("q") and f["q"][-5] and f["q"][-5] > 0}
+except Exception as e: print("gq lỗi", e, file=sys.stderr)
 json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "data/screen.json", "w"), ensure_ascii=False, separators=(",", ":"))
