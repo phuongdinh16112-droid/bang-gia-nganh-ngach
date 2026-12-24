@@ -2,7 +2,7 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.76,
+  "px": 87.72,
   "c20": -10.6,
   "ma50": false
  },
@@ -352,6 +352,10 @@
    "u": "https://cafef.vn/thi-truong-lao-dong-dang-xuat-hien-dien-bien-dang-chu-y-188261223001311569.chn"
   },
   {
+   "t": "'Không có chiếc áo này con sẽ không có bạn': Khi nỗi lo con bị lạc lõng tạo nên cơn sốt tiêu dùng gây tranh cãi nhất Hàn Quốc",
+   "u": "https://cafef.vn/khong-co-chiec-ao-nay-con-se-khong-co-ban-khi-noi-lo-con-bi-lac-long-tao-nen-con-sot-tieu-dung-gay-tranh-cai-nhat-han-quoc-188261224195531305.chn"
+  },
+  {
    "t": "Thiếu tướng Mikhailov Tư lệnh Sư đoàn 144 bị thương nặng sau đòn tấn công",
    "u": "https://cafef.vn/thieu-tuong-mikhailov-tu-lenh-su-doan-144-bi-thuong-nang-sau-don-tan-cong-188261224194733924.chn"
   },
@@ -466,17 +470,13 @@
   {
    "t": "Cơn khát linh kiện phơi bày mặt tối của Microsoft",
    "u": "https://cafef.vn/con-khat-linh-kien-phoi-bay-mat-toi-cua-microsoft-188261224101332842.chn"
-  },
-  {
-   "t": "Ô tô bất ngờ lao khỏi bãi đỗ xe, rơi từ độ cao 20m xuống đường khiến tài xế 62 tuổi tử vong",
-   "u": "https://cafef.vn/o-to-bat-ngo-lao-khoi-bai-do-xe-roi-tu-do-cao-20m-xuong-duong-khien-tai-xe-62-tuoi-tu-vong-188261223153553016.chn"
   }
  ],
  "hh": {
   "brent": -10.6,
-  "brent_px": 87.76,
-  "gas": -6.0,
-  "gas_px": 3.092,
+  "brent_px": 87.72,
+  "gas": -6.9,
+  "gas_px": 3.064,
   "act": [
    "Nhựa"
   ],
