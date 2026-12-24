@@ -2,8 +2,8 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 88.39,
-  "c20": -9.9,
+  "px": 87.86,
+  "c20": -10.5,
   "ma50": false
  },
  "vni": {
@@ -352,6 +352,10 @@
    "u": "https://cafef.vn/thi-truong-lao-dong-dang-xuat-hien-dien-bien-dang-chu-y-188261223001311569.chn"
   },
   {
+   "t": "Kinh hoàng cảnh xe buýt “điên” húc 45 ô tô ngay trước Giáng Sinh",
+   "u": "https://cafef.vn/kinh-hoang-canh-xe-buyt-dien-huc-45-o-to-ngay-truoc-giang-sinh-188261224155313204.chn"
+  },
+  {
    "t": "Hứa viện trợ Ukraine thêm 3,5 tỷ USD, một nước châu Á nhận chỉ trích gay gắt từ Nga",
    "u": "https://cafef.vn/hua-vien-tro-ukraine-them-35-ty-usd-mot-nuoc-chau-a-nhan-chi-trich-gay-gat-tu-nga-18826122415521646.chn"
   },
@@ -466,17 +470,13 @@
   {
    "t": "Mỹ - Trung gia hạn thỏa thuận ngừng chiến thương mại thêm 6 tháng",
    "u": "https://cafef.vn/my-trung-gia-han-thoa-thuan-ngung-chien-thuong-mai-them-6-thang-188261224093553147.chn"
-  },
-  {
-   "t": "Lòng sông cạn nước trong quá trình nạo vét, người dân cả thành phố đổ xô chạy ra tìm kho báu",
-   "u": "https://cafef.vn/long-song-can-nuoc-trong-qua-trinh-nao-vet-nguoi-dan-ca-thanh-pho-do-xo-chay-ra-tim-kho-bau-188261224085508204.chn"
   }
  ],
  "hh": {
-  "brent": -10.0,
-  "brent_px": 88.36,
+  "brent": -10.4,
+  "brent_px": 87.91,
   "gas": -5.3,
-  "gas_px": 3.116,
+  "gas_px": 3.115,
   "act": [
    "Nhựa"
   ],
@@ -490,7 +490,7 @@
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -9,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
