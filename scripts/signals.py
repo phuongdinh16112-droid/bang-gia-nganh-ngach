@@ -227,6 +227,17 @@ if FULL:
 else:
     plan, big, pre = prev.get("fc", []), prev.get("big", []), prev.get("pre", [])
     print("dùng lại lịch dự kiến + cổ tức khủng từ lần chạy sáng")
+# Sàn hiện tại lấy trực tiếp từ bảng giá VPS (mã chuyển sàn, như HNX -> HOSE từ 28/12/2026, cập nhật ngay; VNDirect có thể chậm)
+try:
+    sy_ = sorted({x["s"] for L_ in (out, bonus, pre) for x in L_ if isinstance(x, dict) and x.get("s")})
+    for i_ in range(0, len(sy_), 80):
+        for q_ in get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(sy_[i_:i_ + 80])) or []:
+            m_ = {"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q_.get("mc"))
+            if m_: FLOOR[q_["sym"]] = m_
+    for L_ in (out, bonus, pre):
+        for x in L_:
+            if isinstance(x, dict) and x.get("s") in FLOOR and "sx" in x: x["sx"] = FLOOR[x["s"]]
+except Exception as e: print("sàn VPS lỗi", e)
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
            "rule": {"dy": 5, "val": 0.2, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan, "big": big, "bonus": bonus, "pre": pre},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))

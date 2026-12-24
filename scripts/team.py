@@ -6,8 +6,8 @@ import json, os, sys, re, html, urllib.request, datetime as dt
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/team.json"
 NOW = dt.datetime.now(dt.timezone.utc)
 VN = NOW + dt.timedelta(hours=7); TODAY = VN.date().isoformat(); MIN = VN.hour * 60 + VN.minute
-HOL = {'2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20', '2026-04-27', '2026-04-30', '2026-05-01', '2026-09-01', '2026-09-02',
-       '2027-01-01', '2027-02-04', '2027-02-05', '2027-02-08', '2027-02-09', '2027-02-10', '2027-04-16', '2027-04-30', '2027-05-03', '2027-09-02', '2027-09-03'}   # như alert.py
+HOL = {'2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20', '2026-04-27', '2026-04-30', '2026-05-01', '2026-09-01', '2026-09-02', '2026-11-24',
+       '2027-01-01', '2027-02-04', '2027-02-05', '2027-02-08', '2027-02-09', '2027-02-10', '2027-04-16', '2027-04-30', '2027-05-03', '2027-07-27', '2027-09-02', '2027-09-03', '2027-11-24'}   # như alert.py
 is_s = lambda d: d.weekday() < 5 and d.isoformat() not in HOL
 
 
@@ -83,16 +83,15 @@ if is_s(VN.date()) and 570 <= MIN <= 870:   # 9:30–14:30: sàn có ≥ 5 mã t
                     HJ["d"][TODAY] = sorted(set(HJ["d"].get(TODAY) or []) | {k_} | {x_["sym"] for x_ in v_}); HJ["w"].setdefault(TODAY, f"Sàn {k_} ngừng giao dịch hôm nay")
                     json.dump(HJ, open(os.path.join(os.path.dirname(OUT) or ".", "halt.json"), "w"), ensure_ascii=False)
     except Exception as e_: print("giám sát: không kiểm được giao dịch", e_)
-KW = r"ngừng giao dịch|tạm ngừng|chuyển sàn|chuyển sang HoSE|chuyển niêm yết|nghỉ giao dịch|lịch nghỉ|hủy niêm yết|đình chỉ|hệ thống giao dịch|KRX"
-try:   # tin thị trường 3 ngày gần nhất (CafeF)
-    xml = urllib.request.urlopen(urllib.request.Request("https://cafef.vn/thi-truong-chung-khoan.rss", headers=UA), timeout=20).read().decode("utf-8", "ignore")
-    for it_ in re.findall(r"<item>(.*?)</item>", xml, re.S):
-        t_ = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", (re.search(r"<title>(.*?)</title>", it_, re.S) or [None, ""])[1])).strip()
-        try: p_ = dt.datetime.strptime(re.search(r"<pubDate>\s*\w+, (\d+ \w+ \d{4})", it_).group(1), "%d %b %Y")
-        except Exception: p_ = None
-        if re.search(KW, t_, re.I) and (not p_ or (NOW.replace(tzinfo=None) - p_).days <= 3) and t_ not in gev: gev.append(t_)
-except Exception as e_: print("giám sát: không đọc được tin thị trường", e_)
-act = {b_[0] for b_ in bk} | {e_["s"] for e_ in (g or {}).get("ev") or []}   # mã đang có lệnh: tin ngừng giao dịch, đình chỉ, hủy niêm yết của chính mã đó
+act = {b_[0] for b_ in bk} | {e_["s"] for e_ in (g or {}).get("ev") or []}   # mã đang có lệnh
+KW = r"ngừng giao dịch|tạm ngừng|chuyển sàn|chuyển niêm yết|nghỉ giao dịch|lịch nghỉ|hủy niêm yết|đình chỉ|hệ thống giao dịch|kiểm soát đặc biệt"
+try:   # nguồn gốc: "Tin từ HOSE" trên trang Sở GDCK TP.HCM, 3 ngày gần nhất
+    q_ = f"https://api.hsx.vn/n/api/v1/1/news/newstype/-1/1?pageIndex=1&pageSize=100&startDate={(VN - dt.timedelta(days=3)):%Y-%m-%d}&endDate={VN:%Y-%m-%d}"
+    for x_ in (json.load(urllib.request.urlopen(urllib.request.Request(q_, headers=UA), timeout=40)).get("data") or {}).get("list") or []:
+        t_ = " ".join(html.unescape(x_.get("title") or "").split())
+        if (re.search(KW, t_, re.I) or ("ký quỹ" in t_ and set(re.findall(r"\b[A-Z0-9]{3}\b", t_)) & act)) and t_ not in gev: gev.append(t_)
+except Exception as e_: print("giám sát: không đọc được tin từ HOSE", e_)
+# tin của chính mã đang có lệnh (công bố thông tin từ Sở): ngừng giao dịch, đình chỉ, hủy niêm yết
 gev += [f"{x['s']}: {x['t']}" for x in it if x.get("s") in act and ts(x.get("p", "")) >= d24 - 2 * 86400 and re.search(r"ngừng giao dịch|đình chỉ|hủy niêm yết|hạn chế giao dịch", x.get("t") or "", re.I)][:5]
 S["gs"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": (f"{len(gev)} tin thị trường cần xem" if gev else "Không có tin ngừng giao dịch, chuyển sàn") + (f" · ngày ngừng giao dịch đã ghi: {', '.join(d_[8:10] + '/' + d_[5:7] for d_ in sorted(HJ['d']) if d_ >= TODAY)}" if any(d_ >= TODAY for d_ in HJ["d"]) else ""), "ev": gev[:6]}
 if gw: S["gs"]["err"] = "; ".join(gw); bad.append(S["gs"]["err"])

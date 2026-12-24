@@ -1,4 +1,4 @@
-# Tin & sự kiện 45 ngày gần nhất theo mã từ CafeF -> data/news.json (300 tin mới nhất)
+# Tin & sự kiện 45 ngày gần nhất theo mã -> data/news.json (300 tin mới nhất): công bố thông tin từ Sở GDCK (HOSE) trước, CafeF bù mã UPCoM và tin cũ
 import json, sys, re, html, time, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import SYMS, UA
@@ -11,6 +11,23 @@ def get(sym):
     return sym, None
 with ThreadPoolExecutor(4) as ex: pages = dict(ex.map(get, SYMS))
 rows = []
+# Nguồn gốc: công bố thông tin của doanh nghiệp niêm yết trên trang Sở GDCK TP.HCM (HOSE, từ 28/12/2026 gồm cả mã chuyển từ HNX), 10 ngày gần nhất.
+# CafeF chỉ dùng cho mã UPCoM và tin cũ hơn; tin trùng (cùng mã, cùng ngày, cùng tiêu đề) lấy bản của Sở.
+import unicodedata
+slug = lambda t: re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", t.lower().replace("đ", "d")).encode("ascii", "ignore").decode()).strip("-")
+SS = set(SYMS); nh = 0
+try:
+    for pg in range(1, 16):
+        q = f"https://api.hsx.vn/n/api/v1/1/news/newstype/0/1?pageIndex={pg}&pageSize=200&startDate={(now - datetime.timedelta(days=10)):%Y-%m-%d}&endDate={now:%Y-%m-%d}"
+        L = (json.load(urllib.request.urlopen(urllib.request.Request(q, headers=UA), timeout=60)).get("data") or {}).get("list") or []
+        for x in L:
+            t = " ".join(html.unescape(x.get("title") or "").split()); m = re.match(r"([A-Z0-9]{3}):", t)
+            if not m or m.group(1) not in SS: continue
+            dt = datetime.datetime.fromtimestamp(int(x["postedDate"]), now.tzinfo)
+            rows.append({"s": m.group(1), "p": dt.isoformat(timespec="minutes"), "t": t, "u": f"https://www.hsx.vn/tin-tuc/{slug(t)}/{x['id']}", "src": "HOSE"}); nh += 1
+        if len(L) < 200: break
+except Exception as e: print("tin Sở GDCK lỗi", e)
+print("tin từ Sở GDCK:", nh)
 for sym, page in pages.items():
     if not page: continue
     for m in re.finditer(r'timeTitle">([^<]+)</span>.*?href="([^"]+)" title="([^"]*)"', page, re.S):
@@ -21,9 +38,10 @@ for sym, page in pages.items():
         url = (href if href.startswith("http") else "https://cafef.vn" + href).split("?")[0].replace("http://", "https://")
         rows.append({"s": sym, "p": dt.isoformat(timespec="minutes"), "t": title, "u": url})
 seen = set(); items = []
-for r in sorted(rows, key=lambda r: r["p"], reverse=True):
-    if (r["s"], r["u"]) in seen: continue
-    seen.add((r["s"], r["u"])); items.append(r)
+nk = lambda r: (r["s"], r["p"][:10], re.sub(r"\W", "", r["t"].lower())[:60])
+for r in sorted(rows, key=lambda r: (r["p"][:10], r.get("src") == "HOSE", r["p"]), reverse=True):   # cùng ngày: bản của Sở đứng trước
+    if (r["s"], r["u"]) in seen or nk(r) in seen: continue
+    seen.add((r["s"], r["u"])); seen.add(nk(r)); items.append(r)
 TAGR = [("thoái vốn", r"^(?!.*nhận chuyển nhượng).*(?:thoái (toàn bộ )?vốn|chuyển nhượng (toàn bộ )?(vốn|cổ phần|phần vốn)|bán (toàn bộ )?(cổ phần|phần vốn))"),
         ("hợp đồng", r"^(?!.*(kiểm toán|vay|tín dụng|ngân hàng|thuê|truyền thông|bảo lãnh|liên quan|lao động|tư vấn)).*(trúng thầu|thắng thầu|ký (kết )?hợp đồng|hợp đồng (thi công|cung cấp|mua bán|xây|EPC))"),
         ("sáp nhập", r"sáp nhập"), ("mua CP quỹ", r"mua (lại )?cổ phiếu quỹ|mua lại cổ phiếu"), ("chào mua", r"chào mua công khai"),

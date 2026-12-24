@@ -519,8 +519,8 @@ async function load() {
 const TIN = {d: null, px: {}, rf: {}};
 const vnToday = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
 // Ngày nghỉ lễ HOSE/HNX (thêm khi Sở công bố lịch nghỉ năm mới)
-const HOL = new Set(['2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20', '2026-04-27', '2026-04-30', '2026-05-01', '2026-09-01', '2026-09-02',
-  '2027-01-01', '2027-02-04', '2027-02-05', '2027-02-08', '2027-02-09', '2027-02-10', '2027-04-16', '2027-04-30', '2027-05-03', '2027-09-02', '2027-09-03']);
+const HOL = new Set(['2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20', '2026-04-27', '2026-04-30', '2026-05-01', '2026-09-01', '2026-09-02', '2026-11-24',
+  '2027-01-01', '2027-02-04', '2027-02-05', '2027-02-08', '2027-02-09', '2027-02-10', '2027-04-16', '2027-04-30', '2027-05-03', '2027-07-27', '2027-09-02', '2027-09-03', '2027-11-24']);
 const isSess = (d) => { const w = d.getUTCDay(); return w && w !== 6 && !HOL.has(d.toISOString().slice(0, 10)); };
 function sessions(a, b) { // số phiên (ngày thường) từ a tới b, a < b
   let n = 0, d = new Date(a + 'T00:00:00Z'); const e = new Date(b + 'T00:00:00Z'), s = d <= e ? 1 : -1;
@@ -725,13 +725,13 @@ function drawHH() {
 const TEAM = [
   ['gia', 'Báo giá', 'Nhanh tay', '📈', 'Giá cả bảng, khối lượng, khối ngoại', '5 phút/lần trong phiên', 'ses'],
   ['nen', 'Dữ liệu', 'Cẩn thận', '🗂️', 'Giá lịch sử điều chỉnh, sàn niêm yết, bước giá', '8:30 mỗi sáng', 'day'],
-  ['tin', 'Tin tức', 'Hóng chuyện', '📰', 'Tin doanh nghiệp từ sở GDCK; gắn nhãn hợp đồng, thoái vốn, sáp nhập', '30 phút/lần, tối mỗi giờ tới 22h', 'news'],
+  ['tin', 'Tin tức', 'Hóng chuyện', '📰', 'Công bố thông tin từ Sở GDCK (HOSE), CafeF bù mã UPCoM; gắn nhãn hợp đồng, thoái vốn, sáp nhập', '30 phút/lần, tối mỗi giờ tới 22h', 'news'],
   ['doc', 'Đọc tài liệu', 'Ham đọc', '🔍', 'Mở PDF nghị quyết ĐHCĐ, HĐQT (cả bản scan) tìm cổ tức trước khi công bố', '8:30 mỗi sáng', 'day'],
   ['loc', 'Lọc cờ', 'Đa nghi', '🚩', 'Soát báo cáo tài chính: lãi ảo, phải thu, tồn kho, pha loãng', '8:30 mỗi sáng', 'day'],
   ['ng', 'Nghiên cứu', 'Kỹ tính', '🧪', 'Backtest lại PP1, cổ thưởng, tiền nhàn rỗi trên dữ liệu từ 2014', '8:30 mỗi sáng', 'day'],
   ['sig', 'Tín hiệu', 'Canh lệnh', '🎯', 'Lập lệnh mua/bán PP1 theo lịch GDKHQ, giá chờ T+0', '30 phút/lần', 'news'],
   ['vm', 'Vĩ mô', 'Nhìn xa', '🌏', 'Giá dầu, VN-Index, dòng tiền nhóm ngành, hàng hóa', '30 phút/lần', 'news'],
-  ['gs', 'Giám sát', 'Soi lệnh', '🛡️', 'Soát mã có lệnh còn giao dịch được không (ngừng GD, chuyển sàn); đọc tin thị trường, có biến báo ngay', '5 phút/lần', 'ses'],
+  ['gs', 'Giám sát', 'Soi lệnh', '🛡️', 'Soát mã có lệnh còn giao dịch được không (ngừng GD, chuyển sàn); đọc Tin từ HOSE trên trang Sở, có biến báo ngay', '5 phút/lần', 'ses'],
   ['bao', 'Báo điện thoại', 'Nhắc việc', '🔔', 'Đẩy lệnh mua/bán về điện thoại (ntfy), mỗi lệnh 1 lần', '8:30–14:30', 'ses'],
 ];
 let TM = null;
