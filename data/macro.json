@@ -2,8 +2,8 @@
  "asof": "2026-12-24",
  "brent": {
   "d": "2026-12-24",
-  "px": 87.81,
-  "c20": -10.5,
+  "px": 87.92,
+  "c20": -10.4,
   "ma50": false
  },
  "vni": {
@@ -150,6 +150,18 @@
   "Cao su: giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau."
  ],
  "news": [
+  {
+   "t": "Hộ kinh doanh, cá nhân kinh doanh có doanh thu dưới 1 tỷ đồng/năm chú ý thông báo từ Cơ quan Thuế",
+   "u": "https://cafef.vn/ho-kinh-doanh-ca-nhan-kinh-doanh-co-doanh-thu-duoi-1-ty-dong-nam-chu-y-thong-bao-tu-co-quan-thue-188261224145140293.chn"
+  },
+  {
+   "t": "Sửa Nghị định 168: Những lỗi nào có thể được giảm tiền phạt?",
+   "u": "https://cafef.vn/sua-nghi-dinh-168-nhung-loi-nao-co-the-duoc-giam-tien-phat-188261224133317473.chn"
+  },
+  {
+   "t": "Kỷ lục chưa từng có của xuất nhập khẩu Việt Nam",
+   "u": "https://cafef.vn/ky-luc-chua-tung-co-cua-xuat-nhap-khau-viet-nam-188261224150058788.chn"
+  },
   {
    "t": "Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậm tiến độ",
    "u": "https://cafef.vn/chu-tich-phuong-khuong-dinh-du-an-duong-vanh-dai-25-ha-noi-khong-cham-tien-do-188261224133514664.chn"
@@ -339,16 +351,16 @@
    "u": "https://cafef.vn/tphcm-de-xuat-phu-cap-den-8-lan-luong-co-so-cho-nguoi-hoat-dong-o-khu-pho-188261222150517482.chn"
   },
   {
-   "t": "Trả lương theo giá trị",
-   "u": "https://cafef.vn/tra-luong-theo-gia-tri-188261222160334596.chn"
+   "t": "Nga tuyên bố đáp trả ngay lập tức nếu Ukraine vi phạm thỏa thuận ngừng bắn",
+   "u": "https://cafef.vn/nga-tuyen-bo-dap-tra-ngay-lap-tuc-neu-ukraine-vi-pham-thoa-thuan-ngung-ban-188261224143846235.chn"
   },
   {
-   "t": "Bộ Tài chính bác đề xuất hoàn thuế cho khách du lịch ngay tại nơi mua sắm",
-   "u": "https://cafef.vn/bo-tai-chinh-bac-de-xuat-hoan-thue-cho-khach-du-lich-ngay-tai-noi-mua-sam-188261222154628527.chn"
+   "t": "Nga sắp bị ‘cấm cửa', Mỹ tính bỏ túi 45 tỷ USD từ việc bán LNG cho EU, một quan chức châu Âu tuyên bố chưa chắc",
+   "u": "https://cafef.vn/nga-sap-bi-cam-cua-my-tinh-bo-tui-45-ty-usd-tu-viec-ban-lng-cho-eu-mot-quan-chuc-chau-au-tuyen-bo-chua-chac-188261224141535143.chn"
   },
   {
-   "t": "Đường dẫn cao tốc vừa thu phí hơn 2 tháng đã chi chít ổ gà",
-   "u": "https://cafef.vn/duong-dan-cao-toc-vua-thu-phi-hon-2-thang-da-chi-chit-o-ga-188261222141159594.chn"
+   "t": "Chi tiết bất thường trên tiêm kích Su-57 được phát hiện",
+   "u": "https://cafef.vn/chi-tiet-bat-thuong-tren-tiem-kich-su-57-duoc-phat-hien-188261224141859375.chn"
   },
   {
    "t": "Nguyên do ECB kêu gọi người dân châu Âu tích trữ tiền mặt",
@@ -457,25 +469,13 @@
   {
    "t": "Phát hiện vật đựng nước hoa bằng vàng, ước tính trị giá hơn 1,3 tỷ đồng",
    "u": "https://cafef.vn/phat-hien-vat-dung-nuoc-hoa-bang-vang-uoc-tinh-tri-gia-hon-13-ty-dong-188261223192437067.chn"
-  },
-  {
-   "t": "Hoàng gia Nhật Bản được tăng tiền trợ cấp lần đầu tiên sau 30 năm",
-   "u": "https://cafef.vn/hoang-gia-nhat-ban-duoc-tang-tien-tro-cap-lan-dau-tien-sau-30-nam-188261223192214049.chn"
-  },
-  {
-   "t": "Người bán bánh mì được thừa kế hơn 171 tỷ đồng từ triệu phú thân thiết",
-   "u": "https://cafef.vn/nguoi-ban-banh-mi-duoc-thua-ke-hon-171-ty-dong-tu-trieu-phu-than-thiet-188261223191907142.chn"
-  },
-  {
-   "t": "Kịch bản tài chính đắt đỏ nhất Phố Wall năm 2026: Nvidia, SpaceX, Alphabet mất gần 5.800 tỷ USD vốn hóa",
-   "u": "https://cafef.vn/kich-ban-tai-chinh-dat-do-nhat-pho-wall-nam-2026-nvidia-spacex-alphabet-mat-gan-5800-ty-usd-von-hoa-188261223191639527.chn"
   }
  ],
  "hh": {
-  "brent": -10.5,
-  "brent_px": 87.81,
-  "gas": -4.8,
-  "gas_px": 3.133,
+  "brent": -10.4,
+  "brent_px": 87.92,
+  "gas": -6.3,
+  "gas_px": 3.082,
   "act": [
    "Nhựa"
   ],
@@ -484,18 +484,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (11 bài, vd: “Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Mỹ phong tỏa, Iran siết Hormuz: Ai đang kẹt trong cuộc đấu sức ở vùng ”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Thước đo lạm phát quan trọng lập kỷ lục 3 năm, Fed sẽ tiếp tục tăng lã”) Bất lợi cho Khu công nghiệp.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,4%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 13,
+   "n": 11,
    "ex": "Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậm tiến độ",
    "u": "https://cafef.vn/chu-tich-phuong-khuong-dinh-du-an-duong-vanh-dai-25-ha-noi-khong-cham-tien-do-188261224133514664.chn",
    "plus": [
