@@ -26,8 +26,16 @@ if not is_s(VN.date()) or not (830 <= hm <= 1430):
     print("ngoài giờ báo"); sys.exit(0)
 d = json.load(open("data/signals.json")); r = {"min": 5, "run": 5, **d["rule"]}
 have = {e["s"] for e in d["ev"]}
-try:   # như trang: mã đã có GDKHQ từ tài liệu đọc sớm (early.json) nhưng chưa có trong danh sách sự kiện
-    extra = [{"s": x["s"], "ex": x["ex"], "d": x["amt"], "px": x["px"], "val": 1, "fl": None, "board": False, "nq": True, "pub": x.get("first")}   # pub = ngày tài liệu: không mua trước khi có tài liệu
+try: BS = json.load(open("data/base.json")).get("base") or {}
+except Exception: BS = {}
+try: QQ = json.load(open("data/quotes.json")).get("q") or {}
+except Exception: QQ = {}
+def sxq(s):   # sàn theo biên độ trần: HOSE 7%, HNX 10%, UPCoM 15%
+    a = QQ.get(s)
+    if not a or not a[0] or not a[1]: return None
+    b = a[1] / a[0] - 1; return "UPCOM" if b > 0.12 else "HNX" if b > 0.085 else "HOSE"
+try:   # như trang: mã đã có GDKHQ từ tài liệu đọc sớm (early.json) nhưng chưa có trong danh sách sự kiện; thanh khoản thật để lọc như backtest
+    extra = [{"s": x["s"], "ex": x["ex"], "d": x["amt"], "px": x["px"], "val": (BS.get(x["s"]) or [0, 1])[1], "sx": sxq(x["s"]), "fl": None, "board": False, "nq": True, "pub": x.get("first")}   # pub = ngày tài liệu: không mua trước khi có tài liệu
              for x in json.load(open("data/early.json")).get("items") or [] if x.get("ex") and x["s"] not in have]
 except Exception: extra = []
 px = {}
@@ -65,27 +73,34 @@ for q in d.get("pre") or []:
 # Sổ lệnh (data/book.json): lệnh đã báo giữ nguyên, không tính lại theo giá mới (giá vượt/rớt ngưỡng 5% không làm mất mã đang giữ)
 bk_f = "data/book.json"
 BK = json.load(open(bk_f)) if os.path.exists(bk_f) else {"upto": "", "buys": []}
-for s_, got, sd, ex, pre, p0 in BK["buys"]:
+for b_ in BK["buys"]:
+    s_, got, sd, ex, pre, p0 = b_[:6]
     x = next((y for y in C if y["s"] == s_ and bool(y.get("pre")) == bool(pre)), None) or next((y for y in C if y["s"] == s_), None)
     if not x:
         if today > sd: continue
         x = {"s": s_, "ex": ex, "sd": sd, "a": got, "b": got, "p": px.get(s_) or p0, "d": 0, "dy": 0, "score": 0, "stub": True, "got": None}; C.append(x)
-    x["bk"] = got
+    x["bk"] = got; x["bpct"] = b_[6] if len(b_) > 6 else None
 isp = lambda x, day: bool(x.get("pre") or (x.get("pd") and day < x["pd"]))
 inw = lambda x, day: (x["pa"] <= day <= x["pb"]) if x.get("pd") and day < x["pd"] else (x["a"] <= day <= x["b"])
 sc = lambda x, day: x["ps"] if x.get("pd") and day < x["pd"] else x["score"]
 pos = {}
+def sz(x, solo, day):   # tỷ trọng như backtest: 2 mã × 1/2 vốn (1 mã duy nhất: 0,8), margin 1,3 cho mã HOSE GTGD ≥ 1 tỷ, không vượt sức mua còn lại
+    used = sum(y.get("pct") or 0 for y in pos.values() if y["sd"] > day); L = 1.3 if (x.get("sx") or "HOSE") == "HOSE" and (x.get("val") or 0) >= 1 else 1
+    return round(max(0, min(L * (0.8 if solo else 0.5), 1 - used + (L - 1))), 2)
 if C:
     day = min([x.get("bk") or x.get("pa") or x["a"] for x in C] + [today])
     while day <= today:
         for s_ in [s_ for s_, x in pos.items() if x["sd"] < day]: del pos[s_]
         for x in C:
-            if x.get("bk") == day and x["s"] not in pos: pos[x["s"]] = x; x["got"] = day
+            if x.get("bk") == day and x["s"] not in pos: x["pct"] = x.get("bpct") or sz(x, False, day); pos[x["s"]] = x; x["got"] = day
         if day > BK["upto"] or day == today:   # ngày đã ghi sổ thì không chọn lại
-            for x in sorted([x for x in C if x["s"] not in pos and not x.get("bk") and not x.get("stub") and inw(x, day) and not x["got"]], key=lambda x: (isp(x, day), -sc(x, day))):
+            cl_ = sorted([x for x in C if x["s"] not in pos and not x.get("bk") and not x.get("stub") and inw(x, day) and not x["got"]], key=lambda x: (isp(x, day), -sc(x, day)))
+            for x in cl_:
                 if len(pos) >= 2: break
                 if isp(x, day) and any(isp(y, day) for y in pos.values()): continue
-                pos[x["s"]] = x; x["got"] = day
+                pc_ = sz(x, not pos and len(cl_) == 1, day)
+                if pc_ < 0.05 and day >= "2026-12-25": break   # như backtest: hết sức mua thì không mua (từ 25/12/2026)
+                x["pct"] = pc_; pos[x["s"]] = x; x["got"] = day
         day = add(day, 1)
 f = lambda v: f"{v:,.0f}".replace(",", ".")
 dm = lambda s: s[8:10] + "/" + s[5:7]
@@ -98,12 +113,12 @@ for x in C:
     if x.get("pre"):   # chưa có công bố, mua theo lịch năm trước
         why = f"năm trước công bố {dm(x['qpub'][:10])}, chia {f(x['d'])}đ ({x['dy']:.1f}% giá) · dự kiến công bố ~{dm(x['P'])}"
         if x["got"] == today:
-            msgs.append((f"pre-buy:{x['s']}:{today}", f"MUA {x['s']}", f"Chưa công bố cổ tức, mua theo lịch năm trước: đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} chờ giá tham chiếu, mua đến {dm(x['b'])} · {why} · có tin thì giữ tới trước GDKHQ 3 phiên, tới {dm(x['sd'])} chưa có tin thì bán ATC"))
+            msgs.append((f"pre-buy:{x['s']}:{today}", f"MUA {x['s']} · {x.get('pct', 0.5) * 100:.0f}% vốn", f"Chưa công bố cổ tức, mua theo lịch năm trước: đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} chờ giá tham chiếu, mua đến {dm(x['b'])} · {why} · có tin thì giữ tới trước GDKHQ 3 phiên, tới {dm(x['sd'])} chưa có tin thì bán ATC"))
         elif x["got"] and x["got"] < today and x["sd"] == today:
             msgs.append((f"pre-sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Tới {dm(today)} chưa công bố cổ tức → bán ATC hôm nay"))
         continue
     if x["got"] == today:
-        msgs.append((f"buy:{x['s']}:{today}", f"MUA {x['s']}", f"Đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} đặt chờ giá tham chiếu, không mua ATC · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
+        msgs.append((f"buy:{x['s']}:{today}", f"MUA {x['s']} · {x.get('pct', 0.5) * 100:.0f}% vốn", f"Đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} đặt chờ giá tham chiếu, không mua ATC · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
     elif x["got"] and x["got"] < today and x["sd"] == today:
         msgs.append((f"sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Đặt bán ATC hôm nay {dm(today)}, trước GDKHQ {dm(x['ex'])} (không nhận cổ tức). Giá ~{f(x['p'])}"))
 st_f = "data/alert_state.json"
@@ -137,7 +152,7 @@ for x in d.get("bonus") or []:
     if x.get("fl") and len(x["fl"]) > 1 and not x.get("lock"): continue
     a0 = add(x["ex"], -16); a = a0 if a0 > x["pub"] else add(x["pub"], 1); b = add(x["ex"], -2)
     if a <= today <= b:
-        msgs.append((f"bn-buy:{x['s']}:{x['ex']}", f"MUA cổ thưởng {x['s']}", f"Tỷ lệ {x['r']:.0f}% · đặt chờ mua −2% tham chiếu, từ {dm(add(x['ex'], -5))} chờ giá tham chiếu, hạn {dm(b)} · tiền rảnh ≤ 1/3 vốn · bán cổ cũ ATC {dm(x['ex'])} (GDKHQ)"))
+        msgs.append((f"bn-buy:{x['s']}:{x['ex']}", f"MUA cổ thưởng {x['s']} · ≤33% vốn", f"Tỷ lệ {x['r']:.0f}% · đặt chờ mua −2% tham chiếu, từ {dm(add(x['ex'], -5))} chờ giá tham chiếu, hạn {dm(b)} · tiền rảnh ≤ 1/3 vốn · bán cổ cũ ATC {dm(x['ex'])} (GDKHQ)"))
     if today == x["ex"]:
         msgs.append((f"bn-sell:{x['s']}:{x['ex']}", f"BÁN cổ thưởng {x['s']} hôm nay", "Bán cổ cũ ATC hôm nay (GDKHQ) · cổ mới về tài khoản thì bán ngay"))
 # UPCoM lệnh chờ giá đạp (như trang: drawDip): báo 1 lần khi tới ngày đặt, và ngày bán nếu đã khớp
@@ -165,6 +180,6 @@ for key, title, body in msgs:
 json.dump(st, open(st_f, "w"), ensure_ascii=False, indent=0)
 keep = add(today, -60); nb = {(b_[0], b_[1]): b_ for b_ in BK["buys"]}
 for x in C:
-    if x.get("got") and x["got"] >= keep: nb[(x["s"], x["got"])] = [x["s"], x["got"], x["sd"], x.get("ex"), 1 if x.get("pre") else 0, round(x.get("p") or 0)]
+    if x.get("got") and x["got"] >= keep: nb[(x["s"], x["got"])] = [x["s"], x["got"], x["sd"], x.get("ex"), 1 if x.get("pre") else 0, round(x.get("p") or 0), x.get("pct")]
 json.dump({"upto": today, "buys": sorted((b_ for b_ in nb.values() if b_[2] >= keep), key=lambda b_: b_[1])}, open(bk_f, "w"), ensure_ascii=False, indent=0)
 print("đã xét", len(C), "mã, đang giữ", list(pos))
