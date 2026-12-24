@@ -222,6 +222,17 @@ try:
             if len(h) > 21 and sum(x[2] for x in h[-20:]) / 20 >= 1e9: cand.append({"s": s_, "g": g, "r20": round((h[-1][1] / h[-21][1] - 1) * 100, 1), "px": h[-1][1]})
     cand.sort(key=lambda x: -x["r20"])
     out["hh"] = {"brent": cb, "brent_px": pb, "gas": cg, "gas_px": pg, "act": act, "v10": v10, "picks": cand[:4] if v10 else []}
+    # Sổ hàng hóa: mã đang giữ (held), mã giữ đầu ngày đổi (prev), ngày đổi (chg) -> trang báo MUA/BÁN đúng như máy báo (alert.py)
+    try: _o = json.load(open(OUT)).get("hh") or {}
+    except Exception: _o = {}
+    T_ = today.isoformat(); _ln = False
+    try: _E = json.load(open("data/earn.json")); _ln = bool(_E.get("picks")) and _E.get("buy", "9") <= T_ < _E.get("sell", "0")   # đang cầm lãi đột biến: tiền nhàn rỗi không sang hàng hóa
+    except Exception: pass
+    held = [] if _ln else [c["s"] for c in out["hh"]["picks"]]
+    oh = _o["held"] if "held" in _o else [c["s"] for c in _o.get("picks") or []]
+    if sorted(held) != sorted(oh): prv, chg = (_o.get("prev") or [] if _o.get("chg") == T_ else oh), T_
+    else: prv, chg = _o.get("prev") or [], _o.get("chg")
+    out["hh"].update(held=held, prev=prv, chg=chg, ln=_ln)
 except Exception as e: print("hh lỗi", e)
 out["expert"] = ex; out["themes"] = hits[:8]
 json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)

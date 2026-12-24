@@ -3,7 +3,7 @@
 # Lấy lịch GDKHQ cổ tức tiền toàn thị trường (VNDirect) + giá, thanh khoản 20 phiên (FireAnt) -> data/signals.json
 import json, os, sys, time, datetime, urllib.request, statistics
 from concurrent.futures import ThreadPoolExecutor
-from groups import SYMS, UA
+from groups import SYMS, UA, add_sess
 today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date()
 def get(u):
     for i in range(3):
@@ -45,11 +45,19 @@ _bm = {}
 for e in bev:
     k = (e["code"], e["effectiveDate"]); x = _bm.setdefault(k, {"s": e["code"], "ex": e["effectiveDate"], "r": 0, "pub": (e.get("disclosureDate") or e["effectiveDate"])[:10], "kind": []})
     x["r"] += e["ratio"]; x["kind"].append(e.get("typeDesc") or e["type"])
-bonus = []
+# Đã vào cửa sổ mua (từ trước GDKHQ 16 phiên) mà đạt điều kiện thì khóa lại (lock): thanh khoản/cờ đổi sau đó không làm mất mã đang giữ
+try: _pb = {(x["s"], x["ex"]): x for x in json.load(open(sys.argv[1] if len(sys.argv) > 1 else "data/signals.json")).get("bonus") or []}
+except Exception: _pb = {}
+bonus = []; T_ = today.isoformat()
 for x in _bm.values():
-    h = H.get(x["s"])
-    if not h or not h["px"] or x["r"] < 20 or h["val"] < 1: continue
-    bonus.append({**x, "kind": " + ".join(dict.fromkeys(x["kind"])), "px": h["px"], "val": h["val"], "sx": FLOOR.get(x["s"]), "fl": flags.get(x["s"])})
+    h = H.get(x["s"]); old = _pb.get((x["s"], x["ex"])) or {}; fl = flags.get(x["s"])
+    ok = bool(h and h["px"]) and x["r"] >= 20 and h["val"] >= 1 and len(fl or []) <= 1
+    if not ok and not old.get("lock"): continue
+    a = max(add_sess(x["ex"], -16), add_sess(x["pub"], 1))
+    bonus.append({**x, "kind": " + ".join(dict.fromkeys(x["kind"])), "px": (h or {}).get("px") or old.get("px"), "val": (h or {}).get("val") or old.get("val"),
+                  "sx": FLOOR.get(x["s"]), "fl": fl, "lock": bool(old.get("lock")) or (ok and a <= T_ <= x["ex"])})
+_have = {(y["s"], y["ex"]) for y in bonus}
+bonus += [o for k, o in _pb.items() if o.get("lock") and k not in _have and T_ <= add_sess(o["ex"], 15)]   # rơi khỏi danh sách sự kiện mà vẫn đang giữ
 bonus.sort(key=lambda x: x["ex"])
 seen, out = set(), []
 for e in ev:
