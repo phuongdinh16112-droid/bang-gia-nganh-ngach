@@ -1,10 +1,14 @@
 # Trưởng phòng: sau mỗi lượt chạy, soát lại các bước tự động (giờ chạy cuối, kết quả) -> data/team.json
 # Trang (tab Bộ máy) so giờ chạy cuối với lịch từng bạn để báo đúng giờ / trễ / lỗi.
-import json, os, sys, datetime as dt
+# Có bạn trễ hoặc lỗi -> báo về điện thoại qua ntfy (mỗi sự cố 1 lần), chạy lại bình thường -> báo đã ổn.
+import json, os, sys, urllib.request, datetime as dt
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/team.json"
 NOW = dt.datetime.now(dt.timezone.utc)
-TODAY = (NOW + dt.timedelta(hours=7)).date().isoformat()
+VN = NOW + dt.timedelta(hours=7); TODAY = VN.date().isoformat(); MIN = VN.hour * 60 + VN.minute
+HOL = {'2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20', '2026-04-27', '2026-04-30', '2026-05-01', '2026-09-01', '2026-09-02',
+       '2027-01-01', '2027-02-04', '2027-02-05', '2027-02-08', '2027-02-09', '2027-02-10', '2027-04-16', '2027-04-30', '2027-05-03', '2027-09-02', '2027-09-03'}   # như alert.py
+is_s = lambda d: d.weekday() < 5 and d.isoformat() not in HOL
 
 
 def load(f):
@@ -59,5 +63,44 @@ key = bool(os.environ.get("NTFY_TOPIC"))
 S["bao"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": f"{sum(1 for v in st.values() if v == TODAY)} lệnh đã báo hôm nay", "key": key}
 if not key: S["bao"]["err"] = "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"; bad.append(S["bao"]["err"])
 
-json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "s": S, "bad": bad}, open(OUT, "w"), ensure_ascii=False, indent=0)
-print("trưởng phòng:", "ổn" if not bad else "; ".join(bad))
+# ---- Soát giờ: cùng luật với trang (teamSt trong page.html) ----
+NAME = {"gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "doc": "Đọc tài liệu", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô"}
+KIND = {"gia": "ses", "nen": "day", "tin": "news", "doc": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news"}
+ago = lambda m: f"{m:.0f} phút" if m < 60 else f"{m / 60:.0f} giờ"
+def late(kind, at):
+    if not at: return "chưa chạy lần nào"
+    t = dt.datetime.fromisoformat(at.replace("Z", "+00:00")); ss = is_s(VN.date())
+    since = lambda a: (NOW - max(t, dt.datetime.fromisoformat(TODAY + "T00:00:00+07:00") + dt.timedelta(minutes=a))).total_seconds() / 60
+    if kind == "ses":   # trong phiên 9:00–11:30, 13:00–14:50: quá 30 phút không có giá mới
+        for a, b in ((540, 690), (780, 890)):
+            if ss and a <= MIN <= b and since(a) > 30: return "trễ " + ago(since(a))
+        return None
+    if kind == "news":  # 8:30–22:15 ngày giao dịch: quá 90 phút không chạy
+        return "trễ " + ago(since(510)) if ss and 510 <= MIN <= 1335 and since(510) > 90 else None
+    need = VN.date() if ss and MIN >= 630 else VN.date() - dt.timedelta(days=1)   # chạy mỗi sáng: từ 10:30 phải có bản hôm nay
+    while not is_s(need): need -= dt.timedelta(days=1)
+    return f"chưa có bản {need:%d/%m}" if (t + dt.timedelta(hours=7)).date() < need else None
+cur = {}
+for k in KIND:
+    w = S[k].get("err") or late(KIND[k], S[k]["at"])   # chạy ngay sau các bước của lượt này: còn cũ nghĩa là bước đó hỏng, không phải GitHub trễ
+    if w: cur[k] = w
+    if w and not S[k].get("err"): S[k]["w"] = w
+prev = (load("team.json") or {}).get("open") or {}   # sự cố đã báo về điện thoại
+topic = os.environ.get("NTFY_TOPIC")
+def ntfy(title, body, pri, tag):
+    if not topic: return False
+    try:
+        urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": title, "message": body, "priority": pri, "tags": [tag],
+            "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#team"}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
+        return True
+    except Exception as e: print("ntfy lỗi", e); return False
+new = {k: v for k, v in cur.items() if k not in prev}
+fix = [k for k in prev if k not in cur]
+opened = {k: v for k, v in prev.items() if k in cur}
+if new and ntfy(f"Trưởng phòng: {len(new)} bạn có vấn đề", "\n".join(f"{NAME[k]}: {v}" for k, v in new.items()), 4, "warning"):
+    opened.update({k: TODAY for k in new})
+if fix and not ntfy("Trưởng phòng: đã ổn lại", "\n".join(f"{NAME[k]} chạy lại bình thường" for k in fix), 3, "white_check_mark"):
+    opened.update({k: prev[k] for k in fix})   # chưa báo được thì lần sau báo lại
+json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "s": S, "bad": bad + [f"{NAME[k]}: {v}" for k, v in cur.items() if k in NAME and not S[k].get("err")], "open": opened},
+          open(OUT, "w"), ensure_ascii=False, indent=0)
+print("trưởng phòng:", "; ".join(f"{NAME[k]}: {v}" for k, v in cur.items()) or "ổn", "| chưa có khóa ntfy" if not topic else "")

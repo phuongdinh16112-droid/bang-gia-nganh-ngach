@@ -114,7 +114,7 @@ body:not([data-t=team]) #team{display:none!important}
 #team .m b{color:#7aa2ff;font-size:15.5px}#team .m i{font-style:normal;color:var(--mut);font-size:13px;font-weight:600}
 #team .m p{margin:2px 0;font-size:13px;line-height:1.4}#team .m .sch{color:var(--mut);font-size:12px}
 #team .m .res{font-size:12.5px;background:var(--bg);border-radius:8px;padding:4px 6px;margin-top:4px}
-#team .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;justify-self:center;white-space:nowrap}
+#team .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;justify-self:center;max-width:100%;box-sizing:border-box;text-align:left}
 #team .pill::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
 #team .pill.ok{background:#12351f;color:var(--up)}#team .pill.late{background:#3a2e0a;color:#eab308}#team .pill.bad{background:#3a1518;color:var(--dn)}#team .pill.off{background:var(--line);color:var(--mut)}
 #team .bot{position:relative;width:60px;height:66px;justify-self:center}#team .bot svg{width:60px;height:66px;display:block}#team .bot .ic{position:absolute;right:-10px;bottom:0;font-size:20px}
@@ -706,15 +706,14 @@ let TM = null;
 async function loadTeam() { try { TM = await getJSON('team.json'); } catch {} drawTeam(); }
 const tmAgo = (m) => m < 60 ? Math.round(m) + ' phút' : m < 2880 ? Math.round(m / 60) + ' giờ' : Math.round(m / 1440) + ' ngày';
 const tmAt = (at) => { const t = new Date(Date.parse(at) + 7 * 36e5).toISOString(); return (t.slice(0, 10) === vnToday() ? '' : t.slice(8, 10) + '/' + t.slice(5, 7) + ' ') + t.slice(11, 16); };
-function teamSt(kind, x) {
+function teamSt(kind, x) {   // trưởng phòng (scripts/team.py) đã chấm trễ/lỗi ngay sau lượt chạy; ở đây chỉ thêm Nghỉ ngoài giờ
   if (!x || !x.at) return ['bad', 'Chưa chạy'];
   if (x.err) return ['bad', x.key === false ? 'Chưa có khóa' : 'Lỗi'];
-  const now = vnNow(), td = vnToday(), m = now.getUTCHours() * 60 + now.getUTCMinutes(), ss = isSess(now);
-  const age = (Date.now() - Date.parse(x.at)) / 6e4, ok = ['ok', 'Đúng giờ'], late = ['late', 'Trễ ' + tmAgo(age)];
-  if (kind === 'ses') return ss && m >= 540 && m <= 900 ? (age <= 20 ? ok : late) : ['off', 'Nghỉ'];
-  if (kind === 'news') return ss && m >= 510 && m <= 1335 ? (age <= 75 ? ok : late) : ['off', 'Nghỉ'];
-  const d = new Date(Date.parse(x.at) + 7 * 36e5).toISOString().slice(0, 10);
-  return d < (ss && m >= 600 ? td : addSess(td, -1)) ? late : ok;   // chạy mỗi sáng: sau 10:00 phải có bản hôm nay, trước đó bản phiên trước là đủ
+  if (x.w) return ['late', x.w.charAt(0).toUpperCase() + x.w.slice(1)];
+  const now = vnNow(), m = now.getUTCHours() * 60 + now.getUTCMinutes(), ss = isSess(now), ok = ['ok', 'Đúng giờ'], off = ['off', 'Nghỉ'];
+  if (kind === 'ses') return ss && ((m >= 540 && m <= 690) || (m >= 780 && m <= 890)) ? ok : off;
+  if (kind === 'news') return ss && m >= 510 && m <= 1335 ? ok : off;
+  return ok;
 }
 const tmBot = (ic, boss) => `<div class="bot"><svg viewBox="0 0 64 70" aria-hidden="true"><line x1="32" y1="5" x2="32" y2="13" stroke="#94a3b8" stroke-width="2.5"/><circle cx="32" cy="5" r="3.5" fill="#ef4444"/><rect x="11" y="13" width="42" height="30" rx="10" fill="#e5e9f0"/><rect x="16" y="19" width="32" height="18" rx="7" fill="#1e2a3a"/><circle cx="25" cy="27" r="2.8" fill="#5eead4"/><circle cx="39" cy="27" r="2.8" fill="#5eead4"/><path d="M27 32q5 3.5 10 0" stroke="#5eead4" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="15" y="45" width="34" height="23" rx="8" fill="#2f55d4"/>${boss ? '<path d="M32 46l-4 5 4 13 4-13z" fill="#ef4444"/>' : '<circle cx="32" cy="56" r="3.5" fill="#fbbf24"/>'}</svg><span class="ic">${ic}</span></div>`;
 function drawTeam() {
@@ -722,8 +721,8 @@ function drawTeam() {
   const S = (TM && TM.s) || {}, now = vnNow(), m = now.getUTCHours() * 60 + now.getUTCMinutes();
   const st = TEAM.map((r) => [r, teamSt(r[6], S[r[0]]), S[r[0]] || {}]);
   const prob = st.filter(([, z]) => z[0] === 'late' || z[0] === 'bad').map(([r, z, x]) => `${r[1]}: ${x.err || z[1].toLowerCase()}`);
-  const tage = TM ? (Date.now() - Date.parse(TM.at)) / 6e4 : 1e9, stop = !TM || (isSess(now) && m >= 540 && m <= 900 && tage > 20);
-  const boss = stop ? ['bad', TM ? 'Cả phòng chưa chạy từ ' + tmAt(TM.at) : 'Chưa có báo cáo'] : prob.length ? ['late', prob.length + ' bạn cần xem'] : ['ok', 'Cả phòng ổn'];
+  const tage = TM ? (Date.now() - Date.parse(TM.at)) / 6e4 : 1e9, stop = !TM || (isSess(now) && m >= 540 && m <= 900 && tage > 60);
+  const boss = stop ? (TM ? ['late', 'GitHub trễ lịch, lượt cuối ' + tmAt(TM.at)] : ['bad', 'Chưa có báo cáo']) : prob.length ? ['late', prob.length + ' bạn cần xem'] : ['ok', 'Cả phòng ổn'];
   const A = window.__acts || {buys: [], sells: []}, nm = (a) => [...new Set(a.map((x) => x.s))].join(', ');
   const sl = A.sells.filter((x) => x.b[0] === 'sell'), hd = A.sells.filter((x) => x.b[0] === 'hold');
   const job = [A.buys.length && `<b class="up">MUA</b> ${esc(nm(A.buys))}`, sl.length && `<b class="dn">BÁN</b> ${esc(nm(sl))}`, hd.length && `GIỮ ${esc(nm(hd))}`].filter(Boolean).join(' · ') || 'không có lệnh mới';
@@ -731,10 +730,10 @@ function drawTeam() {
   const rep = [`<li><b>Việc hôm nay:</b> ${job}</li>`,
     ea.length ? `<li><b>Đọc sớm:</b> ${esc([...new Set(ea)].join(', '))} có cổ tức trong tài liệu, chờ công bố ngày GDKHQ</li>` : '',
     S.tin ? `<li><b>Tin:</b> ${esc(S.tin.n)}</li>` : '',
-    `<li><b>Soát lỗi:</b> ${stop ? 'GitHub chưa chạy lượt mới, các bạn đang chờ' : prob.length ? esc(prob.join('; ')) : `cả ${TEAM.length} bạn đúng giờ, không lỗi`}</li>`,
+    `<li><b>Soát lỗi:</b> ${stop ? 'GitHub chưa chạy lượt mới, các bạn đang chờ lượt' + (prob.length ? ' · ' + esc(prob.join('; ')) : '') : prob.length ? esc(prob.join('; ')) : `cả ${TEAM.length} bạn đúng giờ, không lỗi`}</li>`,
     S.bao && S.bao.key === false ? '<li class="todo"><b>Boss cần làm:</b> thêm khóa NTFY_TOPIC (GitHub → Settings → Secrets and variables → Actions) để bạn Báo điện thoại gửi được lệnh.</li>' : ''].join('');
   el.innerHTML = `<div class="boss"><span class="cr">👑</span><div><b>Boss</b><span>Người duy nhất bấm lệnh mua/bán.</span></div></div><div class="vl"></div>
-    <div class="tp">${tmBot('📋', true)}<div><h3>Trưởng phòng <span class="pill ${boss[0]}">${boss[1]}</span></h3><p>Soát ${TEAM.length} bạn sau mỗi lượt chạy${TM ? ' · lần soát cuối ' + tmAt(TM.at) : ''}. Sai ở đâu thì đỏ ở đó.</p><ul class="rep">${rep}</ul></div></div><div class="vl"></div>
+    <div class="tp">${tmBot('📋', true)}<div><h3>Trưởng phòng <span class="pill ${boss[0]}">${boss[1]}</span></h3><p>Soát ${TEAM.length} bạn sau mỗi lượt chạy${TM ? ' · lần soát cuối ' + tmAt(TM.at) : ''}. Bạn nào trễ hoặc lỗi thì báo về điện thoại, chạy lại được thì báo đã ổn.</p><ul class="rep">${rep}</ul></div></div><div class="vl"></div>
     <div class="grid">${st.map(([r, z, x]) => `<div class="m ${z[0]}">${tmBot(r[3])}<b>${r[1]}</b><i>${r[2]}</i><p>${r[4]}</p><span class="sch">${r[5]}</span><span class="pill ${z[0]}">${z[1]}${x.at ? ' · ' + tmAt(x.at) : ''}</span>${x.n ? `<span class="res">${esc(x.n)}</span>` : ''}</div>`).join('')}</div>
     <p class="foot">Lệnh mua/bán: máy lập, Boss quyết.</p>`;
 }
