@@ -7,8 +7,15 @@
 import json, sys, time, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import G, SYMS, SECTOR, UA
-HNX = set("TVD NBC THT HLC MDC CST TMB CDN PHP LAS TNG SLS NTP IDC PVS PVC PVB".split())
-UPCOM = set("DRI SGP MPC QNS MML VLB".split())
+HNX = set("TVD NBC THT HLC MDC CST TMB CDN LAS TNG SLS NTP IDC PVS PVC PVB CLM".split())   # dự phòng khi không lấy được sàn
+UPCOM = set("DRI SGP MPC QNS MML VLB PHP VGR VCP ACV PCB VEC AMS".split())
+EXL = {}   # sàn hiện tại lấy trực tiếp mỗi ngày (VPS), để mã chuyển sàn tự cập nhật bước giá
+try:
+    for i in range(0, len(SYMS), 80):
+        for q in json.load(urllib.request.urlopen(urllib.request.Request("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(SYMS[i:i + 80]), headers=UA), timeout=30)):
+            m = {"STO": "HOSE", "STX": "HNX", "UPX": "UPCoM"}.get(q.get("marketId"))
+            if m: EXL[q["sym"]] = m
+except Exception as e: print("sàn lỗi", e)
 def tick(p, ex): return 100 if ex != "HOSE" else 10 if p < 10000 else 50 if p < 50000 else 100
 def get(s):
     end = (datetime.date.today() + datetime.timedelta(days=1)).isoformat(); start = (datetime.date.today() - datetime.timedelta(days=1150)).isoformat()
@@ -26,7 +33,7 @@ for s in SYMS:
     if len(q) < 55: continue
     c = [r["Close"] for r in q]; v = [r["Volume"] for r in q]
     hi = [r.get("High") or r["Close"] for r in q]; lo = [r.get("Low") or r["Close"] for r in q]
-    ex = "HNX" if s in HNX else "UPCoM" if s in UPCOM else "HOSE"
+    ex = EXL.get(s) or ("HNX" if s in HNX else "UPCoM" if s in UPCOM else "HOSE")
     val = [a * b / 1e9 for a, b in zip(c, v)]
     av20 = sum(val[-20:]) / 20
     ma20 = sum(c[-20:]) / 20; ma50 = sum(c[-50:]) / 50
