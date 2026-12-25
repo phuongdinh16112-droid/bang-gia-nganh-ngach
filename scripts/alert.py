@@ -157,8 +157,22 @@ try:
     if pk and E.get("sell") == today:
         msgs.append((f"ln-sell:{E['q']}", "BÁN lãi đột biến " + ", ".join(pk), f"Đợt {E['q']}: bán ATC hôm nay {dm(today)}, trước khi báo cáo quý tới ra"))
 except Exception as e: print("lãi đột biến lỗi", e)
+cq_on = False
+try:   # cuối quý: mua ATC cả rổ ngày mua, bán ATC phiên cuối quý (khi không cầm lãi đột biến); trong kỳ không dùng hàng hóa
+    Qd = json.load(open("data/qend.json")); qp = [x["s"] for x in Qd.get("picks") or []]
+    qb = Qd["buy"]
+    try:
+        if pk and E["buy"] <= qb < E["sell"]: qb = E["sell"]   # lãi đột biến đang cầm: mua cuối quý ATC ngày lãi đột biến bán
+    except Exception: pass
+    if qp and qb < Qd["qe"]:
+        cq_on = qb <= today < Qd["qe"]
+        if qb == today and idl >= 0.05:
+            msgs.append((f"cq-buy:{Qd['qe']}", "MUA cuối quý " + ", ".join(qp) + " · " + vm(len(qp)), f"Mua ATC hôm nay mỗi mã {vm(len(qp))} (trần trắng thì bỏ), bán ATC {dm(Qd['qe'])} phiên cuối quý. Các mã này 6 quý trước hay tăng mạnh cuối quý"))
+        if Qd["qe"] == today:
+            msgs.append((f"cq-sell:{Qd['qe']}", "BÁN cuối quý " + ", ".join(qp), f"Bán ATC hôm nay {dm(today)}, phiên cuối quý"))
+except Exception as e: print("cuối quý lỗi", e)
 try:
-    H = (json.load(open("data/macro.json")).get("hh") or {}); hp = [] if ln_on else sorted(x["s"] for x in H.get("picks") or [])
+    H = (json.load(open("data/macro.json")).get("hh") or {}); hp = [] if (ln_on or cq_on) else sorted(x["s"] for x in H.get("picks") or [])
     prev = sorted(((v, k) for k, v in st.items() if k.startswith("hh-buy:")), reverse=True)
     held = prev[0][1][7:] if prev and f"hh-sell:{prev[0][1][7:]}" not in st else ""
     if hp and ",".join(hp) != held:
