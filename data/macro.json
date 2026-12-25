@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-25",
- "at": "2026-12-25T07:31:36Z",
+ "at": "2026-12-25T08:14:30Z",
  "brent": {
   "d": "2026-12-25",
   "px": 87.99,
@@ -152,6 +152,18 @@
   "Cao su: giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau."
  ],
  "news": [
+  {
+   "t": "Công an đề nghị 218 chủ xe vi phạm nhanh chóng nộp phạt nguội theo Nghị định 168",
+   "u": "https://cafef.vn/cong-an-de-nghi-218-chu-xe-vi-pham-nhanh-chong-nop-phat-nguoi-theo-nghi-dinh-168-188261225140226873.chn"
+  },
+  {
+   "t": "Tin mới nhất về hầm xuyên ngọn núi hình đầu rồng nổi tiếng ở \"thị trấn trên mây\", dài 1,4km, vốn 2.500 tỷ đồng",
+   "u": "https://cafef.vn/tin-moi-nhat-ve-ham-xuyen-ngon-nui-hinh-dau-rong-noi-tieng-o-thi-tran-tren-may-dai-14km-von-2500-ty-dong-188261225144003831.chn"
+  },
+  {
+   "t": "Niềm vui lớn của \"gã khổng lồ\" 45 tuổi giữa biển khơi Việt Nam",
+   "u": "https://cafef.vn/niem-vui-lon-cua-ga-khong-lo-45-tuoi-giua-bien-khoi-viet-nam-188261225135127246.chn"
+  },
   {
    "t": "Áp dụng lại mức 10% thuế giá trị gia tăng từ ngày 1/1/2027",
    "u": "https://cafef.vn/ap-dung-lai-muc-10-thue-gia-tri-gia-tang-tu-ngay-1-1-2027-188261225133115445.chn"
@@ -341,16 +353,8 @@
    "u": "https://cafef.vn/tu-nen-kinh-te-ngheo-den-quy-mo-hang-tram-ty-usd-188261223133405372.chn"
   },
   {
-   "t": "Trưởng đoàn thanh tra tiết lộ việc 'truy vết' hàng chục nghìn tỷ của doanh nghiệp xăng dầu",
-   "u": "https://cafef.vn/truong-doan-thanh-tra-tiet-lo-viec-truy-vet-hang-chuc-nghin-ty-cua-doanh-nghiep-xang-dau-188261223142048998.chn"
-  },
-  {
-   "t": "Công trình 36.000 tỷ đầu tiên của Việt Nam cán mốc 4,9 tỷ kWh",
-   "u": "https://cafef.vn/cong-trinh-36000-ty-dau-tien-cua-viet-nam-can-moc-49-ty-kwh-dung-luc-ay-vi-khach-lon-xuat-hien-188261223133744581.chn"
-  },
-  {
-   "t": "Thông tin mới tại tuyến cao tốc hơn 18.900 tỷ đồng, rút ngắn thời gian di chuyển TP. HCM – Đà Lạt từ 6 giờ còn 3 giờ",
-   "u": "https://cafef.vn/thong-tin-moi-tai-tuyen-cao-toc-hon-18900-ty-dong-rut-ngan-thoi-gian-di-chuyen-tp-hcm-da-lat-tu-6-gio-con-3-gio-188261223125911142.chn"
+   "t": "Máy bay Mỹ chở gần 200 người trượt khỏi đường lăn vào đêm Giáng sinh",
+   "u": "https://cafef.vn/may-bay-my-cho-gan-200-nguoi-truot-khoi-duong-lan-vao-dem-giang-sinh-188261225134611235.chn"
   },
   {
    "t": "Triệt phá 117 vụ lừa đảo, bắt 119 đối tượng bán vé concert giả",
@@ -467,10 +471,6 @@
   {
    "t": "Hứa viện trợ Ukraine thêm 3,5 tỷ USD, một nước châu Á nhận chỉ trích gay gắt từ Nga",
    "u": "https://cafef.vn/hua-vien-tro-ukraine-them-35-ty-usd-mot-nuoc-chau-a-nhan-chi-trich-gay-gat-tu-nga-18826122415521646.chn"
-  },
-  {
-   "t": "Một nước châu Á chốt mua 20 tiêm kích Trung Quốc, được đánh giá ngang tầm F-16 của Mỹ, mỗi chiếc giá hơn 1.600 tỷ đồng",
-   "u": "https://cafef.vn/mot-nuoc-chau-a-chot-mua-20-tiem-kich-trung-quoc-duoc-danh-gia-ngang-tam-f-16-cua-my-moi-chiec-gia-hon-1600-ty-dong-188261224162552345.chn"
   }
  ],
  "hh": {
@@ -490,7 +490,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (14 bài, vd: “Mới nhất: Việt Nam sẽ có thêm Sân bay quốc tế ở vùng đất sở hữu Công v”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (13 bài, vd: “Mới nhất: Việt Nam sẽ có thêm Sân bay quốc tế ở vùng đất sở hữu Công v”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Campuchia siết giao dịch liên ngân hàng vì lo tấn công mạng”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (2 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -501,7 +501,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 14,
+   "n": 13,
    "ex": "Mới nhất: Việt Nam sẽ có thêm Sân bay quốc tế ở vùng đất sở hữu Công viên địa chất toàn cầu UNESCO?",
    "u": "https://cafef.vn/moi-nhat-viet-nam-se-co-them-san-bay-quoc-te-o-vung-dat-so-huu-cong-vien-dia-chat-toan-cau-unesco-188261225102123745.chn",
    "plus": [
