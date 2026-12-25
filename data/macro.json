@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-25",
- "at": "2026-12-25T06:43:57Z",
+ "at": "2026-12-25T07:31:36Z",
  "brent": {
   "d": "2026-12-25",
   "px": 87.99,
@@ -152,6 +152,10 @@
   "Cao su: giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau."
  ],
  "news": [
+  {
+   "t": "Áp dụng lại mức 10% thuế giá trị gia tăng từ ngày 1/1/2027",
+   "u": "https://cafef.vn/ap-dung-lai-muc-10-thue-gia-tri-gia-tang-tu-ngay-1-1-2027-188261225133115445.chn"
+  },
   {
    "t": "Cơ quan Thuế thông báo: Tất cả các cá nhân trong danh sách sau chính thức bị tạm hoãn xuất cảnh từ 16/12",
    "u": "https://cafef.vn/co-quan-thue-thong-bao-tat-ca-cac-ca-nhan-trong-danh-sach-sau-chinh-thuc-bi-tam-hoan-xuat-canh-tu-16-12-18826122513300781.chn"
@@ -349,8 +353,8 @@
    "u": "https://cafef.vn/thong-tin-moi-tai-tuyen-cao-toc-hon-18900-ty-dong-rut-ngan-thoi-gian-di-chuyen-tp-hcm-da-lat-tu-6-gio-con-3-gio-188261223125911142.chn"
   },
   {
-   "t": "Đề xuất thu hẹp diện bị hoãn xuất cảnh, Bộ Tài chính nói gì?",
-   "u": "https://cafef.vn/de-xuat-thu-hep-dien-bi-hoan-xuat-canh-bo-tai-chinh-noi-gi-188261223133149418.chn"
+   "t": "Triệt phá 117 vụ lừa đảo, bắt 119 đối tượng bán vé concert giả",
+   "u": "https://cafef.vn/triet-pha-117-vu-lua-dao-bat-119-doi-tuong-ban-ve-concert-gia-188261225134302186.chn"
   },
   {
    "t": "Toàn bộ F-16 viện trợ cho Ukraine sắp biến thành đống sắt vụn?",
@@ -467,10 +471,6 @@
   {
    "t": "Một nước châu Á chốt mua 20 tiêm kích Trung Quốc, được đánh giá ngang tầm F-16 của Mỹ, mỗi chiếc giá hơn 1.600 tỷ đồng",
    "u": "https://cafef.vn/mot-nuoc-chau-a-chot-mua-20-tiem-kich-trung-quoc-duoc-danh-gia-ngang-tam-f-16-cua-my-moi-chiec-gia-hon-1600-ty-dong-188261224162552345.chn"
-  },
-  {
-   "t": "Điện Kremlin: Tổng thống Putin sẵn sàng đàm phán với châu Âu",
-   "u": "https://cafef.vn/dien-kremlin-tong-thong-putin-san-sang-dam-phan-voi-chau-au-188261224112150694.chn"
   }
  ],
  "hh": {
@@ -554,14 +554,6 @@
    "n": 1,
    "ex": "Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một \"cổ phiếu quốc dân\"",
    "u": "https://cafef.vn/khoi-ngoai-tro-lai-mua-rong-phien-vn-index-roi-34-diem-gom-manh-mot-co-phieu-quoc-dan-188261224154227915.chn",
-   "plus": [],
-   "minus": []
-  },
-  {
-   "th": "Khối ngoại bán ròng",
-   "n": 1,
-   "ex": "Phiên 23/12: Khối ngoại lại bán ròng, \"xả\" 200 tỷ đồng tại hai mã ngân hàng",
-   "u": "https://cafef.vn/phien-23-12-khoi-ngoai-lai-ban-rong-xa-200-ty-dong-tai-hai-ma-ngan-hang-188261223153648305.chn",
    "plus": [],
    "minus": []
   }
