@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-25",
- "at": "2026-12-25T03:07:12Z",
+ "at": "2026-12-25T03:11:56Z",
  "brent": {
   "d": "2026-12-25",
   "px": 87.99,
@@ -353,6 +353,10 @@
    "u": "https://cafef.vn/viet-nam-thanh-cong-don-duoc-dai-bang-lon-nhat-the-gioi-18826122310554443.chn"
   },
   {
+   "t": "Mỹ - Trung Quốc gia hạn thỏa thuận đình chiến thương mại thêm 6 tháng",
+   "u": "https://cafef.vn/my-trung-quoc-gia-han-thoa-thuan-dinh-chien-thuong-mai-them-6-thang-188261225091105794.chn"
+  },
+  {
    "t": "Những sự kiện quốc tế nổi bật định hình thế giới năm 2026",
    "u": "https://cafef.vn/nhung-su-kien-quoc-te-noi-bat-dinh-hinh-the-gioi-nam-2026-188261225090609806.chn"
   },
@@ -467,10 +471,6 @@
   {
    "t": "Chi tiết bất thường trên tiêm kích Su-57 được phát hiện",
    "u": "https://cafef.vn/chi-tiet-bat-thuong-tren-tiem-kich-su-57-duoc-phat-hien-188261224141859375.chn"
-  },
-  {
-   "t": "Nguyên do ECB kêu gọi người dân châu Âu tích trữ tiền mặt",
-   "u": "https://cafef.vn/nguyen-do-ecb-keu-goi-nguoi-dan-chau-au-tich-tru-tien-mat-18826122414174308.chn"
   }
  ],
  "hh": {
@@ -491,7 +491,7 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (12 bài, vd: “Doanh thu cao tốc Bắc Giang - Lạng Sơn 'cài số lùi'”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Thiếu tướng Mikhailov Tư lệnh Sư đoàn 144 bị thương nặng sau đòn tấn c”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (1 bài, vd: “Thiếu tướng Mikhailov Tư lệnh Sư đoàn 144 bị thương nặng sau đòn tấn c”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một”) Dòng tiền ngoại hỗ trợ thị trường chung.",
@@ -513,7 +513,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 2,
+   "n": 1,
    "ex": "Thiếu tướng Mikhailov Tư lệnh Sư đoàn 144 bị thương nặng sau đòn tấn công",
    "u": "https://cafef.vn/thieu-tuong-mikhailov-tu-lenh-su-doan-144-bi-thuong-nang-sau-don-tan-cong-188261224194733924.chn",
    "plus": [
