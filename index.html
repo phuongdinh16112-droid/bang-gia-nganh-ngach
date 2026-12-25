@@ -572,17 +572,14 @@ function drawTin() {
   const d = TIN.d; if (!d) return;
   const r = {min: 6, run: 5, ...d.rule}, today = vnToday(), L = [];
   const have = new Set(d.ev.map((e) => e.s));
-  const sxOf = (s) => { const r = TIN.rf[s] || (S.rows[s] ? [S.rows[s].ref, S.rows[s].ceil] : null); if (!r || !(r[0] > 0 && r[1] > 0)) return undefined; const b = r[1] / r[0] - 1; return b > 0.12 ? 'UPCOM' : b > 0.085 ? 'HNX' : 'HOSE'; };
-  const extra = (TIN.e || []).filter((x) => x.ex && !have.has(x.s)).map((x) => ({s: x.s, ex: x.ex, d: x.amt, px: x.px, val: ((B.base || {})[x.s] || [])[1] ?? 1, sx: sxOf(x.s), fl: null, board: false, nq: true, pub: x.first}));   // pub = ngày tài liệu: không mua trước khi có tài liệu
   // Chạy lại quy tắc từng phiên (tối đa 4 mã × 25% vốn, ưu tiên cổ tức cao nhất) để biết mã nào thật sự được mua.
   const C = [];
-  for (const e of [...d.ev, ...extra]) {
+  for (const e of d.ev) {   // chỉ mua khi đã có thông báo chính thức, như backtest; văn bản đọc sớm (early.json) chỉ để theo dõi (kiểm định 25/12/2026: mua từ nghị quyết không lãi hơn, sụt sâu hơn)
     const px = TIN.px[e.s] || e.px, dy = e.d / px * 100;
     if (dy < r.dy || e.val < r.val || (e.fl && e.fl.length > r.flags)) continue;
     const n = sessions(today, e.ex); if (n < 1) continue;
     const hi = dy >= 8 ? (t0Mode() ? 25 : 15) : (t0Mode() ? 20 : r.win), lo = dy >= 8 ? 7 : r.min;
-    let pb = e.pub ? e.pub.slice(0, 10) : null; const q = (TIN.e || []).find((y) => y.s === e.s && y.first);
-    if (q && Math.abs((q.amt || 0) - e.d) < 1 && (!pb || q.first < pb)) pb = q.first;   // đã đọc được trong tài liệu trước ngày công bố: tính từ ngày tài liệu
+    const pb = e.pub ? e.pub.slice(0, 10) : null;
     let a = addSess(e.ex, -hi); const pub = pb ? addSess(pb, 1) : null; if (pub && pub > a) a = pub;
     C.push({...e, ref: e.px, px, dy, n, a, b: addSess(e.ex, -lo), sd: addSess(e.ex, -SOFF), score: dy - (e.val > 10 ? 5 : 0)});
   }
@@ -696,7 +693,7 @@ function drawTin() {
     else if (!u.ex) u.plan = '<span class="sub">Chờ ngày ĐKCC</span>';
     else {
       const a = dmy(addSess(u.ex, u.dy >= 8 ? -25 : -20)), b = dmy(addSess(u.ex, u.dy >= 8 ? -7 : -r.min)), s = dmy(addSess(u.ex, -3));
-      u.plan = u.sure ? `<b>Mua ${a}–${b} · bán ATC ${s}</b>` : `Mua ~${a}–${b} · bán ~${s} <span class="sub">(dự kiến)</span>`;
+      u.plan = u.sure ? `Chờ thông báo chính thức · <b>mua ${a}–${b} · bán ATC ${s}</b>` : `Mua ~${a}–${b} · bán ~${s} <span class="sub">(dự kiến)</span>`;
     }
   }
   const el = $('#tin'); el.hidden = false; setTimeout(drawToday); setTimeout(drawHH);

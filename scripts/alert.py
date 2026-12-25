@@ -27,38 +27,24 @@ hm = VN.hour * 100 + VN.minute
 if not is_s(VN.date()) or not (830 <= hm <= 1430):
     print("ngoài giờ báo"); sys.exit(0)
 d = json.load(open("data/signals.json")); r = {"min": 6, "run": 5, **d["rule"]}
-have = {e["s"] for e in d["ev"]}
-try: BS = json.load(open("data/base.json")).get("base") or {}
-except Exception: BS = {}
 try: QQ = json.load(open("data/quotes.json")).get("q") or {}
 except Exception: QQ = {}
-def sxq(s):   # sàn theo biên độ trần: HOSE 7%, HNX 10%, UPCoM 15%
-    a = QQ.get(s)
-    if not a or not a[0] or not a[1]: return None
-    b = a[1] / a[0] - 1; return "UPCOM" if b > 0.12 else "HNX" if b > 0.085 else "HOSE"
-try:   # như trang: mã đã có GDKHQ từ tài liệu đọc sớm (early.json) nhưng chưa có trong danh sách sự kiện; thanh khoản thật để lọc như backtest
-    extra = [{"s": x["s"], "ex": x["ex"], "d": x["amt"], "px": x["px"], "val": (BS.get(x["s"]) or [0, 1])[1], "sx": sxq(x["s"]), "fl": None, "board": False, "nq": True, "pub": x.get("first")}   # pub = ngày tài liệu: không mua trước khi có tài liệu
-             for x in json.load(open("data/early.json")).get("items") or [] if x.get("ex") and x["s"] not in have]
-except Exception: extra = []
 px = {}
 try:
-    syms = ",".join(sorted({e["s"] for e in d["ev"] + extra + (d.get("pre") or [])}))
+    syms = ",".join(sorted({e["s"] for e in d["ev"] + (d.get("pre") or [])}))
     for q in json.load(urllib.request.urlopen(urllib.request.Request("https://bgapidatafeed.vps.com.vn/getliststockdata/" + syms, headers={"User-Agent": "Mozilla/5.0"}), timeout=20)):
         p = q.get("lastPrice") or q.get("r")
         if p: px[q["sym"]] = p * 1000
 except Exception as e: print("không lấy được giá", e)
-try: EF = {x["s"]: x for x in json.load(open("data/early.json")).get("items") or [] if x.get("first")}
-except Exception: EF = {}
 C = []
-for e in d["ev"] + extra:
+for e in d["ev"]:
     p = px.get(e["s"]) or e["px"]; dy = e["d"] / p * 100
     if dy < r["dy"] or e["val"] < r["val"] or (e.get("fl") and len(e["fl"]) > r["flags"]): continue
     n = sess(today, e["ex"])
     if n < 1: continue
     hi, lo = (25, 7) if dy >= 8 else (20, r["min"])   # chế độ lướt T+0
     a = add(e["ex"], -hi)
-    pb = (e.get("pub") or "")[:10]; q = EF.get(e["s"])
-    if q and abs((q.get("amt") or 0) - e["d"]) < 1 and (not pb or q["first"] < pb): pb = q["first"]   # đã đọc được trong tài liệu trước ngày công bố: tính từ ngày tài liệu
+    pb = (e.get("pub") or "")[:10]   # chỉ mua khi đã có thông báo chính thức (như backtest); văn bản đọc sớm chỉ để theo dõi
     if pb and add(pb, 1) > a: a = add(pb, 1)
     C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -3), "score": dy - (5 if e["val"] > 10 else 0), "got": None})
 # Điểm mua theo lịch các năm trước (signals.json → pre): cùng quy tắc với trang — chỉ dùng chỗ trống, tối đa 1 mã chưa công bố
