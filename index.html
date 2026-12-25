@@ -735,9 +735,9 @@ function drawHH() {
   const cqL = !Q ? '—' : cq === 'ln' ? 'không dùng, tiền nhàn rỗi đang ở lãi đột biến' : cq === 'wait' ? `mua ATC ${dmy(cqBuy())} ${qp}${qv} · bán ATC ${dmy(Q.qe)}` : cq === 'buy' ? `mua ATC hôm nay ${qp}${qv} · bán ATC ${dmy(Q.qe)}` : cq === 'hold' ? `đang cầm ${qp}${qv.replace('vốn/mã', 'vốn/mã còn trống')} · bán ATC ${dmy(Q.qe)}` : cq === 'sell' ? `bán ATC hôm nay ${qp}` : `kỳ tới: chọn mã trước ${dmy(Q.buy)}, bán ATC ${dmy(Q.qe)}`;
   const st = h.ln ? 'không dùng, tiền nhàn rỗi đang ở lãi đột biến' : cq === 'hold' || cq === 'buy' ? 'không dùng, tiền nhàn rỗi đang ở cuối quý' : !h.act.length ? 'chưa có tín hiệu, để tiền mặt' : !h.v10 ? `${h.act.join(', ')} có tín hiệu nhưng VN-Index dưới MA10 → để tiền mặt` : h.picks.length ? 'giữ ' + h.picks.map((x) => `<b>${esc(x.s)}</b> <span class="sub">${fmtP(x.px)} · ${esc(x.g)}</span>`).join(', ') : 'không mã đủ thanh khoản';
   const E = TIN.earn, ps = E && E.picks && E.picks.length ? E.picks.map((x) => `<b>${esc(x.s)}</b> <span class="sub">${x.d && x.d !== E.buy ? 'mua bổ sung ' + dmy(x.d).slice(0, 5) + ' · ' : ''}lãi ${x.pg > 0 ? '+' : ''}${x.pg}%${x.sh != null ? ` · ${Math.min(100, x.sh)}% từ kinh doanh chính` : ''}</span>`).join(', ') : '';
-  const idl = idleNow(E && E.st !== 'hold' && E.buy > vnToday() ? E.buy : undefined), nE = E && E.picks && E.picks.length;
+  const idl = Math.min(0.25, idleNow(E && E.st !== 'hold' && E.buy > vnToday() ? E.buy : undefined)), nE = E && E.picks && E.picks.length;   // lãi đột biến tối đa 25% vốn
   const ln = !E ? '' : E.st === 'hold' ? `đang cầm ${ps || '—'}${nE ? ` · <b>${Math.round(idl * 100 / nE)}% vốn/mã${VON() ? ' · ' + trTy(idl * VON() / nE) : ''}</b>` : ''} · lướt T+0 chờ mua −1/2/3%, chờ bán +1/2/3% · bán ATC ${dmy(E.sell)}` : `đợt ${E.q}: mua ${dmy(E.buy)} · <b>${nE ? Math.round(idl * 100 / nE) + '% vốn/mã' + (VON() ? ' · ' + trTy(idl * VON() / nE) : '') : '~' + Math.round(idl * 100) + '% vốn' + (VON() ? ' · ' + trTy(idl * VON()) : '')}</b> · bán ${dmy(E.sell)}${ps ? ' · đang đạt: ' + ps : ''}`;
-  el.innerHTML = `<p class="hh"><b>Tiền nhàn rỗi</b></p><p class="hh">1. Lãi đột biến → ${ln || '—'}</p><p class="hh">2. Hàng hóa → ${st}</p>`;
+  el.innerHTML = `<p class="hh"><b>Tiền nhàn rỗi</b></p><p class="hh">Lãi đột biến (tối đa 25% vốn) → ${ln || '—'}</p><p class="hh sub">Phần còn lại để tiền mặt</p>`;
 }
 // ---------- Bộ máy: Giám đốc chấm từng bạn theo trách nhiệm sau mỗi lượt chạy (data/team.json, scripts/team.py) ----------
 const TEAM = [
@@ -827,11 +827,11 @@ function drawToday() {
     if (Q.qe === td) sells.push({s: x.s, b: ['sell', 'BÁN hôm nay'], src: 'Cuối quý', what: 'Bán ATC hôm nay, phiên cuối quý', px: TIN.px[x.s] || x.p});
   }
   if (E && E.picks) for (const x of E.picks) {
-    if (E.st === 'hold' && (x.d || E.buy) === td) buys.push({s: x.s, b: ['buy', 'MUA'], src: 'Lãi đột biến', sz: x.d && x.d !== E.buy ? 'vốn còn trống' : Math.round(idleNow() * 100 / E.picks.length) + '% vốn', what: `Mua ATC, lãi quý +${x.pg}% · bán ATC ${dmy(E.sell)}`, px: x.px});
+    if (E.st === 'hold' && (x.d || E.buy) === td) buys.push({s: x.s, b: ['buy', 'MUA'], src: 'Lãi đột biến', sz: x.d && x.d !== E.buy ? 'vốn còn trống, cả rổ ≤ 25%' : Math.round(Math.min(idleNow(), 0.25) * 100 / E.picks.length) + '% vốn', what: `Mua ATC, lãi quý +${x.pg}% · bán ATC ${dmy(E.sell)}`, px: x.px});
     if (E.sell === td) sells.push({s: x.s, b: ['sell', 'BÁN hôm nay'], src: 'Lãi đột biến', what: 'Bán ATC hôm nay, trước báo cáo quý tới', px: TIN.px[x.s] || x.px});
   }
   const H = TIN.hh;   // hàng hóa: đổi rổ hôm nay thì mua mã mới, bán mã rời rổ (như máy báo)
-  if (H && H.held && H.chg === td) {
+  if (false && H && H.held && H.chg === td) {   // hàng hóa đã gỡ 25/12/2026
     for (const s of H.held) if (!(H.prev || []).includes(s)) buys.push({s, b: ['buy', 'MUA'], src: 'Hàng hóa', sz: Math.round(idleNow() * 100 / H.held.length) + '% vốn', what: 'Mua ATC bằng tiền nhàn rỗi, bán khi hết tín hiệu', px: TIN.px[s] || ((H.picks || []).find((x) => x.s === s) || {}).px});
     for (const s of H.prev || []) if (!H.held.includes(s)) sells.push({s, b: ['sell', 'BÁN hôm nay'], src: 'Hàng hóa', what: 'Bán ATC hôm nay: hết tín hiệu hoặc rời rổ', px: TIN.px[s]});
   }
@@ -1169,7 +1169,7 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
       h += `<div class="fr"><span class="sub">${dmy(d).slice(0, 5)} → ${open ? '…' : dmy(x[1]).slice(0, 5)}</span><b>${esc(x[2])}</b><span class="w">${why(x)}${x[10] != null ? ` · <b>${x[9] === 'HH' ? '~' : ''}${Math.round(x[10] * 100)}% vốn</b>` : ''}</span><span class="sub p">${fmtN(x[6], 2)} → ${open ? '…' : fmtN(x[7], 2)}</span><span>${open ? '<span class="sub">đang giữ</span>' : pc(x[8])}</span></div>`;
     }
     n += m; return h; };
-  el.innerHTML = `<details open id="fd"><summary>Nhật ký lệnh <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh cổ tức, lãi đột biến, hàng hóa · cả tài khoản <b>${pc(K.c16)}</b>/năm · từ 2022 <b>${pc(K.c22)}</b>/năm · sụt tối đa ${pc(K.d16)}${j.real ? ` · kiểm định thật <b>${pc(j.real.s16)}</b>/năm, sụt ${pc(j.real.sd)}` : ''}</span></summary><div class="fh"><span>Mua → bán</span><span>Mã</span><span>Lý do</span><span>Giá mua → bán</span><span>Lãi/lỗ</span></div><div class="fdl">${draw(60)}</div><button type="button" class="more">Xem thêm</button></details><div id="jr2"></div>`;
+  el.innerHTML = `<details open id="fd"><summary>Nhật ký lệnh <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh cổ tức, lãi đột biến · cả tài khoản <b>${pc(K.c16)}</b>/năm · từ 2022 <b>${pc(K.c22)}</b>/năm · sụt tối đa ${pc(K.d16)}${j.real ? ` · kiểm định thật <b>${pc(j.real.s16)}</b>/năm, sụt ${pc(j.real.sd)}` : ''}</span></summary><div class="fh"><span>Mua → bán</span><span>Mã</span><span>Lý do</span><span>Giá mua → bán</span><span>Lãi/lỗ</span></div><div class="fdl">${draw(60)}</div><button type="button" class="more">Xem thêm</button></details><div id="jr2"></div>`;
   el.hidden = false;
   try {   // sổ lệnh thật: lệnh PP1 máy đã lập từ ngày chạy, giá đặt mua → giá đóng cửa ngày bán (data/live.json, scripts/live.py)
     const lv = await getJSON('live.json'), R = Object.values(lv.t || {}).sort((a, b) => b[1].localeCompare(a[1]));
@@ -1202,14 +1202,14 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
 
 // ---------- Hiệu suất Lướt cổ tức so với VN-Index (data/perf.json) ----------
 const EFF = `<table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">PP1 + tiền nhàn rỗi</td><td class="up">+101% <span class="sub">2022+</span><br>+108% <span class="sub">2016+</span></td><td class="dn">−37%<br>−37%</td></tr><tr><td class="l">PP1 riêng</td><td class="up">+65% <span class="sub">2022+</span><br>+61% <span class="sub">2016+</span></td><td class="dn">−22%<br>−22%</td></tr>
-  <tr><td class="l">Kiểm định thật vốn 300 tr</td><td class="up">+41% <span class="sub">2022+</span><br>+31% <span class="sub">2016+</span></td><td class="dn">−41%<br>−45%</td></tr>
-  <tr><td class="l">Kiểm định thật vốn 500 tr</td><td class="up">+39% <span class="sub">2022+</span><br>+31% <span class="sub">2016+</span></td><td class="dn">−41%<br>−35%</td></tr>
-  <tr><td class="l">Kiểm định thật vốn 1 tỷ</td><td class="up">+32% <span class="sub">2022+</span><br>+27% <span class="sub">2016+</span></td><td class="dn">−45%<br>−38%</td></tr>
+  <tr><td class="l">PP1 + lãi đột biến</td><td class="up">+77% <span class="sub">2022+</span><br>+77% <span class="sub">2016+</span></td><td class="dn">−26%<br>−26%</td></tr><tr><td class="l">PP1 riêng</td><td class="up">+65% <span class="sub">2022+</span><br>+61% <span class="sub">2016+</span></td><td class="dn">−22%<br>−22%</td></tr>
+  <tr><td class="l">Kiểm định thật vốn 300 tr</td><td class="up">+33% <span class="sub">2022+</span><br>+24% <span class="sub">2016+</span></td><td class="dn">−30%<br>−34%</td></tr>
+  <tr><td class="l">Kiểm định thật vốn 500 tr</td><td class="up">+32% <span class="sub">2022+</span><br>+24% <span class="sub">2016+</span></td><td class="dn">−29%<br>−28%</td></tr>
+  <tr><td class="l">Kiểm định thật vốn 1 tỷ</td><td class="up">+26% <span class="sub">2022+</span><br>+20% <span class="sub">2016+</span></td><td class="dn">−32%<br>−34%</td></tr>
   <tr><td class="l">Kiểm định thật PP1 riêng, 1 tỷ</td><td class="up">+19% <span class="sub">2022+</span><br>+12% <span class="sub">2016+</span></td><td class="dn">−31%<br>−33%</td></tr>
   <tr><td class="l">PP2</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
   <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table>
-  <p class="sub">Kiểm định thật: không lướt T+0, trượt giá 0,5% mỗi chiều, mỗi mã ≤ 25% vốn, mỗi lệnh ≤ 10% giá trị giao dịch/phiên, có mã đã huỷ niêm yết. Không ghi "PP1 riêng" là cả hệ: PP1 + lãi đột biến + hàng hóa.</p>`;
+  <p class="sub">PP1 tối đa 4 mã × 25% vốn; lãi đột biến tối đa 25% vốn. Kiểm định thật: không lướt T+0, trượt giá 0,5% mỗi chiều, mỗi lệnh ≤ 10% giá trị giao dịch/phiên, có mã đã huỷ niêm yết.</p>`;
 (async () => { try {
   const d = await (await fetch('data/perf.json?t=' + Date.now(), {cache: 'no-store'})).json(), C = d.curve, el = document.querySelector('#perf');
   const f1 = (v) => (v > 0 ? '+' : '') + v.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
