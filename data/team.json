@@ -1,8 +1,8 @@
 {
-"at": "2026-12-25T04:22:25Z",
+"at": "2026-12-25T04:47:57Z",
 "s": {
 "gia": {
-"at": "2026-12-25T04:22:04Z",
+"at": "2026-12-25T04:45:45Z",
 "n": "94 mã"
 },
 "nen": {
@@ -10,41 +10,41 @@
 "n": "94 mã"
 },
 "tin": {
-"at": "2026-12-25T04:15:51Z",
-"n": "9 tin 24 giờ · 23 mã có tin đáng chú ý"
+"at": "2026-12-25T04:46:57Z",
+"n": "12 tin 24 giờ · 23 mã có tin đáng chú ý"
 },
 "doc": {
-"at": "2026-12-25T02:43:45Z",
+"at": "2026-12-25T04:38:51Z",
 "n": "4 mã có cổ tức trong tài liệu"
 },
 "san": {
-"at": "2026-12-25T03:21:00Z",
-"n": "4 mã · 10 văn bản ĐHCĐ/HĐQT 10 ngày · 2 mã có cổ tức/thưởng lớn bất thường"
+"at": "2026-12-25T04:13:16Z",
+"n": "1699 mã · 122 văn bản ĐHCĐ/HĐQT 10 ngày · còn 77 chưa đọc · 2 mã có cổ tức/thưởng lớn bất thường"
 },
 "loc": {
-"at": "2026-12-25T02:27:30Z",
+"at": "2026-12-25T04:22:17Z",
 "n": "592 mã đã soát, 419 mã có cờ"
 },
 "ng": {
-"at": "2026-12-25T02:19:55Z",
+"at": "2026-12-25T04:14:55Z",
 "n": "1.059 đợt cổ tức từ 2014"
 },
 "sig": {
-"at": "2026-12-25T04:16:40Z",
+"at": "2026-12-25T04:47:07Z",
 "n": "31 mã sắp GDKHQ đang theo dõi · sổ lệnh đang giữ NTP, QTP"
 },
 "vm": {
-"at": "2026-12-25T04:16:40Z",
+"at": "2026-12-25T04:47:07Z",
 "n": "Brent 87.99 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-25T04:22:25Z",
+"at": "2026-12-25T04:47:57Z",
 "n": "0 lệnh đã báo hôm nay",
 "key": false,
 "err": "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
 },
 "gs": {
-"at": "2026-12-25T04:22:25Z",
+"at": "2026-12-25T04:47:57Z",
 "n": "1 tin thị trường cần xem · ngày ngừng giao dịch đã ghi: 25/12",
 "ev": [
 "Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
