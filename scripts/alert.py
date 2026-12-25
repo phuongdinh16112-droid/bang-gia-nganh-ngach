@@ -92,6 +92,11 @@ isp = lambda x, day: bool(x.get("pre") or (x.get("pd") and day < x["pd"]))
 inw = lambda x, day: (x["pa"] <= day <= x["pb"]) if x.get("pd") and day < x["pd"] else (x["a"] <= day <= x["b"])
 sc = lambda x, day: x["ps"] if x.get("pd") and day < x["pd"] else x["score"]
 pos = {}
+def mxl(x):   # tối đa mỗi lệnh theo thanh khoản (như backtest: 20% GTGD TB/phiên × 2 phiên); chỉ ghi khi nhỏ hơn phần của tài khoản 1 tỷ
+    v = x.get("val")
+    if not v: return ""
+    mx = v * 0.4 * 1000
+    return (" · tối đa " + (f"{mx / 1000:.1f} tỷ" if mx >= 1000 else f"{mx:.0f} tr").replace(".", ",")) if mx < (x.get("pct") or 0.5) * 1000 else ""
 def sz(x, solo, day):   # tỷ trọng như backtest: 2 mã × 1/2 vốn (1 mã duy nhất: 0,8), margin 1,3 cho mã HOSE GTGD ≥ 1 tỷ, không vượt sức mua còn lại
     used = sum(y.get("pct") or 0 for y in pos.values() if y["sd"] > day); L = 1.3 if (x.get("sx") or "HOSE") == "HOSE" and (x.get("val") or 0) >= 1 else 1
     return round(max(0, min(L * (0.8 if solo else 0.5), 1 - used + (L - 1))), 2)
@@ -126,12 +131,12 @@ for x in C:
     if x.get("pre"):   # chưa có công bố, mua theo lịch năm trước
         why = f"năm trước công bố {dm(x['qpub'][:10])}, chia {f(x['d'])}đ ({x['dy']:.1f}% giá) · dự kiến công bố ~{dm(x['P'])}"
         if x["got"] == today:
-            msgs.append((f"pre-buy:{x['s']}:{today}", f"MUA {x['s']} · {x.get('pct', 0.5) * 100:.0f}% vốn", f"Chưa công bố cổ tức, mua theo lịch năm trước: đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} chờ giá tham chiếu, mua đến {dm(x['b'])} · {why} · có tin thì giữ tới trước GDKHQ 3 phiên, tới {dm(x['sd'])} chưa có tin thì bán ATC"))
+            msgs.append((f"pre-buy:{x['s']}:{today}", f"MUA {x['s']} · {x.get('pct', 0.5) * 100:.0f}% vốn" + mxl(x), f"Chưa công bố cổ tức, mua theo lịch năm trước: đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} chờ giá tham chiếu, mua đến {dm(x['b'])} · {why} · có tin thì giữ tới trước GDKHQ 3 phiên, tới {dm(x['sd'])} chưa có tin thì bán ATC"))
         elif x["got"] and x["got"] < today and x["sd"] == today:
             msgs.append((f"pre-sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Tới {dm(today)} chưa công bố cổ tức → bán ATC hôm nay"))
         continue
     if x["got"] == today:
-        msgs.append((f"buy:{x['s']}:{today}", f"MUA {x['s']} · {x.get('pct', 0.5) * 100:.0f}% vốn", f"Đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} đặt chờ giá tham chiếu, không mua ATC · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
+        msgs.append((f"buy:{x['s']}:{today}", f"MUA {x['s']} · {x.get('pct', 0.5) * 100:.0f}% vốn" + mxl(x), f"Đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} đặt chờ giá tham chiếu, không mua ATC · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
     elif x["got"] and x["got"] < today and x["sd"] == today:
         msgs.append((f"sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Đặt bán ATC hôm nay {dm(today)}, trước GDKHQ {dm(x['ex'])} (không nhận cổ tức). Giá ~{f(x['p'])}"))
 st_f = "data/alert_state.json"
