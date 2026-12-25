@@ -156,9 +156,7 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #today .chip.sell{background:rgba(239,68,68,.14);border-color:var(--dn);color:var(--dn);font-size:17px;font-weight:700}
 #today .chip.hold{border-color:#a16207;color:#eab308}
 @keyframes fu{0%{background:rgba(34,197,94,.55)}100%{background:transparent}}@keyframes fd{0%{background:rgba(239,68,68,.55)}100%{background:transparent}}#two td.fu{animation:fu 1.6s ease-out}#two td.fd{animation:fd 1.6s ease-out}
-#sort{display:flex;align-items:center;gap:2px;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:8px;font-size:12.5px}
-#sort span{color:var(--mut);padding:0 6px 0 4px;white-space:nowrap}#sort button{flex:1;border:0;background:none;padding:5px 4px;border-radius:7px;font-size:12.5px;color:var(--mut);white-space:nowrap}
-#sort button[aria-pressed=true]{background:var(--line);color:var(--fg,#f1f3f6);font-weight:600}
+#sort{display:block;margin:0 0 8px auto;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:12.5px;color:var(--mut)}#sort b{color:var(--fg,#f1f3f6)}
 #big{border-top:3px solid #f59e0b;margin-bottom:14px}#big h2 .m3{background:#3b2a0a;color:#f59e0b}
 #big h2 .mt{font-size:12.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;border-radius:6px;padding:3px 9px;margin-right:10px;vertical-align:4px}
 #big h2 .ttl{font-size:22px;font-weight:800;margin-right:6px}#big h2>span:last-child{display:block;margin-top:6px;font-size:13px;color:var(--mut);font-weight:400}
@@ -217,7 +215,7 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=jr]) 
   <div id="ex" hidden></div>
   <div id="lay">
   <div id="tcol">
-    <div id="sort" role="group" aria-label="Xếp ngành theo"><span>Xếp theo</span><button data-s="chg" aria-pressed="true">% hôm nay</button><button data-s="flow" aria-pressed="false">Dòng tiền</button><button data-s="def" aria-pressed="false">Phòng thủ</button></div>
+    <button id="sort" type="button" aria-label="Đổi cách xếp ngành">Xếp theo <b>% hôm nay</b> ⇅</button>
     <section id="sum2" class="sumx" aria-label="Tóm tắt phiên"></section>
     <section id="tiles" aria-label="Các nhóm ngành"></section>
   </div>
@@ -263,6 +261,7 @@ const fmtN = (v, d = 1) => v == null || isNaN(v) ? '—' : v.toLocaleString('vi-
 const sgn = (v) => v == null ? '—' : (v > 0 ? '+' : '') + fmtN(v, 2) + '%';
 let store = {};
 try { store = JSON.parse(localStorage.getItem('nganh-live') || '{}'); } catch {}
+const SORTS = {chg: '% hôm nay', flow: 'Dòng tiền', def: 'Phòng thủ'};   // bấm để đổi lần lượt
 const save = () => { try { localStorage.setItem('nganh-live', JSON.stringify({sec: S.sec, sort: S.sort, alert: S.alert, view: S.view, nscope: N.scope, ncat: N.cat})); } catch {} };
 const S = {picked: !!store.sec, sec: store.sec || null, sort: store.sort || 'chg', alert: !!store.alert, view: ['kh', 'pt', 'vr'].includes(store.view) ? store.view : 'gia', vni: null, vniV: null, k: 'chg', dir: -1, live: false, rows: {}, prev: null};
 
@@ -408,13 +407,13 @@ const COLS = [
     return `<tr data-sym="${esc(r.sym)}">` + C.map((c) => { const [cl, h] = c.f(r, ctx); return `<td class="${cl}${c.o ? ' o' : ''}">${h}</td>`; }).join('') + '</tr>';
   }).join('');
   for (const b of document.querySelectorAll('#vt button')) b.setAttribute('aria-pressed', String(b.dataset.v === S.view));
-  for (const b of document.querySelectorAll('#sort button')) b.setAttribute('aria-pressed', String(b.dataset.s === S.sort));
+  $('#sort b').textContent = SORTS[S.sort] || SORTS.chg;
   return L;
 }
 for (const x of ['#sum', '#sum2']) $(x).addEventListener('click', (e) => { const i = e.target.closest('[data-sym],[data-sec]'); if (!i) return; const sec = i.dataset.sec || Object.keys(B.groups).find((g) => g !== 'Danh mục theo dõi' && B.groups[g].includes(i.dataset.sym)); if (sec) { S.sec = sec; S.picked = true; save(); draw(); drawNews(); $('#det').scrollIntoView({block: 'start'}); } });
 $('#tiles').addEventListener('click', (e) => { const t = e.target.closest('.t'); if (t) { S.sec = t.dataset.sec; S.picked = true; save(); draw(); drawNews(); if (innerWidth < 560) $('#det').scrollIntoView({block: 'start'}); } });
 $('#vt').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.view = b.dataset.v; save(); draw(); } });
-$('#sort').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.sort = b.dataset.s; save(); draw(); } });
+$('#sort').addEventListener('click', () => { const k = Object.keys(SORTS); S.sort = k[(k.indexOf(S.sort) + 1) % k.length]; save(); draw(); });
 $('#tb thead').addEventListener('click', (e) => { const th = e.target.closest('th'); if (!th) return; const k = th.dataset.k; S.dir = S.k === k ? -S.dir : (k === 'sym' || k === 'st' ? 1 : -1); S.k = k; draw(); });
 addEventListener('claude:export', (e) => e.detail.setRows('#tb', Object.values(S.rows).map((r) => ({Mã: r.sym, Ngành: r.sec, Giá: r.px, '±%': r.chg, 'GTGD (tỷ)': r.val, 'Trạng thái': plan(r)}))));
 draw();
