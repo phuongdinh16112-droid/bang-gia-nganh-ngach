@@ -56,16 +56,18 @@ def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
     if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x): return float(x.replace(".", "").replace(",", "."))
     return float(x.replace(",", "."))
 N_ = r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,4})?|\d{1,5}(?:[.,]\d{1,4})?)"
-BAD = re.compile(r"biểu quyết|tán thành|đồng ý|không ý kiến|sở hữu|tham dự|có mặt|phiếu hợp lệ|vốn điều lệ|room|nước ngoài")
+BAD = re.compile(r"biểu quyết|tán thành|đồng ý|không ý kiến|sở hữu|tham dự|có mặt|phiếu hợp lệ|vốn điều lệ|room|nước ngoài|chiếm")
+BADA = re.compile(r"^.{0,25}?(tán thành|đồng ý|biểu quyết|tổng số (?:cổ phần|phiếu|cổ đông)|số cổ phần có quyền|số phiếu|cổ đông tham dự)")   # tỷ lệ phiếu đứng trước chữ tán thành
+PAR = re.compile(r"mệnh giá|giá|vốn điều lệ")
 def parse(t):
     t = " ".join(t.split()); tl = re.sub(r"c[ỗốồổ] t[ứửừự]c", "cổ tức", t.lower())
     cash, bon, snip = [], [], ""
     for m in re.finditer(r"cổ tức", tl):
         w = tl[max(0, m.start() - 150):m.end() + 260]
         if not re.search(r"tiền", w) or re.search(r"cổ tức bằng cổ phiếu|ưu đãi|giá chào bán", w[:260]): continue
-        ok = lambda a: not BAD.search(w[max(0, a.start() - 45):a.start(1)])   # bỏ tỷ lệ biểu quyết, tán thành, sở hữu
+        ok = lambda a: not BAD.search(w[max(0, a.start() - 45):a.start(1)]) and not BADA.search(w[a.end():a.end() + 40])   # bỏ tỷ lệ biểu quyết, tán thành, sở hữu
         v = [num(a.group(1)) for a in re.finditer(r"(?:tỷ lệ|tiền mặt|bằng tiền)[^%\d]{0,50}?" + N_ + r"\s*%", w) if ok(a)]
-        v += [num(a.group(1)) / 100 for a in re.finditer(N_ + r"\s*(?:đồng|đ)\s*/\s*(?:cổ phiếu|cp|cổ phần)", w) if ok(a)]
+        v += [num(a.group(1)) / 100 for a in re.finditer(N_ + r"\s*(?:đồng|đ)\s*/\s*(?:cổ phiếu|cp|cổ phần)", w) if ok(a) and not PAR.search(w[max(0, a.start() - 30):a.start()])]   # bỏ mệnh giá, giá mua
         v = [x for x in v if 1 <= x <= 300]   # cổ tức tiền tối đa 300% mệnh giá (30.000đ/cp); số lớn hơn là giá hay số khác
         if v:
             cash += v
