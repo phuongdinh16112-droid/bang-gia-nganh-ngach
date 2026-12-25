@@ -78,6 +78,8 @@ BK = json.load(open(bk_f)) if os.path.exists(bk_f) else {"upto": "", "buys": []}
 try: LVT = json.load(open("data/live.json")).get("t") or {}   # trạng thái khớp do live.py đối chiếu giá thấp nhất phiên
 except Exception: LVT = {}
 NOFILL, RESIZE = [], []
+CAP = lambda pre: 0.125 if pre else 0.25   # trần mỗi mã: đã có tin cổ tức 25% vốn, chưa có tin chính thức (mua theo lịch năm trước) 12,5% (kiểm định 25/12/2026: bớt sụt)
+pcs = lambda v: f"{v * 100:.1f}".rstrip("0").rstrip(".").replace(".", ",")
 BK["buys"] = [b_ for b_ in BK["buys"] if b_[1] >= "2026-12-25"]   # sổ chạy từ 25/12/2026: lệnh ngày trước đó là máy điền lùi, chưa từng báo
 for b_ in BK["buys"]:
     s_, got, sd, ex, pre, p0 = b_[:6]
@@ -88,7 +90,7 @@ for b_ in BK["buys"]:
         if today > sd: continue
         x = {"s": s_, "ex": ex, "sd": sd, "a": got, "b": got, "p": px.get(s_) or p0, "d": 0, "dy": 0, "score": 0, "stub": True, "got": None}; C.append(x)
     x["bk"] = got; x["bpct"] = b_[6] if len(b_) > 6 else None
-    if (x["bpct"] or 0) > 0.25 and not (len(lv_) > 8 and lv_[8] == "khớp"): RESIZE.append((s_, got, x["bpct"])); x["bpct"] = 0.25   # lệnh chưa khớp theo luật mới: mỗi mã ≤ 25% vốn
+    if (x["bpct"] or 0) > CAP(pre) and not (len(lv_) > 8 and lv_[8] == "khớp"): RESIZE.append((s_, got, x["bpct"], CAP(pre))); x["bpct"] = CAP(pre)   # lệnh chưa khớp: hạ theo trần mới
 # Ngày mã ngừng giao dịch (data/halt.json, Giám sát tự ghi khi cả sàn không khớp lệnh): không mua; ngày bán dời sang phiên giao dịch kế tiếp
 try: HALT = json.load(open("data/halt.json"))
 except Exception: HALT = {}
@@ -106,9 +108,9 @@ def mxl(x):   # tối đa mỗi lệnh theo thanh khoản (kiểm định thật
     if not v: return ""
     mx = v * 0.1 * 1000
     return (" · tối đa " + (f"{mx / 1000:.1f} tỷ" if mx >= 1000 else f"{mx:.0f} tr").replace(".", ",")) if mx < (x.get("pct") or 0.5) * 1000 else ""
-def sz(x, solo, day):   # tỷ trọng (kiểm định thật 25/12/2026): tối đa 4 mã, mỗi mã ≤ 25% vốn, tổng ≤ 100%, không ký quỹ
+def sz(x, solo, day):   # tỷ trọng (kiểm định thật 25/12/2026): tối đa 4 mã, mỗi mã ≤ 25% vốn (chưa có tin ≤ 12,5%), tổng ≤ 100%, không ký quỹ
     used = sum(y.get("pct") or 0 for y in pos.values() if y["sd"] > day)
-    return round(max(0, min(0.25, 1 - used)), 2)
+    return round(max(0, min(CAP(isp(x, day)), 1 - used)), 3)
 if C:
     day = min([x.get("bk") or x.get("pa") or x["a"] for x in C] + [today])
     while day <= today:
@@ -129,8 +131,8 @@ dm = lambda s: s[8:10] + "/" + s[5:7]
 msgs = []
 for s_, got in NOFILL:
     msgs.append((f"nofill:{s_}:{got}", f"HUỶ chờ mua {s_}", f"Lệnh chờ mua báo ngày {dm(got)} đã hết hạn mà giá thấp nhất phiên chưa chạm mức đặt: không khớp. Đã bỏ khỏi sổ, phần vốn này trả về tiền rảnh"))
-for s_, got, p_ in RESIZE:
-    msgs.append((f"resize:{s_}:{got}", f"SỬA chờ mua {s_} · 25% vốn", f"Luật mới mỗi mã tối đa 25% vốn: lệnh chờ mua báo ngày {dm(got)} giảm từ {p_ * 100:.0f}% còn 25% vốn. Mức giá đặt giữ nguyên"))
+for s_, got, p_, c_ in RESIZE:
+    msgs.append((f"resize:{s_}:{got}", f"SỬA chờ mua {s_} · {pcs(c_)}% vốn", ("Mã chưa có tin cổ tức chính thức" if c_ < 0.25 else "Mỗi mã") + f" chỉ mua tối đa {pcs(c_)}% vốn: lệnh chờ mua báo ngày {dm(got)} giảm từ {pcs(p_)}% còn {pcs(c_)}% vốn. Mức giá đặt giữ nguyên"))
 BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
 for x in C:   # mã đang giữ bị ngừng giao dịch hôm nay: báo dời lệnh bán
     if x["got"] and x["got"] < today <= x["sd"] and hl(x, today):
@@ -145,12 +147,12 @@ for x in C:
     if x.get("pre"):   # chưa có công bố, mua theo lịch năm trước
         why = f"năm trước công bố {dm(x['qpub'][:10])}, chia {f(x['d'])}đ ({x['dy']:.1f}% giá) · dự kiến công bố ~{dm(x['P'])}"
         if x["got"] == today:
-            msgs.append((f"pre-buy:{x['s']}:{today}", f"MUA {x['s']} · {x.get('pct', 0.5) * 100:.0f}% vốn" + mxl(x), f"Chưa công bố cổ tức, mua theo lịch năm trước: đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} chờ giá tham chiếu, mua đến {dm(x['b'])} · {why} · có tin thì giữ tới trước GDKHQ 3 phiên, tới {dm(x['sd'])} chưa có tin thì bán ATC"))
+            msgs.append((f"pre-buy:{x['s']}:{today}", f"MUA {x['s']} · {pcs(x.get('pct', 0.25))}% vốn" + mxl(x), f"Chưa công bố cổ tức, mua theo lịch năm trước: đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} chờ giá tham chiếu, mua đến {dm(x['b'])} · {why} · có tin thì giữ tới trước GDKHQ 3 phiên, tới {dm(x['sd'])} chưa có tin thì bán ATC"))
         elif x["got"] and x["got"] < today and x["sd"] == today:
             msgs.append((f"pre-sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Tới {dm(today)} chưa công bố cổ tức → bán ATC hôm nay"))
         continue
     if x["got"] == today:
-        msgs.append((f"buy:{x['s']}:{today}", f"MUA {x['s']} · {x.get('pct', 0.5) * 100:.0f}% vốn" + mxl(x), f"Đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} đặt chờ giá tham chiếu, không mua ATC · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
+        msgs.append((f"buy:{x['s']}:{today}", f"MUA {x['s']} · {pcs(x.get('pct', 0.25))}% vốn" + mxl(x), f"Đặt chờ mua −2% tham chiếu (~{f(x['p']*0.98)}), từ {dm(add(x['b'], -5))} đặt chờ giá tham chiếu, không mua ATC · cổ tức {f(x['d'])}đ ({x['dy']:.1f}%) · mua đến {dm(x['b'])} · bán ATC {dm(x['sd'])} (trước GDKHQ {dm(x['ex'])})"))
     elif x["got"] and x["got"] < today and x["sd"] == today:
         msgs.append((f"sell:{x['s']}:{today}", f"BÁN {x['s']} hôm nay", f"Đặt bán ATC hôm nay {dm(today)}, trước GDKHQ {dm(x['ex'])} (không nhận cổ tức). Giá ~{f(x['p'])}"))
 st_f = "data/alert_state.json"

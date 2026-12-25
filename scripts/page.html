@@ -261,10 +261,12 @@ const liq20 = (s) => ((B.base || {})[s] || [])[1];   // GTGD TB 20 phiên (tỷ)
 const VON = () => +(localStorage.getItem('von') || 0);   // vốn (triệu) anh nhập ở PP1
 const trTy = (v) => v >= 1000 ? fmtN(v / 1000, 1) + ' tỷ' : fmtN(v, 0) + ' tr';
 const maxLenh = (val) => val ? val * 0.1 * 1000 : null;   // triệu: 10% GTGD/phiên (kiểm định thật 25/12/2026)
+const pcV = (w) => (Math.round(w * 1000) / 10).toLocaleString('vi-VN');   // tỷ trọng: 0,125 → "12,5"
+const CAPM = (pre) => pre ? 0.125 : 0.25;   // trần mỗi mã: đã có tin 25% vốn, chưa có tin cổ tức chính thức 12,5%
 const tien = (pct, val) => {   // "50% vốn · 250 tr" ; vượt sức chứa thanh khoản thì hạ xuống
-  const v = VON(), mx = maxLenh(val); let p = Math.round(pct * 100);
+  const v = VON(), mx = maxLenh(val); let p = pcV(pct);
   if (!v) return `${p}% vốn` + (mx != null && mx < pct * 1000 ? ` · tối đa ${trTy(mx)}` : '');
-  let a = pct * v; const cut = mx != null && a > mx; if (cut) { a = mx; p = Math.round(a / v * 100); }
+  let a = pct * v; const cut = mx != null && a > mx; if (cut) { a = mx; p = pcV(a / v); }
   return `${p}% vốn · ${trTy(a)}${cut ? ' (tối đa theo thanh khoản)' : ''}`; };
 const URL_Q = 'https://www.fireant.vn/api/Data/Markets/Quotes?symbols=' + syms.join(',');
 const fmtP = (v) => v == null ? '—' : (v / 1000).toLocaleString('vi-VN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -603,7 +605,7 @@ function drawTin() {
     const lv_ = ((TIN.live || {}).t || {})[`${s}:${got}`]; if (lv_ && lv_[8] === 'không khớp') continue;   // hết hạn mà giá chưa chạm mức đặt: bỏ khỏi sổ
     let x = C.find((y) => y.s === s && !!y.pre === !!pre) || C.find((y) => y.s === s);
     if (!x) { if (today > sd) continue; x = {s, ex, sd, a: got, b: got, px: TIN.px[s] || p0, ref: p0, d: 0, dy: 0, score: 0, stub: 1}; C.push(x); }
-    x.bk = got; x.bpct = bp; if ((bp || 0) > 0.25 && !(lv_ && lv_[8] === 'khớp')) x.bpct = 0.25;   // lệnh chưa khớp theo luật mới: mỗi mã ≤ 25% vốn
+    x.bk = got; x.bpct = bp; if ((bp || 0) > CAPM(pre) && !(lv_ && lv_[8] === 'khớp')) x.bpct = CAPM(pre);   // lệnh chưa khớp: hạ theo trần mới
   }
   // ngày mã ngừng giao dịch (data/halt.json: sàn chuyển hệ thống, mã bị tạm ngừng): không mua; ngày bán dời sang phiên giao dịch kế tiếp
   const haltOn = (x, day) => { const h = ((TIN.halt || {}).d || {})[day]; return !!h && (h.includes(x.s) || h.includes(x.sx || 'HOSE')); };
@@ -615,7 +617,7 @@ function drawTin() {
   const pos = new Map();   // mã -> ngày mua
   // tỷ trọng: mã bán ATC hôm nay trả lại sức mua
   const sz = (x, solo, day) => { const used = [...pos.values()].reduce((t, y) => t + (y.sd > day ? y.pct || 0 : 0), 0);   // tối đa 4 mã, mỗi mã ≤ 25% vốn, tổng ≤ 100% (kiểm định thật 25/12/2026)
-    return Math.max(0, Math.min(0.25, 1 - used)); };
+    return Math.max(0, Math.min(CAPM(isPre(x, day)), 1 - used)); };
   const MY = myPos(), useMine = false;
   if (useMine) {   // danh mục thật: mã anh đã đánh dấu; chỗ trống = 3 - số mã đang giữ
     for (const x of C) if (MY[x.s]) { x.got = MY[x.s].d; x.own = true; }
@@ -1148,7 +1150,7 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
       const d = x[0], open = !x[1] || x[1] > today;
       if (d.slice(0, 4) !== yr) { yr = d.slice(0, 4); h += `<div class="fy"><b>${yr}</b><span>cả tài khoản ${pc(j.y && j.y[yr])}</span><span class="sub">VN-Index ${pc(j.vy && j.vy[yr])}</span></div>`; }
       if (d.slice(0, 7) !== mo) { mo = d.slice(0, 7); h += `<div class="fm">Tháng ${+mo.slice(5)}</div>`; }
-      h += `<div class="fr"><span class="sub">${dmy(d).slice(0, 5)} → ${open ? '…' : dmy(x[1]).slice(0, 5)}</span><b>${esc(x[2])}</b><span class="w">${why(x)}${x[10] != null ? ` · <b>${x[9] === 'HH' ? '~' : ''}${Math.round(x[10] * 100)}% vốn</b>` : ''}</span><span class="sub p">${fmtN(x[6], 2)} → ${open ? '…' : fmtN(x[7], 2)}</span><span>${open ? '<span class="sub">đang giữ</span>' : pc(x[8])}</span></div>`;
+      h += `<div class="fr"><span class="sub">${dmy(d).slice(0, 5)} → ${open ? '…' : dmy(x[1]).slice(0, 5)}</span><b>${esc(x[2])}</b><span class="w">${why(x)}${x[10] != null ? ` · <b>${x[9] === 'HH' ? '~' : ''}${pcV(x[10])}% vốn</b>` : ''}</span><span class="sub p">${fmtN(x[6], 2)} → ${open ? '…' : fmtN(x[7], 2)}</span><span>${open ? '<span class="sub">đang giữ</span>' : pc(x[8])}</span></div>`;
     }
     n += m; return h; };
   el.innerHTML = `<details open id="fd"><summary>Nhật ký lệnh <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh cổ tức, lãi đột biến · cả tài khoản <b>${pc(K.c16)}</b>/năm · từ 2022 <b>${pc(K.c22)}</b>/năm · sụt tối đa ${pc(K.d16)}${j.real ? ` · kiểm định thật <b>${pc(j.real.s16)}</b>/năm, sụt ${pc(j.real.sd)}` : ''}</span></summary><div class="fh"><span>Mua → bán</span><span>Mã</span><span>Lý do</span><span>Giá mua → bán</span><span>Lãi/lỗ</span></div><div class="fdl">${draw(60)}</div><button type="button" class="more">Xem thêm</button></details><div id="jr2"></div>`;
@@ -1159,7 +1161,7 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
       const bp = (x) => x[10] || x[5], done = R.filter((x) => x[7] && x[2] <= today && x[8] !== 'không khớp' && x[8] !== 'chờ'), g = done.reduce((a, x) => a * (1 + (x[7] / bp(x) * 0.996 - 1) * Math.min(x[6] || 0.5, 1)), 1);
       el.querySelector('.fdl').insertAdjacentHTML('afterbegin', `<div class="fy"><b>Lệnh thật</b><span>máy lập từ ${dmy(lv.from).slice(0, 5)} · ${done.length} lệnh đã bán${done.length ? ` · cộng dồn ${pc((g - 1) * 100)}` : ''}</span><span class="sub">so với backtest bên dưới</span></div>` +
         R.map((x) => { const nf = x[8] === 'không khớp', wt = x[8] === 'chờ', op = nf || wt || !x[7] || x[2] > today, r = op ? null : (x[7] / bp(x) * 0.996 - 1) * 100;
-          return `<div class="fr"><span class="sub">${dmy(x[1]).slice(0, 5)} → ${dmy(x[2]).slice(0, 5)}</span><b>${esc(x[0])}</b><span class="w">${x[4] ? 'Cổ tức theo lịch năm trước' : 'Cổ tức'}${x[3] ? ' · GDKHQ ' + dmy(x[3]).slice(0, 5) : ''}${x[6] ? ` · <b>${Math.round(x[6] * 100)}% vốn</b>` : ''}</span><span class="sub p">${fmtN(bp(x) / 1000, 2)} → ${op ? '…' : fmtN(x[7] / 1000, 2)}</span><span>${op ? `<span class="sub">${nf ? 'không khớp' : wt ? 'chờ khớp' : 'đang giữ'}</span>` : pc(r)}</span></div>`; }).join(''));
+          return `<div class="fr"><span class="sub">${dmy(x[1]).slice(0, 5)} → ${dmy(x[2]).slice(0, 5)}</span><b>${esc(x[0])}</b><span class="w">${x[4] ? 'Cổ tức theo lịch năm trước' : 'Cổ tức'}${x[3] ? ' · GDKHQ ' + dmy(x[3]).slice(0, 5) : ''}${x[6] ? ` · <b>${pcV(x[8] === 'khớp' ? x[6] : Math.min(x[6], CAPM(x[4])))}% vốn</b>` : ''}</span><span class="sub p">${fmtN(bp(x) / 1000, 2)} → ${op ? '…' : fmtN(x[7] / 1000, 2)}</span><span>${op ? `<span class="sub">${nf ? 'không khớp' : wt ? 'chờ khớp' : 'đang giữ'}</span>` : pc(r)}</span></div>`; }).join(''));
     }
   } catch (e) {}
   const fd = el.querySelector('#fd'), bt = fd.querySelector('.more');
@@ -1184,15 +1186,15 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
 
 // ---------- Hiệu suất Lướt cổ tức so với VN-Index (data/perf.json) ----------
 const EFF = `<table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">PP1 + lãi đột biến</td><td class="up">+78% <span class="sub">2022+</span><br>+78% <span class="sub">2016+</span></td><td class="dn">−16%<br>−16%</td></tr>
-  <tr><td class="l">PP1 riêng</td><td class="up">+62% <span class="sub">2022+</span><br>+59% <span class="sub">2016+</span></td><td class="dn">−12%<br>−14%</td></tr>
-  <tr><td class="l">Kiểm định thật vốn 300 tr</td><td class="up">+23% <span class="sub">2022+</span><br>+20% <span class="sub">2016+</span></td><td class="dn">−16%<br>−25%</td></tr>
-  <tr><td class="l">Kiểm định thật vốn 500 tr</td><td class="up">+22% <span class="sub">2022+</span><br>+20% <span class="sub">2016+</span></td><td class="dn">−15%<br>−24%</td></tr>
-  <tr><td class="l">Kiểm định thật vốn 1 tỷ</td><td class="up">+20% <span class="sub">2022+</span><br>+19% <span class="sub">2016+</span></td><td class="dn">−15%<br>−22%</td></tr>
-  <tr><td class="l">Kiểm định thật PP1 riêng, 1 tỷ</td><td class="up">+13% <span class="sub">2022+</span><br>+10% <span class="sub">2016+</span></td><td class="dn">−13%<br>−16%</td></tr>
+  <tr><td class="l">PP1 + lãi đột biến</td><td class="up">+75% <span class="sub">2022+</span><br>+72% <span class="sub">2016+</span></td><td class="dn">−14%<br>−14%</td></tr>
+  <tr><td class="l">PP1 riêng</td><td class="up">+57% <span class="sub">2022+</span><br>+51% <span class="sub">2016+</span></td><td class="dn">−13%<br>−13%</td></tr>
+  <tr><td class="l">Kiểm định thật vốn 300 tr</td><td class="up">+23% <span class="sub">2022+</span><br>+20% <span class="sub">2016+</span></td><td class="dn">−14%<br>−22%</td></tr>
+  <tr><td class="l">Kiểm định thật vốn 500 tr</td><td class="up">+23% <span class="sub">2022+</span><br>+20% <span class="sub">2016+</span></td><td class="dn">−14%<br>−22%</td></tr>
+  <tr><td class="l">Kiểm định thật vốn 1 tỷ</td><td class="up">+22% <span class="sub">2022+</span><br>+19% <span class="sub">2016+</span></td><td class="dn">−14%<br>−20%</td></tr>
+  <tr><td class="l">Kiểm định thật PP1 riêng, 1 tỷ</td><td class="up">+15% <span class="sub">2022+</span><br>+10% <span class="sub">2016+</span></td><td class="dn">−12%<br>−15%</td></tr>
   <tr><td class="l">PP2</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
   <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table>
-  <p class="sub">PP1 tối đa 4 mã × 25% vốn; lãi đột biến tối đa 25% vốn. Kiểm định thật: không lướt T+0, trượt giá 0,5% mỗi chiều, mỗi lệnh ≤ 10% giá trị giao dịch/phiên, có mã đã huỷ niêm yết; đã trừ thuế bán 0,1%, <b>chưa trừ phí môi giới</b> (phí 0,15% mỗi chiều thì vốn 1 tỷ còn +13%/năm 2016+, sụt −26%).</p>`;
+  <p class="sub">PP1 tối đa 4 mã × 25% vốn (chưa có tin cổ tức chính thức: 12,5%); lãi đột biến tối đa 25% vốn. Kiểm định thật: không lướt T+0, trượt giá 0,5% mỗi chiều, mỗi lệnh ≤ 10% giá trị giao dịch/phiên, có mã đã huỷ niêm yết; đã trừ thuế bán 0,1%, <b>chưa trừ phí môi giới</b> (phí 0,15% mỗi chiều thì vốn 1 tỷ còn +14%/năm 2016+, sụt −24%).</p>`;
 (async () => { try {
   const d = await (await fetch('data/perf.json?t=' + Date.now(), {cache: 'no-store'})).json(), C = d.curve, el = document.querySelector('#perf');
   const f1 = (v) => (v > 0 ? '+' : '') + v.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
