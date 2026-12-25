@@ -1,5 +1,5 @@
 # Canh bảng: báo lệnh MUA / BÁN về điện thoại qua ntfy: Phương pháp 1 (lướt cổ tức) và tiền nhàn rỗi (lãi đột biến, hàng hóa).
-# Cùng quy tắc với trang (drawTin): cổ tức tiền >= 5%, mua trong cửa sổ trước GDKHQ, tối đa 2 mã, bán ATC trước GDKHQ 3 phiên.
+# Cùng quy tắc với trang (drawTin): cổ tức tiền >= 5%, mua trong cửa sổ trước GDKHQ (dừng mua ở 6 phiên trước, từ 25/12/2026: mua sát hơn gần như hoà vốn), tối đa 4 mã, bán ATC trước GDKHQ 3 phiên.
 # Mỗi lệnh báo một lần (lưu ở data/alert_state.json). Chỉ gửi trong phiên 8:30–14:30 giờ VN.
 import json, os, sys, datetime, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,7 +26,7 @@ today = VN.date().isoformat()
 hm = VN.hour * 100 + VN.minute
 if not is_s(VN.date()) or not (830 <= hm <= 1430):
     print("ngoài giờ báo"); sys.exit(0)
-d = json.load(open("data/signals.json")); r = {"min": 5, "run": 5, **d["rule"]}
+d = json.load(open("data/signals.json")); r = {"min": 6, "run": 5, **d["rule"]}
 have = {e["s"] for e in d["ev"]}
 try: BS = json.load(open("data/base.json")).get("base") or {}
 except Exception: BS = {}

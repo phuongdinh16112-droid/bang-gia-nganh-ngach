@@ -345,7 +345,7 @@ function divTip(s) {
   }
   const y = n[1] && px ? n[1] / (px < 1000 ? px * 1000 : px) * 100 : null;
   if (y == null) return ['', 'Cổ tức không phải tiền mặt'];
-  if (y >= 5) return ['up', `Cổ tức ${fmtN(y, 1)}% giá: mua khi có lịch (còn 5–10 phiên), bán ATC trước GDKHQ 3 phiên`];
+  if (y >= 5) return ['up', `Cổ tức ${fmtN(y, 1)}% giá: mua khi có lịch (còn 6–10 phiên), bán ATC trước GDKHQ 3 phiên`];
   if (y >= 3) return ['ref', `Cổ tức ${fmtN(y, 1)}%: lợi thế nhỏ`];
   return ['', `Cổ tức ${fmtN(y, 1)}%: không có lợi thế`];
 }
@@ -570,7 +570,7 @@ function t0(x, today) {
 document.addEventListener('change', (e) => { if (e.target && e.target.id === 'von') { try { localStorage.setItem('von', String(Math.max(0, +e.target.value || 0))); } catch {} drawTin(); } });
 function drawTin() {
   const d = TIN.d; if (!d) return;
-  const r = {min: 5, run: 5, ...d.rule}, today = vnToday(), L = [];
+  const r = {min: 6, run: 5, ...d.rule}, today = vnToday(), L = [];
   const have = new Set(d.ev.map((e) => e.s));
   const sxOf = (s) => { const r = TIN.rf[s] || (S.rows[s] ? [S.rows[s].ref, S.rows[s].ceil] : null); if (!r || !(r[0] > 0 && r[1] > 0)) return undefined; const b = r[1] / r[0] - 1; return b > 0.12 ? 'UPCOM' : b > 0.085 ? 'HNX' : 'HOSE'; };
   const extra = (TIN.e || []).filter((x) => x.ex && !have.has(x.s)).map((x) => ({s: x.s, ex: x.ex, d: x.amt, px: x.px, val: ((B.base || {})[x.s] || [])[1] ?? 1, sx: sxOf(x.s), fl: null, board: false, nq: true, pub: x.first}));   // pub = ngày tài liệu: không mua trước khi có tài liệu
@@ -1186,15 +1186,15 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
 
 // ---------- Hiệu suất Lướt cổ tức so với VN-Index (data/perf.json) ----------
 const EFF = `<table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">PP1 + lãi đột biến</td><td class="up">+75% <span class="sub">2022+</span><br>+72% <span class="sub">2016+</span></td><td class="dn">−14%<br>−14%</td></tr>
-  <tr><td class="l">PP1 riêng</td><td class="up">+57% <span class="sub">2022+</span><br>+51% <span class="sub">2016+</span></td><td class="dn">−13%<br>−13%</td></tr>
+  <tr><td class="l">PP1 + lãi đột biến</td><td class="up">+69% <span class="sub">2022+</span><br>+68% <span class="sub">2016+</span></td><td class="dn">−14%<br>−14%</td></tr>
+  <tr><td class="l">PP1 riêng</td><td class="up">+51% <span class="sub">2022+</span><br>+48% <span class="sub">2016+</span></td><td class="dn">−13%<br>−13%</td></tr>
   <tr><td class="l">Kiểm định thật vốn 300 tr</td><td class="up">+23% <span class="sub">2022+</span><br>+20% <span class="sub">2016+</span></td><td class="dn">−14%<br>−22%</td></tr>
-  <tr><td class="l">Kiểm định thật vốn 500 tr</td><td class="up">+23% <span class="sub">2022+</span><br>+20% <span class="sub">2016+</span></td><td class="dn">−14%<br>−22%</td></tr>
-  <tr><td class="l">Kiểm định thật vốn 1 tỷ</td><td class="up">+22% <span class="sub">2022+</span><br>+19% <span class="sub">2016+</span></td><td class="dn">−14%<br>−20%</td></tr>
-  <tr><td class="l">Kiểm định thật PP1 riêng, 1 tỷ</td><td class="up">+15% <span class="sub">2022+</span><br>+10% <span class="sub">2016+</span></td><td class="dn">−12%<br>−15%</td></tr>
+  <tr><td class="l">Kiểm định thật vốn 500 tr</td><td class="up">+23% <span class="sub">2022+</span><br>+20% <span class="sub">2016+</span></td><td class="dn">−14%<br>−21%</td></tr>
+  <tr><td class="l">Kiểm định thật vốn 1 tỷ</td><td class="up">+21% <span class="sub">2022+</span><br>+18% <span class="sub">2016+</span></td><td class="dn">−14%<br>−20%</td></tr>
+  <tr><td class="l">Kiểm định thật PP1 riêng, 1 tỷ</td><td class="up">+14% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−12%<br>−14%</td></tr>
   <tr><td class="l">PP2</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
   <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table>
-  <p class="sub">PP1 tối đa 4 mã × 25% vốn (chưa có tin cổ tức chính thức: 12,5%); lãi đột biến tối đa 25% vốn. Kiểm định thật: không lướt T+0, trượt giá 0,5% mỗi chiều, mỗi lệnh ≤ 10% giá trị giao dịch/phiên, có mã đã huỷ niêm yết; đã trừ thuế bán 0,1%, <b>chưa trừ phí môi giới</b> (phí 0,15% mỗi chiều thì vốn 1 tỷ còn +14%/năm 2016+, sụt −24%).</p>`;
+  <p class="sub">PP1 tối đa 4 mã × 25% vốn (chưa có tin cổ tức chính thức: 12,5%); lãi đột biến tối đa 25% vốn. Kiểm định thật: không lướt T+0, trượt giá 0,5% mỗi chiều, mỗi lệnh ≤ 10% giá trị giao dịch/phiên, có mã đã huỷ niêm yết; đã trừ thuế bán 0,1%, <b>chưa trừ phí môi giới</b> (phí 0,15% mỗi chiều thì vốn 1 tỷ còn +14%/năm 2016+, sụt −23%).</p>`;
 (async () => { try {
   const d = await (await fetch('data/perf.json?t=' + Date.now(), {cache: 'no-store'})).json(), C = d.curve, el = document.querySelector('#perf');
   const f1 = (v) => (v > 0 ? '+' : '') + v.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
