@@ -200,7 +200,7 @@ for e in d["ev"]:
     a = add(e["ex"], -(10 if dy >= 8 else 7))
     if e.get("pub") and add(e["pub"][:10], 1) > a: a = add(e["pub"][:10], 1)
     last, sd = add(e["ex"], -5), add(e["ex"], -3)
-    if a <= today <= last and dy >= r["dy"]:
+    if a <= today <= last and dy >= r["dy"] and e["val"] >= r["val"]:   # ngưỡng 2 tỷ/phiên: không đặt lệnh mới cho mã ít thanh khoản, chỉ còn nhắc bán lệnh cũ
         msgs.append((f"dip-buy:{e['s']}:{e['ex']}", f"ĐẶT CHỜ UPCoM {e['s']}", f"Cổ tức {dy:.1f}% · mỗi phiên đặt mua ≤ −5% tham chiếu (~{f(p*0.95)}) tới {dm(last)}, không khớp thì bỏ · khớp thì bán ATC {dm(sd)} · dùng vốn rảnh"))
     if today == sd and f"dip-buy:{e['s']}:{e['ex']}" in st:   # chỉ nhắc bán mã đã báo đặt chờ
         msgs.append((f"dip-sell:{e['s']}:{e['ex']}", f"BÁN UPCoM {e['s']} hôm nay (nếu đã khớp)", f"Lệnh chờ giá đạp {e['s']} đã khớp thì bán ATC hôm nay, trước GDKHQ {dm(e['ex'])}"))
