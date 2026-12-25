@@ -2,7 +2,7 @@
 # để so kết quả thực tế với backtest.
 # Dòng: [mã, ngày báo mua, ngày bán, GDKHQ, mua sớm, giá tham chiếu lúc báo, % vốn, giá bán, trạng thái, ngày khớp, giá khớp]
 # Trạng thái (từ 25/12/2026): "chờ" = đã báo, chưa khớp; "khớp" = giá thấp nhất phiên đã chạm mức đặt;
-# "huỷ" = bỏ trước khi khớp; "không khớp" = hết hạn mua mà giá chưa chạm. Mức đặt: −2% tham chiếu, từ 5 phiên trước hạn mua là giá tham chiếu (như lệnh máy báo).
+# "huỷ" = bỏ trước khi khớp; "không khớp" = hết hạn mua mà giá chưa chạm. Mức đặt: −1% tham chiếu, từ 5 phiên trước hạn mua là giá tham chiếu (như lệnh máy báo).
 import json, datetime, urllib.request
 VN = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date(); today = VN.isoformat()
 B = (json.load(open("data/book.json")) or {}).get("buys") or []
@@ -37,7 +37,7 @@ for k, v in T.items():
             if d < v[1] or d > last or (d == v[1] and k in LATE): continue
             ref, op, lo, cl = H[d]
             if not ref or not lo: continue
-            lim = v[5] if old else ref if (ref_from and d >= ref_from) else ref * 0.98
+            lim = v[5] if old else ref if (ref_from and d >= ref_from) else ref * 0.99
             if lo <= lim: v[8], v[9], v[10] = "khớp", d, v[5] if old else round(min(op, lim) if op else lim); break
         else:
             if end < today: v[8] = "không khớp"
