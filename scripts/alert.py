@@ -78,6 +78,7 @@ BK = json.load(open(bk_f)) if os.path.exists(bk_f) else {"upto": "", "buys": []}
 try: LVT = json.load(open("data/live.json")).get("t") or {}   # trạng thái khớp do live.py đối chiếu giá thấp nhất phiên
 except Exception: LVT = {}
 NOFILL, RESIZE = [], []
+BK["buys"] = [b_ for b_ in BK["buys"] if b_[1] >= "2026-12-25"]   # sổ chạy từ 25/12/2026: lệnh ngày trước đó là máy điền lùi, chưa từng báo
 for b_ in BK["buys"]:
     s_, got, sd, ex, pre, p0 = b_[:6]
     lv_ = LVT.get(f"{s_}:{got}") or []
@@ -249,6 +250,7 @@ json.dump(st, open(st_f, "w"), ensure_ascii=False, indent=0)
 keep = add(today, -60); nb = {(b_[0], b_[1]): b_ for b_ in BK["buys"]}
 for x in C:
     if gate and x.get("got") == today and not x.get("bk") and not any(f"{k_}:{x['s']}:{today}" in st for k_ in ("buy", "pre-buy")): continue   # lệnh mua đang bị giữ: chưa gửi thì chưa ghi sổ
-    if x.get("got") and x["got"] >= keep: nb[(x["s"], x["got"])] = [x["s"], x["got"], x["sd"], x.get("ex"), 1 if x.get("pre") else 0, round(x.get("p") or 0), x.get("pct")] + ([x["b"], add(x["b"], -5)] if x.get("b") else [])   # [7] hạn mua, [8] từ ngày này chờ giá tham chiếu
+    o_ = nb.get((x["s"], x.get("got")))
+    if x.get("got") and x["got"] >= max(keep, "2026-12-25"): nb[(x["s"], x["got"])] = [x["s"], x["got"], x["sd"], x.get("ex"), 1 if x.get("pre") else 0, round(x.get("p") or 0), x.get("pct")] + ([x["b"], add(x["b"], -5)] if x.get("b") else [None, None]) + [(o_[9] if len(o_) > 9 else 900) if o_ else hm]   # [7] hạn mua, [8] từ ngày này chờ giá tham chiếu, [9] giờ báo
 json.dump({"upto": today, "buys": sorted((b_ for b_ in nb.values() if b_[2] >= keep), key=lambda b_: b_[1])}, open(bk_f, "w"), ensure_ascii=False, indent=0)
 print("đã xét", len(C), "mã, đang giữ", list(pos))

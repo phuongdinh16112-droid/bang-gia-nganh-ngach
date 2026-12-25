@@ -8,11 +8,13 @@ VN = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)
 B = (json.load(open("data/book.json")) or {}).get("buys") or []
 try: T = json.load(open("data/live.json")).get("t") or {}
 except Exception: T = {}
-WIN = {}
+B = [b for b in B if b[1] >= "2026-12-25"]; T = {k: v for k, v in T.items() if v[1] >= "2026-12-25"}   # sổ chạy từ 25/12/2026; lệnh trước đó là máy điền lùi, chưa từng báo
+WIN, LATE = {}, set()
 for b in B:
     k = f"{b[0]}:{b[1]}"; o = T.get(k) or []
     T[k] = list(b[:7]) + [o[7] if len(o) > 7 and o[2] == b[2] else None] + (o[8:11] if len(o) > 10 else ["chờ", None, None])
-    if len(b) > 8: WIN[k] = (b[7], b[8])
+    if len(b) > 8 and b[7]: WIN[k] = (b[7], b[8])
+    if len(b) > 9 and b[9] > 915: LATE.add(k)   # báo sau giờ mở cửa: đáy phiên có thể xảy ra trước lúc báo, chỉ tính từ phiên sau
 def hist(s, a, b):   # giá thật (chưa điều chỉnh) từ a tới b: {ngày: (tham chiếu, mở, thấp, đóng)} theo đồng
     e0, e1 = datetime.date.fromisoformat(a), datetime.date.fromisoformat(b)
     u = f"https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol={s}&StartDate={e0:%m/%d/%Y}&EndDate={e1:%m/%d/%Y}&PageIndex=1&PageSize=60"
@@ -30,7 +32,7 @@ for k, v in T.items():
         H = hist(v[0], v[1], last)
         if H is None: continue
         for d in sorted(H):
-            if d < v[1] or d > last: continue
+            if d < v[1] or d > last or (d == v[1] and k in LATE): continue
             ref, op, lo, cl = H[d]
             if not ref or not lo: continue
             lim = v[5] if old else ref if (ref_from and d >= ref_from) else ref * 0.98
