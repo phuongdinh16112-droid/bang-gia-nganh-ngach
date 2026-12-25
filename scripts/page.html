@@ -156,7 +156,7 @@ tr.r-buy .b,tr.r-sell .b{font-size:14px!important;padding:2px 10px!important}
 #today .chip.sell{background:rgba(239,68,68,.14);border-color:var(--dn);color:var(--dn);font-size:17px;font-weight:700}
 #today .chip.hold{border-color:#a16207;color:#eab308}
 @keyframes fu{0%{background:rgba(34,197,94,.55)}100%{background:transparent}}@keyframes fd{0%{background:rgba(239,68,68,.55)}100%{background:transparent}}#two td.fu{animation:fu 1.6s ease-out}#two td.fd{animation:fd 1.6s ease-out}
-#sort{display:block;margin:0 0 8px auto;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:12.5px;color:var(--mut)}#sort b{color:var(--fg,#f1f3f6)}
+#sort{display:block;margin:0 0 8px auto;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-size:16px;line-height:1;color:var(--fg,#f1f3f6)}
 #big{border-top:3px solid #f59e0b;margin-bottom:14px}#big h2 .m3{background:#3b2a0a;color:#f59e0b}
 #big h2 .mt{font-size:12.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;border-radius:6px;padding:3px 9px;margin-right:10px;vertical-align:4px}
 #big h2 .ttl{font-size:22px;font-weight:800;margin-right:6px}#big h2>span:last-child{display:block;margin-top:6px;font-size:13px;color:var(--mut);font-weight:400}
@@ -215,7 +215,7 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=jr]) 
   <div id="ex" hidden></div>
   <div id="lay">
   <div id="tcol">
-    <button id="sort" type="button" aria-label="Đổi cách xếp ngành">Xếp theo <b>% hôm nay</b> ⇅</button>
+    <button id="sort" type="button" title="Xếp theo % hôm nay · bấm để đổi" aria-label="Đổi cách xếp ngành">⇅</button>
     <section id="sum2" class="sumx" aria-label="Tóm tắt phiên"></section>
     <section id="tiles" aria-label="Các nhóm ngành"></section>
   </div>
@@ -407,7 +407,7 @@ const COLS = [
     return `<tr data-sym="${esc(r.sym)}">` + C.map((c) => { const [cl, h] = c.f(r, ctx); return `<td class="${cl}${c.o ? ' o' : ''}">${h}</td>`; }).join('') + '</tr>';
   }).join('');
   for (const b of document.querySelectorAll('#vt button')) b.setAttribute('aria-pressed', String(b.dataset.v === S.view));
-  $('#sort b').textContent = SORTS[S.sort] || SORTS.chg;
+  $('#sort').title = 'Xếp theo ' + (SORTS[S.sort] || SORTS.chg) + ' · bấm để đổi';
   return L;
 }
 for (const x of ['#sum', '#sum2']) $(x).addEventListener('click', (e) => { const i = e.target.closest('[data-sym],[data-sec]'); if (!i) return; const sec = i.dataset.sec || Object.keys(B.groups).find((g) => g !== 'Danh mục theo dõi' && B.groups[g].includes(i.dataset.sym)); if (sec) { S.sec = sec; S.picked = true; save(); draw(); drawNews(); $('#det').scrollIntoView({block: 'start'}); } });
