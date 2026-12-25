@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-25",
- "at": "2026-12-25T14:42:41Z",
+ "at": "2026-12-25T15:36:21Z",
  "brent": {
   "d": "2026-12-25",
   "px": 87.99,
@@ -152,6 +152,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "'Thoát' 22km đèo dốc, hành trình rút ngắn từ 1 giờ xuống còn 10 phút: Việt Nam tăng tốc đào hầm xuyên núi ở nơi cao nhất cả nước",
+   "u": "https://cafef.vn/thoat-22km-deo-doc-hanh-trinh-rut-ngan-tu-1-gio-xuong-con-10-phut-viet-nam-tang-toc-dao-ham-xuyen-nui-o-noi-cao-nhat-ca-nuoc-188261225201540154.chn"
+  },
   {
    "t": "Thông tin mới về 'siêu dự án' đường sắt tốc độ cao 350km/h đi qua 15 tỉnh thành, vốn đầu tư 67 tỷ USD",
    "u": "https://cafef.vn/thong-tin-moi-ve-sieu-du-an-duong-sat-toc-do-cao-350km-h-di-qua-15-tinh-thanh-von-dau-tu-67-ty-usd-188261225162627919.chn"
@@ -349,8 +353,16 @@
    "u": "https://cafef.vn/vi-sao-doanh-nghiep-bo-dia-chi-khong-co-nguong-no-thue-khi-tam-hoan-xuat-canh-18826122316380657.chn"
   },
   {
-   "t": "Lùi thời điểm tăng giá dịch vụ sử dụng đường bộ tại 5 tuyến cao tốc BOT",
-   "u": "https://cafef.vn/lui-thoi-diem-tang-gia-dich-vu-su-dung-duong-bo-tai-5-tuyen-cao-toc-bot-188261223150745445.chn"
+   "t": "Một lĩnh vực đang cực khát nhân lực, trả lương hơn 1 tỷ mỗi tháng vẫn không tuyển được người",
+   "u": "https://cafef.vn/mot-linh-vuc-dang-cuc-khat-nhan-luc-tra-luong-hon-1-ty-moi-thang-van-khong-tuyen-duoc-nguoi-188261225213837105.chn"
+  },
+  {
+   "t": "Cả làng hốt hoảng khi chiếc máy bay chở khách khổng lồ bất ngờ xuất hiện giữa cánh đồng",
+   "u": "https://cafef.vn/ca-lang-hot-hoang-khi-chiec-may-bay-cho-khach-khong-lo-bat-ngo-xuat-hien-giua-canh-dong-188261225215407992.chn"
+  },
+  {
+   "t": "Ông Trump ‘bênh’ Nga trong vụ nổ nhà máy ở Serbia",
+   "u": "https://cafef.vn/ong-trump-benh-nga-trong-vu-no-nha-may-o-serbia-188261225191527045.chn"
   },
   {
    "t": "Láng giềng Việt Nam thúc đẩy dự án nhà máy điện hạt nhân nổi 4 tỷ USD, công suất 200 MW, do Nga xây dựng và tài trợ hoàn toàn",
@@ -459,18 +471,6 @@
   {
    "t": "Phát hiện 11 container khai chở 270 tấn hàng thực tế chỉ chở 26 kg mì, hải quan lập tức vào cuộc điều tra",
    "u": "https://cafef.vn/phat-hien-11-container-khai-cho-270-tan-hang-thuc-te-chi-cho-26-kg-mi-hai-quan-lap-tuc-vao-cuoc-dieu-tra-188261225101259637.chn"
-  },
-  {
-   "t": "Mỹ - Trung Quốc gia hạn thỏa thuận đình chiến thương mại thêm 6 tháng",
-   "u": "https://cafef.vn/my-trung-quoc-gia-han-thoa-thuan-dinh-chien-thuong-mai-them-6-thang-188261225091105794.chn"
-  },
-  {
-   "t": "Những sự kiện quốc tế nổi bật định hình thế giới năm 2026",
-   "u": "https://cafef.vn/nhung-su-kien-quoc-te-noi-bat-dinh-hinh-the-gioi-nam-2026-188261225090609806.chn"
-  },
-  {
-   "t": "Tỷ lệ ủng hộ Tổng thống Pháp chạm mức thấp kỷ lục mới",
-   "u": "https://cafef.vn/ty-le-ung-ho-tong-thong-phap-cham-muc-thap-ky-luc-moi-188261225082409028.chn"
   }
  ],
  "hh": {
@@ -490,7 +490,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (14 bài, vd: “Thông tin mới về 'siêu dự án' đường sắt tốc độ cao 350km/h đi qua 15 t”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (13 bài, vd: “Thông tin mới về 'siêu dự án' đường sắt tốc độ cao 350km/h đi qua 15 t”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Iran ủng hộ sáng kiến đóng vai trò trung gian hòa giải tại vùng Vịnh c”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (2 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Láng giềng Việt Nam thúc đẩy dự án nhà máy điện hạt nhân nổi 4 tỷ USD,”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -501,7 +501,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 14,
+   "n": 13,
    "ex": "Thông tin mới về 'siêu dự án' đường sắt tốc độ cao 350km/h đi qua 15 tỉnh thành, vốn đầu tư 67 tỷ USD",
    "u": "https://cafef.vn/thong-tin-moi-ve-sieu-du-an-duong-sat-toc-do-cao-350km-h-di-qua-15-tinh-thanh-von-dau-tu-67-ty-usd-188261225162627919.chn",
    "plus": [
