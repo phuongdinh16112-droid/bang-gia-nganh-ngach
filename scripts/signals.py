@@ -206,7 +206,7 @@ if FULL:
             for ex_, p_ in m_.items(): pubm[(s_, ex_)] = p_
     except Exception: pass
     D_ = datetime.date.fromisoformat
-    pre = []
+    pre, void = [], []
     for s, evs in by.items():
         p0 = Q.get(s)
         if not p0: continue
@@ -217,6 +217,8 @@ if FULL:
             if not (today - datetime.timedelta(days=12) <= P <= today + datetime.timedelta(days=30)): continue
             if not any(300 <= (D_(exq) - D_(z)).days <= 430 and v / p0 * 100 >= 5 for z, v in evs.items()): continue   # năm trước nữa cũng chia >= 5%
             if any((D_(z) - D_(exq)).days >= 300 and z < today.isoformat() for z in evs): continue   # mùa này đã chia xong
+            ld = [z for z in evs if exq < z < today.isoformat() and 0 <= (P - D_(z)).days <= 114 and not any(abs((D_(z) - D_(y)).days - 365) <= 45 for y in evs if y < z)]
+            if ld: void.append({"s": s, "ex": max(ld), "d": evs[max(ld)]}); continue   # đợt này đã chia sớm (QTP: tạm ứng 2026 chia 05/11/2026 thay vì tháng 1/2027): lý do chờ công bố không còn
             pre.append({"s": s, "qex": exq, "qpub": pq, "P": P.isoformat(), "d": dq, "px": p0})
     with ThreadPoolExecutor(8) as ex: H4 = dict(ex.map(hist, sorted({p["s"] for p in pre} - set(H3))))
     H4.update(H3)
@@ -225,7 +227,7 @@ if FULL:
     pre.sort(key=lambda p: p["P"])
 
 else:
-    plan, big, pre = prev.get("fc", []), prev.get("big", []), prev.get("pre", [])
+    plan, big, pre, void = prev.get("fc", []), prev.get("big", []), prev.get("pre", []), prev.get("void", [])
     print("dùng lại lịch dự kiến + cổ tức khủng từ lần chạy sáng")
 # Sàn hiện tại lấy trực tiếp từ bảng giá VPS (mã chuyển sàn, như HNX -> HOSE từ 28/12/2026, cập nhật ngay; VNDirect có thể chậm)
 try:
@@ -239,7 +241,7 @@ try:
             if isinstance(x, dict) and x.get("s") in FLOOR and "sx" in x: x["sx"] = FLOOR[x["s"]]
 except Exception as e: print("sàn VPS lỗi", e)
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-           "rule": {"dy": 5, "val": 0.2, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan, "big": big, "bonus": bonus, "pre": pre},
+           "rule": {"dy": 5, "val": 0.2, "flags": 1, "win": 10, "min": 5, "run": 5}, "ev": out, "fc": plan, "big": big, "bonus": bonus, "pre": pre, "void": void},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 if FULL: print("cổ tức khủng:", [(c["s"], c["dyT"], c["dy3"], c["spike"]) for c in big])
 ok = [x for x in out if x["dy"] >= 5 and x["val"] >= 0.5]

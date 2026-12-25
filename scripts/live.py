@@ -2,7 +2,7 @@
 # để so kết quả thực tế với backtest.
 # Dòng: [mã, ngày báo mua, ngày bán, GDKHQ, mua sớm, giá tham chiếu lúc báo, % vốn, giá bán, trạng thái, ngày khớp, giá khớp]
 # Trạng thái (từ 25/12/2026): "chờ" = đã báo, chưa khớp; "khớp" = giá thấp nhất phiên đã chạm mức đặt;
-# "không khớp" = hết hạn mua mà giá chưa chạm. Mức đặt: −2% tham chiếu, từ 5 phiên trước hạn mua là giá tham chiếu (như lệnh máy báo).
+# "huỷ" = bỏ trước khi khớp; "không khớp" = hết hạn mua mà giá chưa chạm. Mức đặt: −2% tham chiếu, từ 5 phiên trước hạn mua là giá tham chiếu (như lệnh máy báo).
 import json, datetime, urllib.request
 VN = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date(); today = VN.isoformat()
 B = (json.load(open("data/book.json")) or {}).get("buys") or []
@@ -15,6 +15,8 @@ for b in B:
     T[k] = list(b[:7]) + [o[7] if len(o) > 7 and o[2] == b[2] else None] + (o[8:11] if len(o) > 10 else ["chờ", None, None])
     if len(b) > 8 and b[7]: WIN[k] = (b[7], b[8])
     if len(b) > 9 and b[9] > 915: LATE.add(k)   # báo sau giờ mở cửa: đáy phiên có thể xảy ra trước lúc báo, chỉ tính từ phiên sau
+for k, v in T.items():   # lệnh chưa khớp mà alert.py đã bỏ khỏi sổ: đã huỷ
+    if v[8] == "chờ" and not any(k == f"{b[0]}:{b[1]}" for b in B): v[8] = "huỷ"
 def hist(s, a, b):   # giá thật (chưa điều chỉnh) từ a tới b: {ngày: (tham chiếu, mở, thấp, đóng)} theo đồng
     e0, e1 = datetime.date.fromisoformat(a), datetime.date.fromisoformat(b)
     u = f"https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol={s}&StartDate={e0:%m/%d/%Y}&EndDate={e1:%m/%d/%Y}&PageIndex=1&PageSize=60"

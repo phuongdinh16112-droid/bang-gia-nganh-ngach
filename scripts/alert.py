@@ -77,7 +77,8 @@ bk_f = "data/book.json"
 BK = json.load(open(bk_f)) if os.path.exists(bk_f) else {"upto": "", "buys": []}
 try: LVT = json.load(open("data/live.json")).get("t") or {}   # trạng thái khớp do live.py đối chiếu giá thấp nhất phiên
 except Exception: LVT = {}
-NOFILL, RESIZE = [], []
+NOFILL, RESIZE, CANCEL = [], [], []
+VOID = {v["s"]: v for v in d.get("void") or []}   # dự đoán theo lịch bị bỏ vì đợt cổ tức đó đã chia sớm (signals.py)
 CAP = lambda pre: 0.125 if pre else 0.25   # trần mỗi mã: đã có tin cổ tức 25% vốn, chưa có tin chính thức (mua theo lịch năm trước) 12,5% (kiểm định 25/12/2026: bớt sụt)
 pcs = lambda v: f"{v * 100:.1f}".rstrip("0").rstrip(".").replace(".", ",")
 BK["buys"] = [b_ for b_ in BK["buys"] if b_[1] >= "2026-12-25"]   # sổ chạy từ 25/12/2026: lệnh ngày trước đó là máy điền lùi, chưa từng báo
@@ -85,6 +86,7 @@ for b_ in BK["buys"]:
     s_, got, sd, ex, pre, p0 = b_[:6]
     lv_ = LVT.get(f"{s_}:{got}") or []
     if len(lv_) > 8 and lv_[8] == "không khớp": NOFILL.append((s_, got)); continue   # hết hạn chờ mua mà giá chưa chạm mức đặt: bỏ khỏi sổ, trả vốn
+    if (len(lv_) > 8 and lv_[8] == "huỷ") or (pre and s_ in VOID and (len(lv_) <= 8 or lv_[8] == "chờ")): CANCEL.append((s_, got)); continue   # bỏ khỏi sổ, live.py ghi "huỷ"
     x = next((y for y in C if y["s"] == s_ and bool(y.get("pre")) == bool(pre)), None) or next((y for y in C if y["s"] == s_), None)
     if not x:
         if today > sd: continue
@@ -131,6 +133,9 @@ dm = lambda s: s[8:10] + "/" + s[5:7]
 msgs = []
 for s_, got in NOFILL:
     msgs.append((f"nofill:{s_}:{got}", f"HUỶ chờ mua {s_}", f"Lệnh chờ mua báo ngày {dm(got)} đã hết hạn mà giá thấp nhất phiên chưa chạm mức đặt: không khớp. Đã bỏ khỏi sổ, phần vốn này trả về tiền rảnh"))
+for s_, got in CANCEL:
+    v_ = VOID.get(s_) or {}
+    msgs.append((f"cancel:{s_}:{got}", f"HUỶ chờ mua {s_}", f"Bỏ lệnh chờ mua báo ngày {dm(got)}" + (f": công ty đã chia sớm đợt cổ tức này ({f(v_['d'])}đ, GDKHQ {dm(v_['ex'])}), không còn lý do chờ" if v_ else "") + ". Đã đặt ở công ty chứng khoán thì tự huỷ lệnh"))
 for s_, got, p_, c_ in RESIZE:
     msgs.append((f"resize:{s_}:{got}", f"SỬA chờ mua {s_} · {pcs(c_)}% vốn", ("Mã chưa có tin cổ tức chính thức" if c_ < 0.25 else "Mỗi mã") + f" chỉ mua tối đa {pcs(c_)}% vốn: lệnh chờ mua báo ngày {dm(got)} giảm từ {pcs(p_)}% còn {pcs(c_)}% vốn. Mức giá đặt giữ nguyên"))
 BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
@@ -245,7 +250,7 @@ for key, title, body in msgs:
         st[key] = today
     except Exception as e: print("ntfy lỗi", e)
 json.dump(st, open(st_f, "w"), ensure_ascii=False, indent=0)
-keep = add(today, -60); nb = {(b_[0], b_[1]): b_ for b_ in BK["buys"]}
+keep = add(today, -60); nb = {(b_[0], b_[1]): b_ for b_ in BK["buys"] if (b_[0], b_[1]) not in CANCEL}
 for x in C:
     if gate and x.get("got") == today and not x.get("bk") and not any(f"{k_}:{x['s']}:{today}" in st for k_ in ("buy", "pre-buy")): continue   # lệnh mua đang bị giữ: chưa gửi thì chưa ghi sổ
     o_ = nb.get((x["s"], x.get("got")))
