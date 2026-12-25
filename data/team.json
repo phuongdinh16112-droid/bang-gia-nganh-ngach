@@ -1,8 +1,8 @@
 {
-"at": "2026-12-25T03:12:46Z",
+"at": "2026-12-25T03:28:01Z",
 "s": {
 "gia": {
-"at": "2026-12-25T03:09:59Z",
+"at": "2026-12-25T03:26:09Z",
 "n": "94 mã"
 },
 "nen": {
@@ -10,12 +10,16 @@
 "n": "94 mã"
 },
 "tin": {
-"at": "2026-12-25T03:11:06Z",
+"at": "2026-12-25T03:27:22Z",
 "n": "9 tin 24 giờ · 23 mã có tin đáng chú ý"
 },
 "doc": {
 "at": "2026-12-25T02:43:45Z",
 "n": "4 mã có cổ tức trong tài liệu"
+},
+"san": {
+"at": "2026-12-25T03:21:00Z",
+"n": "4 mã · 10 văn bản ĐHCĐ/HĐQT 10 ngày · 2 mã có cổ tức/thưởng lớn bất thường"
 },
 "loc": {
 "at": "2026-12-25T02:27:30Z",
@@ -26,21 +30,21 @@
 "n": "1.059 đợt cổ tức từ 2014"
 },
 "sig": {
-"at": "2026-12-25T03:11:56Z",
+"at": "2026-12-25T03:27:33Z",
 "n": "31 mã sắp GDKHQ đang theo dõi · sổ lệnh đang giữ NTP, QTP"
 },
 "vm": {
-"at": "2026-12-25T03:11:56Z",
+"at": "2026-12-25T03:27:33Z",
 "n": "Brent 87.99 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-25T03:12:46Z",
+"at": "2026-12-25T03:28:01Z",
 "n": "0 lệnh đã báo hôm nay",
 "key": false,
 "err": "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
 },
 "gs": {
-"at": "2026-12-25T03:12:46Z",
+"at": "2026-12-25T03:28:01Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn · ngày ngừng giao dịch đã ghi: 25/12",
 "ev": [],
 "err": "Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
