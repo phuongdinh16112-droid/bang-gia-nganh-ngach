@@ -241,7 +241,7 @@ try:
             if isinstance(x, dict) and x.get("s") in FLOOR and "sx" in x: x["sx"] = FLOOR[x["s"]]
 except Exception as e: print("sàn VPS lỗi", e)
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-           "rule": {"dy": 5, "val": 2, "flags": 1, "win": 10, "min": 6, "run": 5}, "ev": out, "fc": plan, "big": big, "bonus": bonus, "pre": pre, "void": void},
+           "rule": {"dy": 5, "val": 2, "flags": 1, "win": 10, "min": 6, "run": 5, "pre": 0}, "ev": out, "fc": plan, "big": big, "bonus": bonus, "pre": pre, "void": void},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 if FULL: print("cổ tức khủng:", [(c["s"], c["dyT"], c["dy3"], c["spike"]) for c in big])
 ok = [x for x in out if x["dy"] >= 5 and x["val"] >= 0.5]

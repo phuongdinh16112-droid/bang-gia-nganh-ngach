@@ -48,7 +48,7 @@ for e in d["ev"]:
     if pb and add(pb, 1) > a: a = add(pb, 1)
     C.append({**e, "p": p, "dy": dy, "n": n, "a": a, "b": add(e["ex"], -lo), "sd": add(e["ex"], -3), "score": dy - (5 if e["val"] > 10 else 0), "got": None})
 # Điểm mua theo lịch các năm trước (signals.json → pre): cùng quy tắc với trang — chỉ dùng chỗ trống, tối đa 1 mã chưa công bố
-for q in d.get("pre") or []:
+for q in (d.get("pre") or []) if r.get("pre") else []:   # ĐÃ TẮT 25/12/2026: chỉ mua khi có thông báo chính thức (kiểm định: bớt sụt, lãi cả kỳ cao hơn)
     p = px.get(q["s"]) or q["px"]; dy = q["d"] / p * 100
     if dy < r["dy"] or q["val"] < r["val"] or (q.get("fl") and len(q["fl"]) > r["flags"]): continue
     P0 = q["P"] if is_s(D.fromisoformat(q["P"])) else add(q["P"], 1)   # ngày dự kiến rơi vào ngày nghỉ -> phiên kế tiếp

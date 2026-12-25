@@ -586,7 +586,7 @@ function drawTin() {
   }
   // Điểm mua theo lịch các năm trước (d.pre): mã chia cổ tức >= 5% cùng mùa 2 năm liền được mua từ 10 phiên trước ngày dự kiến công bố,
   // có tin thì giữ như thường, quá 5 phiên chưa có tin thì bán. Chỉ dùng chỗ trống, tối đa 1 mã mua sớm cùng lúc.
-  for (const p of d.pre || []) {
+  for (const p of r.pre ? d.pre || [] : []) {   // ĐÃ TẮT 25/12/2026: chỉ mua khi có thông báo chính thức
     const px = TIN.px[p.s] || p.px, dy = p.d / px * 100;
     if (dy < r.dy || p.val < r.val || (p.fl && p.fl.length > r.flags)) continue;
     const P0 = isSess(new Date(p.P + 'T00:00:00Z')) ? p.P : addSess(p.P, 1);   // ngày dự kiến rơi vào ngày nghỉ -> phiên kế tiếp
@@ -1184,15 +1184,15 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
 
 // ---------- Hiệu suất Lướt cổ tức so với VN-Index (data/perf.json) ----------
 const EFF = `<table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">PP1 + lãi đột biến</td><td class="up">+43% <span class="sub">2022+</span><br>+38% <span class="sub">2016+</span></td><td class="dn">−20%<br>−20%</td></tr>
-  <tr><td class="l">PP1 riêng</td><td class="up">+14% <span class="sub">2022+</span><br>+11% <span class="sub">2016+</span></td><td class="dn">−7%<br>−7%</td></tr>
-  <tr><td class="l">Kiểm định thật vốn 300 tr</td><td class="up">+16% <span class="sub">2022+</span><br>+16% <span class="sub">2016+</span></td><td class="dn">−16%<br>−16%</td></tr>
-  <tr><td class="l">Kiểm định thật vốn 500 tr</td><td class="up">+16% <span class="sub">2022+</span><br>+16% <span class="sub">2016+</span></td><td class="dn">−16%<br>−16%</td></tr>
-  <tr><td class="l">Kiểm định thật vốn 1 tỷ</td><td class="up">+16% <span class="sub">2022+</span><br>+16% <span class="sub">2016+</span></td><td class="dn">−15%<br>−15%</td></tr>
-  <tr><td class="l">Kiểm định thật PP1 riêng, 1 tỷ</td><td class="up">+5% <span class="sub">2022+</span><br>+3% <span class="sub">2016+</span></td><td class="dn">−7%<br>−9%</td></tr>
+  <tr><td class="l">PP1 + lãi đột biến</td><td class="up">+43% <span class="sub">2022+</span><br>+37% <span class="sub">2016+</span></td><td class="dn">−18%<br>−18%</td></tr>
+  <tr><td class="l">PP1 riêng</td><td class="up">+14% <span class="sub">2022+</span><br>+10% <span class="sub">2016+</span></td><td class="dn">−7%<br>−7%</td></tr>
+  <tr><td class="l">Kiểm định thật vốn 300 tr</td><td class="up">+18% <span class="sub">2022+</span><br>+17% <span class="sub">2016+</span></td><td class="dn">−15%<br>−15%</td></tr>
+  <tr><td class="l">Kiểm định thật vốn 500 tr</td><td class="up">+18% <span class="sub">2022+</span><br>+17% <span class="sub">2016+</span></td><td class="dn">−15%<br>−15%</td></tr>
+  <tr><td class="l">Kiểm định thật vốn 1 tỷ</td><td class="up">+18% <span class="sub">2022+</span><br>+16% <span class="sub">2016+</span></td><td class="dn">−14%<br>−14%</td></tr>
+  <tr><td class="l">Kiểm định thật PP1 riêng, 1 tỷ</td><td class="up">+6% <span class="sub">2022+</span><br>+4% <span class="sub">2016+</span></td><td class="dn">−7%<br>−10%</td></tr>
   <tr><td class="l">PP2</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
   <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table>
-  <p class="sub">PP1 chỉ mã giao dịch từ 2 tỷ/phiên, tối đa 4 mã × 12,5% vốn; lãi đột biến tối đa 50% vốn, mỗi mã 12,5%. Kiểm định thật: không lướt T+0, trượt giá 0,5% mỗi chiều, mỗi lệnh ≤ 10% giá trị giao dịch/phiên, có mã đã huỷ niêm yết; đã trừ thuế bán 0,1%, <b>chưa trừ phí môi giới</b> (phí 0,15% mỗi chiều thì vốn 1 tỷ còn +13%/năm 2016+, sụt −16%).</p>`;
+  <p class="sub">PP1 chỉ mua khi có thông báo cổ tức chính thức, mã giao dịch từ 2 tỷ/phiên, tối đa 4 mã × 12,5% vốn; lãi đột biến tối đa 50% vốn, mỗi mã 12,5%. Kiểm định thật: không lướt T+0, trượt giá 0,5% mỗi chiều, mỗi lệnh ≤ 10% giá trị giao dịch/phiên, có mã đã huỷ niêm yết; đã trừ thuế bán 0,1%, <b>chưa trừ phí môi giới</b> (phí 0,15% mỗi chiều thì vốn 1 tỷ còn +14%/năm 2016+, sụt −15%).</p>`;
 (async () => { try {
   const d = await (await fetch('data/perf.json?t=' + Date.now(), {cache: 'no-store'})).json(), C = d.curve, el = document.querySelector('#perf');
   const f1 = (v) => (v > 0 ? '+' : '') + v.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
