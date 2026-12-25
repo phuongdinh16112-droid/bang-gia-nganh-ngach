@@ -100,8 +100,8 @@ try:   # nguồn gốc: "Tin từ HOSE" trên trang Sở GDCK TP.HCM, 3 ngày g�
 except Exception as e_: print("giám sát: không đọc được tin từ HOSE", e_)
 # tin của chính mã đang có lệnh (công bố thông tin từ Sở): ngừng giao dịch, đình chỉ, hủy niêm yết
 gev += [f"{x['s']}: {x['t']}" for x in it if x.get("s") in act and ts(x.get("p", "")) >= d24 - 2 * 86400 and re.search(r"ngừng giao dịch|đình chỉ|hủy niêm yết|hạn chế giao dịch", x.get("t") or "", re.I)][:5]
+gev = [w_ for w_ in gw if w_ not in gev] + gev   # sàn ngừng giao dịch là tin thị trường (Giám sát làm đúng việc), không phải lỗi của Giám sát
 S["gs"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": (f"{len(gev)} tin thị trường cần xem" if gev else "Không có tin ngừng giao dịch, chuyển sàn") + (f" · ngày ngừng giao dịch đã ghi: {', '.join(d_[8:10] + '/' + d_[5:7] for d_ in sorted(HJ['d']) if d_ >= TODAY)}" if any(d_ >= TODAY for d_ in HJ["d"]) else ""), "ev": gev[:6]}
-if gw: S["gs"]["err"] = "; ".join(gw); bad.append(S["gs"]["err"])
 
 # ---- Soát giờ: cùng luật với trang (teamSt trong page.html) ----
 OWN = {"gs": "Soi lệnh", "gia": "Nhanh tay", "nen": "Cẩn thận", "tin": "Hóng chuyện", "doc": "Ham đọc", "san": "Thính tai", "loc": "Đa nghi", "ng": "Kỹ tính", "sig": "Canh lệnh", "vm": "Nhìn xa", "bao": "Nhắc việc"}

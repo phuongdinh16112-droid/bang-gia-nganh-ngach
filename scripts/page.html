@@ -889,6 +889,7 @@ $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button
 $('#today').addEventListener('click', (e) => { const k = e.target.closest('[data-go]'); if (k) setTab(k.dataset.go); });
 if (['#news', '#today', '#div', '#good'].includes(location.hash)) location.hash = location.hash === '#news' ? '#board' : '#sig';
 setTab(['sig', 'board', 'jr', 'team'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (['board', 'jr', 'team'].includes(localStorage.getItem('tab')) ? localStorage.getItem('tab') : 'sig'));
+if (['#sig', '#board', '#jr', '#team'].includes(location.hash)) addEventListener('load', () => scrollTo(0, 0));   // link #jr, #team mở tab từ đầu trang, không nhảy xuống giữa
 async function loadTin() {
   try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
   try { const k = await getJSON('book.json'); if (k && k.buys) TIN.book = k; } catch {}
@@ -1143,7 +1144,7 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
   const K = j.k || {}, today = vnToday();
   // mỗi lệnh một dòng: ngày mua → ngày bán, mã, lý do, giá mua → giá bán, lãi/lỗ
   const T = j.t.filter((x) => (x[9] || 'PP1') !== 'LN').sort((a, b) => b[0].localeCompare(a[0]));
-  const why = (x) => x[9] === 'HH' ? 'Hàng hóa · dầu/khí biến động mạnh' : x[9] === 'CQ' ? `Cuối quý · 6 quý trước TB +${fmtN(x[4], 0)}%` : x[5] === 'sớm' ? `Cổ tức ~${fmtN(x[4], 1)}% (theo năm trước) · chưa công bố, bán` : String(x[5]).startsWith('sớm:') ? `Cổ tức ${fmtN(x[4], 1)}% · GDKHQ ${dmy(x[5].slice(4)).slice(0, 5)}` : `Cổ tức ${fmtN(x[4], 1)}%${x[5] ? ` · GDKHQ ${dmy(x[5]).slice(0, 5)}` : ''}`;
+  const why = (x) => x[9] === 'HH' ? 'Hàng hóa · dầu/khí biến động mạnh' : x[9] === 'CQ' ? `Cuối quý · 6 quý trước TB +${fmtN(x[4], 0)}%` : x[5] === 'sớm' ? `Cổ tức dự kiến ${fmtN(x[4], 1)}% (theo năm trước) · chưa công bố, bán` : String(x[5]).startsWith('sớm:') ? `Cổ tức ${fmtN(x[4], 1)}% · GDKHQ ${dmy(x[5].slice(4)).slice(0, 5)}` : `Cổ tức ${fmtN(x[4], 1)}%${x[5] ? ` · GDKHQ ${dmy(x[5]).slice(0, 5)}` : ''}`;
   let n = 0;
   const draw = (m) => { let h = '', yr = n ? T[n - 1][0].slice(0, 4) : '', mo = n ? T[n - 1][0].slice(0, 7) : '';
     for (const x of T.slice(n, n + m)) {
