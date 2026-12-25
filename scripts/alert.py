@@ -161,7 +161,7 @@ try:
     E = json.load(open("data/earn.json")); pk = [x["s"] for x in E.get("picks") or []]
     ln_on = bool(pk) and E.get("buy", "9") <= today < E.get("sell", "0")   # đang cầm lãi đột biến: tiền nhàn rỗi không sang hàng hóa
     if pk and E.get("buy") == today:
-        msgs.append((f"ln-buy:{E['q']}", "MUA lãi đột biến " + ", ".join(pk) + " · " + lnv(len(pk)), f"Đợt {E['q']}: mỗi mã {lnv(len(pk))} (cả rổ tối đa 50% vốn, mỗi mã 12,5%), cầm 35 phiên, lướt T+0 (chờ mua −1/2/3%, chờ bán +1/2/3%), bán ATC {dm(E['sell'])}"))
+        msgs.append((f"ln-buy:{E['q']}", "MUA lãi đột biến " + ", ".join(x["s"] + mxl({"val": x.get("val"), "pct": min(min(idl, 0.5) / len(pk), 0.125)}).replace(" · tối đa", " (≤") + (")" if mxl({"val": x.get("val"), "pct": min(min(idl, 0.5) / len(pk), 0.125)}) else "") for x in E["picks"]) + " · " + lnv(len(pk)), f"Đợt {E['q']}: mua ATC, mã đóng cửa trần không mua được thì để phiên sau; mỗi mã {lnv(len(pk))} (cả rổ tối đa 50% vốn, mỗi mã 12,5%), cầm 35 phiên, lướt T+0 (chờ mua −1/2/3%, chờ bán +1/2/3%), bán ATC {dm(E['sell'])}"))
     for x in E.get("picks") or []:   # mã ra báo cáo trễ, mua bổ sung giữa đợt
         if x.get("d") == today and today != E.get("buy"):
             msgs.append((f"ln-buy:{E['q']}:{x['s']}", f"MUA bổ sung lãi đột biến {x['s']} · vốn còn trống", f"Đợt {E['q']}: {x['s']} vừa ra báo cáo, lãi quý +{x.get('pg')}%. Mua ATC hôm nay phần tiền còn trống (mỗi mã tối đa 12,5%, cả rổ lãi đột biến tối đa 50% vốn), bán ATC {dm(E['sell'])} cùng cả đợt"))
