@@ -211,7 +211,7 @@ def _age(f):
 _nq = sum(1 for v in QQ.values() if v and (v[3] or v[0]) > 0)
 gate, held = [], []
 if not QQ or _nq < 0.8 * len(QQ): gate.append(f"bảng giá chỉ có {_nq}/{len(QQ)} mã có giá")
-if 915 <= hm <= 1430 and _age("data/quotes.json") > 30: gate.append(f"giá cũ {_age('data/quotes.json'):.0f} phút")
+if (920 <= hm <= 1130 or 1310 <= hm <= 1430) and _age("data/quotes.json") > 30: gate.append(f"giá cũ {_age('data/quotes.json'):.0f} phút")   # quotes.py không ghi lại khi giá không đổi (nghỉ trưa): chỉ xét trong giờ khớp lệnh liên tục
 if _age("data/signals.json") > 26 * 60: gate.append("Tín hiệu chưa chạy lại từ hôm qua")
 if gate:
     for key, title, body in msgs:
