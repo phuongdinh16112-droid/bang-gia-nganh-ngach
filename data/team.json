@@ -1,52 +1,56 @@
 {
-"at": "2026-12-25T01:58:58Z",
+"at": "2026-12-25T02:49:26Z",
 "s": {
 "gia": {
-"at": "2026-12-25T01:40:42Z",
-"n": "94 mã"
+"at": "2026-12-25T02:15:32Z",
+"n": "94 mã",
+"w": "trễ 34 phút"
 },
 "nen": {
-"at": "2026-12-24T01:30:00Z",
+"at": "2026-12-25T01:30:00Z",
 "n": "94 mã"
 },
 "tin": {
-"at": "2026-12-25T01:57:41Z",
-"n": "8 tin 24 giờ · 23 mã có tin đáng chú ý"
+"at": "2026-12-25T02:16:42Z",
+"n": "9 tin 24 giờ · 23 mã có tin đáng chú ý"
 },
 "doc": {
-"at": "2026-12-24T12:28:14Z",
+"at": "2026-12-25T02:43:45Z",
 "n": "4 mã có cổ tức trong tài liệu"
 },
 "loc": {
-"at": "2026-12-24T12:14:09Z",
-"n": "592 mã đã soát, 418 mã có cờ"
+"at": "2026-12-25T02:27:30Z",
+"n": "592 mã đã soát, 419 mã có cờ"
 },
 "ng": {
-"at": "2026-12-24T12:06:30Z",
-"n": "1.058 đợt cổ tức từ 2014"
+"at": "2026-12-25T02:19:55Z",
+"n": "1.059 đợt cổ tức từ 2014"
 },
 "sig": {
-"at": "2026-12-25T01:58:31Z",
+"at": "2026-12-25T02:34:07Z",
 "n": "28 mã sắp GDKHQ đang theo dõi · sổ lệnh đang giữ NTP, QTP"
 },
 "vm": {
-"at": "2026-12-25T01:58:31Z",
+"at": "2026-12-25T02:46:48Z",
 "n": "Brent 87.99 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-25T01:58:58Z",
+"at": "2026-12-25T02:49:26Z",
 "n": "0 lệnh đã báo hôm nay",
 "key": false,
 "err": "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
 },
 "gs": {
-"at": "2026-12-25T01:58:58Z",
+"at": "2026-12-25T02:49:26Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn · ngày ngừng giao dịch đã ghi: 25/12",
-"ev": []
+"ev": [],
+"err": "Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
 }
 },
 "bad": [
-"Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
+"Chưa có khóa NTFY_TOPIC trong GitHub Secrets",
+"Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau",
+"Báo giá: trễ 34 phút"
 ],
 "open": {},
 "hi": null,
