@@ -10,12 +10,7 @@ on:
   push:                          # sửa giao diện: đưa lên ngay, không tính lại dữ liệu nặng
     branches: [main]
     paths: ["index.html", "scripts/page.html"]
-  workflow_dispatch:
-    inputs:
-      full:
-        description: "Tính lại toàn bộ (mức tham khảo, backtest, lọc cổ phiếu) ~10 phút"
-        type: boolean
-        default: false
+  workflow_dispatch:   # tính lại toàn bộ: chạy tay workflow "Tính lại toàn bộ"
 
 permissions:
   contents: write
@@ -29,6 +24,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15   # lượt cập nhật giá/báo lệnh không được treo, tránh chặn các lượt sau
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -43,18 +39,6 @@ jobs:
           M=$(date -u +%M)
           if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ github.event.schedule }}" != "*/5 2-7 * * 1-5" ] || python3 -c "import json,sys,datetime as t;a=json.load(open('data/news.json'))['at'].rstrip('Z');sys.exit(0 if (t.datetime.now(t.timezone.utc).replace(tzinfo=None)-t.datetime.fromisoformat(a)).total_seconds()>1500 else 1)"; then
             python3 scripts/news.py data/news.json || echo "::warning::Không lấy được tin"; python3 scripts/signals.py data/signals.json || echo "::warning::Không lấy được tín hiệu"; python3 scripts/macro.py data/macro.json || echo "::warning::Vĩ mô lỗi"
-          fi
-
-      - name: Mức tham khảo (8:30 sáng, hoặc chạy tay với full)
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          D=$(TZ=Asia/Ho_Chi_Minh date +%F); HM=$((10#$(TZ=Asia/Ho_Chi_Minh date +%H%M))); LAST=$(cat data/full_day.txt 2>/dev/null || true)
-          # GitHub hay bỏ lượt chạy theo lịch 8:30 -> lượt chạy theo lịch đầu tiên sau 8:30 mà hôm nay chưa tính lại thì tính lại toàn bộ
-          if [ "${{ github.event.schedule }}" = "30 1 * * 1-5" ] || [ "${{ inputs.full }}" = "true" ] || { [ "${{ github.event_name }}" = "schedule" ] && [ "$LAST" != "$D" ] && [ "$HM" -ge 830 ]; }; then
-            echo "$D" > data/full_day.txt
-            sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-vie >/dev/null || echo "::warning::Không cài được OCR"
-            python3 scripts/base.py data/base.json && (python3 scripts/backtest.py data/backtest.json || echo "::warning::Backtest lỗi") && (python3 scripts/research.py data/research.json || echo "::warning::Backtest 12 năm lỗi") && (python3 scripts/screen.py data/screen.json || echo "::warning::Lọc cờ cảnh báo lỗi") && (SIG_FULL=1 python3 scripts/signals.py data/signals.json || echo "::warning::Quét cổ tức toàn thị trường lỗi") && (python3 scripts/early_docs.py data/early.json || echo "::warning::Văn bản sớm lỗi") && (python3 scripts/earn.py data/earn.json || echo "::warning::Lãi đột biến lỗi") && (MACRO_FULL=1 python3 scripts/macro.py data/macro.json || echo "::warning::Vĩ mô lỗi") && (pip install -q anthropic >/dev/null && python3 scripts/macro_ai.py data/macro.json || echo "::warning::Chuyên gia AI lỗi") && python3 scripts/build_page.py || echo "::warning::Không tính được mức tham khảo"
           fi
 
       - name: Báo lệnh cổ tức qua ntfy (8:30–14:30, mỗi lệnh một lần)

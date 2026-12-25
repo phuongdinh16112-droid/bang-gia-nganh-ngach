@@ -1,0 +1,69 @@
+name: Tính lại toàn bộ
+
+# Mức tham khảo, backtest, lọc cổ phiếu, quét cổ tức, văn bản sớm (OCR), lãi đột biến, vĩ mô: chạy riêng trước giờ mở cửa,
+# hàng đợi riêng để không chặn lượt cập nhật giá và báo lệnh trong phiên.
+on:
+  schedule:
+    - cron: "30 0 * * 1-5"   # 7:30 giờ VN
+    - cron: "0 1 * * 1-5"    # 8:00: chạy bù nếu GitHub bỏ lượt 7:30
+    - cron: "40 1 * * 1-5"   # 8:40: chạy bù lần nữa
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: full
+  cancel-in-progress: false
+
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: chk
+        run: |
+          D=$(TZ=Asia/Ho_Chi_Minh date +%F)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(cat data/full_day.txt 2>/dev/null)" != "$D" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Hôm nay đã tính lại"; fi
+
+      - name: Tính lại toàn bộ
+        if: steps.chk.outputs.go == '1'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          TZ=Asia/Ho_Chi_Minh date +%F > data/full_day.txt
+          sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-vie >/dev/null || echo "::warning::Không cài được OCR"
+          python3 scripts/base.py data/base.json && (python3 scripts/backtest.py data/backtest.json || echo "::warning::Backtest lỗi") && (python3 scripts/research.py data/research.json || echo "::warning::Backtest 12 năm lỗi") && (python3 scripts/screen.py data/screen.json || echo "::warning::Lọc cờ cảnh báo lỗi") && (SIG_FULL=1 python3 scripts/signals.py data/signals.json || echo "::warning::Quét cổ tức toàn thị trường lỗi") && (python3 scripts/early_docs.py data/early.json || echo "::warning::Văn bản sớm lỗi") && (python3 scripts/earn.py data/earn.json || echo "::warning::Lãi đột biến lỗi") && (MACRO_FULL=1 python3 scripts/macro.py data/macro.json || echo "::warning::Vĩ mô lỗi") && (pip install -q anthropic >/dev/null && python3 scripts/macro_ai.py data/macro.json || echo "::warning::Chuyên gia AI lỗi") && python3 scripts/build_page.py || echo "::warning::Không tính được mức tham khảo"
+
+      - name: Lưu dữ liệu
+        if: steps.chk.outputs.go == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data index.html
+          if git diff --cached --quiet; then echo "Không có thay đổi"; else
+            git commit -m "Tính lại toàn bộ $(TZ=Asia/Ho_Chi_Minh date '+%d/%m %H:%M')"
+            for i in 1 2 3; do git push && break; git pull --rebase -X ours; done
+          fi
+
+      - if: steps.chk.outputs.go == '1'
+        run: mkdir -p _site && cp -r index.html data _site/
+      - id: pages
+        if: steps.chk.outputs.go == '1'
+        uses: actions/configure-pages@v5
+        continue-on-error: true
+      - if: steps.pages.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        if: steps.pages.outcome == 'success'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
