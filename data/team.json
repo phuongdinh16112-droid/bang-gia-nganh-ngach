@@ -1,5 +1,5 @@
 {
-"at": "2026-12-25T05:17:25Z",
+"at": "2026-12-25T05:31:17Z",
 "s": {
 "gia": {
 "at": "2026-12-25T04:45:45Z",
@@ -10,7 +10,7 @@
 "n": "94 mã"
 },
 "tin": {
-"at": "2026-12-25T05:14:04Z",
+"at": "2026-12-25T05:30:21Z",
 "n": "12 tin 24 giờ · 23 mã có tin đáng chú ý"
 },
 "doc": {
@@ -30,34 +30,34 @@
 "n": "1.059 đợt cổ tức từ 2014"
 },
 "sig": {
-"at": "2026-12-25T05:14:54Z",
+"at": "2026-12-25T05:30:29Z",
 "n": "31 mã sắp GDKHQ đang theo dõi · sổ lệnh đang giữ NTP, QTP"
 },
 "vm": {
-"at": "2026-12-25T05:14:54Z",
+"at": "2026-12-25T05:30:29Z",
 "n": "Brent 87.99 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-25T05:17:25Z",
-"n": "0 lệnh đã báo hôm nay",
+"at": "2026-12-25T05:31:17Z",
+"n": "2 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
-"err": "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
+"gh": true
 },
 "gs": {
-"at": "2026-12-25T05:17:25Z",
+"at": "2026-12-25T05:31:17Z",
 "n": "1 tin thị trường cần xem · ngày ngừng giao dịch đã ghi: 25/12",
 "ev": [
 "Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
 ]
 }
 },
-"bad": [
-"Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
-],
+"bad": [],
 "open": {},
 "esc": {},
-"hi": null,
-"ev": [],
+"hi": "2026-12-25",
+"ev": [
+"Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
+],
 "hist": {
 "2026-12-25": {
 "gs": "b",
@@ -125,7 +125,7 @@
 "gate": {
 "d": "2026-12-25",
 "why": [
-"giá cũ 32 phút"
+"giá cũ 46 phút"
 ],
 "held": [
 "MUA QTP · 50% vốn · tối đa 380 tr"
