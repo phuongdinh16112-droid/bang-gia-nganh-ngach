@@ -103,6 +103,7 @@ def read_doc(page_url, d):
     try: json.dump(PC, open(CACHE_F, "w"), ensure_ascii=False, separators=(",", ":"))
     except Exception: pass
     return res
+DONE = re.compile(r"đã (?:hoàn (?:thành|tất)|chi trả|thực hiện chi trả|thanh toán)[^.]{0,160}cổ tức|chi trả cổ tức[^.]{0,60}(?:đúng kế hoạch|đã hoàn (?:thành|tất))", re.I)   # báo cáo về đợt ĐÃ trả (PHR 19/10/2026), không phải đợt sắp trả
 OFFI = re.compile(r"^[A-Z0-9]{3,4}\s*:|nghị quyết|thông báo|quyết định|công bố|tài liệu|biên bản|tờ trình|ngày đăng ký cuối cùng", re.I)
 def txt(h): return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", h or "")).split())
 def scan(s):
@@ -130,7 +131,7 @@ def scan(s):
         if a: hits.append({"d": d, "src": src, "t": ti[:160], "amt": max(set(a), key=a.count)})
     for d, ti, u in pdfs[:6]:
         x = read_doc(u, d)
-        if x["amt"]:
+        if x["amt"] and not DONE.search(x["snip"]):
             hits.append({"d": d, "src": "PDF", "t": ti[:160], "amt": max(set(x["amt"]), key=x["amt"].count), "snip": x["snip"], "when": x["when"], "rd": x.get("rd", ""), "u": u})
     hits.sort(key=lambda h: h["d"])
     return s, hits
