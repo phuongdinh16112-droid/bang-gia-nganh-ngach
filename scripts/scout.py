@@ -4,6 +4,10 @@
 import json, re, os, sys, html, time, shutil, tempfile, subprocess, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ghnote   # chưa có khóa ntfy thì báo qua app GitHub
+# Chia việc: SHARD=i/N -> máy thứ i chỉ đọc mã thứ i, i+N, ... rồi ghi phần việc ra OUT; MERGE=thư mục -> gộp các phần, phân tích, báo điện thoại
+SHARD, MERGE = os.environ.get("SHARD"), os.environ.get("MERGE")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/scout.json"
 NOW = datetime.datetime.now(datetime.timezone.utc); VN = NOW + datetime.timedelta(hours=7); today = VN.date()
 DYMIN, BONMIN, MAXDOC = 15, 50, int(os.environ.get("MAXDOC", "45"))
@@ -22,10 +26,11 @@ def get(u, raw=True, t=40):
         except Exception: time.sleep(1 + 2 * i)
     return None
 try:   # toàn thị trường: mọi cổ phiếu HOSE, HNX, UPCoM
-    U = sorted(x["stock_code"] for x in get("https://bgapidatafeed.vps.com.vn/getlistallstock", raw=False) if x.get("type") == "S" and re.fullmatch(r"[A-Z0-9]{3}", x.get("stock_code") or ""))
+    U = [] if MERGE else sorted(x["stock_code"] for x in get("https://bgapidatafeed.vps.com.vn/getlistallstock", raw=False) if x.get("type") == "S" and re.fullmatch(r"[A-Z0-9]{3}", x.get("stock_code") or ""))
 except Exception: U = []
-if len(U) < 1000: U = sorted(set(U) | set(json.load(open("data/qend_uni.json"))) | set((json.load(open("data/base.json")).get("base") or {})))
+if len(U) < 1000 and not MERGE: U = sorted(set(U) | set(json.load(open("data/qend_uni.json"))) | set((json.load(open("data/base.json")).get("base") or {})))
 if os.environ.get("ONLY"): U = os.environ["ONLY"].split(",")
+if SHARD: _i, _n = map(int, SHARD.split("/")); U = U[_i::_n]
 DOCT = re.compile(r"(tài liệu|nghị quyết|tờ trình|biên bản|thông báo mời họp).{0,50}(đại hội|đhđcđ|đhcđ)|lấy ý kiến cổ đông|nghị quyết (hđqt|hội đồng quản trị).{0,80}(cổ tức|phát hành|tăng vốn)|phương án.{0,40}(cổ tức|phát hành cổ phiếu)", re.I)
 def docs(s):
     p = get(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=40&Type=1") or ""
@@ -37,7 +42,8 @@ def docs(s):
         if d >= since and "/du-lieu/" in h and DOCT.search(t):
             out.append((s, d, t, (h if h.startswith("http") else "https://cafef.vn" + h).split("?")[0]))
     return out
-with ThreadPoolExecutor(8) as ex: D = [x for l in ex.map(docs, U) for x in l]
+with ThreadPoolExecutor(int(os.environ.get("LTH", "8"))) as ex: D = [x for l in ex.map(docs, U) for x in l]
+scan = len(U)
 HAVE = all(shutil.which(x) for x in ("pdftotext", "pdftoppm", "tesseract"))
 def ocr_pdf(b):
     with tempfile.TemporaryDirectory() as td:
@@ -49,7 +55,7 @@ def ocr_pdf(b):
             subprocess.run(["pdftoppm", "-r", "150", "-gray", "-f", "1", "-l", "40", f, os.path.join(td, "p")], timeout=240, check=True)
             ims = sorted(os.path.join(td, x) for x in os.listdir(td) if x.startswith("p"))
             run = lambda im: subprocess.run(["tesseract", im, "-", "-l", "vie"], capture_output=True, timeout=120, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout.decode("utf-8", "replace")
-            with ThreadPoolExecutor(4) as ex: return "\n".join(ex.map(run, ims))
+            with ThreadPoolExecutor(2) as ex: return "\n".join(ex.map(run, ims))
         except Exception: return t
 def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
     x = x.strip()
@@ -93,36 +99,67 @@ def read(u):
 # đọc trước tài liệu/nghị quyết ĐHCĐ, tờ trình, lấy ý kiến cổ đông; trong cùng loại đọc văn bản mới nhất trước, còn lại để lượt sau
 rk = lambda x: (0 if re.search(r"đại hội|đhđcđ|đhcđ|lấy ý kiến|tờ trình", x[2], re.I) else 1, "" if not x[1] else "".join(chr(255 - ord(c)) for c in x[1]))
 new = sorted((x for x in D if x[3] not in cache), key=rk)[:MAXDOC]
-for s, d, t, u in new: cache[u] = {"s": s, "d": d, "t": t[:160], **read(u)}
+with ThreadPoolExecutor(int(os.environ.get("RTH", "3"))) as ex:   # đọc 3 văn bản cùng lúc
+    for (s, d, t, u), r in zip(new, ex.map(lambda x: read(x[3]), new)): cache[u] = {"s": s, "d": d, "t": t[:160], **r}
+left, nread, ndocs = sum(1 for x in D if x[3] not in cache), len(new), len(D)
+if SHARD:   # máy đọc: chỉ nộp phần việc, Giám đốc gộp sau
+    json.dump({"new": {x[3]: cache[x[3]] for x in new}, "scan": scan, "docs": ndocs, "read": nread, "left": left}, open(OUT, "w"), ensure_ascii=False)
+    print(f"máy {SHARD}: {scan} mã, {ndocs} văn bản, đọc {nread}, còn {left}"); sys.exit(0)
+if MERGE:   # gộp phần việc của các máy đọc
+    scan = ndocs = nread = left = nm = 0
+    for f in sorted(os.listdir(MERGE)) if os.path.isdir(MERGE) else []:
+        try: P = json.load(open(os.path.join(MERGE, f)))
+        except Exception: continue
+        cache.update(P["new"]); scan += P["scan"]; ndocs += P["docs"]; nread += P["read"]; left += P["left"]; nm += 1
+    print(f"gộp {nm} máy đọc")
 px, lq = {}, {}
-def hist(s):   # giá đóng cửa thật (chưa điều chỉnh) và giá trị khớp TB 20 phiên (tỷ), nguồn CafeF
+ser = {}
+def hist(s):   # giá đóng cửa thật (chưa điều chỉnh) 60 phiên và giá trị khớp TB 20 phiên (tỷ), nguồn CafeF
     try:
-        a = json.loads(get(f"https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol={s}&StartDate=&EndDate=&PageIndex=1&PageSize=20"))["Data"]["Data"]
-        return s, a[0]["GiaDongCua"] * 1000, sum(x.get("GiaTriKhopLenh") or 0 for x in a) / max(len(a), 1)
-    except Exception: return s, None, None
+        a = [r for pg in (1, 2) for r in json.loads(get(f"https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol={s}&StartDate=&EndDate=&PageIndex={pg}&PageSize=30"))["Data"]["Data"]]   # mỗi trang tối đa 30 phiên
+        z = [(datetime.datetime.strptime(x["Ngay"], "%d/%m/%Y").date().isoformat(), x["GiaDongCua"] * 1000, x.get("GiaDieuChinh") or x["GiaDongCua"]) for x in a]
+        return s, a[0]["GiaDongCua"] * 1000, sum(x.get("GiaTriKhopLenh") or 0 for x in a[:20]) / max(len(a[:20]), 1), z
+    except Exception: return s, None, None, None
 with ThreadPoolExecutor(6) as ex:
-    for s_, p_, l_ in ex.map(hist, sorted({v["s"] for v in cache.values() if v.get("cash") or v.get("bon")})):
-        if p_: px[s_], lq[s_] = p_, round(l_, 2)
+    for s_, p_, l_, z_ in ex.map(hist, sorted({v["s"] for v in cache.values() if v.get("cash") or v.get("bon")})):
+        if p_: px[s_], lq[s_], ser[s_] = p_, round(l_, 2), z_
+def analyse(x):   # phân tích: giá đã chạy bao nhiêu từ ngày văn bản, mua tối đa bao nhiêu theo thanh khoản (20% GTGD × 3 phiên)
+    z = ser.get(x["s"]) or []; b = [r for r in z if r[0] <= x["d"]]; x["ex"] = False; x["run"] = None
+    if b and z:
+        x["run"] = round((z[0][2] / b[0][2] - 1) * 100, 1)   # giá điều chỉnh: không tính phần giảm do chia cổ tức/thưởng
+        x["ex"] = abs((z[0][1] / b[0][1]) - (z[0][2] / b[0][2])) > 0.03   # giá thật lệch giá điều chỉnh: đã qua ngày chốt quyền
+        if x.get("cash"): x["dy"] = round(x["cash"] * 100 / b[0][1] * 100, 1)   # tỷ suất theo giá ngày văn bản
+    x["cap"] = round(x["lq"] * 0.2 * 3 * 1000) if x.get("lq") is not None else None
+    w = []
+    if x["run"] is not None: w.append(f"giá {'+' if x['run'] > 0 else ''}{x['run']:g}% từ ngày văn bản" + (" · đã chạy nhiều" if x["run"] >= 20 else " · còn sớm" if x["run"] < 5 else ""))
+    if x["ex"]: w.append("đã qua ngày chốt quyền")
+    if x["cap"] is not None: w.append(f"mua tối đa ~{x['cap']:,} tr trong 3 phiên".replace(",", "."))
+    x["an"] = " · ".join(w)
+    x["pri"] = 1 if x["dy"] >= DYMIN and not x["ex"] and (x["run"] is None or x["run"] < 20) and (x.get("lq") or 0) >= 0.3 else 0
+    return x
 keep = (today - datetime.timedelta(days=60)).isoformat()
 cache = {u: v for u, v in cache.items() if v.get("d", "") >= keep}
 items = []
 for u, v in cache.items():
     p = px.get(v["s"]); dy = round(v["cash"] * 100 / p * 100, 1) if p and v.get("cash") else 0
     if dy >= DYMIN or v.get("bon", 0) >= BONMIN:
-        items.append({"s": v["s"], "d": v["d"], "t": v["t"], "u": u, "cash": v["cash"], "dy": dy, "bon": v.get("bon", 0), "px": p, "lq": lq.get(v["s"]), "snip": v.get("snip", "")})
-items.sort(key=lambda x: x["d"], reverse=True)
+        items.append(analyse({"s": v["s"], "d": v["d"], "t": v["t"], "u": u, "cash": v["cash"], "dy": dy, "bon": v.get("bon", 0), "px": p, "lq": lq.get(v["s"]), "snip": v.get("snip", "")}))
+items.sort(key=lambda x: x["d"], reverse=True); items.sort(key=lambda x: -x["pri"])   # ưu tiên trước, trong nhóm mới nhất trước
 sent = set(old.get("sent") or [])
 topic = os.environ.get("NTFY_TOPIC")
 for x in items:
     k = f"{x['s']}:{x['d']}"
-    if k in sent or not topic: continue
+    if k in sent or not (topic or ghnote.on()): continue
     w = " · ".join(z for z in [f"cổ tức tiền {x['cash']:g}% mệnh giá (~{x['dy']:g}% giá)" if x["dy"] >= DYMIN else "", f"thưởng/cổ tức cổ phiếu {x['bon']:g}%" if x["bon"] >= BONMIN else "",
                           f"thanh khoản thấp ~{x['lq'] * 1000:.0f} tr/phiên" if x.get("lq") is not None and x["lq"] < 1 else ""] if z)
+    if not topic:
+        if ghnote.send(f"Săn tin: {x['s']} {w}", f"{x['t']} ({x['d']}). {x['an']}. Tin để anh xem, chưa phải lệnh. {x['u']}"): sent.add(k)
+        continue
     try:
-        urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": f"Săn tin: {x['s']} {w}", "message": f"{x['t']} ({x['d']}). Tin để anh xem, chưa phải lệnh.", "priority": 4, "tags": ["mag"], "click": x["u"]}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
+        urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": f"Săn tin: {x['s']} {w}", "message": f"{x['t']} ({x['d']}). {x['an']}. Tin để anh xem, chưa phải lệnh.", "priority": 4, "tags": ["mag"], "click": x["u"]}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         sent.add(k)
     except Exception as e: print("ntfy lỗi", e)
-json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": len(U), "docs": len(D), "read": len(new), "left": sum(1 for x in D if x[3] not in cache), "items": items, "sent": sorted(sent)[-200:]},
+json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "docs": ndocs, "read": nread, "left": left, "m": int(SHARD.split("/")[1]) if SHARD else (nm if MERGE else 1), "items": items, "sent": sorted(sent)[-200:]},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(cache, open(CF, "w"), ensure_ascii=False, separators=(",", ":"))
-print(f"{len(U)} mã, {len(D)} văn bản trong hạn, đọc mới {len(new)}, tin bất thường {len(items)}:", [(x["s"], x["cash"], x["dy"], x["bon"], x["d"]) for x in items[:10]])
+print(f"{scan} mã, {ndocs} văn bản trong hạn, đọc mới {nread}, còn {left}, tin bất thường {len(items)}:", [(x["s"], x["cash"], x["dy"], x["bon"], x["d"]) for x in items[:10]])
