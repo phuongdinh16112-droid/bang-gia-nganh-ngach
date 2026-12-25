@@ -80,7 +80,7 @@ for b_ in BK["buys"]:
         if today > sd: continue
         x = {"s": s_, "ex": ex, "sd": sd, "a": got, "b": got, "p": px.get(s_) or p0, "d": 0, "dy": 0, "score": 0, "stub": True, "got": None}; C.append(x)
     x["bk"] = got; x["bpct"] = b_[6] if len(b_) > 6 else None
-# Ngày mã ngừng giao dịch (data/halt.json, trưởng phòng tự ghi khi cả sàn không khớp lệnh): không mua; ngày bán dời sang phiên giao dịch kế tiếp
+# Ngày mã ngừng giao dịch (data/halt.json, Giám sát tự ghi khi cả sàn không khớp lệnh): không mua; ngày bán dời sang phiên giao dịch kế tiếp
 try: HALT = json.load(open("data/halt.json"))
 except Exception: HALT = {}
 hl = lambda x, day: bool(set((HALT.get("d") or {}).get(day) or []) & {x["s"], x.get("sx") or "HOSE"})
@@ -202,13 +202,29 @@ for e in d["ev"]:
         msgs.append((f"dip-sell:{e['s']}:{e['ex']}", f"BÁN UPCoM {e['s']} hôm nay (nếu đã khớp)", f"Lệnh chờ giá đạp {e['s']} đã khớp thì bán ATC hôm nay, trước GDKHQ {dm(e['ex'])}"))
 topic = os.environ.get("NTFY_TOPIC")
 SXH = {e["s"]: e.get("sx") for e in d.get("ev") or []}
+# Giám đốc duyệt trước khi gửi: giá hoặc tín hiệu cũ/thiếu thì giữ lệnh MUA (lệnh BÁN vẫn gửi); dữ liệu lành lại thì lượt sau gửi bù trong ngày
+def _age(f):
+    try: return (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(json.load(open(f))["at"].replace("Z", "+00:00"))).total_seconds() / 60
+    except Exception: return 1e9
+_nq = sum(1 for v in QQ.values() if v and (v[3] or v[0]) > 0)
+gate, held = [], []
+if not QQ or _nq < 0.8 * len(QQ): gate.append(f"bảng giá chỉ có {_nq}/{len(QQ)} mã có giá")
+if 915 <= hm <= 1430 and _age("data/quotes.json") > 30: gate.append(f"giá cũ {_age('data/quotes.json'):.0f} phút")
+if _age("data/signals.json") > 26 * 60: gate.append("Tín hiệu chưa chạy lại từ hôm qua")
+if gate:
+    for key, title, body in msgs:
+        if key not in st and title.startswith(("MUA", "ĐẶT CHỜ")): held.append(title)
+    if held: msgs.append((f"gate:{today}", "Giám đốc giữ lệnh MUA", "Dữ liệu lỗi: " + "; ".join(gate) + ". Đang giữ: " + "; ".join(held[:5]) + ". Sửa xong lượt sau gửi bù."))
+try: json.dump({"d": today, "why": gate, "held": held}, open("data/gate.json", "w"), ensure_ascii=False)
+except Exception: pass
 for key, title, body in msgs:
     if key in st: continue
+    if gate and title.startswith(("MUA", "ĐẶT CHỜ")): continue   # Giám đốc giữ lại
     if not key.startswith("halt:") and key.count(":") >= 2 and hl({"s": key.split(":")[1], "sx": SXH.get(key.split(":")[1])}, today): continue   # mã ngừng giao dịch hôm nay: không báo mua/bán
     print(title, "|", body)
     if not topic: continue
     try:
-        payload = {"topic": topic, "title": ("" if "lãi đột biến" in title or "hàng hóa" in title else "Cổ tức · ") + title, "message": body, "priority": 4,
+        payload = {"topic": topic, "title": ("" if "lãi đột biến" in title or "hàng hóa" in title or "cuối quý" in title or title.startswith("Giám đốc") else "Cổ tức · ") + title, "message": body, "priority": 4,
                    "tags": ["moneybag" if title.startswith("MUA") else "bell"], "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#sig"}
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps(payload).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         st[key] = today

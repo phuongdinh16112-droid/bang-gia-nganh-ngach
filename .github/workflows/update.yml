@@ -46,10 +46,10 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python3 scripts/alert.py || echo "::warning::Không báo được ntfy"
 
-      - name: Trưởng phòng soát lại các bước
+      - name: Giám đốc chấm các bước
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python3 scripts/team.py data/team.json || echo "::warning::Trưởng phòng lỗi"
+        run: python3 scripts/team.py data/team.json || echo "::warning::Giám đốc lỗi"
 
       - name: Lưu dữ liệu
         run: |

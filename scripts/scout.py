@@ -118,7 +118,7 @@ for x in items:
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": f"Săn tin: {x['s']} {w}", "message": f"{x['t']} ({x['d']}). Tin để anh xem, chưa phải lệnh.", "priority": 4, "tags": ["mag"], "click": x["u"]}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         sent.add(k)
     except Exception as e: print("ntfy lỗi", e)
-json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": len(U), "docs": len(D), "read": len(new), "items": items, "sent": sorted(sent)[-200:]},
+json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": len(U), "docs": len(D), "read": len(new), "left": sum(1 for x in D if x[3] not in cache), "items": items, "sent": sorted(sent)[-200:]},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(cache, open(CF, "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"{len(U)} mã, {len(D)} văn bản trong hạn, đọc mới {len(new)}, tin bất thường {len(items)}:", [(x["s"], x["cash"], x["dy"], x["bon"], x["d"]) for x in items[:10]])

@@ -114,6 +114,7 @@ body:not([data-t=team]) #team{display:none!important}
 #team .m b{color:#7aa2ff;font-size:15.5px}#team .m i{font-style:normal;color:var(--mut);font-size:13px;font-weight:600}
 #team .m p{margin:2px 0;font-size:13px;line-height:1.4}#team .m .sch{color:var(--mut);font-size:12px}
 #team .m .res{font-size:12.5px;background:var(--bg);border-radius:8px;padding:4px 6px;margin-top:4px}
+#team .m .qr{text-align:left;font-size:12.5px;color:var(--mut);margin:1px 0}#team .m .qr b{font-size:12.5px;color:var(--fg,#e5e7eb)}#team .m .sc{font-size:12px;font-weight:700}#team .m .sc.lo{color:#eab308}
 #team .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;justify-self:center;max-width:100%;box-sizing:border-box;text-align:left}
 #team .pill::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
 #team .pill.ok{background:#12351f;color:var(--up)}#team .pill.late{background:#3a2e0a;color:#eab308}#team .pill.bad{background:#3a1518;color:var(--dn)}#team .pill.off{background:var(--line);color:var(--mut)}
@@ -737,26 +738,26 @@ function drawHH() {
   const ln = !E ? '' : E.st === 'hold' ? `đang cầm ${ps || '—'}${nE ? ` · <b>${Math.round(idl * 100 / nE)}% vốn/mã${VON() ? ' · ' + trTy(idl * VON() / nE) : ''}</b>` : ''} · lướt T+0 chờ mua −1/2/3%, chờ bán +1/2/3% · bán ATC ${dmy(E.sell)}` : `đợt ${E.q}: mua ${dmy(E.buy)} · <b>${nE ? Math.round(idl * 100 / nE) + '% vốn/mã' + (VON() ? ' · ' + trTy(idl * VON() / nE) : '') : '~' + Math.round(idl * 100) + '% vốn' + (VON() ? ' · ' + trTy(idl * VON()) : '')}</b> · bán ${dmy(E.sell)}${ps ? ' · đang đạt: ' + ps : ''}`;
   el.innerHTML = `<p class="hh"><b>Tiền nhàn rỗi</b></p><p class="hh">1. Lãi đột biến → ${ln || '—'}</p><p class="hh">2. Cuối quý → ${cqL}</p><p class="hh">3. Hàng hóa → ${st}</p>`;
 }
-// ---------- Bộ máy: trưởng phòng soát các bước tự động sau mỗi lượt chạy (data/team.json, scripts/team.py) ----------
+// ---------- Bộ máy: Giám đốc chấm từng bạn theo trách nhiệm sau mỗi lượt chạy (data/team.json, scripts/team.py) ----------
 const TEAM = [
-  ['gia', 'Báo giá', 'Nhanh tay', '📈', 'Giá cả bảng, khối lượng, khối ngoại', '5 phút/lần trong phiên', 'ses'],
-  ['nen', 'Dữ liệu', 'Cẩn thận', '🗂️', 'Giá lịch sử điều chỉnh, sàn niêm yết, bước giá', '8:30 mỗi sáng', 'day'],
-  ['tin', 'Tin tức', 'Hóng chuyện', '📰', 'Công bố thông tin từ Sở GDCK (HOSE), CafeF bù mã UPCoM; gắn nhãn hợp đồng, thoái vốn, sáp nhập', '30 phút/lần, tối mỗi giờ tới 22h', 'news'],
-  ['doc', 'Đọc tài liệu', 'Ham đọc', '🔍', 'Mở PDF nghị quyết ĐHCĐ, HĐQT (cả bản scan) tìm cổ tức trước khi công bố', '8:30 mỗi sáng', 'day'],
-  ['san', 'Săn tin', 'Thính tai', '🕵️', 'Đọc tài liệu, nghị quyết ĐHCĐ, HĐQT toàn thị trường ~1.700 mã (cả bản scan): cổ tức tiền ≥15% giá, thưởng cổ phiếu ≥50% là báo ngay', '7:40, 17:10, 20:10', 'day'],
-  ['loc', 'Lọc cờ', 'Đa nghi', '🚩', 'Soát báo cáo tài chính: lãi ảo, phải thu, tồn kho, pha loãng', '8:30 mỗi sáng', 'day'],
-  ['ng', 'Nghiên cứu', 'Kỹ tính', '🧪', 'Backtest lại PP1, cổ thưởng, tiền nhàn rỗi trên dữ liệu từ 2014', '8:30 mỗi sáng', 'day'],
-  ['sig', 'Tín hiệu', 'Canh lệnh', '🎯', 'Lập lệnh mua/bán PP1 theo lịch GDKHQ, giá chờ T+0', '30 phút/lần', 'news'],
-  ['vm', 'Vĩ mô', 'Nhìn xa', '🌏', 'Giá dầu, VN-Index, dòng tiền nhóm ngành, hàng hóa', '30 phút/lần', 'news'],
-  ['gs', 'Giám sát', 'Soi lệnh', '🛡️', 'Soát mã có lệnh còn giao dịch được không (ngừng GD, chuyển sàn); đọc Tin từ HOSE trên trang Sở, có biến báo ngay', '5 phút/lần', 'ses'],
-  ['bao', 'Báo điện thoại', 'Nhắc việc', '🔔', 'Đẩy lệnh mua/bán về điện thoại (ntfy), mỗi lệnh 1 lần', '8:30–14:30', 'ses'],
+  ['gia', 'Báo giá', 'Nhanh tay', '📈', 'Giá cả bảng, khối lượng, khối ngoại', '5 phút/lần trong phiên', 'ses', 'Cấp giá cho cả phòng; giá lỗi thì Giám đốc giữ lệnh MUA', '≥80% mã có giá, trong phiên không trễ quá 30 phút'],
+  ['nen', 'Dữ liệu', 'Cẩn thận', '🗂️', 'Giá lịch sử điều chỉnh, sàn niêm yết, bước giá', '8:30 mỗi sáng', 'day', 'Chốt giá điều chỉnh, sàn, bước giá dùng chung', 'Đủ mã mỗi sáng, không tụt quá nửa'],
+  ['tin', 'Tin tức', 'Hóng chuyện', '📰', 'Công bố thông tin từ Sở GDCK (HOSE), CafeF bù mã UPCoM; gắn nhãn hợp đồng, thoái vốn, sáp nhập', '30 phút/lần, tối mỗi giờ tới 22h', 'news', 'Gắn nhãn tin cho mọi mã', 'Lấy tin ít nhất 90 phút/lần trong ngày giao dịch'],
+  ['doc', 'Đọc tài liệu', 'Ham đọc', '🔍', 'Mở PDF nghị quyết ĐHCĐ, HĐQT (cả bản scan) tìm cổ tức trước khi công bố', '8:30 mỗi sáng', 'day', 'Đưa mã có cổ tức trong tài liệu vào danh sách theo dõi', 'Có bản mới trước 10:30 mỗi ngày giao dịch'],
+  ['san', 'Săn tin', 'Thính tai', '🕵️', 'Đọc tài liệu, nghị quyết ĐHCĐ, HĐQT toàn thị trường ~1.700 mã (cả bản scan): cổ tức tiền ≥15% giá, thưởng cổ phiếu ≥50% là báo ngay', '7:40, 17:10, 20:10', 'day', 'Báo thẳng điện thoại, không cần qua duyệt', 'Không tồn quá 90 văn bản chưa đọc'],
+  ['loc', 'Lọc cờ', 'Đa nghi', '🚩', 'Soát báo cáo tài chính: lãi ảo, phải thu, tồn kho, pha loãng', '8:30 mỗi sáng', 'day', 'Loại mã nhiều cờ đỏ khỏi lệnh', 'Soát đủ mã mỗi sáng'],
+  ['ng', 'Nghiên cứu', 'Kỹ tính', '🧪', 'Backtest lại PP1, cổ thưởng, tiền nhàn rỗi trên dữ liệu từ 2014', '8:30 mỗi sáng', 'day', 'Đề xuất đổi luật, chỉ áp dụng khi lãi tài khoản tăng cả 2 giai đoạn, sụt không sâu hơn', 'Chạy lại backtest mỗi sáng'],
+  ['sig', 'Tín hiệu', 'Canh lệnh', '🎯', 'Lập lệnh mua/bán PP1 theo lịch GDKHQ, giá chờ T+0', '30 phút/lần', 'news', 'Lập lệnh mua/bán', 'Lệnh đúng lịch GDKHQ, chạy ít nhất 90 phút/lần'],
+  ['vm', 'Vĩ mô', 'Nhìn xa', '🌏', 'Giá dầu, VN-Index, dòng tiền nhóm ngành, hàng hóa', '30 phút/lần', 'news', 'Chọn rổ hàng hóa cho tiền nhàn rỗi', 'Cập nhật ít nhất 90 phút/lần'],
+  ['gs', 'Giám sát', 'Soi lệnh', '🛡️', 'Soát mã có lệnh còn giao dịch được không (ngừng GD, chuyển sàn); đọc Tin từ HOSE trên trang Sở, có biến báo ngay', '5 phút/lần', 'ses', 'Chặn lệnh mã ngừng giao dịch, dời ngày bán', 'Soát 5 phút/lần trong phiên'],
+  ['bao', 'Báo điện thoại', 'Nhắc việc', '🔔', 'Đẩy lệnh mua/bán về điện thoại (ntfy), mỗi lệnh 1 lần', '8:30–14:30', 'ses', 'Gửi lệnh về máy, mỗi lệnh 1 lần', 'Không sót lệnh; cần khóa NTFY_TOPIC'],
 ];
 let TM = null;
 let SCT = null;
 async function loadTeam() { try { TM = await getJSON('team.json'); } catch {} try { SCT = await getJSON('scout.json'); } catch {} drawTeam(); }
 const tmAgo = (m) => m < 60 ? Math.round(m) + ' phút' : m < 2880 ? Math.round(m / 60) + ' giờ' : Math.round(m / 1440) + ' ngày';
 const tmAt = (at) => { const t = new Date(Date.parse(at) + 7 * 36e5).toISOString(); return (t.slice(0, 10) === vnToday() ? '' : t.slice(8, 10) + '/' + t.slice(5, 7) + ' ') + t.slice(11, 16); };
-function teamSt(kind, x) {   // trưởng phòng (scripts/team.py) đã chấm trễ/lỗi ngay sau lượt chạy; ở đây chỉ thêm Nghỉ ngoài giờ
+function teamSt(kind, x) {   // Giám đốc (scripts/team.py) đã chấm trễ/lỗi ngay sau lượt chạy; ở đây chỉ thêm Nghỉ ngoài giờ
   if (!x || !x.at) return ['bad', 'Chưa chạy'];
   if (x.err) return ['bad', x.key === false ? 'Chưa có khóa' : 'Lỗi'];
   if (x.w) return ['late', x.w.charAt(0).toUpperCase() + x.w.slice(1)];
@@ -776,8 +777,11 @@ function drawTeam() {
   const A = window.__acts || {buys: [], sells: []}, nm = (a) => [...new Set(a.map((x) => x.s))].join(', ');
   const sl = A.sells.filter((x) => x.b[0] === 'sell'), hd = A.sells.filter((x) => x.b[0] === 'hold');
   const job = [A.buys.length && `<b class="up">MUA</b> ${esc(nm(A.buys))}`, sl.length && `<b class="dn">BÁN</b> ${esc(nm(sl))}`, hd.length && `GIỮ ${esc(nm(hd))}`].filter(Boolean).join(' · ') || 'không có lệnh mới';
-  const ea = (TIN.e || []).map((x) => x.s);
+  const ea = (TIN.e || []).map((x) => x.s), SC_ = (TM && TM.score) || {}, G = TM && TM.gate;
+  const low = TEAM.map((r) => [r[1], SC_[r[0]]]).filter(([, v]) => v && v[1] >= 3 && v[0] / v[1] < 0.8).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]);
   const rep = [`<li><b>Việc hôm nay:</b> ${job}</li>`,
+    G ? `<li class="todo"><b>Giám đốc giữ lệnh MUA:</b> ${esc(G.why.join('; '))}${G.held && G.held.length ? ' · đang giữ ' + esc(G.held.slice(0, 3).join('; ')) : ''}</li>` : '',
+    `<li><b>Bảng điểm 20 ngày:</b> ${low.length ? 'cần kèm ' + low.map(([n, v]) => `${esc(n)} ${v[0]}/${v[1]}`).join(', ') : 'cả phòng đạt ≥80% ngày'}</li>`,
     (() => { const g = {}; for (const x of (SCT && SCT.items) || []) { const o = g[x.s] || (g[x.s] = {s: x.s, d0: x.d, u: x.u, cash: 0, dy: 0, bon: 0, lq: x.lq}); o.d0 = x.d < o.d0 ? x.d : o.d0; o.cash = Math.max(o.cash, x.cash); o.dy = Math.max(o.dy, x.dy); o.bon = Math.max(o.bon, x.bon); }
       const L = Object.values(g).sort((a, b) => b.d0.localeCompare(a.d0)).slice(0, 6);
       return L.length ? `<li><b>Săn tin:</b> ${L.map((o) => `<a href="${esc(o.u)}" target="_blank" rel="noopener"><b>${esc(o.s)}</b></a> ${[o.dy >= 15 ? `cổ tức tiền ${fmtN(o.cash, 0)}% (~${fmtN(o.dy, 0)}% giá)` : '', o.bon >= 50 ? `thưởng ${fmtN(o.bon, 0)}%` : '', o.lq != null && o.lq < 1 ? `thanh khoản thấp ~${fmtN(o.lq * 1000, 0)} tr/phiên` : ''].filter(Boolean).join(', ')} <span class="sub">từ ${dmy(o.d0).slice(0, 5)}</span>`).join(' · ')} · tin để anh xem, chưa phải lệnh</li>` : ''; })(),
@@ -787,8 +791,8 @@ function drawTeam() {
     `<li><b>Soát lỗi:</b> ${stop ? 'GitHub chưa chạy lượt mới, các bạn đang chờ lượt' + (prob.length ? ' · ' + esc(prob.join('; ')) : '') : prob.length ? esc(prob.join('; ')) : `cả ${TEAM.length} bạn đúng giờ, không lỗi`}</li>`,
     S.bao && S.bao.key === false ? '<li class="todo"><b>Boss cần làm:</b> thêm khóa NTFY_TOPIC (GitHub → Settings → Secrets and variables → Actions) để bạn Báo điện thoại gửi được lệnh.</li>' : ''].join('');
   el.innerHTML = `<div class="boss"><span class="cr">👑</span><div><b>Boss</b><span>Người duy nhất bấm lệnh mua/bán.</span></div></div><div class="vl"></div>
-    <div class="tp">${tmBot('📋', true)}<div><h3>Trưởng phòng <span class="pill ${boss[0]}">${boss[1]}</span></h3><p>Soát ${TEAM.length} bạn sau mỗi lượt chạy${TM ? ' · lần soát cuối ' + tmAt(TM.at) : ''}. Bạn nào trễ hoặc lỗi thì báo về điện thoại, chạy lại được thì báo đã ổn.</p><ul class="rep">${rep}</ul></div></div><div class="vl"></div>
-    <div class="grid">${st.map(([r, z, x]) => `<div class="m ${z[0]}">${tmBot(r[3])}<b>${r[1]}</b><i>${r[2]}</i><p>${r[4]}</p><span class="sch">${r[5]}</span><span class="pill ${z[0]}">${z[1]}${x.at ? ' · ' + tmAt(x.at) : ''}</span>${x.n ? `<span class="res">${esc(x.n)}</span>` : ''}</div>`).join('')}</div>
+    <div class="tp">${tmBot('📋', true)}<div><h3>Giám đốc <span class="pill ${boss[0]}">${boss[1]}</span></h3><p>Giao việc và chấm ${TEAM.length} bạn sau mỗi lượt chạy${TM ? ' · lần chấm cuối ' + tmAt(TM.at) : ''}. Quyền: giữ lệnh MUA khi giá hoặc tín hiệu lỗi. Bạn nào trễ, lỗi thì báo điện thoại đúng tên; 2 giờ chưa sửa thì nhắc lần 2.</p><ul class="rep">${rep}</ul></div></div><div class="vl"></div>
+    <div class="grid">${st.map(([r, z, x]) => `<div class="m ${z[0]}">${tmBot(r[3])}<b>${r[1]}</b><i>${r[2]}</i><p>${r[4]}</p><p class="qr"><b>Quyền:</b> ${r[7]}</p><p class="qr"><b>Trách nhiệm:</b> ${r[8]}</p><span class="sch">${r[5]}</span>${SC_[r[0]] && SC_[r[0]][1] ? `<span class="sc${SC_[r[0]][0] / SC_[r[0]][1] < 0.8 ? ' lo' : ''}">Đạt ${SC_[r[0]][0]}/${SC_[r[0]][1]} ngày</span>` : ''}<span class="pill ${z[0]}">${z[1]}${x.at ? ' · ' + tmAt(x.at) : ''}</span>${x.n ? `<span class="res">${esc(x.n)}</span>` : ''}</div>`).join('')}</div>
     <p class="foot">Lệnh mua/bán: máy lập, Boss quyết.</p>`;
 }
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
