@@ -1,5 +1,5 @@
 {
-"at": "2026-12-25T10:49:40Z",
+"at": "2026-12-25T11:13:57Z",
 "s": {
 "gia": {
 "at": "2026-12-25T08:12:17Z",
@@ -10,27 +10,27 @@
 "n": "94 mã"
 },
 "tin": {
-"at": "2026-12-25T10:49:12Z",
+"at": "2026-12-25T11:13:16Z",
 "n": "15 tin 24 giờ · 23 mã có tin đáng chú ý"
 },
 "doc": {
 "at": "2026-12-25T04:38:51Z",
-"n": "4 mã có cổ tức trong tài liệu"
+"n": "3 mã có cổ tức trong tài liệu"
 },
 "san": {
-"at": "2026-12-25T06:59:12Z",
-"n": "1699 mã · 127 văn bản ĐHCĐ/HĐQT 10 ngày · 4 mã có cổ tức/thưởng lớn bất thường"
+"at": "2026-12-25T10:55:45Z",
+"n": "1699 mã · 144 văn bản ĐHCĐ/HĐQT 10 ngày · 6 mã có cổ tức/thưởng lớn bất thường"
 },
 "pt": {
-"at": "2026-12-25T06:59:22Z",
-"n": "3 nhận định · 0 mã đáng theo dõi"
+"at": "2026-12-25T10:55:54Z",
+"n": "4 nhận định · 0 mã đáng theo dõi"
 },
 "cd": {
-"at": "2026-12-25T06:59:12Z",
-"n": "30 giao dịch tổ chức/nội bộ 10 ngày · 476 tin xúc tác 30 ngày"
+"at": "2026-12-25T10:55:45Z",
+"n": "30 giao dịch tổ chức/nội bộ 10 ngày · 492 tin xúc tác 30 ngày"
 },
 "tp": {
-"at": "2026-12-25T10:49:40Z",
+"at": "2026-12-25T11:13:57Z",
 "n": "Phòng 5 bạn ổn"
 },
 "loc": {
@@ -42,21 +42,21 @@
 "n": "1.059 đợt cổ tức từ 2014"
 },
 "sig": {
-"at": "2026-12-25T10:49:19Z",
+"at": "2026-12-25T11:13:27Z",
 "n": "31 mã sắp GDKHQ đang theo dõi"
 },
 "vm": {
-"at": "2026-12-25T10:49:19Z",
+"at": "2026-12-25T11:13:27Z",
 "n": "Brent 87.99 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-25T10:49:40Z",
+"at": "2026-12-25T11:13:57Z",
 "n": "3 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-25T10:49:40Z",
+"at": "2026-12-25T11:13:57Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn · ngày ngừng giao dịch đã ghi: 25/12",
 "ev": []
 }

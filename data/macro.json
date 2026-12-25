@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-25",
- "at": "2026-12-25T10:49:19Z",
+ "at": "2026-12-25T11:13:27Z",
  "brent": {
   "d": "2026-12-25",
   "px": 87.99,
@@ -353,6 +353,10 @@
    "u": "https://cafef.vn/lui-thoi-diem-tang-gia-dich-vu-su-dung-duong-bo-tai-5-tuyen-cao-toc-bot-188261223150745445.chn"
   },
   {
+   "t": "Huy động thiết bị 200 tấn xây cầu giữa hẻm núi cao bằng toà nhà 37 tầng, hợp long vòm bê tông dài 160m, tuyến đường cao tốc dự kiến tháng 3/2027 thông xe",
+   "u": "https://cafef.vn/huy-dong-thiet-bi-200-tan-xay-cau-giua-hem-nui-cao-bang-toa-nha-37-tang-hop-long-vom-be-tong-dai-160m-tuyen-duong-cao-toc-du-kien-thang-3-2027-thong-xe-188261225162943225.chn"
+  },
+  {
    "t": "Vận tải cơ 400 tấn lớn nhất Liên Xô cất cánh lần đầu tiên: 3 năm sau, 21 kỷ lục thế giới được thiết lập",
    "u": "https://cafef.vn/van-tai-co-400-tan-lon-nhat-lien-xo-cat-canh-lan-dau-tien-3-nam-sau-21-ky-luc-the-gioi-duoc-thiet-lap-188261225154156384.chn"
   },
@@ -467,10 +471,6 @@
   {
    "t": "Coca-Cola từng khiến cả thế giới hiểu lầm về ông già Noel: Sự thật phía sau bộ đồ đỏ trắng là gì?",
    "u": "https://cafef.vn/coca-cola-tung-khien-ca-the-gioi-hieu-lam-ve-ong-gia-noel-su-that-phia-sau-bo-do-do-trang-la-gi-188261224195706404.chn"
-  },
-  {
-   "t": "'Không có chiếc áo này con sẽ không có bạn': Khi nỗi lo con bị lạc lõng tạo nên cơn sốt tiêu dùng gây tranh cãi nhất Hàn Quốc",
-   "u": "https://cafef.vn/khong-co-chiec-ao-nay-con-se-khong-co-ban-khi-noi-lo-con-bi-lac-long-tao-nen-con-sot-tieu-dung-gay-tranh-cai-nhat-han-quoc-188261224195531305.chn"
   }
  ],
  "hh": {
@@ -490,7 +490,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Thông tin mới về 'siêu dự án' đường sắt tốc độ cao 350km/h đi qua 15 t”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (14 bài, vd: “Thông tin mới về 'siêu dự án' đường sắt tốc độ cao 350km/h đi qua 15 t”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Campuchia siết giao dịch liên ngân hàng vì lo tấn công mạng”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (2 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -501,7 +501,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 13,
+   "n": 14,
    "ex": "Thông tin mới về 'siêu dự án' đường sắt tốc độ cao 350km/h đi qua 15 tỉnh thành, vốn đầu tư 67 tỷ USD",
    "u": "https://cafef.vn/thong-tin-moi-ve-sieu-du-an-duong-sat-toc-do-cao-350km-h-di-qua-15-tinh-thanh-von-dau-tu-67-ty-usd-188261225162627919.chn",
    "plus": [
