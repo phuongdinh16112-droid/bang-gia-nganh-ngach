@@ -94,14 +94,14 @@ isp = lambda x, day: bool(x.get("pre") or (x.get("pd") and day < x["pd"]))
 inw = lambda x, day: (x["pa"] <= day <= x["pb"]) if x.get("pd") and day < x["pd"] else (x["a"] <= day <= x["b"])
 sc = lambda x, day: x["ps"] if x.get("pd") and day < x["pd"] else x["score"]
 pos = {}
-def mxl(x):   # tối đa mỗi lệnh theo thanh khoản (như backtest: 20% GTGD TB/phiên × 2 phiên); chỉ ghi khi nhỏ hơn phần của tài khoản 1 tỷ
+def mxl(x):   # tối đa mỗi lệnh theo thanh khoản (kiểm định thật: 10% GTGD/phiên); chỉ ghi khi nhỏ hơn phần của tài khoản 1 tỷ
     v = x.get("val")
     if not v: return ""
-    mx = v * 0.4 * 1000
+    mx = v * 0.1 * 1000
     return (" · tối đa " + (f"{mx / 1000:.1f} tỷ" if mx >= 1000 else f"{mx:.0f} tr").replace(".", ",")) if mx < (x.get("pct") or 0.5) * 1000 else ""
-def sz(x, solo, day):   # tỷ trọng như backtest: 2 mã × 1/2 vốn (1 mã duy nhất: 0,8), margin 1,3 cho mã HOSE GTGD ≥ 1 tỷ, không vượt sức mua còn lại
-    used = sum(y.get("pct") or 0 for y in pos.values() if y["sd"] > day); L = 1.3 if (x.get("sx") or "HOSE") == "HOSE" and (x.get("val") or 0) >= 1 else 1
-    return round(max(0, min(L * (0.8 if solo else 0.5), 1 - used + (L - 1))), 2)
+def sz(x, solo, day):   # tỷ trọng (kiểm định thật 25/12/2026): tối đa 4 mã, mỗi mã ≤ 25% vốn, tổng ≤ 100%, không ký quỹ
+    used = sum(y.get("pct") or 0 for y in pos.values() if y["sd"] > day)
+    return round(max(0, min(0.25, 1 - used)), 2)
 if C:
     day = min([x.get("bk") or x.get("pa") or x["a"] for x in C] + [today])
     while day <= today:
@@ -111,7 +111,7 @@ if C:
         if day > BK["upto"] or day == today:   # ngày đã ghi sổ thì không chọn lại
             cl_ = sorted([x for x in C if x["s"] not in pos and not x.get("bk") and not x.get("stub") and inw(x, day) and not x["got"] and not hl(x, day)], key=lambda x: (isp(x, day), -sc(x, day)))
             for x in cl_:
-                if len(pos) >= 2: break
+                if len(pos) >= 4: break
                 if isp(x, day) and any(isp(y, day) for y in pos.values()): continue
                 pc_ = sz(x, not pos and len(cl_) == 1, day)
                 if pc_ < 0.05 and day >= "2026-12-25": break   # như backtest: hết sức mua thì không mua (từ 25/12/2026)
@@ -160,7 +160,7 @@ try:
         msgs.append((f"ln-sell:{E['q']}", "BÁN lãi đột biến " + ", ".join(pk), f"Đợt {E['q']}: bán ATC hôm nay {dm(today)}, trước khi báo cáo quý tới ra"))
 except Exception as e: print("lãi đột biến lỗi", e)
 cq_on = False
-try:   # cuối quý: mua ATC cả rổ ngày mua, bán ATC phiên cuối quý (khi không cầm lãi đột biến); trong kỳ không dùng hàng hóa
+try:   # cuối quý: ĐÃ GỠ 25/12/2026 (không có lợi thế ngoài mẫu, xem quarter_end_bt.py) — không còn file data/qend.json nên khối này không báo gì
     Qd = json.load(open("data/qend.json")); qp = [x["s"] for x in Qd.get("picks") or []]
     qb = Qd["buy"]
     try:
