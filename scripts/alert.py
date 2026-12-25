@@ -2,6 +2,8 @@
 # Cùng quy tắc với trang (drawTin): cổ tức tiền >= 5%, mua trong cửa sổ trước GDKHQ, tối đa 2 mã, bán ATC trước GDKHQ 3 phiên.
 # Mỗi lệnh báo một lần (lưu ở data/alert_state.json). Chỉ gửi trong phiên 8:30–14:30 giờ VN.
 import json, os, sys, datetime, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ghnote   # chưa có khóa ntfy thì báo qua app GitHub
 VN = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)
 HOL = {'2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20', '2026-04-27', '2026-04-30', '2026-05-01', '2026-09-01', '2026-09-02', '2026-11-24',
        '2027-01-01', '2027-02-04', '2027-02-05', '2027-02-08', '2027-02-09', '2027-02-10', '2027-04-16', '2027-04-30', '2027-05-03', '2027-07-27', '2027-09-02', '2027-09-03', '2027-11-24'}
@@ -222,7 +224,9 @@ for key, title, body in msgs:
     if gate and title.startswith(("MUA", "ĐẶT CHỜ")): continue   # Giám đốc giữ lại
     if not key.startswith("halt:") and key.count(":") >= 2 and hl({"s": key.split(":")[1], "sx": SXH.get(key.split(":")[1])}, today): continue   # mã ngừng giao dịch hôm nay: không báo mua/bán
     print(title, "|", body)
-    if not topic: continue
+    if not topic:
+        if ghnote.send(("" if "lãi đột biến" in title or "hàng hóa" in title or "cuối quý" in title or title.startswith("Giám đốc") else "Cổ tức · ") + title, body): st[key] = today
+        continue
     try:
         payload = {"topic": topic, "title": ("" if "lãi đột biến" in title or "hàng hóa" in title or "cuối quý" in title or title.startswith("Giám đốc") else "Cổ tức · ") + title, "message": body, "priority": 4,
                    "tags": ["moneybag" if title.startswith("MUA") else "bell"], "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#sig"}

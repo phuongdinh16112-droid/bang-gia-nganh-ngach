@@ -751,7 +751,7 @@ const TEAM = [
   ['sig', 'Tín hiệu', 'Canh lệnh', '🎯', 'Lập lệnh mua/bán PP1 theo lịch GDKHQ, giá chờ T+0', '30 phút/lần', 'news', 'Lập lệnh mua/bán', 'Lệnh đúng lịch GDKHQ, chạy ít nhất 90 phút/lần'],
   ['vm', 'Vĩ mô', 'Nhìn xa', '🌏', 'Giá dầu, VN-Index, dòng tiền nhóm ngành, hàng hóa', '30 phút/lần', 'news', 'Chọn rổ hàng hóa cho tiền nhàn rỗi', 'Cập nhật ít nhất 90 phút/lần'],
   ['gs', 'Giám sát', 'Soi lệnh', '🛡️', 'Soát mã có lệnh còn giao dịch được không (ngừng GD, chuyển sàn); đọc Tin từ HOSE trên trang Sở, có biến báo ngay', '5 phút/lần', 'ses', 'Chặn lệnh mã ngừng giao dịch, dời ngày bán', 'Soát 5 phút/lần trong phiên'],
-  ['bao', 'Báo điện thoại', 'Nhắc việc', '🔔', 'Đẩy lệnh mua/bán về điện thoại (ntfy), mỗi lệnh 1 lần', '8:30–14:30', 'ses', 'Gửi lệnh về máy, mỗi lệnh 1 lần', 'Không sót lệnh; cần khóa NTFY_TOPIC'],
+  ['bao', 'Báo điện thoại', 'Nhắc việc', '🔔', 'Đẩy lệnh mua/bán về điện thoại (ntfy; chưa có khóa thì qua app GitHub), mỗi lệnh 1 lần', '8:30–14:30', 'ses', 'Gửi lệnh về máy, mỗi lệnh 1 lần', 'Không sót lệnh qua ntfy hoặc app GitHub'],
 ];
 let TM = null;
 let SCT = null;
@@ -790,7 +790,8 @@ function drawTeam() {
     S.tin ? `<li><b>Tin:</b> ${esc(S.tin.n)}</li>` : '',
     S.gs && S.gs.ev && S.gs.ev.length ? `<li><b>Tin thị trường:</b> ${esc(S.gs.ev.slice(0, 3).join(' · '))}</li>` : '',
     `<li><b>Soát lỗi:</b> ${stop ? 'GitHub chưa chạy lượt mới, các bạn đang chờ lượt' + (prob.length ? ' · ' + esc(prob.join('; ')) : '') : prob.length ? esc(prob.join('; ')) : `cả ${TEAM.length} bạn đúng giờ, không lỗi`}</li>`,
-    S.bao && S.bao.key === false ? '<li class="todo"><b>Boss cần làm:</b> thêm khóa NTFY_TOPIC (GitHub → Settings → Secrets and variables → Actions) để bạn Báo điện thoại gửi được lệnh.</li>' : ''].join('');
+    S.bao && S.bao.gh ? '<li><b>Báo điện thoại:</b> đang báo qua app GitHub (mỗi ngày 1 issue "Lệnh dd/mm"). Cài app GitHub, bật thông báo để nhận; thêm khóa NTFY_TOPIC thì chuyển sang ntfy.</li>' : '',
+    S.bao && S.bao.err ? '<li class="todo"><b>Boss cần làm:</b> thêm khóa NTFY_TOPIC (GitHub → Settings → Secrets and variables → Actions) để bạn Báo điện thoại gửi được lệnh.</li>' : ''].join('');
   el.innerHTML = `<div class="boss"><span class="cr">👑</span><div><b>Boss</b><span>Người duy nhất bấm lệnh mua/bán.</span></div></div><div class="vl"></div>
     <div class="tp">${tmBot('📋', true)}<div><h3>Giám đốc <span class="pill ${boss[0]}">${boss[1]}</span></h3><p>Giao việc và chấm ${TEAM.length} bạn sau mỗi lượt chạy${TM ? ' · lần chấm cuối ' + tmAt(TM.at) : ''}. Quyền: giữ lệnh MUA khi giá hoặc tín hiệu lỗi. Bạn nào trễ, lỗi thì báo điện thoại đúng tên; 2 giờ chưa sửa thì nhắc lần 2.</p><ul class="rep">${rep}</ul></div></div><div class="vl"></div>
     <div class="grid">${st.map(([r, z, x]) => `<div class="m ${z[0]}">${tmBot(r[3])}<b>${r[1]}</b><i>${r[2]}</i><p>${r[4]}</p><p class="qr"><b>Quyền:</b> ${r[7]}</p><p class="qr"><b>Trách nhiệm:</b> ${r[8]}</p><span class="sch">${r[5]}</span>${SC_[r[0]] && SC_[r[0]][1] ? `<span class="sc${SC_[r[0]][0] / SC_[r[0]][1] < 0.8 ? ' lo' : ''}">Đạt ${SC_[r[0]][0]}/${SC_[r[0]][1]} ngày</span>` : ''}<span class="pill ${z[0]}">${z[1]}${x.at ? ' · ' + tmAt(x.at) : ''}</span>${x.n ? `<span class="res">${esc(x.n)}</span>` : ''}</div>`).join('')}</div>
@@ -1156,6 +1157,15 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
     n += m; return h; };
   el.innerHTML = `<details open id="fd"><summary>Nhật ký lệnh <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh cổ tức, cuối quý, hàng hóa · cả tài khoản <b>${pc(K.c16)}</b>/năm · từ 2022 <b>${pc(K.c22)}</b>/năm · sụt tối đa ${pc(K.d16)}</span></summary><div class="fh"><span>Mua → bán</span><span>Mã</span><span>Lý do</span><span>Giá mua → bán</span><span>Lãi/lỗ</span></div><div class="fdl">${draw(60)}</div><button type="button" class="more">Xem thêm</button></details><div id="jr2"></div>`;
   el.hidden = false;
+  try {   // sổ lệnh thật: lệnh PP1 máy đã lập từ ngày chạy, giá đặt mua → giá đóng cửa ngày bán (data/live.json, scripts/live.py)
+    const lv = await getJSON('live.json'), R = Object.values(lv.t || {}).sort((a, b) => b[1].localeCompare(a[1]));
+    if (R.length) {
+      const done = R.filter((x) => x[7] && x[2] <= today), g = done.reduce((a, x) => a * (1 + (x[7] / x[5] * 0.996 - 1) * Math.min(x[6] || 0.5, 1.3)), 1);
+      el.querySelector('.fdl').insertAdjacentHTML('afterbegin', `<div class="fy"><b>Lệnh thật</b><span>máy lập từ ${dmy(lv.from).slice(0, 5)} · ${done.length} lệnh đã bán${done.length ? ` · cộng dồn ${pc((g - 1) * 100)}` : ''}</span><span class="sub">so với backtest bên dưới</span></div>` +
+        R.map((x) => { const op = !x[7] || x[2] > today, r = op ? null : (x[7] / x[5] * 0.996 - 1) * 100;
+          return `<div class="fr"><span class="sub">${dmy(x[1]).slice(0, 5)} → ${dmy(x[2]).slice(0, 5)}</span><b>${esc(x[0])}</b><span class="w">${x[4] ? 'Cổ tức theo lịch năm trước' : 'Cổ tức'}${x[3] ? ' · GDKHQ ' + dmy(x[3]).slice(0, 5) : ''}${x[6] ? ` · <b>${Math.round(x[6] * 100)}% vốn</b>` : ''}</span><span class="sub p">${fmtN(x[5] / 1000, 2)} → ${op ? '…' : fmtN(x[7] / 1000, 2)}</span><span>${op ? '<span class="sub">đang giữ</span>' : pc(r)}</span></div>`; }).join(''));
+    }
+  } catch (e) {}
   const fd = el.querySelector('#fd'), bt = fd.querySelector('.more');
   bt.onclick = () => { fd.querySelector('.fdl').insertAdjacentHTML('beforeend', draw(150)); if (n >= T.length) bt.remove(); };
   try {

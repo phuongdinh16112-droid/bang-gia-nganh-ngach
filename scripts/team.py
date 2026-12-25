@@ -3,6 +3,8 @@
 # Trang (tab Bộ máy) so giờ chạy cuối với lịch từng bạn để báo đúng giờ / trễ / lỗi.
 # Có bạn trễ hoặc lỗi -> báo về điện thoại qua ntfy (mỗi sự cố 1 lần), chạy lại bình thường -> báo đã ổn.
 import json, os, sys, re, html, urllib.request, datetime as dt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ghnote   # chưa có khóa ntfy thì báo qua app GitHub
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/team.json"
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -68,8 +70,8 @@ put("vm", m, f"Brent {br.get('px', '—')} USD · VN-Index {'trên' if (m or {})
 
 st = load("alert_state.json") or {}
 key = bool(os.environ.get("NTFY_TOPIC"))
-S["bao"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": f"{sum(1 for v in st.values() if v == TODAY)} lệnh đã báo hôm nay", "key": key}
-if not key: S["bao"]["err"] = "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"; bad.append(S["bao"]["err"])
+S["bao"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": f"{sum(1 for v in st.values() if v == TODAY)} lệnh đã báo hôm nay" + (" · đang báo qua app GitHub" if not key and ghnote.on() else ""), "key": key, "gh": not key and ghnote.on()}
+if not key and not ghnote.on(): S["bao"]["err"] = "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"; bad.append(S["bao"]["err"])
 
 # ---- Giám sát: mã có lệnh còn giao dịch được không; tin thị trường (ngừng giao dịch, chuyển sàn, nghỉ lễ) ----
 UA = {"User-Agent": "Mozilla/5.0"}; gw = []; gev = []
@@ -129,7 +131,7 @@ for k in KIND:
 prev = _t0.get("open") or {}   # sự cố đã báo về điện thoại: bạn -> lúc báo
 topic = os.environ.get("NTFY_TOPIC")
 def ntfy(title, body, pri, tag):
-    if not topic: return False
+    if not topic: return ghnote.send(title, body)
     try:
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": title, "message": body, "priority": pri, "tags": [tag],
             "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#team"}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
@@ -138,7 +140,7 @@ def ntfy(title, body, pri, tag):
 hi = _t0.get("hi")
 seen = _t0.get("ev") or []; nev = [t_ for t_ in gev if t_ not in seen]   # tin thị trường mới: báo 1 lần
 if nev and ntfy("Giám đốc: tin thị trường cần xem", "\n".join(nev[:5]), 4, "rotating_light"): seen = (nev + seen)[:50]   # lần đầu có khóa: gửi tin chào để anh biết điện thoại đã kết nối
-if topic and not hi and ntfy("Giám đốc: đã kết nối điện thoại", "Từ giờ lệnh mua/bán và báo lỗi của cả phòng sẽ về máy này.", 3, "white_check_mark"): hi = TODAY
+if (topic or ghnote.on()) and not hi and ntfy("Giám đốc: đã kết nối điện thoại", "Từ giờ lệnh mua/bán và báo lỗi của cả phòng sẽ về máy này.", 3, "white_check_mark"): hi = TODAY
 new = {k: v for k, v in cur.items() if k not in prev}
 fix = [k for k in prev if k not in cur]
 opened = {k: v for k, v in prev.items() if k in cur}

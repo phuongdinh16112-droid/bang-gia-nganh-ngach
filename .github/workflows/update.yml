@@ -16,6 +16,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: update
@@ -44,11 +45,15 @@ jobs:
       - name: Báo lệnh cổ tức qua ntfy (8:30–14:30, mỗi lệnh một lần)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python3 scripts/alert.py || echo "::warning::Không báo được ntfy"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/alert.py || echo "::warning::Không báo được ntfy"
+          python3 scripts/live.py || echo "::warning::Sổ lệnh thật lỗi"
 
       - name: Giám đốc chấm các bước
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/team.py data/team.json || echo "::warning::Giám đốc lỗi"
 
       - name: Lưu dữ liệu
