@@ -1,8 +1,8 @@
 {
-"at": "2026-12-25T05:31:17Z",
+"at": "2026-12-25T06:08:23Z",
 "s": {
 "gia": {
-"at": "2026-12-25T04:45:45Z",
+"at": "2026-12-25T06:06:59Z",
 "n": "94 mã"
 },
 "nen": {
@@ -10,7 +10,7 @@
 "n": "94 mã"
 },
 "tin": {
-"at": "2026-12-25T05:30:21Z",
+"at": "2026-12-25T06:07:53Z",
 "n": "12 tin 24 giờ · 23 mã có tin đáng chú ý"
 },
 "doc": {
@@ -30,21 +30,21 @@
 "n": "1.059 đợt cổ tức từ 2014"
 },
 "sig": {
-"at": "2026-12-25T05:30:29Z",
+"at": "2026-12-25T06:08:02Z",
 "n": "31 mã sắp GDKHQ đang theo dõi · sổ lệnh đang giữ NTP, QTP"
 },
 "vm": {
-"at": "2026-12-25T05:30:29Z",
+"at": "2026-12-25T06:08:02Z",
 "n": "Brent 87.99 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-25T05:31:17Z",
-"n": "2 lệnh đã báo hôm nay · đang báo qua app GitHub",
+"at": "2026-12-25T06:08:23Z",
+"n": "3 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-25T05:31:17Z",
+"at": "2026-12-25T06:08:23Z",
 "n": "1 tin thị trường cần xem · ngày ngừng giao dịch đã ghi: 25/12",
 "ev": [
 "Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
@@ -122,13 +122,5 @@
 "nmax": {
 "nen": 94
 },
-"gate": {
-"d": "2026-12-25",
-"why": [
-"giá cũ 46 phút"
-],
-"held": [
-"MUA QTP · 50% vốn · tối đa 380 tr"
-]
-}
+"gate": null
 }

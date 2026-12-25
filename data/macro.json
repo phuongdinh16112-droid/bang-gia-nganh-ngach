@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-25",
- "at": "2026-12-25T05:30:29Z",
+ "at": "2026-12-25T06:08:02Z",
  "brent": {
   "d": "2026-12-25",
   "px": 87.99,
@@ -147,8 +147,8 @@
  "long": [
   "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
-  "Cước vận tải / container: cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
+  "Cước vận tải / container: cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn.",
   "Cao su: giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau."
  ],
  "news": [
@@ -353,6 +353,18 @@
    "u": "https://cafef.vn/chung-tay-vi-nguon-nuoc-ben-vung-188261223132835308.chn"
   },
   {
+   "t": "Cả thế giới chiêm ngưỡng siêu trăng cuối cùng của năm 2026 thắp sáng bầu trời đêm Giáng sinh",
+   "u": "https://cafef.vn/ca-the-gioi-chiem-nguong-sieu-trang-cuoi-cung-cua-nam-2026-thap-sang-bau-troi-dem-giang-sinh-188261225110313286.chn"
+  },
+  {
+   "t": "Campuchia siết giao dịch liên ngân hàng vì lo tấn công mạng",
+   "u": "https://cafef.vn/campuchia-siet-giao-dich-lien-ngan-hang-vi-lo-tan-cong-mang-188261225121633821.chn"
+  },
+  {
+   "t": "Quốc gia có tiềm lực quân sự mạnh nhất thế giới chế tạo siêu tàu sân bay 100.000 tấn trị giá 13,4 tỷ USD, dài gấp 3 lần sân bóng đá, đã hoàn thành 99%",
+   "u": "https://cafef.vn/quoc-gia-co-tiem-luc-quan-su-manh-nhat-the-gioi-che-tao-sieu-tau-san-bay-100000-tan-tri-gia-134-ty-usd-dai-gap-3-lan-san-bong-da-da-hoan-thanh-99-188261225114251755.chn"
+  },
+  {
    "t": "Nvidia đứng trước nguy cơ mất thị trường Trung Quốc, có thể mất trắng 44 tỷ USD",
    "u": "https://cafef.vn/nvidia-dung-truoc-nguy-co-mat-thi-truong-trung-quoc-co-the-mat-trang-44-ty-usd-188261225093752752.chn"
   },
@@ -459,18 +471,6 @@
   {
    "t": "Tướng Mỹ kêu gọi Lầu Năm Góc mua sắm 'các loại vũ khí của tương lai'",
    "u": "https://cafef.vn/tuong-my-keu-goi-lau-nam-goc-mua-sam-cac-loai-vu-khi-cua-tuong-lai-18826122412283674.chn"
-  },
-  {
-   "t": "DN Mỹ chia định mức đất hiếm, rút dự trữ đệm, ráo riết tìm cách thoát bóng Trung Quốc trước \"hiểm cảnh\"",
-   "u": "https://cafef.vn/dn-my-chia-dinh-muc-dat-hiem-rut-du-tru-dem-rao-riet-tim-cach-thoat-bong-trung-quoc-truoc-hiem-canh-18826122413405057.chn"
-  },
-  {
-   "t": "Phá vây cho Kaliningrad, Nga mở rộng tiền đồn trên biển Baltic",
-   "u": "https://cafef.vn/pha-vay-cho-kaliningrad-nga-mo-rong-tien-don-tren-bien-baltic-188261224134343007.chn"
-  },
-  {
-   "t": "Đội kỹ sư lão luyện của Nga vừa \"tạo đột phá khó tin\" cho dòng tiêm kích Sukhoi trứ danh",
-   "u": "https://cafef.vn/doi-ky-su-lao-luyen-cua-nga-vua-tao-dot-pha-kho-tin-cho-dong-tiem-kich-sukhoi-tru-danh-188261224143722509.chn"
   }
  ],
  "hh": {
@@ -490,9 +490,9 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Mới nhất: Việt Nam sẽ có thêm Sân bay quốc tế ở vùng đất sở hữu Công v”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (14 bài, vd: “Mới nhất: Việt Nam sẽ có thêm Sân bay quốc tế ở vùng đất sở hữu Công v”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Campuchia siết giao dịch liên ngân hàng vì lo tấn công mạng”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (2 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (1 bài, vd: “Thiếu tướng Mikhailov Tư lệnh Sư đoàn 144 bị thương nặng sau đòn tấn c”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một”) Dòng tiền ngoại hỗ trợ thị trường chung.",
   "Brent -11,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
@@ -501,7 +501,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 13,
+   "n": 14,
    "ex": "Mới nhất: Việt Nam sẽ có thêm Sân bay quốc tế ở vùng đất sở hữu Công viên địa chất toàn cầu UNESCO?",
    "u": "https://cafef.vn/moi-nhat-viet-nam-se-co-them-san-bay-quoc-te-o-vung-dat-so-huu-cong-vien-dia-chat-toan-cau-unesco-188261225102123745.chn",
    "plus": [
@@ -510,6 +510,21 @@
    ],
    "minus": [],
    "ch": "giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý"
+  },
+  {
+   "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
+   "n": 2,
+   "ex": "Campuchia siết giao dịch liên ngân hàng vì lo tấn công mạng",
+   "u": "https://cafef.vn/campuchia-siet-giao-dich-lien-ngan-hang-vi-lo-tan-cong-mang-188261225121633821.chn",
+   "plus": [
+    "Dầu khí thượng nguồn",
+    "Vận tải biển",
+    "Phân bón & hóa chất"
+   ],
+   "minus": [
+    "Dịch vụ hàng không"
+   ],
+   "ch": "nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên"
   },
   {
    "th": "Cước vận tải / container",
@@ -522,21 +537,6 @@
    ],
    "minus": [],
    "ch": "cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn"
-  },
-  {
-   "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 1,
-   "ex": "Thiếu tướng Mikhailov Tư lệnh Sư đoàn 144 bị thương nặng sau đòn tấn công",
-   "u": "https://cafef.vn/thieu-tuong-mikhailov-tu-lenh-su-doan-144-bi-thuong-nang-sau-don-tan-cong-188261224194733924.chn",
-   "plus": [
-    "Dầu khí thượng nguồn",
-    "Vận tải biển",
-    "Phân bón & hóa chất"
-   ],
-   "minus": [
-    "Dịch vụ hàng không"
-   ],
-   "ch": "nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên"
   },
   {
    "th": "Cao su",
