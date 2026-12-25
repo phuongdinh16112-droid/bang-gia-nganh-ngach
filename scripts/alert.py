@@ -75,13 +75,19 @@ for q in d.get("pre") or []:
 # Sổ lệnh (data/book.json): lệnh đã báo giữ nguyên, không tính lại theo giá mới (giá vượt/rớt ngưỡng 5% không làm mất mã đang giữ)
 bk_f = "data/book.json"
 BK = json.load(open(bk_f)) if os.path.exists(bk_f) else {"upto": "", "buys": []}
+try: LVT = json.load(open("data/live.json")).get("t") or {}   # trạng thái khớp do live.py đối chiếu giá thấp nhất phiên
+except Exception: LVT = {}
+NOFILL, RESIZE = [], []
 for b_ in BK["buys"]:
     s_, got, sd, ex, pre, p0 = b_[:6]
+    lv_ = LVT.get(f"{s_}:{got}") or []
+    if len(lv_) > 8 and lv_[8] == "không khớp": NOFILL.append((s_, got)); continue   # hết hạn chờ mua mà giá chưa chạm mức đặt: bỏ khỏi sổ, trả vốn
     x = next((y for y in C if y["s"] == s_ and bool(y.get("pre")) == bool(pre)), None) or next((y for y in C if y["s"] == s_), None)
     if not x:
         if today > sd: continue
         x = {"s": s_, "ex": ex, "sd": sd, "a": got, "b": got, "p": px.get(s_) or p0, "d": 0, "dy": 0, "score": 0, "stub": True, "got": None}; C.append(x)
     x["bk"] = got; x["bpct"] = b_[6] if len(b_) > 6 else None
+    if (x["bpct"] or 0) > 0.25 and not (len(lv_) > 8 and lv_[8] == "khớp"): RESIZE.append((s_, got, x["bpct"])); x["bpct"] = 0.25   # lệnh chưa khớp theo luật mới: mỗi mã ≤ 25% vốn
 # Ngày mã ngừng giao dịch (data/halt.json, Giám sát tự ghi khi cả sàn không khớp lệnh): không mua; ngày bán dời sang phiên giao dịch kế tiếp
 try: HALT = json.load(open("data/halt.json"))
 except Exception: HALT = {}
@@ -120,6 +126,11 @@ if C:
 f = lambda v: f"{v:,.0f}".replace(",", ".")
 dm = lambda s: s[8:10] + "/" + s[5:7]
 msgs = []
+for s_, got in NOFILL:
+    msgs.append((f"nofill:{s_}:{got}", f"HUỶ chờ mua {s_}", f"Lệnh chờ mua báo ngày {dm(got)} đã hết hạn mà giá thấp nhất phiên chưa chạm mức đặt: không khớp. Đã bỏ khỏi sổ, phần vốn này trả về tiền rảnh"))
+for s_, got, p_ in RESIZE:
+    msgs.append((f"resize:{s_}:{got}", f"SỬA chờ mua {s_} · 25% vốn", f"Luật mới mỗi mã tối đa 25% vốn: lệnh chờ mua báo ngày {dm(got)} giảm từ {p_ * 100:.0f}% còn 25% vốn. Mức giá đặt giữ nguyên"))
+BUYK = ("buy", "pre-buy", "dip-buy", "bn-buy", "ln-buy", "hh-buy", "cq-buy")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
 for x in C:   # mã đang giữ bị ngừng giao dịch hôm nay: báo dời lệnh bán
     if x["got"] and x["got"] < today <= x["sd"] and hl(x, today):
         msgs.append((f"halt:{x['s']}:{today}", f"{x['s']} ngừng giao dịch hôm nay", ((HALT.get("w") or {}).get(today) or "Mã tạm ngừng giao dịch") + f". Không đặt lệnh hôm nay, bán ATC {dm(x['sd'])}" + (f", trước GDKHQ {dm(x['ex'])}" if x.get("ex") else "")))
@@ -216,13 +227,13 @@ if (920 <= hm <= 1130 or 1310 <= hm <= 1430) and _age("data/quotes.json") > 30: 
 if _age("data/signals.json") > 26 * 60: gate.append("Tín hiệu chưa chạy lại từ hôm qua")
 if gate:
     for key, title, body in msgs:
-        if key not in st and title.startswith(("MUA", "ĐẶT CHỜ")): held.append(title)
+        if key not in st and key.split(":")[0] in BUYK: held.append(title)
     if held: msgs.append((f"gate:{today}", "Giám đốc giữ lệnh MUA", "Dữ liệu lỗi: " + "; ".join(gate) + ". Đang giữ: " + "; ".join(held[:5]) + ". Sửa xong lượt sau gửi bù."))
 try: json.dump({"d": today, "why": gate, "held": held}, open("data/gate.json", "w"), ensure_ascii=False)
 except Exception: pass
 for key, title, body in msgs:
     if key in st: continue
-    if gate and title.startswith(("MUA", "ĐẶT CHỜ")): continue   # Giám đốc giữ lại
+    if gate and key.split(":")[0] in BUYK: continue   # Giám đốc giữ lại lệnh mua
     if not key.startswith("halt:") and key.count(":") >= 2 and hl({"s": key.split(":")[1], "sx": SXH.get(key.split(":")[1])}, today): continue   # mã ngừng giao dịch hôm nay: không báo mua/bán
     print(title, "|", body)
     if not topic:
@@ -237,6 +248,6 @@ for key, title, body in msgs:
 json.dump(st, open(st_f, "w"), ensure_ascii=False, indent=0)
 keep = add(today, -60); nb = {(b_[0], b_[1]): b_ for b_ in BK["buys"]}
 for x in C:
-    if x.get("got") and x["got"] >= keep: nb[(x["s"], x["got"])] = [x["s"], x["got"], x["sd"], x.get("ex"), 1 if x.get("pre") else 0, round(x.get("p") or 0), x.get("pct")]
+    if x.get("got") and x["got"] >= keep: nb[(x["s"], x["got"])] = [x["s"], x["got"], x["sd"], x.get("ex"), 1 if x.get("pre") else 0, round(x.get("p") or 0), x.get("pct")] + ([x["b"], add(x["b"], -5)] if x.get("b") else [])   # [7] hạn mua, [8] từ ngày này chờ giá tham chiếu
 json.dump({"upto": today, "buys": sorted((b_ for b_ in nb.values() if b_[2] >= keep), key=lambda b_: b_[1])}, open(bk_f, "w"), ensure_ascii=False, indent=0)
 print("đã xét", len(C), "mã, đang giữ", list(pos))

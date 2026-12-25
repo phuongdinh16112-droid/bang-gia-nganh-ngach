@@ -69,8 +69,10 @@ r = load("research.json"); bt = load("backtest.json")
 put("ng", r, f"{(r or {}).get('n', 0):,} đợt cổ tức từ {str((r or {}).get('from', ''))[:4]}".replace(",", "."), bool(r and bt), "Backtest lỗi")
 
 g = load("signals.json"); ev = (g or {}).get("ev") or []
-bk = (load("book.json") or {}).get("buys") or []; held = sorted({b_[0] for b_ in bk if b_[1] <= TODAY <= b_[2]})
-put("sig", g, f"{len(ev)} mã sắp GDKHQ đang theo dõi" + (f" · sổ lệnh đang giữ {', '.join(held)}" if held else ""), g is not None, "Tín hiệu lỗi")
+bk = (load("book.json") or {}).get("buys") or []; lvt = (load("live.json") or {}).get("t") or {}   # chỉ tính "đang giữ" khi giá đã chạm mức đặt (live.py đối chiếu)
+stt = lambda b_: ((lvt.get(f"{b_[0]}:{b_[1]}") or [None] * 9) + [None] * 9)[8]
+held = sorted({b_[0] for b_ in bk if b_[1] <= TODAY <= b_[2] and stt(b_) == "khớp"}); wait = sorted({b_[0] for b_ in bk if b_[1] <= TODAY <= b_[2] and stt(b_) in (None, "chờ")})
+put("sig", g, f"{len(ev)} mã sắp GDKHQ đang theo dõi" + (f" · đang giữ {', '.join(held)}" if held else "") + (f" · chờ khớp {', '.join(wait)}" if wait else ""), g is not None, "Tín hiệu lỗi")
 
 m = load("macro.json"); br = (m or {}).get("brent") or {}
 put("vm", m, f"Brent {br.get('px', '—')} USD · VN-Index {'trên' if (m or {}).get('vni', {}).get('up') else 'dưới'} MA50" if isinstance(br, dict) else "", m is not None, "Vĩ mô lỗi", "at" if (m or {}).get("at") else "asof")
