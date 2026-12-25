@@ -1,8 +1,8 @@
 {
-"at": "2026-12-25T04:17:25Z",
+"at": "2026-12-25T04:22:25Z",
 "s": {
 "gia": {
-"at": "2026-12-25T04:14:46Z",
+"at": "2026-12-25T04:22:04Z",
 "n": "94 mã"
 },
 "nen": {
@@ -38,13 +38,13 @@
 "n": "Brent 87.99 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-25T04:17:25Z",
+"at": "2026-12-25T04:22:25Z",
 "n": "0 lệnh đã báo hôm nay",
 "key": false,
 "err": "Chưa có khóa NTFY_TOPIC trong GitHub Secrets"
 },
 "gs": {
-"at": "2026-12-25T04:17:25Z",
+"at": "2026-12-25T04:22:25Z",
 "n": "1 tin thị trường cần xem · ngày ngừng giao dịch đã ghi: 25/12",
 "ev": [
 "Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
