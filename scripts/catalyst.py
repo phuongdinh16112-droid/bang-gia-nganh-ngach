@@ -29,6 +29,6 @@ def tags(s, t):
             try: a = float(m.group(1).replace(".", ""))
             except ValueError: a = None
         out.append(("cash", 1, f"cổ tức tiền {a:,.0f}đ/cp".replace(",", ".") if a else "cổ tức tiền", ) + ((a,) if a else ()))
-    if _STRAT.search(t): out.append(("strat", 1.5, "đối tác chiến lược/M&A/lên HOSE"))
+    if _STRAT.search(t) and not re.search(r"địa giới|địa chỉ|đơn vị hành chính|tỉnh|xã|phường", t, re.I): out.append(("strat", 1.5, "đối tác chiến lược/M&A/lên HOSE"))   # sáp nhập tỉnh/xã: không phải M&A
     if _BAD.search(t): out.append(("bad", -2, "cảnh báo/xử phạt"))
     return out
