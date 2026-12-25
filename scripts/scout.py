@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from groups import UA
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/scout.json"
 NOW = datetime.datetime.now(datetime.timezone.utc); VN = NOW + datetime.timedelta(hours=7); today = VN.date()
-DYMIN, BONMIN, MAXDOC = 15, 50, int(os.environ.get("MAXDOC", "25"))
+DYMIN, BONMIN, MAXDOC = 15, 50, int(os.environ.get("MAXDOC", "45"))
 old = {}
 try: old = json.load(open(OUT))
 except Exception: pass
@@ -21,7 +21,10 @@ def get(u, raw=True, t=40):
             return b if raw == "b" else b.decode("utf-8", "replace") if raw else json.loads(b)
         except Exception: time.sleep(1 + 2 * i)
     return None
-U = sorted(set(json.load(open("data/qend_uni.json"))) | set((json.load(open("data/base.json")).get("base") or {})))
+try:   # toàn thị trường: mọi cổ phiếu HOSE, HNX, UPCoM
+    U = sorted(x["stock_code"] for x in get("https://bgapidatafeed.vps.com.vn/getlistallstock", raw=False) if x.get("type") == "S" and re.fullmatch(r"[A-Z0-9]{3}", x.get("stock_code") or ""))
+except Exception: U = []
+if len(U) < 1000: U = sorted(set(U) | set(json.load(open("data/qend_uni.json"))) | set((json.load(open("data/base.json")).get("base") or {})))
 if os.environ.get("ONLY"): U = os.environ["ONLY"].split(",")
 DOCT = re.compile(r"(tài liệu|nghị quyết|tờ trình|biên bản|thông báo mời họp).{0,50}(đại hội|đhđcđ|đhcđ)|lấy ý kiến cổ đông|nghị quyết (hđqt|hội đồng quản trị).{0,80}(cổ tức|phát hành|tăng vốn)|phương án.{0,40}(cổ tức|phát hành cổ phiếu)", re.I)
 def docs(s):
@@ -83,30 +86,34 @@ def read(u):
         if c > cash: cash, snip = c, sn
         bon = max(bon, bo)
     return {"cash": round(cash, 2), "bon": round(bon, 1), "snip": snip}
-new = [x for x in D if x[3] not in cache][:MAXDOC]
+# đọc trước tài liệu/nghị quyết ĐHCĐ, tờ trình, lấy ý kiến cổ đông; trong cùng loại đọc văn bản mới nhất trước, còn lại để lượt sau
+rk = lambda x: (0 if re.search(r"đại hội|đhđcđ|đhcđ|lấy ý kiến|tờ trình", x[2], re.I) else 1, "" if not x[1] else "".join(chr(255 - ord(c)) for c in x[1]))
+new = sorted((x for x in D if x[3] not in cache), key=rk)[:MAXDOC]
 for s, d, t, u in new: cache[u] = {"s": s, "d": d, "t": t[:160], **read(u)}
-px = {}
-syms = sorted({v["s"] for v in cache.values() if v.get("cash") or v.get("bon")})
-for i in range(0, len(syms), 60):
+px, lq = {}, {}
+def hist(s):   # giá đóng cửa thật (chưa điều chỉnh) và giá trị khớp TB 20 phiên (tỷ), nguồn CafeF
     try:
-        for q in json.loads(get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(syms[i:i + 60]))):
-            v = q.get("lastPrice") or q.get("r")
-            if v: px[q["sym"]] = v * 1000
-    except Exception: pass
+        a = json.loads(get(f"https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol={s}&StartDate=&EndDate=&PageIndex=1&PageSize=20"))["Data"]["Data"]
+        return s, a[0]["GiaDongCua"] * 1000, sum(x.get("GiaTriKhopLenh") or 0 for x in a) / max(len(a), 1)
+    except Exception: return s, None, None
+with ThreadPoolExecutor(6) as ex:
+    for s_, p_, l_ in ex.map(hist, sorted({v["s"] for v in cache.values() if v.get("cash") or v.get("bon")})):
+        if p_: px[s_], lq[s_] = p_, round(l_, 2)
 keep = (today - datetime.timedelta(days=60)).isoformat()
 cache = {u: v for u, v in cache.items() if v.get("d", "") >= keep}
 items = []
 for u, v in cache.items():
     p = px.get(v["s"]); dy = round(v["cash"] * 100 / p * 100, 1) if p and v.get("cash") else 0
     if dy >= DYMIN or v.get("bon", 0) >= BONMIN:
-        items.append({"s": v["s"], "d": v["d"], "t": v["t"], "u": u, "cash": v["cash"], "dy": dy, "bon": v.get("bon", 0), "px": p, "snip": v.get("snip", "")})
+        items.append({"s": v["s"], "d": v["d"], "t": v["t"], "u": u, "cash": v["cash"], "dy": dy, "bon": v.get("bon", 0), "px": p, "lq": lq.get(v["s"]), "snip": v.get("snip", "")})
 items.sort(key=lambda x: x["d"], reverse=True)
 sent = set(old.get("sent") or [])
 topic = os.environ.get("NTFY_TOPIC")
 for x in items:
     k = f"{x['s']}:{x['d']}"
     if k in sent or not topic: continue
-    w = " · ".join(z for z in [f"cổ tức tiền {x['cash']:g}% mệnh giá (~{x['dy']:g}% giá)" if x["dy"] >= DYMIN else "", f"thưởng/cổ tức cổ phiếu {x['bon']:g}%" if x["bon"] >= BONMIN else ""] if z)
+    w = " · ".join(z for z in [f"cổ tức tiền {x['cash']:g}% mệnh giá (~{x['dy']:g}% giá)" if x["dy"] >= DYMIN else "", f"thưởng/cổ tức cổ phiếu {x['bon']:g}%" if x["bon"] >= BONMIN else "",
+                          f"thanh khoản thấp ~{x['lq'] * 1000:.0f} tr/phiên" if x.get("lq") is not None and x["lq"] < 1 else ""] if z)
     try:
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": f"Săn tin: {x['s']} {w}", "message": f"{x['t']} ({x['d']}). Tin để anh xem, chưa phải lệnh.", "priority": 4, "tags": ["mag"], "click": x["u"]}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         sent.add(k)
