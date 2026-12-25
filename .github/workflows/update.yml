@@ -31,6 +31,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # lấy bản mới nhất lúc chạy (lượt xếp hàng không dùng bản cũ lúc kích hoạt → không gửi trùng lệnh)
 
       - name: Giá trực tiếp
         run: python3 scripts/quotes.py data/quotes.json || echo "::warning::Không lấy được giá"

@@ -1,7 +1,7 @@
-name: Săn tin
+name: Phòng Tin & Phân tích
 
-# Nhân viên Săn tin (scripts/scout.py): 6 máy đọc song song văn bản ĐHCĐ/HĐQT toàn thị trường (mỗi máy ~1/6 số mã, tối đa 40 văn bản),
-# rồi Giám đốc gộp, phân tích (giá đã chạy bao nhiêu, mua tối đa bao nhiêu theo thanh khoản) và báo điện thoại
+# Phòng Tin & Phân tích: 6 máy Săn tin (scripts/scout.py) đọc song song văn bản ĐHCĐ/HĐQT và gom tin xúc tác toàn thị trường (mỗi máy ~1/6 số mã),
+# rồi gộp; Phân tích đón sóng (scripts/analyst.py) ghép tin gốc + lãi đột biến + dòng tiền thành nhận định từng mã, báo điện thoại để anh tự quyết
 on:
   schedule:
     - cron: "40 0 * * 1-6"    # 7:40 giờ VN
@@ -29,6 +29,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # lấy bản mới nhất lúc chạy (lượt xếp hàng không dùng bản cũ lúc kích hoạt → không gửi trùng lệnh)
       - name: Cài đọc PDF, OCR tiếng Việt
         run: sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-vie >/dev/null || echo "::warning::Không cài được OCR"
       - name: Đọc văn bản (máy ${{ matrix.i }})
@@ -49,6 +51,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # lấy bản mới nhất lúc chạy (lượt xếp hàng không dùng bản cũ lúc kích hoạt → không gửi trùng lệnh)
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -61,11 +65,16 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/scout.py data/scout.json || echo "::warning::Săn tin lỗi"
+      - name: Phân tích đón sóng (ghép tin gốc, lãi đột biến, dòng tiền)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/analyst.py data/analyst.json || echo "::warning::Phân tích lỗi"
       - name: Lưu
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/scout.json data/scout_cache.json data/gh_issue.json 2>/dev/null || git add data/scout.json data/scout_cache.json
+          for f in data/scout.json data/scout_cache.json data/tin_cat.json data/analyst.json data/gh_issue.json; do [ ! -f $f ] || git add $f; done
           if git diff --cached --quiet; then echo "Không có thay đổi"; else
             git commit -m "Săn tin $(TZ=Asia/Ho_Chi_Minh date '+%d/%m %H:%M')"
             for i in 1 2 3; do git push && break; git pull --rebase -X ours; done

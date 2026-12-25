@@ -55,6 +55,13 @@ so = load("scout.json"); si = (so or {}).get("items") or []
 left = (so or {}).get("left") or 0
 put("san", so, f"{(so or {}).get('scan', 0)} mã · {(so or {}).get('docs', 0)} văn bản ĐHCĐ/HĐQT 10 ngày" + (f" · còn {left} chưa đọc" if left else "") + f" · {len({x['s'] for x in si})} mã có cổ tức/thưởng lớn bất thường",
     so is not None and left <= 90, "Săn tin lỗi" if so is None else f"Săn tin tồn {left} văn bản chưa đọc")
+an = load("analyst.json"); ai = (an or {}).get("items") or []
+put("pt", an, f"{len(ai)} nhận định · {sum(1 for x in ai if x.get('v') == 'Đáng theo dõi')} mã đáng theo dõi" + (f": {', '.join(x['s'] for x in ai if x.get('v') == 'Đáng theo dõi')[:40]}" if any(x.get('v') == 'Đáng theo dõi' for x in ai) else ""),
+    an is not None, "Phân tích đón sóng lỗi")
+tc = load("tin_cat.json"); ncd = len((an or {}).get("cd") or [])
+put("cd", tc, f"{ncd} giao dịch tổ chức/nội bộ 10 ngày · {sum(len(v) for v in ((tc or {}).get('c') or {}).values())} tin xúc tác 30 ngày", bool(tc and tc.get("c")), "Không gom được tin cổ đông lớn")
+_dep = [k for k in ("tin", "doc", "san", "pt", "cd") if S.get(k, {}).get("err")]
+S["tp"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": "Phòng 5 bạn " + ("ổn" if not _dep else "có lỗi: " + ", ".join(_dep))}
 sc = load("screen.json"); fl = (sc or {}).get("flags") or {}
 put("loc", sc, f"{len(fl)} mã đã soát, {sum(1 for v in fl.values() if v)} mã có cờ", bool(fl), "Lọc cờ trống")
 
@@ -106,9 +113,9 @@ gev = [w_ for w_ in gw if w_ not in gev] + gev   # sàn ngừng giao dịch là 
 S["gs"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": (f"{len(gev)} tin thị trường cần xem" if gev else "Không có tin ngừng giao dịch, chuyển sàn") + (f" · ngày ngừng giao dịch đã ghi: {', '.join(d_[8:10] + '/' + d_[5:7] for d_ in sorted(HJ['d']) if d_ >= TODAY)}" if any(d_ >= TODAY for d_ in HJ["d"]) else ""), "ev": gev[:6]}
 
 # ---- Soát giờ: cùng luật với trang (teamSt trong page.html) ----
-OWN = {"gs": "Soi lệnh", "gia": "Nhanh tay", "nen": "Cẩn thận", "tin": "Hóng chuyện", "doc": "Ham đọc", "san": "Thính tai", "loc": "Đa nghi", "ng": "Kỹ tính", "sig": "Canh lệnh", "vm": "Nhìn xa", "bao": "Nhắc việc"}
-NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "doc": "Đọc tài liệu", "san": "Săn tin", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô"}
-KIND = {"gs": "ses", "gia": "ses", "nen": "day", "tin": "news", "doc": "day", "san": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news"}
+OWN = {"gs": "Soi lệnh", "gia": "Nhanh tay", "nen": "Cẩn thận", "tin": "Hóng chuyện", "doc": "Ham đọc", "san": "Thính tai", "loc": "Đa nghi", "ng": "Kỹ tính", "sig": "Canh lệnh", "vm": "Nhìn xa", "bao": "Nhắc việc", "pt": "Suy luận", "cd": "Soi két"}
+NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "doc": "Đọc tài liệu", "san": "Săn tin", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô", "pt": "Phân tích đón sóng", "cd": "Cổ đông lớn"}
+KIND = {"gs": "ses", "gia": "ses", "nen": "day", "tin": "news", "doc": "day", "san": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news", "pt": "day", "cd": "day"}
 ago = lambda m: f"{m:.0f} phút" if m < 60 else f"{m / 60:.0f} giờ"
 def late(kind, at):
     if not at: return "chưa chạy lần nào"

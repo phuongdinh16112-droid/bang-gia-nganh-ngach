@@ -41,8 +41,10 @@ if not codes:  # VNDirect chặn → danh sách toàn sàn của VPS
 if not codes:  # dự phòng khi VNDirect chặn: danh sách mã trong data/screen.json
     import os
     codes = (os.environ.get("CODES") or "").split(",") if os.environ.get("CODES") else []
+Wy, Wq = prevq(y, q)   # quý đã kết thúc gần nhất (đã/đang báo cáo)
+if (today - qend(Wy, Wq)).days < 25: Wy, Wq = prevq(Wy, Wq)   # chưa tới hạn báo cáo: lấy quý trước
 def fin(s):
-    d = get(f"https://www.fireant.vn/api/Data/Finance/LastestFinancialReports?symbol={s}&type=2&year={Ly}&quarter={Lq}&count=12")
+    d = get(f"https://www.fireant.vn/api/Data/Finance/LastestFinancialReports?symbol={s}&type=2&year={max((Ly, Lq), (Wy, Wq))[0]}&quarter={max((Ly, Lq), (Wy, Wq))[1]}&count=12")
     if not isinstance(d, list): return s, None
     rows = [r for r in d if "lợi nhuận sau thuế" in (r.get("Name") or "").lower()]
     ni = [r for r in rows if "công ty mẹ" in r["Name"].lower()] or [r for r in rows if "không kiểm soát" not in r["Name"].lower()]
@@ -52,11 +54,15 @@ def fin(s):
     by = {str(r.get("ID")): f(r) for r in d}   # 5 LN gộp, 6/7 DT/CP tài chính, 8 liên kết, 9 CP bán hàng, 10 CP quản lý, 14 LN khác, 15 LN trước thuế
     return s, (f(ni[0]), f(rv[0]) if rv else {}, by)
 with ThreadPoolExecutor(10) as ex: F = dict(ex.map(fin, codes))
-cand = []
+cand = []; wide = []   # wide: mọi mã lãi quý tăng mạnh / lỗ sang lãi (không qua bộ lọc) cho Phòng Tin & Phân tích tự suy luận
 for s, v in F.items():
     if not v: continue
     ni, rv, by = v
     pc, pb = ni.get((Ly, Lq)), ni.get((Ly - 1, Lq)); base = ni.get((Ty - 1, Tq))
+    wc, wb = ni.get((Wy, Wq)), ni.get((Wy - 1, Wq))   # quý đã báo gần nhất
+    if wc is not None and wb is not None and wc >= 5e9:
+        if wb <= 0: wide.append({"s": s, "tag": "lỗ sang lãi", "pg": 9999, "ni": round(wc / 1e9, 1), "nib": round(wb / 1e9, 1)})
+        elif wc / wb - 1 >= 0.5: wide.append({"s": s, "pg": round((wc / wb - 1) * 100), "ni": round(wc / 1e9, 1), "nib": round(wb / 1e9, 1)})
     hist = [ni[(yy, qq)] for yy in (Ty - 1, Ty - 2) for qq in (1, 2, 3, 4) if (yy, qq) in ni]
     if None in (pc, pb, base) or pb <= 0 or base <= 0 or len(hist) < 5: continue
     avg = statistics.mean(hist); rc, rb = rv.get((Ly, Lq)), rv.get((Ly - 1, Lq))
@@ -113,6 +119,6 @@ if st == "hold":
         for c in cand:
             if len(picks) >= 8: break
             if c["s"] not in have: picks.append(dict(c, d=today.isoformat())); have.add(c["s"])
-out = {"at": today.isoformat(), "q": f"Q{Lq}/{Ly}", "buy": b, "sell": e, "st": st, "n": len([1 for v in F.values() if v and (Ly, Lq) in v[0]]), "picks": picks}
+out = {"at": today.isoformat(), "q": f"Q{Lq}/{Ly}", "buy": b, "sell": e, "st": st, "n": len([1 for v in F.values() if v and (Ly, Lq) in v[0]]), "picks": picks, "wq": f"Q{Wq}/{Wy}", "wide": sorted(wide, key=lambda x: -x["pg"])[:150]}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False)[:600])
