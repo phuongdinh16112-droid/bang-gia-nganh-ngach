@@ -565,7 +565,7 @@ function bonusHTML(today) {
     if (today > nw || (x.fl && x.fl.length > 1 && !x.lock)) continue;   // lock: đã vào cửa sổ mua khi đạt điều kiện → giữ tới khi bán
     const rf = TIN.rf[x.s] || [px, 0, 0], lim = lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]), z = addSess(x.ex, -5);
     if (today < a) st = ['wait', 'CHỜ', `Từ ${dmy(a)} đặt chờ mua −2% tham chiếu · bán cổ cũ ATC ${dmy(x.ex)}`];
-    else if (today <= b) st = ['buy', 'MUA', `<b>Đặt chờ mua ${today < z ? fmtP(lim) + '</b> (−2% tham chiếu)' : fmtP(rf[0]) + '</b> (tham chiếu)'} · hạn ${dmy(b)} · bán cổ cũ ATC ${dmy(x.ex)}`];
+    else if (today <= b) st = ['buy', 'MUA', `<b>Đặt chờ mua ${today < z ? fmtP(lim) + '</b>' : fmtP(rf[0]) + '</b>'} · hạn ${dmy(b)} · bán cổ cũ ATC ${dmy(x.ex)}`];
     else if (today < x.ex) st = ['hold', 'GIỮ', `Bán cổ cũ ATC ${dmy(x.ex)}`];
     else if (today === x.ex) st = ['sell', 'BÁN hôm nay', 'Bán cổ cũ ATC hôm nay · cổ mới về thì bán'];
     else st = ['hold', 'CHỜ CỔ VỀ', 'Cổ mới về tài khoản thì bán ngay'];
@@ -573,7 +573,7 @@ function bonusHTML(today) {
   }
   TIN.BL = R;
   if (!R.length) return '';
-  return `<h3 class="dn2">Cổ thưởng <span class="sub">tỷ lệ ≥ 20% · GTGD ≥ 1 tỷ · chờ −2% từ trước GDKHQ 16 phiên, 5 phiên cuối chờ tham chiếu · tiền rảnh, ≤ 1/3 vốn/mã</span></h3>
+  return `<h3 class="dn2">Cổ thưởng</h3>
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">Tín hiệu</th><th>Giá</th><th class="l">Việc cần làm</th><th>GDKHQ</th><th>Tỷ lệ</th></tr></thead><tbody>
   ${R.map((x) => `<tr class="r-${x.st[0]}"><td><b>${esc(x.s)}</b></td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${dmy(x.ex)}</td><td class="up">${fmtN(x.r, 0)}% <span class="sub">${esc(x.kind)}</span></td></tr>`).join('')}
   </tbody></table></div>`;
@@ -649,7 +649,7 @@ function drawTin() {
     }
   }
   // lệnh chờ bán như backtest (cả lệnh mua sớm): giá vốn +10%; 5 phiên cuối (giữ ≥ 2 phiên) hạ xuống +4,5% tham chiếu; không khớp thì ATC ngày bán
-  const sp = (x, sd) => ((rf) => { const w = [addSess(x.sd, -5), addSess(x.got, 2)].sort()[1]; return today >= w ? `<b>đặt chờ bán ${fmtP(lvUp(rf[0], 4.5, x.sx || 'HOSE', rf[1]))}</b> (+4,5% tham chiếu) hoặc giá vốn +10% nếu thấp hơn · không khớp thì ATC ${sd}` : `<b>đặt chờ bán giá vốn +10%</b> · từ ${dmy(w)} hạ xuống +4,5% tham chiếu · không khớp thì ATC ${sd}`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0]);
+  const sp = (x, sd) => ((rf) => { const w = [addSess(x.sd, -5), addSess(x.got, 2)].sort()[1]; return today >= w ? `<b>đặt chờ bán ${fmtP(lvUp(rf[0], 4.5, x.sx || 'HOSE', rf[1]))}</b> hoặc giá vốn +10% nếu thấp hơn · không khớp thì ATC ${sd}` : `<b>đặt chờ bán giá vốn +10%</b> · từ ${dmy(w)} hạ xuống +4,5% tham chiếu · không khớp thì ATC ${sd}`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0]);
   const hz = (x, st) => { if (!st || !haltOn(x, today)) return st; const w = ((TIN.halt || {}).w || {})[today] || 'Mã tạm ngừng giao dịch hôm nay';
     if (x.got && x.got < today) return ['hold', 'NGỪNG GD', `${w} · hôm nay không đặt lệnh được · bán ATC ${dmy(x.sd)}${x.ex ? ', trước GDKHQ ' + dmy(x.ex) : ''}`];
     return !x.got && inWin(x, today) ? ['wait', 'NGỪNG GD', `${w} · không mua hôm nay · từ ${dmy(nextOpen(x, today))} mua nếu còn chỗ, hạn ${dmy(x.b)}`] : st; };
@@ -662,16 +662,16 @@ function drawTin() {
     }
     if (x.pre) {   // chưa có công bố, mua theo lịch năm trước
       if (x.got && today > x.sd) continue;
-      const why = `chưa công bố, năm trước công bố ${dmy(x.qpub.slice(0, 10))} · dự kiến ~${dmy(x.P)}`;
-      if (x.got && x.got < today) st = today >= x.sd ? ['sell', 'BÁN hôm nay', `Tới ${dmy(x.sd)} chưa công bố cổ tức → bán ATC hôm nay`] : ['hold', 'GIỮ', `Mua từ ${dmy(x.got)} · ${sp(x, sd)} (chưa có tin cổ tức) · có tin thì giữ tới trước GDKHQ 3 phiên · ${why}${t0(x, today)}`];
-      else if (x.got === today) st = ['buy', 'MUA', `${((rf) => { const atc = addSess(x.b, -5); return today < atc ? `<b>Đặt chờ mua ${fmtP(lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]))}</b> (−2% tham chiếu), không khớp thì mai đặt lại · từ ${dmy(atc)} chờ giá tham chiếu` : `<b>Đặt chờ mua ${fmtP(rf[0])}</b> (giá tham chiếu)`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0])} · mua đến ${dmy(x.b)} · ${why} · chưa có tin tới ${dmy(x.sd)} thì bán ATC · ${(x.sx || 'HOSE') === 'HOSE' && x.val >= 1 ? 'dùng margin TK đuôi 8' : 'tiền mặt'}`];
+      const why = `dự kiến công bố ~${dmy(x.P)}`;
+      if (x.got && x.got < today) st = today >= x.sd ? ['sell', 'BÁN hôm nay', `Tới ${dmy(x.sd)} chưa công bố cổ tức → bán ATC hôm nay`] : ['hold', 'GIỮ', `Mua từ ${dmy(x.got)} · ${sp(x, sd)} · có tin thì giữ tới trước GDKHQ 3 phiên · ${why}${t0(x, today)}`];
+      else if (x.got === today) st = ['buy', 'MUA', `${((rf) => { const atc = addSess(x.b, -5); return today < atc ? `<b>Đặt chờ mua ${fmtP(lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]))}</b>, không khớp thì mai đặt lại · từ ${dmy(atc)} chờ giá tham chiếu` : `<b>Đặt chờ mua ${fmtP(rf[0])}</b>`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0])} · mua đến ${dmy(x.b)} · ${why} · chưa có tin tới ${dmy(x.sd)} thì bán ATC · ${(x.sx || 'HOSE') === 'HOSE' && x.val >= 1 ? 'dùng margin TK đuôi 8' : 'tiền mặt'}`];
       else if (today < x.a) st = ['wait', 'CHỜ', `Mua từ ${dmy(x.a)} nếu còn chỗ · ${why}`];
       else continue;
       L.push({...x, st: hz(x, st)}); continue;
     }
     if (x.got && today > x.sd && !x.own) continue;   // đã bán
-    if (x.got && (x.got < today || x.own)) st = today >= x.sd ? ['sell', today === x.sd ? 'BÁN hôm nay' : 'BÁN ngay', `ATC ${today === x.sd ? 'hôm nay' : 'ngay (đã qua ngày bán ' + sd + ')'}, trước GDKHQ ${dmy(x.ex)}`] : ['hold', 'GIỮ', `${x.own ? 'Đã mua' : 'Mua từ'} ${dmy(x.got)} · ${sp(x, sd)}${today <= x.b ? ((rf) => ` · <b>chưa khớp thì đặt chờ ${today >= addSess(x.b, -5) ? fmtP(rf[0]) + ' (tham chiếu)' : fmtP(lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]))}</b>`)(TIN.rf[x.s] || [x.ref || x.px, 0, 0]) : ''}${t0(x, today)}`];
-    else if (x.got === today) st = ['buy', 'MUA', `${++k > 1 || C.filter((y) => y.got === today).length > 1 ? 'Ưu tiên ' + k + ' · ' : ''}${((rf) => { const lim = lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]), atc = addSess(x.b, -5); return today < atc ? `<b>Đặt chờ mua ${fmtP(lim)}</b> (−2% tham chiếu), không khớp thì mai đặt lại · từ ${dmy(atc)} đặt chờ giá tham chiếu` : `<b>Đặt chờ mua ${fmtP(rf[0])}</b> (giá tham chiếu)`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0])} · mua đến ${dmy(x.b)} · bán ATC ${sd} · ${(x.sx || 'HOSE') === 'HOSE' && x.val >= 1 ? 'dùng margin TK đuôi 8' : 'tiền mặt'}${x.val < 0.5 ? ` · <span class="sub">ít thanh khoản: mỗi phiên ≤ ~${fmtN(x.val * 100, 0)} tr, rải nhiều phiên</span>` : ''}`];
+    if (x.got && (x.got < today || x.own)) st = today >= x.sd ? ['sell', today === x.sd ? 'BÁN hôm nay' : 'BÁN ngay', `ATC ${today === x.sd ? 'hôm nay' : 'ngay (đã qua ngày bán ' + sd + ')'}, trước GDKHQ ${dmy(x.ex)}`] : ['hold', 'GIỮ', `${x.own ? 'Đã mua' : 'Mua từ'} ${dmy(x.got)} · ${sp(x, sd)}${today <= x.b ? ((rf) => ` · <b>chưa khớp thì đặt chờ ${today >= addSess(x.b, -5) ? fmtP(rf[0]) + '' : fmtP(lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]))}</b>`)(TIN.rf[x.s] || [x.ref || x.px, 0, 0]) : ''}${t0(x, today)}`];
+    else if (x.got === today) st = ['buy', 'MUA', `${++k > 1 || C.filter((y) => y.got === today).length > 1 ? 'Ưu tiên ' + k + ' · ' : ''}${((rf) => { const lim = lvDn(rf[0], 2, x.sx || 'HOSE', rf[2]), atc = addSess(x.b, -5); return today < atc ? `<b>Đặt chờ mua ${fmtP(lim)}</b>, không khớp thì mai đặt lại · từ ${dmy(atc)} đặt chờ giá tham chiếu` : `<b>Đặt chờ mua ${fmtP(rf[0])}</b>`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0])} · mua đến ${dmy(x.b)} · bán ATC ${sd} · ${(x.sx || 'HOSE') === 'HOSE' && x.val >= 1 ? 'dùng margin TK đuôi 8' : 'tiền mặt'}${x.val < 0.5 ? ` · <span class="sub">ít thanh khoản: mỗi phiên ≤ ~${fmtN(x.val * 100, 0)} tr, rải nhiều phiên</span>` : ''}`];
     else if (x.a <= today && today <= x.b) st = ['wait', 'DỰ PHÒNG', `Đã đủ 2 mã · có chỗ trước ${dmy(x.b)} thì mua`];
     else if (useMine) continue;
     else if (today < x.a) st = ['wait', 'CHỜ', `Mua từ ${dmy(x.a)} · bán ATC ${sd}`];
@@ -713,13 +713,16 @@ function drawTin() {
   ${L.map((x) => `<tr class="r-${x.st[0]}"><td>${x.board ? '★ ' : ''}<b>${esc(x.s)}</b>${x.nq ? ' <span class="sub" title="Ngày lấy từ nghị quyết, chưa lên lịch công khai">NQ</span>' : ''}</td><td class="l"><span class="b ${x.st[0]}">${x.st[1]}</span></td><td>${fmtP(x.px)}</td><td class="l">${x.st[2]}</td><td>${x.ex ? dmy(x.ex) + ` <span class="sub">còn ${x.n}</span>` : '<span class="sub">chưa công bố</span>'}</td><td class="up">${fmtN(x.dy, 1)}% <span class="sub">${fmtN(x.d, 0)}đ</span></td><td class="sub">${x.nq ? '—' : x.val >= 1 ? '~' + fmtN(x.val / 10, 1) + ' tỷ' : x.val ? '~' + fmtN(x.val * 100, 0) + ' tr' : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Chưa có mã đạt điều kiện.</p>'}${bonusHTML(today)}`;
 }
 // PP1 · tiền nhàn rỗi theo giá hàng hóa (data/macro.json → hh)
+// % vốn rảnh hôm nay = 1 − tỷ trọng các mã PP1 còn giữ qua hôm nay (như backtest: lãi đột biến, hàng hóa dùng phần này, chia đều các mã)
+const idleNow = (t = vnToday()) => { return Math.max(0, 1 - (TIN.L || []).filter((x) => x.got && x.got <= t && x.sd > t).reduce((a, x) => a + (x.pct || 0), 0)); };
 function drawHH() {
   const el = $('#hh'), h = TIN.hh; if (!el || !h) return;
   const pc = (v) => `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${sgn(v)}</span>`;
   const st = h.ln ? 'không dùng, tiền nhàn rỗi đang ở lãi đột biến' : !h.act.length ? 'chưa có tín hiệu, để tiền mặt' : !h.v10 ? `${h.act.join(', ')} có tín hiệu nhưng VN-Index dưới MA10 → để tiền mặt` : h.picks.length ? 'giữ ' + h.picks.map((x) => `<b>${esc(x.s)}</b> <span class="sub">${fmtP(x.px)} · ${esc(x.g)}</span>`).join(', ') : 'không mã đủ thanh khoản';
   const E = TIN.earn, ps = E && E.picks && E.picks.length ? E.picks.map((x) => `<b>${esc(x.s)}</b> <span class="sub">${x.d && x.d !== E.buy ? 'mua bổ sung ' + dmy(x.d).slice(0, 5) + ' · ' : ''}lãi ${x.pg > 0 ? '+' : ''}${x.pg}%${x.sh != null ? ` · ${Math.min(100, x.sh)}% từ kinh doanh chính` : ''}</span>`).join(', ') : '';
-  const ln = !E ? '' : E.st === 'hold' ? `đang cầm ${ps || '—'} · lướt T+0 chờ mua −1/2/3%, chờ bán +1/2/3% · bán ATC ${dmy(E.sell)}` : `đợt ${E.q}: mua ${dmy(E.buy)}, bán ${dmy(E.sell)}${ps ? ' · đang đạt: ' + ps : ''}`;
-  el.innerHTML = `<p class="hh"><b>Tiền nhàn rỗi</b> (chưa đủ 2 mã cổ tức)</p><p class="hh">1. Lãi đột biến → ${ln || '—'}</p><p class="hh">2. Hàng hóa → ${st}</p>`;
+  const idl = idleNow(E && E.st !== 'hold' && E.buy > vnToday() ? E.buy : undefined), nE = E && E.picks && E.picks.length;
+  const ln = !E ? '' : E.st === 'hold' ? `đang cầm ${ps || '—'}${nE ? ` · <b>${Math.round(idl * 100 / nE)}% vốn/mã</b>` : ''} · lướt T+0 chờ mua −1/2/3%, chờ bán +1/2/3% · bán ATC ${dmy(E.sell)}` : `đợt ${E.q}: mua ${dmy(E.buy)} · <b>${nE ? Math.round(idl * 100 / nE) + '% vốn/mã' : '~' + Math.round(idl * 100) + '% vốn'}</b> · bán ${dmy(E.sell)}${ps ? ' · đang đạt: ' + ps : ''}`;
+  el.innerHTML = `<p class="hh"><b>Tiền nhàn rỗi</b></p><p class="hh">1. Lãi đột biến → ${ln || '—'}</p><p class="hh">2. Hàng hóa → ${st}</p>`;
 }
 // ---------- Bộ máy: trưởng phòng soát các bước tự động sau mỗi lượt chạy (data/team.json, scripts/team.py) ----------
 const TEAM = [
@@ -781,12 +784,12 @@ function drawToday() {
     ...acts.filter((a) => a.g[0] === 'sell').map((a) => ({s: a.s, b: a.g, src: 'Kỹ thuật', what: `Đã đạt chốt lời ${fmtP(a.pl.tp2)}`, px: a.px}))];
   const E = TIN.earn, td = vnToday();   // lãi đột biến: ngày mua cả rổ, mua bổ sung, ngày bán
   if (E && E.picks) for (const x of E.picks) {
-    if (E.st === 'hold' && (x.d || E.buy) === td) buys.push({s: x.s, b: ['buy', 'MUA'], src: 'Lãi đột biến', sz: x.d && x.d !== E.buy ? 'tiền còn trống' : Math.round(100 / E.picks.length) + '% tiền rảnh', what: `Mua ATC, lãi quý +${x.pg}% · bán ATC ${dmy(E.sell)}`, px: x.px});
+    if (E.st === 'hold' && (x.d || E.buy) === td) buys.push({s: x.s, b: ['buy', 'MUA'], src: 'Lãi đột biến', sz: x.d && x.d !== E.buy ? 'vốn còn trống' : Math.round(idleNow() * 100 / E.picks.length) + '% vốn', what: `Mua ATC, lãi quý +${x.pg}% · bán ATC ${dmy(E.sell)}`, px: x.px});
     if (E.sell === td) sells.push({s: x.s, b: ['sell', 'BÁN hôm nay'], src: 'Lãi đột biến', what: 'Bán ATC hôm nay, trước báo cáo quý tới', px: TIN.px[x.s] || x.px});
   }
   const H = TIN.hh;   // hàng hóa: đổi rổ hôm nay thì mua mã mới, bán mã rời rổ (như máy báo)
   if (H && H.held && H.chg === td) {
-    for (const s of H.held) if (!(H.prev || []).includes(s)) buys.push({s, b: ['buy', 'MUA'], src: 'Hàng hóa', sz: Math.round(100 / H.held.length) + '% tiền rảnh', what: 'Mua ATC bằng tiền nhàn rỗi, bán khi hết tín hiệu', px: TIN.px[s] || ((H.picks || []).find((x) => x.s === s) || {}).px});
+    for (const s of H.held) if (!(H.prev || []).includes(s)) buys.push({s, b: ['buy', 'MUA'], src: 'Hàng hóa', sz: Math.round(idleNow() * 100 / H.held.length) + '% vốn', what: 'Mua ATC bằng tiền nhàn rỗi, bán khi hết tín hiệu', px: TIN.px[s] || ((H.picks || []).find((x) => x.s === s) || {}).px});
     for (const s of H.prev || []) if (!H.held.includes(s)) sells.push({s, b: ['sell', 'BÁN hôm nay'], src: 'Hàng hóa', what: 'Bán ATC hôm nay: hết tín hiệu hoặc rời rổ', px: TIN.px[s]});
   }
   const up = (TIN.upc || []).filter((u) => u.dy >= ((TIN.d && TIN.d.rule.dy) || 5)).slice(0, 5);
@@ -893,7 +896,7 @@ function drawBig() {
     if (!x.ex) plan = '<span class="sub">Chưa có ngày · chờ công bố</span>';
     else if (dy != null && dy < 5) plan = `<span class="sub">Đợt này &lt; 5% giá: không lướt</span>`;
     else { const sd = dmy(addSess(x.ex, -3)), a = dmy(addSess(x.ex, -hi)), b = dmy(addSess(x.ex, -lo));
-      if (x.rank === 2 && addSess(x.ex, -lo) <= today) plan = `<span class="sub">Sắp tới lịch dự kiến · chờ công bố rồi mua khi còn ${lo}–${hi} phiên</span>`;
+      if (x.rank === 2 && addSess(x.ex, -lo) <= today) plan = `<span class="sub">Chờ công bố</span>`;
       else if (x.rank === 2) plan = `Mua ~${a}–${b} · bán ~${sd}`;
       else if (TIN.skip && TIN.skip.has(x.s)) plan = '<span class="sub">Không vào: lúc mua đã đủ 2 mã</span>';
       else { const n = sessions(today, x.ex);
@@ -910,7 +913,7 @@ function drawBig() {
   const groups = []; for (const x of R) { const g = groups[groups.length - 1]; if (g && g.q === x.q) g.r.push(x); else groups.push({q: x.q, r: [x]}); }
   const kc = {'Đã có lịch': 'buy', 'Nghị quyết': 'hold', 'Dự kiến': 'wait', 'Chưa rõ': 'wait'};
   const hs = R.some((x) => x.src || x.rank === 0);
-  el.innerHTML = `<h2><span class="mt m3">Lịch</span><span class="ttl">Cổ tức sắp tới</span><span>Cổ tức ≥ 5% · trong 6 tháng tới</span></h2>
+  el.innerHTML = `<h2><span class="mt m3">Lịch</span><span class="ttl">Cổ tức sắp tới</span></h2>
   <div class="scroll"><table><thead><tr><th>Mã</th><th class="l">GDKHQ</th><th class="l">Loại</th><th>Đợt này</th><th>Cả năm</th><th class="l">Điểm mua / bán</th><th>Giá</th>${hs ? '<th class="l">Nguồn</th>' : ''}</tr></thead><tbody>
   ${groups.map((g) => `<tr class="qh"><td colspan="8">${g.q} <span class="sub">· ${g.r.length} mã</span></td></tr>` + g.r.map((x) => `<tr${x.st ? ` class="r-${x.st}"` : ''}>
     <td><b>${esc(x.s)}</b>${x.big ? ' <span class="kb" title="Cổ tức khủng: ' + fmtN(x.big.dyT, 1) + '% 12 tháng, TB 3 năm ' + fmtN(x.big.dy3, 1) + '%">★</span>' : ''}</td>
@@ -1145,9 +1148,9 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
 
 // ---------- Hiệu suất Lướt cổ tức so với VN-Index (data/perf.json) ----------
 const EFF = `<table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">PP1 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</td><td class="up">+144% <span class="sub">2022+</span><br>+140% <span class="sub">2016+</span></td><td class="dn">−19%<br>−20%</td></tr><tr><td class="l">PP1 riêng <span class="sub">cổ tức + cổ thưởng + T+0 + margin 1,3</span></td><td class="up">+115% <span class="sub">2022+</span><br>+108% <span class="sub">2016+</span></td><td class="dn">−18%<br>−21%</td></tr>
-  <tr><td class="l">Thực tế vốn 1 tỷ <span class="sub">mua tối đa 20% GTGD/phiên; số thấp là khi khớp khắt khe</span></td><td class="up">+78–102% <span class="sub">2022+</span><br>+75–98% <span class="sub">2016–21</span></td><td class="dn">−38–39%<br>−21–25%</td></tr>
-  <tr><td class="l">PP2 Dẫn sóng + T+0</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
+  <tr><td class="l">PP1 + tiền nhàn rỗi</td><td class="up">+144% <span class="sub">2022+</span><br>+140% <span class="sub">2016+</span></td><td class="dn">−19%<br>−20%</td></tr><tr><td class="l">PP1 riêng</td><td class="up">+115% <span class="sub">2022+</span><br>+108% <span class="sub">2016+</span></td><td class="dn">−18%<br>−21%</td></tr>
+  <tr><td class="l">Thực tế vốn 1 tỷ</td><td class="up">+78–102% <span class="sub">2022+</span><br>+75–98% <span class="sub">2016–21</span></td><td class="dn">−38–39%<br>−21–25%</td></tr>
+  <tr><td class="l">PP2</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
   <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table>`;
 (async () => { try {
   const d = await (await fetch('data/perf.json?t=' + Date.now(), {cache: 'no-store'})).json(), C = d.curve, el = document.querySelector('#perf');
@@ -1159,7 +1162,7 @@ const EFF = `<table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</t
   const path = (k) => C.map((c, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(c[k]).toFixed(1)).join('');
   let grid = ''; C.forEach((c, i) => { if (i && c[0].slice(0, 4) !== C[i - 1][0].slice(0, 4)) grid += `<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H - 18}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><text x="${X(i) + 6}" y="${H - 4}" fill="var(--mut)" font-size="13">${c[0].slice(2, 4)}</text>`; });
   const mx = Math.max(...d.years.map((y) => Math.abs(y[1])));
-  el.innerHTML = `<h2>Hiệu suất PP1 so với VN-Index <span class="sub" style="font-size:13px;font-weight:400">2 mã ưu tiên cổ tức cao, chờ bán +10%/+4,5% · cổ tức + cổ thưởng + T+0 + margin 1,3 + tiền nhàn rỗi (lãi đột biến, hàng hóa)</span></h2>
+  el.innerHTML = `<h2>Hiệu suất PP1 so với VN-Index</h2>
    <div class="ch"><div class="lg"><b class="up">Tài khoản ${f1((L[1] - 1) * 100)} · ${f1(d.k ? d.k.c16 : cg(L[1]))}/năm · sụt tối đa ${f1(d.dd ?? dd(1))}</b><br><span class="sub">VN-Index ${f1((L[2] - 1) * 100)} · ${f1(cg(L[2]))}/năm · sụt tối đa ${f1(d.idd ?? dd(2))}</span></div>
    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}<path d="${path(2)}" fill="none" stroke="#8b9bab" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${path(1)}" fill="none" stroke="var(--up)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
    <div class="yr">${d.years.map(([y, a, b]) => `<b>${y}${d.exact && y < d.exact.from ? '*' : ''}</b><div class="bar ${a < 0 ? 'n' : ''}" style="width:${Math.max(1, Math.abs(a) / mx * 100)}%"></div><span><b class="${a >= 0 ? 'up' : 'dn'}">${f1(a)}</b> · VN-Index ${f1(b)}</span>`).join('')}</div>`;

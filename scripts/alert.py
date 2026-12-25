@@ -139,14 +139,16 @@ st = json.load(open(st_f)) if os.path.exists(st_f) else {}
 st = {k: v for k, v in st.items() if v >= add(today, -30)}
 # Tiền nhàn rỗi: lãi đột biến (mua/bán theo đợt) và hàng hóa (mua khi có tín hiệu, bán khi hết)
 ln_on = False
+idl = max(0.0, 1 - sum(x.get("pct") or 0 for x in C if x["got"] and x["got"] <= today < x["sd"]))   # phần vốn PP1 không dùng hôm nay (như trang)
+vm = lambda n: f"{round(idl * 100 / n)}% vốn/mã"
 try:
     E = json.load(open("data/earn.json")); pk = [x["s"] for x in E.get("picks") or []]
     ln_on = bool(pk) and E.get("buy", "9") <= today < E.get("sell", "0")   # đang cầm lãi đột biến: tiền nhàn rỗi không sang hàng hóa
     if pk and E.get("buy") == today:
-        msgs.append((f"ln-buy:{E['q']}", "MUA lãi đột biến " + ", ".join(pk), f"Đợt {E['q']}: chia đều tiền nhàn rỗi, cầm 35 phiên, lướt T+0 (chờ mua −1/2/3%, chờ bán +1/2/3%), bán ATC {dm(E['sell'])}"))
+        msgs.append((f"ln-buy:{E['q']}", "MUA lãi đột biến " + ", ".join(pk) + " · " + vm(len(pk)), f"Đợt {E['q']}: mỗi mã {vm(len(pk))}, cầm 35 phiên, lướt T+0 (chờ mua −1/2/3%, chờ bán +1/2/3%), bán ATC {dm(E['sell'])}"))
     for x in E.get("picks") or []:   # mã ra báo cáo trễ, mua bổ sung giữa đợt
         if x.get("d") == today and today != E.get("buy"):
-            msgs.append((f"ln-buy:{E['q']}:{x['s']}", f"MUA bổ sung lãi đột biến {x['s']}", f"Đợt {E['q']}: {x['s']} vừa ra báo cáo, lãi quý +{x.get('pg')}%. Mua ATC hôm nay phần tiền còn trống, bán ATC {dm(E['sell'])} cùng cả đợt"))
+            msgs.append((f"ln-buy:{E['q']}:{x['s']}", f"MUA bổ sung lãi đột biến {x['s']} · vốn còn trống", f"Đợt {E['q']}: {x['s']} vừa ra báo cáo, lãi quý +{x.get('pg')}%. Mua ATC hôm nay phần tiền còn trống, bán ATC {dm(E['sell'])} cùng cả đợt"))
     if pk and E.get("sell") == today:
         msgs.append((f"ln-sell:{E['q']}", "BÁN lãi đột biến " + ", ".join(pk), f"Đợt {E['q']}: bán ATC hôm nay {dm(today)}, trước khi báo cáo quý tới ra"))
 except Exception as e: print("lãi đột biến lỗi", e)
@@ -155,7 +157,7 @@ try:
     prev = sorted(((v, k) for k, v in st.items() if k.startswith("hh-buy:")), reverse=True)
     held = prev[0][1][7:] if prev and f"hh-sell:{prev[0][1][7:]}" not in st else ""
     if hp and ",".join(hp) != held:
-        msgs.append((f"hh-buy:{','.join(hp)}", "MUA hàng hóa " + ", ".join(hp), "Tín hiệu " + ", ".join(H.get("act") or []) + ": mua bằng tiền nhàn rỗi (khi không có đợt lãi đột biến), bán khi hết tín hiệu hoặc VN-Index dưới MA10"))
+        msgs.append((f"hh-buy:{','.join(hp)}", "MUA hàng hóa " + ", ".join(hp) + " · " + vm(len(hp)), "Tín hiệu " + ", ".join(H.get("act") or []) + f": mỗi mã {vm(len(hp))} (khi không có đợt lãi đột biến), bán khi hết tín hiệu hoặc VN-Index dưới MA10"))
         if held: st[f"hh-sell:{held}"] = today
     elif not hp and held:
         msgs.append((f"hh-sell:{held}", "BÁN hàng hóa " + held.replace(",", ", "), "Chuyển tiền sang lãi đột biến: bán ATC hôm nay" if ln_on else "Hết tín hiệu hàng hóa hoặc VN-Index dưới MA10: bán ATC hôm nay"))
