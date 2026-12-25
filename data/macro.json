@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-25",
- "at": "2026-12-25T08:32:11Z",
+ "at": "2026-12-25T08:39:33Z",
  "brent": {
   "d": "2026-12-25",
   "px": 87.99,
@@ -146,12 +146,212 @@
  "season": [],
  "long": [
   "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
-  "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
-  "Cao su: giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau.",
-  "Cước vận tải / container: cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn."
+  "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
+  "Cước vận tải / container: cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn.",
+  "Cao su: giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau."
  ],
  "news": [
+  {
+   "t": "TPHCM: Cần Giờ sắp có đường bộ kết nối trực tiếp qua cao tốc Bến Lức - Long Thành",
+   "u": "https://cafef.vn/tphcm-can-gio-sap-co-duong-bo-ket-noi-truc-tiep-qua-cao-toc-ben-luc-long-thanh-188261225134831543.chn"
+  },
+  {
+   "t": "Công an đề nghị 218 chủ xe vi phạm nhanh chóng nộp phạt nguội theo Nghị định 168",
+   "u": "https://cafef.vn/cong-an-de-nghi-218-chu-xe-vi-pham-nhanh-chong-nop-phat-nguoi-theo-nghi-dinh-168-188261225140226873.chn"
+  },
+  {
+   "t": "Tin mới nhất về hầm xuyên ngọn núi hình đầu rồng nổi tiếng ở \"thị trấn trên mây\", dài 1,4km, vốn 2.500 tỷ đồng",
+   "u": "https://cafef.vn/tin-moi-nhat-ve-ham-xuyen-ngon-nui-hinh-dau-rong-noi-tieng-o-thi-tran-tren-may-dai-14km-von-2500-ty-dong-188261225144003831.chn"
+  },
+  {
+   "t": "Niềm vui lớn của \"gã khổng lồ\" 45 tuổi giữa biển khơi Việt Nam",
+   "u": "https://cafef.vn/niem-vui-lon-cua-ga-khong-lo-45-tuoi-giua-bien-khoi-viet-nam-188261225135127246.chn"
+  },
+  {
+   "t": "Áp dụng lại mức 10% thuế giá trị gia tăng từ ngày 1/1/2027",
+   "u": "https://cafef.vn/ap-dung-lai-muc-10-thue-gia-tri-gia-tang-tu-ngay-1-1-2027-188261225133115445.chn"
+  },
+  {
+   "t": "Cơ quan Thuế thông báo: Tất cả các cá nhân trong danh sách sau chính thức bị tạm hoãn xuất cảnh từ 16/12",
+   "u": "https://cafef.vn/co-quan-thue-thong-bao-tat-ca-cac-ca-nhan-trong-danh-sach-sau-chinh-thuc-bi-tam-hoan-xuat-canh-tu-16-12-18826122513300781.chn"
+  },
+  {
+   "t": "Mới nhất: Việt Nam sẽ có thêm Sân bay quốc tế ở vùng đất sở hữu Công viên địa chất toàn cầu UNESCO?",
+   "u": "https://cafef.vn/moi-nhat-viet-nam-se-co-them-san-bay-quoc-te-o-vung-dat-so-huu-cong-vien-dia-chat-toan-cau-unesco-188261225102123745.chn"
+  },
+  {
+   "t": "Bộ Nội vụ đề xuất rút ngắn thời hạn giải quyết 11 thủ tục bảo hiểm xã hội",
+   "u": "https://cafef.vn/bo-noi-vu-de-xuat-rut-ngan-thoi-han-giai-quyet-11-thu-tuc-bao-hiem-xa-hoi-188261225103013332.chn"
+  },
+  {
+   "t": "Từ 15/1/2027 đi Cần Giờ không cần 'lụy' phà",
+   "u": "https://cafef.vn/tu-15-1-2027-di-can-gio-khong-can-luy-pha-188261225111136682.chn"
+  },
+  {
+   "t": "Nhiều trường hợp được gỡ tạm hoãn xuất cảnh",
+   "u": "https://cafef.vn/nhieu-truong-hop-duoc-go-tam-hoan-xuat-canh-188261225103505077.chn"
+  },
+  {
+   "t": "Tiếp tục tinh gọn tổ chức bộ máy, sắp xếp đơn vị sự nghiệp; xây dựng lộ trình cải cách tiền lương",
+   "u": "https://cafef.vn/tiep-tuc-tinh-gon-to-chuc-bo-may-sap-xep-don-vi-su-nghiep-xay-dung-lo-trinh-cai-cach-tien-luong-188261225090436248.chn"
+  },
+  {
+   "t": "Quy định mới về SỔ ĐỎ, nguyên tắc cấp SỔ ĐỎ (Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất)",
+   "u": "https://cafef.vn/quy-dinh-moi-ve-so-do-nguyen-tac-cap-so-do-giay-chung-nhan-quyen-su-dung-dat-quyen-so-huu-tai-san-gan-lien-voi-dat-188261225070348854.chn"
+  },
+  {
+   "t": "Phê duyệt 36 công trình lưới điện cấp bách, tổng vốn gần 143.000 tỷ",
+   "u": "https://cafef.vn/phe-duyet-36-cong-trinh-luoi-dien-cap-bach-tong-von-gan-143000-ty-188261225065101766.chn"
+  },
+  {
+   "t": "Hà Nội: Đường nối Nguyễn Thời Trung - Cổ Linh lùi tiến độ sang năm 2027",
+   "u": "https://cafef.vn/ha-noi-duong-noi-nguyen-thoi-trung-co-linh-lui-tien-do-sang-nam-2027-188261225064912214.chn"
+  },
+  {
+   "t": "Hà Nội dự kiến đầu tư hơn 37.400 tỷ đồng cho 5 tuyến metro",
+   "u": "https://cafef.vn/ha-noi-du-kien-dau-tu-hon-37400-ty-dong-cho-5-tuyen-metro-188261225064710005.chn"
+  },
+  {
+   "t": "Dự án đường ven sông dài hơn 40km, tổng vốn trên 6.300 tỷ đồng, nằm tại thành phố trực thuộc Trung ương thứ 8 của Việt Nam đang được thi công ra sao?",
+   "u": "https://cafef.vn/du-an-duong-ven-song-dai-hon-40km-tong-von-tren-6300-ty-dong-nam-tai-thanh-pho-truc-thuoc-trung-uong-thu-8-cua-viet-nam-dang-duoc-thi-cong-ra-sao-188261224211951996.chn"
+  },
+  {
+   "t": "Doanh thu cao tốc Bắc Giang - Lạng Sơn 'cài số lùi'",
+   "u": "https://cafef.vn/doanh-thu-cao-toc-bac-giang-lang-son-cai-so-lui-188261225064434499.chn"
+  },
+  {
+   "t": "Xuất nhập khẩu vượt 1.200 tỷ USD",
+   "u": "https://cafef.vn/xuat-nhap-khau-vuot-1200-ty-usd-188261225071618711.chn"
+  },
+  {
+   "t": "Tuyến cao tốc gần 30.000 tỷ ở Việt Nam: Khoét 3 ngọn núi, bắc 93 cây cầu, chưa đầy 1 km lại có một cầu",
+   "u": "https://cafef.vn/tuyen-cao-toc-gan-30000-ty-o-viet-nam-khoet-3-ngon-nui-bac-93-cay-cau-chua-day-1-km-lai-co-mot-cau-188261224102609993.chn"
+  },
+  {
+   "t": "Phê duyệt Danh mục 36 công trình lưới điện cấp bách giai đoạn 2026-2030",
+   "u": "https://cafef.vn/phe-duyet-danh-muc-36-cong-trinh-luoi-dien-cap-bach-giai-doan-2026-2030-188261224171440139.chn"
+  },
+  {
+   "t": "Cục Thuế gửi thông báo mới tới toàn bộ cá nhân, hộ kinh doanh đang có doanh thu trên 3 tỷ đồng/năm",
+   "u": "https://cafef.vn/cuc-thue-gui-thong-bao-moi-toi-toan-bo-ca-nhan-ho-kinh-doanh-dang-co-doanh-thu-tren-3-ty-dong-nam-188261224170112232.chn"
+  },
+  {
+   "t": "Tỉnh rộng nhất Việt Nam đang xây hồ chứa nước giữa rừng, dung tích trên 51 triệu m3, thời gian thực hiện trong 10 năm",
+   "u": "https://cafef.vn/tinh-rong-nhat-viet-nam-dang-xay-ho-chua-nuoc-giua-rung-dung-tich-tren-51-trieu-m3-thoi-gian-thuc-hien-trong-10-nam-188261224155911539.chn"
+  },
+  {
+   "t": "Đề xuất giảm mức phạt vi phạm hóa đơn với hộ kinh doanh",
+   "u": "https://cafef.vn/de-xuat-giam-muc-phat-vi-pham-hoa-don-voi-ho-kinh-doanh-188261224153531259.chn"
+  },
+  {
+   "t": "Hủy lệnh hoãn xuất cảnh 3-5 phút, sắp ứng dụng trên VNeID",
+   "u": "https://cafef.vn/huy-lenh-hoan-xuat-canh-3-5-phut-sap-ung-dung-tren-vneid-188261224152510931.chn"
+  },
+  {
+   "t": "TPHCM đầu tư gần 7.000 tỷ đồng làm đường trên cao ở cửa ngõ phía Nam",
+   "u": "https://cafef.vn/tphcm-dau-tu-gan-7000-ty-dong-lam-duong-tren-cao-o-cua-ngo-phia-nam-188261224141701141.chn"
+  },
+  {
+   "t": "Hộ kinh doanh, cá nhân kinh doanh có doanh thu dưới 1 tỷ đồng/năm chú ý thông báo từ Cơ quan Thuế",
+   "u": "https://cafef.vn/ho-kinh-doanh-ca-nhan-kinh-doanh-co-doanh-thu-duoi-1-ty-dong-nam-chu-y-thong-bao-tu-co-quan-thue-188261224145140293.chn"
+  },
+  {
+   "t": "Sửa Nghị định 168: Những lỗi nào có thể được giảm tiền phạt?",
+   "u": "https://cafef.vn/sua-nghi-dinh-168-nhung-loi-nao-co-the-duoc-giam-tien-phat-188261224133317473.chn"
+  },
+  {
+   "t": "Kỷ lục chưa từng có của xuất nhập khẩu Việt Nam",
+   "u": "https://cafef.vn/ky-luc-chua-tung-co-cua-xuat-nhap-khau-viet-nam-188261224150058788.chn"
+  },
+  {
+   "t": "Chủ tịch phường Khương Đình: Dự án đường Vành đai 2,5 Hà Nội không chậm tiến độ",
+   "u": "https://cafef.vn/chu-tich-phuong-khuong-dinh-du-an-duong-vanh-dai-25-ha-noi-khong-cham-tien-do-188261224133514664.chn"
+  },
+  {
+   "t": "Hôm nay (24/12), sân bay tại tỉnh cực Nam của Tổ quốc thực hiện nghi thức phun vòi rồng đón một máy bay đặc biệt hạ cánh",
+   "u": "https://cafef.vn/hom-nay-24-12-san-bay-tai-tinh-cuc-nam-cua-to-quoc-thuc-hien-nghi-thuc-phun-voi-rong-don-mot-may-bay-dac-biet-ha-canh-188261224131555161.chn"
+  },
+  {
+   "t": "Người dân vỡ òa khi được gỡ tạm hoãn xuất cảnh vì vướng nợ thuế",
+   "u": "https://cafef.vn/nguoi-dan-vo-oa-khi-duoc-go-tam-hoan-xuat-canh-vi-vuong-no-thue-188261224133400488.chn"
+  },
+  {
+   "t": "Doanh nghiệp Việt đối mặt bài toán tiết kiệm năng lượng khi sản xuất công nghiệp mở rộng",
+   "u": "https://cafef.vn/doanh-nghiep-viet-doi-mat-bai-toan-tiet-kiem-nang-luong-khi-san-xuat-cong-nghiep-mo-rong-188261224134040303.chn"
+  },
+  {
+   "t": "Hà Nội thí điểm làn xe đạp, giới hạn tốc độ 30km/h quanh trường học",
+   "u": "https://cafef.vn/ha-noi-thi-diem-lan-xe-dap-gioi-han-toc-do-30km-h-quanh-truong-hoc-188261224133231046.chn"
+  },
+  {
+   "t": "Tin mới nhất từ hầm đường bộ 3.300 tỷ đồng cao nhất Việt Nam, chỉ mất 11 phút chinh phục 'vua đèo Tây Bắc'",
+   "u": "https://cafef.vn/tin-moi-nhat-tu-ham-duong-bo-3300-ty-dong-cao-nhat-viet-nam-chi-mat-11-phut-chinh-phuc-vua-deo-tay-bac-188261224100811493.chn"
+  },
+  {
+   "t": "Từ ngày 25-12: Hà Nội rào chắn 1,25km đường Cổ Linh phục vụ thi công đường trên cao",
+   "u": "https://cafef.vn/tu-ngay-25-12-ha-noi-rao-chan-125km-duong-co-linh-phuc-vu-thi-cong-duong-tren-cao-188261224093523698.chn"
+  },
+  {
+   "t": "Việt Nam thành công lách qua 'khe cửa hẹp' của năm 2026, sẵn sàng cho 2027",
+   "u": "https://cafef.vn/viet-nam-thanh-cong-lach-qua-khe-cua-hep-cua-nam-2026-san-sang-cho-2027-188261224085654865.chn"
+  },
+  {
+   "t": "Đề xuất cho hộ kinh doanh doanh thu trên 3 tỷ đến 10 tỷ đồng được chọn cách tính thuế ngay năm 2026",
+   "u": "https://cafef.vn/de-xuat-cho-ho-kinh-doanh-doanh-thu-tren-3-ty-den-10-ty-dong-duoc-chon-cach-tinh-thue-ngay-nam-2026-188261224092134717.chn"
+  },
+  {
+   "t": "Tất cả người dân đang sử dụng điện trên cả nước lưu ý thay đổi quan trọng sẽ áp dụng trong năm 2027",
+   "u": "https://cafef.vn/tat-ca-nguoi-dan-dang-su-dung-dien-tren-ca-nuoc-luu-y-thay-doi-quan-trong-se-ap-dung-trong-nam-2027-188261224095833474.chn"
+  },
+  {
+   "t": "Doanh nghiệp, hộ kinh doanh kiến nghị giảm áp lực xử phạt thuế, hóa đơn",
+   "u": "https://cafef.vn/doanh-nghiep-ho-kinh-doanh-kien-nghi-giam-ap-luc-xu-phat-thue-hoa-don-18826122407582546.chn"
+  },
+  {
+   "t": "Đường Vành đai 1 tăng tốc về đích đúng hẹn cuối năm 2026",
+   "u": "https://cafef.vn/duong-vanh-dai-1-tang-toc-ve-dich-dung-hen-cuoi-nam-2026-188261224075620537.chn"
+  },
+  {
+   "t": "Dự án đường sắt tốc độ cao Bắc - Nam: Gấp rút hoàn thiện các bước chuẩn bị",
+   "u": "https://cafef.vn/du-an-duong-sat-toc-do-cao-bac-nam-gap-rut-hoan-thien-cac-buoc-chuan-bi-188261224075455365.chn"
+  },
+  {
+   "t": "Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến",
+   "u": "https://cafef.vn/ly-do-tuyen-tau-container-can-tho-trung-quoc-4-thang-chi-co-2-chuyen-188261224071326471.chn"
+  },
+  {
+   "t": "Xuất nhập khẩu Việt Nam lập kỳ tích chưa từng có với 1.255 tỷ USD, địa phương nào dẫn đầu?",
+   "u": "https://cafef.vn/xuat-nhap-khau-viet-nam-lap-ky-tich-chua-tung-co-voi-1255-ty-usd-dia-phuong-nao-dan-dau-188261224004145369.chn"
+  },
+  {
+   "t": "Vượt \"cơn địa chấn\", Việt Nam trở thành một trong 13 quốc gia hiếm hoi làm được điều này",
+   "u": "https://cafef.vn/vuot-con-dia-chan-viet-nam-tro-thanh-mot-trong-13-quoc-gia-hiem-hoi-lam-duoc-dieu-nay-188261223202249092.chn"
+  },
+  {
+   "t": "Dự án đường Vành đai 2,5 qua Khương Đình: Vượt tiến độ nhiều mốc quan trọng",
+   "u": "https://cafef.vn/du-an-duong-vanh-dai-25-qua-khuong-dinh-vuot-tien-do-nhieu-moc-quan-trong-188261223163057535.chn"
+  },
+  {
+   "t": "Vì sao doanh nghiệp \"bỏ địa chỉ\" không có ngưỡng nợ thuế khi tạm hoãn xuất cảnh?",
+   "u": "https://cafef.vn/vi-sao-doanh-nghiep-bo-dia-chi-khong-co-nguong-no-thue-khi-tam-hoan-xuat-canh-18826122316380657.chn"
+  },
+  {
+   "t": "Lùi thời điểm tăng giá dịch vụ sử dụng đường bộ tại 5 tuyến cao tốc BOT",
+   "u": "https://cafef.vn/lui-thoi-diem-tang-gia-dich-vu-su-dung-duong-bo-tai-5-tuyen-cao-toc-bot-188261223150745445.chn"
+  },
+  {
+   "t": "Siêu sân bay lớn nhất Việt Nam đón tin vui mới",
+   "u": "https://cafef.vn/sieu-san-bay-lon-nhat-viet-nam-don-tin-vui-moi-188261223142542416.chn"
+  },
+  {
+   "t": "Thủ tướng: Kịp thời thay cán bộ yếu kém, tuyển dụng nhân tài",
+   "u": "https://cafef.vn/thu-tuong-kip-thoi-thay-can-bo-yeu-kem-tuyen-dung-nhan-tai-188261223143545165.chn"
+  },
+  {
+   "t": "Cao tốc Biên Hòa - Vũng Tàu: 3 lần sửa chữa sau 7 tháng đưa vào khai thác",
+   "u": "https://cafef.vn/cao-toc-bien-hoa-vung-tau-3-lan-sua-chua-sau-7-thang-dua-vao-khai-thac-188261223132912864.chn"
+  },
   {
    "t": "Phương Tây đang tìm cách chia rẽ Nga và Serbia",
    "u": "https://cafef.vn/phuong-tay-dang-tim-cach-chia-re-nga-va-serbia-188261225135044928.chn"
@@ -271,206 +471,6 @@
   {
    "t": "Kinh hoàng cảnh xe buýt “điên” húc 45 ô tô ngay trước Giáng Sinh",
    "u": "https://cafef.vn/kinh-hoang-canh-xe-buyt-dien-huc-45-o-to-ngay-truoc-giang-sinh-188261224155313204.chn"
-  },
-  {
-   "t": "Hứa viện trợ Ukraine thêm 3,5 tỷ USD, một nước châu Á nhận chỉ trích gay gắt từ Nga",
-   "u": "https://cafef.vn/hua-vien-tro-ukraine-them-35-ty-usd-mot-nuoc-chau-a-nhan-chi-trich-gay-gat-tu-nga-18826122415521646.chn"
-  },
-  {
-   "t": "Một nước châu Á chốt mua 20 tiêm kích Trung Quốc, được đánh giá ngang tầm F-16 của Mỹ, mỗi chiếc giá hơn 1.600 tỷ đồng",
-   "u": "https://cafef.vn/mot-nuoc-chau-a-chot-mua-20-tiem-kich-trung-quoc-duoc-danh-gia-ngang-tam-f-16-cua-my-moi-chiec-gia-hon-1600-ty-dong-188261224162552345.chn"
-  },
-  {
-   "t": "Điện Kremlin: Tổng thống Putin sẵn sàng đàm phán với châu Âu",
-   "u": "https://cafef.vn/dien-kremlin-tong-thong-putin-san-sang-dam-phan-voi-chau-au-188261224112150694.chn"
-  },
-  {
-   "t": "Tướng Mỹ kêu gọi Lầu Năm Góc mua sắm 'các loại vũ khí của tương lai'",
-   "u": "https://cafef.vn/tuong-my-keu-goi-lau-nam-goc-mua-sam-cac-loai-vu-khi-cua-tuong-lai-18826122412283674.chn"
-  },
-  {
-   "t": "DN Mỹ chia định mức đất hiếm, rút dự trữ đệm, ráo riết tìm cách thoát bóng Trung Quốc trước \"hiểm cảnh\"",
-   "u": "https://cafef.vn/dn-my-chia-dinh-muc-dat-hiem-rut-du-tru-dem-rao-riet-tim-cach-thoat-bong-trung-quoc-truoc-hiem-canh-18826122413405057.chn"
-  },
-  {
-   "t": "Phá vây cho Kaliningrad, Nga mở rộng tiền đồn trên biển Baltic",
-   "u": "https://cafef.vn/pha-vay-cho-kaliningrad-nga-mo-rong-tien-don-tren-bien-baltic-188261224134343007.chn"
-  },
-  {
-   "t": "Đội kỹ sư lão luyện của Nga vừa \"tạo đột phá khó tin\" cho dòng tiêm kích Sukhoi trứ danh",
-   "u": "https://cafef.vn/doi-ky-su-lao-luyen-cua-nga-vua-tao-dot-pha-kho-tin-cho-dong-tiem-kich-sukhoi-tru-danh-188261224143722509.chn"
-  },
-  {
-   "t": "Có bằng Đại học Oxford, thạc sĩ Cambridge vẫn phải dắt thú cưng thuê kiếm sống",
-   "u": "https://cafef.vn/co-bang-dai-hoc-oxford-thac-si-cambridge-van-phai-dat-thu-cung-thue-kiem-song-188261224150430788.chn"
-  },
-  {
-   "t": "Từng chê học y là 'vô nghĩa', tỷ phú Elon Musk nay lại cần tuyển bác sĩ: Trả thù lao lên tới hơn 1,4 triệu đồng/giờ",
-   "u": "https://cafef.vn/tung-che-hoc-y-la-vo-nghia-ty-phu-elon-musk-nay-lai-can-tuyen-bac-si-tra-thu-lao-len-toi-hon-14-trieu-dong-gio-188261224142104166.chn"
-  },
-  {
-   "t": "Nga tuyên bố đáp trả ngay lập tức nếu Ukraine vi phạm thỏa thuận ngừng bắn",
-   "u": "https://cafef.vn/nga-tuyen-bo-dap-tra-ngay-lap-tuc-neu-ukraine-vi-pham-thoa-thuan-ngung-ban-188261224143846235.chn"
-  },
-  {
-   "t": "Nga sắp bị ‘cấm cửa', Mỹ tính bỏ túi 45 tỷ USD từ việc bán LNG cho EU, một quan chức châu Âu tuyên bố chưa chắc",
-   "u": "https://cafef.vn/nga-sap-bi-cam-cua-my-tinh-bo-tui-45-ty-usd-tu-viec-ban-lng-cho-eu-mot-quan-chuc-chau-au-tuyen-bo-chua-chac-188261224141535143.chn"
-  },
-  {
-   "t": "Chi tiết bất thường trên tiêm kích Su-57 được phát hiện",
-   "u": "https://cafef.vn/chi-tiet-bat-thuong-tren-tiem-kich-su-57-duoc-phat-hien-188261224141859375.chn"
-  },
-  {
-   "t": "Nguyên do ECB kêu gọi người dân châu Âu tích trữ tiền mặt",
-   "u": "https://cafef.vn/nguyen-do-ecb-keu-goi-nguoi-dan-chau-au-tich-tru-tien-mat-18826122414174308.chn"
-  },
-  {
-   "t": "Bưng bê lẩu tại Haidilao, một nhân viên được thưởng tới 44 chỉ vàng trị giá gần 600 triệu đồng",
-   "u": "https://cafef.vn/bung-be-lau-tai-haidilao-mot-nhan-vien-duoc-thuong-toi-44-chi-vang-tri-gia-gan-600-trieu-dong-188261224142744495.chn"
-  },
-  {
-   "t": "Giấc mơ thị thành: Quay 1.100 chuyến bay cất cánh mỗi ngày, nhiếp ảnh gia vô tình dệt nên cả bầu trời đêm",
-   "u": "https://cafef.vn/giac-mo-thi-thanh-quay-1100-chuyen-bay-cat-canh-moi-ngay-nhiep-anh-gia-vo-tinh-det-nen-ca-bau-troi-dem-188261224104127756.chn"
-  },
-  {
-   "t": "Nga tính vay Trung Quốc 12 tỷ USD xây tuyến đường sắt dài 2.300 km, trả nợ bằng cách đặc biệt",
-   "u": "https://cafef.vn/nga-tinh-vay-trung-quoc-12-ty-usd-xay-tuyen-duong-sat-dai-2300-km-tra-no-bang-tai-nguyen-thien-nhien-188261224113337966.chn"
-  },
-  {
-   "t": "Ông Zelensky chỉ trích động thái đòi từ chức của ông Zaluzhny",
-   "u": "https://cafef.vn/ong-zelensky-chi-trich-dong-thai-doi-tu-chuc-cua-ong-zaluzhny-18826122409222813.chn"
-  },
-  {
-   "t": "Khoan thêm giếng giữa biển, phát hiện 17 triệu thùng dầu, kéo dài khai thác đến sau năm 2045",
-   "u": "https://cafef.vn/khoan-them-gieng-giua-bien-phat-hien-17-trieu-thung-dau-keo-dai-khai-thac-den-sau-nam-2045-188261224102945008.chn"
-  },
-  {
-   "t": "Quốc gia láng giềng của Việt Nam giới thiệu cỗ máy nội địa 100% chưa từng có, tiếp tục chạy đua với Mỹ",
-   "u": "https://cafef.vn/quoc-gia-lang-gieng-cua-viet-nam-gioi-thieu-co-may-noi-dia-100-chua-tung-co-tiep-tuc-chay-dua-voi-my-188261222104952423.chn"
-  },
-  {
-   "t": "Châu Âu đã liên hệ với Nga để nối lại đối thoại an ninh?",
-   "u": "https://cafef.vn/chau-au-da-lien-he-voi-nga-de-noi-lai-doi-thoai-an-ninh-188261224095741208.chn"
-  },
-  {
-   "t": "Vừa đổi tên, hãng hàng không của bầu Hiển công bố logo mới lấy cảm hứng từ bảo vật thời Lý",
-   "u": "https://cafef.vn/vua-doi-ten-hang-hang-khong-cua-bau-hien-cong-bo-logo-moi-lay-cam-hung-tu-bao-vat-thoi-ly-188261225143825527.chn"
-  },
-  {
-   "t": "Sonadezi đặt mục tiêu lãi ròng hơn 1.500 tỷ đồng trong năm 2027",
-   "u": "https://cafef.vn/sonadezi-dat-muc-tieu-lai-rong-hon-1500-ty-dong-trong-nam-2027-188261225143618496.chn"
-  },
-  {
-   "t": "Ông Lê Hoàng Khánh Nhựt bị khởi tố, doanh nghiệp công bố thông tin quan trọng",
-   "u": "https://cafef.vn/ong-le-hoang-khanh-nhut-bi-khoi-to-doanh-nghiep-cong-bo-thong-tin-quan-trong-188261225143337895.chn"
-  },
-  {
-   "t": "Đúng 9h sáng mai, hàng loạt siêu thị khắp Việt Nam đồng loạt giảm giá 30% toàn bộ sản phẩm, chỉ kéo dài 60 phút",
-   "u": "https://cafef.vn/dung-9h-sang-mai-hang-loat-sieu-thi-khap-viet-nam-dong-loat-giam-gia-30-toan-bo-san-pham-chi-keo-dai-60-phut-188261225140525124.chn"
-  },
-  {
-   "t": "Việt Nam chế tạo thành công 4 \"trái tim\" khổng lồ cho châu Âu: Vượt đại dương 60 ngày, hoàn thành nhiệm vụ đặc biệt giữa biển",
-   "u": "https://cafef.vn/viet-nam-che-tao-thanh-cong-4-trai-tim-khong-lo-cho-chau-au-vuot-dai-duong-60-ngay-hoan-thanh-nhiem-vu-dac-biet-giua-bien-188261225134504827.chn"
-  },
-  {
-   "t": "Tỷ phú Nguyễn Đăng Quang gửi thông điệp đặc biệt",
-   "u": "https://cafef.vn/ty-phu-nguyen-dang-quang-gui-thong-diep-dac-biet-188261225123934421.chn"
-  },
-  {
-   "t": "Ông Đặng Lê Nguyên Vũ chào bán shophouse tại Thành phố Cà phê: Lãi suất 0% trong năm đầu, dòng tiền khai thác lên tới 500 triệu đồng/năm",
-   "u": "https://cafef.vn/ong-dang-le-nguyen-vu-chao-ban-shophouse-tai-thanh-pho-ca-phe-lai-suat-0-trong-nam-dau-dong-tien-khai-thac-len-toi-500-trieu-dong-nam-188261225102629943.chn"
-  },
-  {
-   "t": "\"Kho báu\" lớn nhất Đông Nam Á được hai tỷ phú Phạm Nhật Vượng và Trần Đình Long quan tâm có diễn biến mới",
-   "u": "https://cafef.vn/kho-bau-lon-nhat-dong-nam-a-duoc-hai-ty-phu-pham-nhat-vuong-va-tran-dinh-long-quan-tam-co-dien-bien-moi-188261225111729917.chn"
-  },
-  {
-   "t": "Giá vàng bạc 25/12: SJC, Phú Quý, Bảo Tín Mạnh Hải, Doji tăng rất mạnh, giá bạc vượt 42,3 triệu đồng/kg",
-   "u": "https://cafef.vn/gia-vang-bac-25-12-sjc-phu-quy-bao-tin-manh-hai-doji-tang-rat-manh-gia-bac-vuot-423-trieu-dong-kg-188261225095333616.chn"
-  },
-  {
-   "t": "Công ty quản lý quỹ chứng khoán Việt Nam dùng AI thay thế 100% nhân sự một vị trí",
-   "u": "https://cafef.vn/cong-ty-quan-ly-quy-chung-khoan-viet-nam-dung-ai-thay-the-100-nhan-su-mot-vi-tri-188261225000337504.chn"
-  },
-  {
-   "t": "Chuyên gia: \"Có một cách duy nhất để không bao giờ thua lỗ trên thị trường chứng khoán\"",
-   "u": "https://cafef.vn/chuyen-gia-co-mot-cach-duy-nhat-de-khong-bao-gio-thua-lo-tren-thi-truong-chung-khoan-188261224222842962.chn"
-  },
-  {
-   "t": "Cổ phiếu giảm 50% chưa chắc đã hấp dẫn, vì sao?",
-   "u": "https://cafef.vn/co-phieu-giam-50-chua-chac-da-hap-dan-vi-sao-188261224221757264.chn"
-  },
-  {
-   "t": "Cổ phiếu rơi xuống đáy 6 năm, Chủ tịch Nam Long (NLG) cùng 3 lãnh đạo đăng ký mua 1,35 triệu cổ phiếu",
-   "u": "https://cafef.vn/co-phieu-roi-xuong-day-6-nam-chu-tich-nam-long-nlg-cung-3-lanh-dao-dang-ky-mua-135-trieu-co-phieu-188261224212052211.chn"
-  },
-  {
-   "t": "Đầu tư và Phát triển Bất động sản Phát Đạt mua lại trước hạn 9.000 tỷ đồng trái phiếu",
-   "u": "https://cafef.vn/dau-tu-va-phat-trien-bat-dong-san-phat-dat-mua-lai-truoc-han-9000-ty-dong-trai-phieu-188261224212140725.chn"
-  },
-  {
-   "t": "Một cá nhân bán ra 12,3 triệu cổ phiếu BMS",
-   "u": "https://cafef.vn/mot-ca-nhan-ban-ra-123-trieu-co-phieu-bms-188261224212223063.chn"
-  },
-  {
-   "t": "Chứng khoán đỏ lửa, nhà đầu tư ‘mất’ quà Giáng sinh",
-   "u": "https://cafef.vn/chung-khoan-do-lua-nha-dau-tu-mat-qua-giang-sinh-188261224212220966.chn"
-  },
-  {
-   "t": "Chân dung chuyên viên tín dụng vừa trở thành nữ Chủ tịch 8x của LPBank: 22 năm làm qua 3 ngân hàng",
-   "u": "https://cafef.vn/chan-dung-chuyen-vien-tin-dung-vua-tro-thanh-nu-chu-tich-8x-cua-lpbank-22-nam-lam-qua-3-ngan-hang-188261224211855662.chn"
-  },
-  {
-   "t": "Tự doanh CTCK bất ngờ gom 430 tỷ đồng tại một cổ phiếu ngân hàng trong ngày Index giảm sâu",
-   "u": "https://cafef.vn/tu-doanh-ctck-bat-ngo-gom-430-ty-dong-tai-mot-co-phieu-ngan-hang-trong-ngay-index-giam-sau-188261224183309783.chn"
-  },
-  {
-   "t": "Lừa đảo chiếm đoạt tài sản, đưa hối lộ, Shark Thủy bị tuyên án chung thân",
-   "u": "https://cafef.vn/lua-dao-chiem-doat-tai-san-dua-hoi-lo-shark-thuy-bi-tuyen-an-chung-than-188261224155438821.chn"
-  },
-  {
-   "t": "Chuyên gia: Nhà đầu tư có thể phải chờ đến năm 2028 mới “về bờ”, có cổ phiếu nắm giữ 10–20 năm vẫn khó",
-   "u": "https://cafef.vn/chuyen-gia-nha-dau-tu-co-the-phai-cho-den-nam-2028-moi-ve-bo-co-co-phieu-nam-giu-1020-nam-van-kho-188261224154919341.chn"
-  },
-  {
-   "t": "Vì sao chứng khoán Việt Nam bất ngờ \"bốc hơi\" 34 điểm?",
-   "u": "https://cafef.vn/vi-sao-chung-khoan-viet-nam-bat-ngo-boc-hoi-34-diem-188261224151157989.chn"
-  },
-  {
-   "t": "Đại gia Vũ Văn Tiền xuống tiền mua hàng triệu cổ phiếu ngân hàng với giá chỉ 10.000 đồng/cp",
-   "u": "https://cafef.vn/dai-gia-vu-van-tien-xuong-tien-mua-hang-trieu-co-phieu-ngan-hang-voi-gia-chi-10000-dong-188261224154811118.chn"
-  },
-  {
-   "t": "Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một \"cổ phiếu quốc dân\"",
-   "u": "https://cafef.vn/khoi-ngoai-tro-lai-mua-rong-phien-vn-index-roi-34-diem-gom-manh-mot-co-phieu-quoc-dan-188261224154227915.chn"
-  },
-  {
-   "t": "Cổ phiếu HNX sang HoSE, cơ hội đón dòng vốn mới ra sao?",
-   "u": "https://cafef.vn/co-phieu-hnx-sang-hose-co-hoi-don-dong-von-moi-ra-sao-188261224151651892.chn"
-  },
-  {
-   "t": "Thanh tra Chính phủ phát hiện nhiều vi phạm tại LILAMA",
-   "u": "https://cafef.vn/thanh-tra-chinh-phu-phat-hien-nhieu-vi-pham-tai-lilama-188261224151348257.chn"
-  },
-  {
-   "t": "LPBank có tân nữ Chủ tịch sinh năm 1981",
-   "u": "https://cafef.vn/lpbank-co-tan-nu-chu-tich-sinh-nam-1981-188261224140446017.chn"
-  },
-  {
-   "t": "Chuyên gia chứng khoán dự báo VN-Index năm 2027: Kịch bản lạc quan có thể hướng tới 2.000 điểm",
-   "u": "https://cafef.vn/chuyen-gia-chung-khoan-du-bao-vn-index-nam-2027-kich-ban-lac-quan-co-the-huong-toi-2000-diem-188261224133332947.chn"
-  },
-  {
-   "t": "Dat Xanh Services đón cổ đông lớn mới",
-   "u": "https://cafef.vn/dat-xanh-services-don-co-dong-lon-moi-188261224132012441.chn"
-  },
-  {
-   "t": "Tỷ phú Trần Đình Long bán hơn 4.000 chiếc \"hộp sắt\" chỉ trong 3 tháng, nhiều ông trùm trên thế giới tìm đến Việt Nam đặt mua",
-   "u": "https://cafef.vn/ty-phu-tran-dinh-long-ban-hon-4000-chiec-hop-sat-chi-trong-3-thang-nhieu-ong-trum-tren-the-gioi-tim-den-viet-nam-dat-mua-188261224131936335.chn"
-  },
-  {
-   "t": "Thanh khoản giảm 60–70%, margin vẫn lập kỷ lục: Chuyện gì đang xảy ra?",
-   "u": "https://cafef.vn/thanh-khoan-giam-6070-margin-van-lap-ky-luc-chuyen-gi-dang-xay-ra-188261224125357985.chn"
   }
  ],
  "hh": {
@@ -490,15 +490,27 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
+  "Tin đầu tư công / hạ tầng (14 bài, vd: “TPHCM: Cần Giờ sắp có đường bộ kết nối trực tiếp qua cao tốc Bến Lức -”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Campuchia siết giao dịch liên ngân hàng vì lo tấn công mạng”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Tin đầu tư công / hạ tầng (2 bài, vd: “Quốc gia có tiềm lực quân sự mạnh nhất thế giới chế tạo siêu tàu sân b”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin cước vận tải / container (2 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin cước vận tải / container (1 bài, vd: “Phát hiện 11 container khai chở 270 tấn hàng thực tế chỉ chở 26 kg mì,”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một”) Dòng tiền ngoại hỗ trợ thị trường chung.",
   "Brent -11,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
+  {
+   "th": "Đầu tư công / hạ tầng",
+   "n": 14,
+   "ex": "TPHCM: Cần Giờ sắp có đường bộ kết nối trực tiếp qua cao tốc Bến Lức - Long Thành",
+   "u": "https://cafef.vn/tphcm-can-gio-sap-co-duong-bo-ket-noi-truc-tiep-qua-cao-toc-ben-luc-long-thanh-188261225134831543.chn",
+   "plus": [
+    "Đá & VLXD",
+    "Dịch vụ hàng không"
+   ],
+   "minus": [],
+   "ch": "giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý"
+  },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
    "n": 2,
@@ -515,16 +527,16 @@
    "ch": "nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên"
   },
   {
-   "th": "Đầu tư công / hạ tầng",
+   "th": "Cước vận tải / container",
    "n": 2,
-   "ex": "Quốc gia có tiềm lực quân sự mạnh nhất thế giới chế tạo siêu tàu sân bay 100.000 tấn trị giá 13,4 tỷ USD, dài gấp 3 lần sân bóng đá, đã hoàn thành 99%",
-   "u": "https://cafef.vn/quoc-gia-co-tiem-luc-quan-su-manh-nhat-the-gioi-che-tao-sieu-tau-san-bay-100000-tan-tri-gia-134-ty-usd-dai-gap-3-lan-san-bong-da-da-hoan-thanh-99-188261225114251755.chn",
+   "ex": "Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến",
+   "u": "https://cafef.vn/ly-do-tuyen-tau-container-can-tho-trung-quoc-4-thang-chi-co-2-chuyen-188261224071326471.chn",
    "plus": [
-    "Đá & VLXD",
-    "Dịch vụ hàng không"
+    "Vận tải biển",
+    "Cảng biển"
    ],
    "minus": [],
-   "ch": "giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý"
+   "ch": "cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn"
   },
   {
    "th": "Cao su",
@@ -536,18 +548,6 @@
    ],
    "minus": [],
    "ch": "giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau"
-  },
-  {
-   "th": "Cước vận tải / container",
-   "n": 1,
-   "ex": "Phát hiện 11 container khai chở 270 tấn hàng thực tế chỉ chở 26 kg mì, hải quan lập tức vào cuộc điều tra",
-   "u": "https://cafef.vn/phat-hien-11-container-khai-cho-270-tan-hang-thuc-te-chi-cho-26-kg-mi-hai-quan-lap-tuc-vao-cuoc-dieu-tra-188261225101259637.chn",
-   "plus": [
-    "Vận tải biển",
-    "Cảng biển"
-   ],
-   "minus": [],
-   "ch": "cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn"
   },
   {
    "th": "Khối ngoại mua ròng",
