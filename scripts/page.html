@@ -255,6 +255,7 @@ const tickOf = (p, sx) => sx !== 'HOSE' ? 100 : p < 10000 ? 10 : p < 50000 ? 50 
 const lvDn = (ref, k, sx, fl) => { const v = ref * (1 - k / 100), t = tickOf(v, sx); return Math.max(Math.floor(v / t) * t, fl || 0); };
 const lvUp = (ref, k, sx, ce) => { const v = ref * (1 + k / 100), t = tickOf(v, sx); return Math.min(Math.ceil(v / t) * t, ce || 1e12); };
 const syms = Object.keys(B.base);
+const liq20 = (s) => ((B.base || {})[s] || [])[1];   // GTGD TB 20 phiên (tỷ)
 const URL_Q = 'https://www.fireant.vn/api/Data/Markets/Quotes?symbols=' + syms.join(',');
 const fmtP = (v) => v == null ? '—' : (v / 1000).toLocaleString('vi-VN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const fmtN = (v, d = 1) => v == null || isNaN(v) ? '—' : v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -697,6 +698,7 @@ function drawTin() {
   upc.sort((a, b) => a.k.localeCompare(b.k)); TIN.upc = upc;
   for (const u of upc) {
     if (u.dy < r.dy) u.plan = `<span class="sub">Cổ tức &lt; ${r.dy}%: không vào</span>`;
+    else if ((liq20(u.s) ?? 9) < r.val) u.plan = '<span class="sub">Thanh khoản thấp: không vào</span>';
     else if (!u.ex) u.plan = '<span class="sub">Chờ ngày ĐKCC</span>';
     else {
       const a = dmy(addSess(u.ex, u.dy >= 8 ? -25 : -20)), b = dmy(addSess(u.ex, u.dy >= 8 ? -7 : -r.min)), s = dmy(addSess(u.ex, -3));
@@ -891,6 +893,7 @@ function drawBig() {
     let plan = '', st = '';
     if (!x.ex) plan = '<span class="sub">Chưa có ngày · chờ công bố</span>';
     else if (dy != null && dy < 5) plan = `<span class="sub">Đợt này &lt; 5% giá: không lướt</span>`;
+    else if ((x.val ?? liq20(x.s) ?? 9) < (d.rule.val || 0.2)) plan = '<span class="sub">Thanh khoản thấp: không vào</span>';
     else { const sd = dmy(addSess(x.ex, -3)), a = dmy(addSess(x.ex, -hi)), b = dmy(addSess(x.ex, -lo));
       if (x.rank === 2 && addSess(x.ex, -lo) <= today) plan = `<span class="sub">Chờ công bố</span>`;
       else if (x.rank === 2) plan = `Mua ~${a}–${b} · bán ~${sd}`;
