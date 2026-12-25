@@ -46,6 +46,8 @@ put("tin", n, f"{n24} tin 24 giờ · {len((n or {}).get('tags') or {})} mã có
 e = load("early.json"); ne = len((e or {}).get("items") or [])
 put("doc", e, f"{ne} mã có cổ tức trong tài liệu", e is not None, "Đọc tài liệu lỗi")
 
+so = load("scout.json"); si = (so or {}).get("items") or []
+put("san", so, f"{(so or {}).get('scan', 0)} mã · {(so or {}).get('docs', 0)} văn bản ĐHCĐ/HĐQT 10 ngày · {len({x['s'] for x in si})} mã có cổ tức/thưởng lớn bất thường", so is not None, "Săn tin lỗi")
 sc = load("screen.json"); fl = (sc or {}).get("flags") or {}
 put("loc", sc, f"{len(fl)} mã đã soát, {sum(1 for v in fl.values() if v)} mã có cờ", bool(fl), "Lọc cờ trống")
 
@@ -97,8 +99,8 @@ S["gs"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": (f"{len(gev)} tin th�
 if gw: S["gs"]["err"] = "; ".join(gw); bad.append(S["gs"]["err"])
 
 # ---- Soát giờ: cùng luật với trang (teamSt trong page.html) ----
-NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "doc": "Đọc tài liệu", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô"}
-KIND = {"gs": "ses", "gia": "ses", "nen": "day", "tin": "news", "doc": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news"}
+NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "doc": "Đọc tài liệu", "san": "Săn tin", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô"}
+KIND = {"gs": "ses", "gia": "ses", "nen": "day", "tin": "news", "doc": "day", "san": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news"}
 ago = lambda m: f"{m:.0f} phút" if m < 60 else f"{m / 60:.0f} giờ"
 def late(kind, at):
     if not at: return "chưa chạy lần nào"
