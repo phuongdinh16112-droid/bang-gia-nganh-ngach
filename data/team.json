@@ -1,8 +1,8 @@
 {
-"at": "2026-12-25T06:44:41Z",
+"at": "2026-12-25T07:06:55Z",
 "s": {
 "gia": {
-"at": "2026-12-25T06:42:06Z",
+"at": "2026-12-25T07:06:53Z",
 "n": "94 mã"
 },
 "nen": {
@@ -18,19 +18,19 @@
 "n": "4 mã có cổ tức trong tài liệu"
 },
 "san": {
-"at": "2026-12-25T06:19:59Z",
-"n": "1699 mã · 125 văn bản ĐHCĐ/HĐQT 10 ngày · 5 mã có cổ tức/thưởng lớn bất thường"
+"at": "2026-12-25T06:59:12Z",
+"n": "1699 mã · 127 văn bản ĐHCĐ/HĐQT 10 ngày · 4 mã có cổ tức/thưởng lớn bất thường"
 },
 "pt": {
-"at": "2026-12-25T06:40:51Z",
+"at": "2026-12-25T06:59:22Z",
 "n": "3 nhận định · 0 mã đáng theo dõi"
 },
 "cd": {
-"at": "2026-12-25T06:38:16Z",
-"n": "4 giao dịch tổ chức/nội bộ 10 ngày · 26 tin xúc tác 30 ngày"
+"at": "2026-12-25T06:59:12Z",
+"n": "30 giao dịch tổ chức/nội bộ 10 ngày · 476 tin xúc tác 30 ngày"
 },
 "tp": {
-"at": "2026-12-25T06:44:41Z",
+"at": "2026-12-25T07:06:55Z",
 "n": "Phòng 5 bạn ổn"
 },
 "loc": {
@@ -50,13 +50,13 @@
 "n": "Brent 87.99 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-25T06:44:41Z",
+"at": "2026-12-25T07:06:55Z",
 "n": "3 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-25T06:44:41Z",
+"at": "2026-12-25T07:06:55Z",
 "n": "1 tin thị trường cần xem · ngày ngừng giao dịch đã ghi: 25/12",
 "ev": [
 "Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
