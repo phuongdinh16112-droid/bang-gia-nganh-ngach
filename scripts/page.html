@@ -827,7 +827,7 @@ function drawToday() {
   const chip = (x) => `<a class="chip ${x.b[0]}" href="#${x.src === 'PP2' ? 'pp2' : x.src !== 'Kỹ thuật' ? 'tin' : 'sc'}" title="${esc(x.what.replace(/<[^>]+>/g, ''))}"><span class="lb">${((s) => s.charAt(0) + s.slice(1).toLowerCase())(x.b[1].replace(' (cổ tức)', ''))}</span><b class="sy">${esc(x.s)}</b>${x.sz ? `<span class="sz">${x.sz}</span>` : ''}</a>`;
   el.innerHTML = `<div class="card sum"><b class="h">Việc hôm nay</b>
     ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : '<span class="sub">Không có lệnh mới</span>'}
-    <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50</span></div>`;
+    <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50</span>${(G_ => G_ && G_.d === vnToday() && G_.why && G_.why.length ? `<span class="vn" style="color:#eab308">Giám đốc giữ lệnh MUA: ${esc(G_.why.join('; '))}</span>` : '')(TIN.gate)}</div>`;
 }
 // ---------- Danh mục của tôi (lưu trên máy này, localStorage) ----------
 function myPos() { try { return JSON.parse(localStorage.getItem('myPos') || '{}'); } catch { return {}; } }
@@ -884,12 +884,12 @@ function setTab(k) {
   if (k === 'team') loadTeam();
   if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
 }
-addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['sig', 'board', 'jr', 'team'].includes(k)) setTab(k); });
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['sig', 'board', 'jr', 'team'].includes(k)) { setTab(k); scrollTo(0, 0); } });
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setTab(b.dataset.t); scrollTo(0, 0); } });
 $('#today').addEventListener('click', (e) => { const k = e.target.closest('[data-go]'); if (k) setTab(k.dataset.go); });
 if (['#news', '#today', '#div', '#good'].includes(location.hash)) location.hash = location.hash === '#news' ? '#board' : '#sig';
 setTab(['sig', 'board', 'jr', 'team'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (['board', 'jr', 'team'].includes(localStorage.getItem('tab')) ? localStorage.getItem('tab') : 'sig'));
-if (['#sig', '#board', '#jr', '#team'].includes(location.hash)) addEventListener('load', () => scrollTo(0, 0));   // link #jr, #team mở tab từ đầu trang, không nhảy xuống giữa
+if (['#sig', '#board', '#jr', '#team'].includes(location.hash)) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; addEventListener('load', () => setTimeout(() => scrollTo(0, 0), 0)); }   // link #jr, #team mở tab từ đầu trang, không nhảy xuống giữa
 async function loadTin() {
   try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
   try { const k = await getJSON('book.json'); if (k && k.buys) TIN.book = k; } catch {}
@@ -1095,7 +1095,7 @@ $('#rf').onclick = () => load();
 // ---------- Phương pháp 2 · Ngành ngách (data/macro.json → pp2) + Thông tin vĩ mô tổng hợp (chỉ để đọc) ----------
 async function drawMacro() {
   let m; try { m = await getJSON('macro.json'); } catch (e) { return; }
-  TIN.hh = m.hh; try { TIN.earn = await getJSON('earn.json'); } catch (e) {} try { TIN.qe = await getJSON('qend.json'); } catch (e) {} drawHH(); drawToday();
+  TIN.hh = m.hh; try { TIN.earn = await getJSON('earn.json'); } catch (e) {} try { TIN.qe = await getJSON('qend.json'); } catch (e) {} try { TIN.gate = await getJSON('gate.json'); } catch (e) {} drawHH(); drawToday();
   const sg = (v) => `<b class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${fmtN(v, 1)}%</b>`;
   const P = m.pp2 || {}, today = vnToday(), all = [...(P.hold || []), ...(P.drop || [])];
   const RF = {};
