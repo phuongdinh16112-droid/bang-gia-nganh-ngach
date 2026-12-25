@@ -248,6 +248,7 @@ for key, title, body in msgs:
 json.dump(st, open(st_f, "w"), ensure_ascii=False, indent=0)
 keep = add(today, -60); nb = {(b_[0], b_[1]): b_ for b_ in BK["buys"]}
 for x in C:
+    if gate and x.get("got") == today and not x.get("bk") and not any(f"{k_}:{x['s']}:{today}" in st for k_ in ("buy", "pre-buy")): continue   # lệnh mua đang bị giữ: chưa gửi thì chưa ghi sổ
     if x.get("got") and x["got"] >= keep: nb[(x["s"], x["got"])] = [x["s"], x["got"], x["sd"], x.get("ex"), 1 if x.get("pre") else 0, round(x.get("p") or 0), x.get("pct")] + ([x["b"], add(x["b"], -5)] if x.get("b") else [])   # [7] hạn mua, [8] từ ngày này chờ giá tham chiếu
 json.dump({"upto": today, "buys": sorted((b_ for b_ in nb.values() if b_[2] >= keep), key=lambda b_: b_[1])}, open(bk_f, "w"), ensure_ascii=False, indent=0)
 print("đã xét", len(C), "mã, đang giữ", list(pos))

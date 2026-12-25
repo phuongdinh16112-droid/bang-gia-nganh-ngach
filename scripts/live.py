@@ -1,7 +1,7 @@
 # Sổ lệnh thật: giữ mọi lệnh PP1 máy đã lập (data/book.json chỉ giữ 60 ngày) -> data/live.json, kèm trạng thái khớp và giá bán thật (CafeF)
 # để so kết quả thực tế với backtest.
 # Dòng: [mã, ngày báo mua, ngày bán, GDKHQ, mua sớm, giá tham chiếu lúc báo, % vốn, giá bán, trạng thái, ngày khớp, giá khớp]
-# Trạng thái (từ 25/12/2026, theo thanh tra của não gốc): "chờ" = đã báo, chưa khớp; "khớp" = giá thấp nhất phiên đã chạm mức đặt;
+# Trạng thái (từ 25/12/2026): "chờ" = đã báo, chưa khớp; "khớp" = giá thấp nhất phiên đã chạm mức đặt;
 # "không khớp" = hết hạn mua mà giá chưa chạm. Mức đặt: −2% tham chiếu, từ 5 phiên trước hạn mua là giá tham chiếu (như lệnh máy báo).
 import json, datetime, urllib.request
 VN = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date(); today = VN.isoformat()
@@ -20,19 +20,12 @@ def hist(s, a, b):   # giá thật (chưa điều chỉnh) từ a tới b: {ngà
         a_ = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))["Data"]["Data"]
         return {datetime.datetime.strptime(r["Ngay"], "%d/%m/%Y").date().isoformat(): tuple(round((r[f] or 0) * 1000) for f in ("GiaThamChieu", "GiaMoCua", "GiaThapNhat", "GiaDongCua")) for r in a_}
     except Exception as er: print("live: không lấy được giá", s, a, b, er); return None
-def wd(d, n):   # cộng n phiên (chỉ bỏ thứ 7, chủ nhật): ước hạn mua cho lệnh cũ chưa lưu hạn
-    x = datetime.date.fromisoformat(d); st = 1 if n > 0 else -1
-    while n:
-        x += datetime.timedelta(days=st)
-        if x.weekday() < 5: n -= st
-    return x.isoformat()
 for k, v in T.items():
     if v[8] == "chờ":   # đối chiếu giá thấp nhất từng phiên với mức đặt
         end, ref_from = WIN.get(k, (None, None))
-        if not end:   # lệnh cũ: lệnh thường hạn mua ~5 phiên trước GDKHQ; lệnh theo lịch không rõ hạn thì coi như chờ giá tham chiếu cả kỳ (dễ khớp hơn thật)
-            if v[3]: end = wd(v[3], -5); ref_from = wd(end, -5)
-            elif v[2] >= today: continue   # lệnh theo lịch chưa lưu hạn mua: chờ alert.py ghi hạn rồi mới đối chiếu
-            else: end, ref_from = wd(v[2], -1), v[1]   # đã quá ngày bán mà vẫn không rõ hạn: coi như chờ giá tham chiếu cả kỳ (dễ khớp hơn thật)
+        old = not end   # lệnh cũ chưa lưu hạn mua: chỉ kiểm giá đã ghi trong sổ có chạm được trước ngày bán không, giữ nguyên giá đã ghi
+        if old and v[4] and v[2] >= today: continue   # lệnh theo lịch: chờ alert.py ghi hạn mua rồi mới đối chiếu
+        if old: end = v[2]
         last = min(today, end or v[2])
         H = hist(v[0], v[1], last)
         if H is None: continue
@@ -40,8 +33,8 @@ for k, v in T.items():
             if d < v[1] or d > last: continue
             ref, op, lo, cl = H[d]
             if not ref or not lo: continue
-            lim = ref if (ref_from and d >= ref_from) else ref * 0.98
-            if lo <= lim: v[8], v[9], v[10] = "khớp", d, round(min(op, lim) if op else lim); break
+            lim = v[5] if old else ref if (ref_from and d >= ref_from) else ref * 0.98
+            if lo <= lim: v[8], v[9], v[10] = "khớp", d, v[5] if old else round(min(op, lim) if op else lim); break
         else:
             if end < today: v[8] = "không khớp"
     if v[8] == "khớp" and v[7] is None and v[2] and v[2] < today:
