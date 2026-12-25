@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-25",
- "at": "2026-12-25T08:44:32Z",
+ "at": "2026-12-25T09:03:02Z",
  "brent": {
   "d": "2026-12-25",
   "px": 87.99,
@@ -152,6 +152,14 @@
   "Cao su: giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau."
  ],
  "news": [
+  {
+   "t": "Phấn đấu khai thác tuyến đường sắt đô thị Nhổn - Ga Hà Nội cuối 2027, hoàn thành 5 tuyến trước 2030",
+   "u": "https://cafef.vn/phan-dau-khai-thac-tuyen-duong-sat-do-thi-nhon-ga-ha-noi-cuoi-2027-hoan-thanh-5-tuyen-truoc-2030-188261225143021035.chn"
+  },
+  {
+   "t": "Việt Nam thành công xây 2 công trình lớn nhất Đông Nam Á tại 2 tỉnh sát vách nhau",
+   "u": "https://cafef.vn/viet-nam-thanh-cong-xay-2-cong-trinh-lon-nhat-dong-nam-a-tai-2-tinh-sat-vach-nhau-188261225150347995.chn"
+  },
   {
    "t": "TPHCM: Cần Giờ sắp có đường bộ kết nối trực tiếp qua cao tốc Bến Lức - Long Thành",
    "u": "https://cafef.vn/tphcm-can-gio-sap-co-duong-bo-ket-noi-truc-tiep-qua-cao-toc-ben-luc-long-thanh-188261225134831543.chn"
@@ -345,12 +353,12 @@
    "u": "https://cafef.vn/sieu-san-bay-lon-nhat-viet-nam-don-tin-vui-moi-188261223142542416.chn"
   },
   {
-   "t": "Thủ tướng: Kịp thời thay cán bộ yếu kém, tuyển dụng nhân tài",
-   "u": "https://cafef.vn/thu-tuong-kip-thoi-thay-can-bo-yeu-kem-tuyen-dung-nhan-tai-188261223143545165.chn"
+   "t": "Nga báo tin cực vui cho Trung Quốc",
+   "u": "https://cafef.vn/nga-bao-tin-cuc-vui-cho-trung-quoc-188261225155247555.chn"
   },
   {
-   "t": "Cao tốc Biên Hòa - Vũng Tàu: 3 lần sửa chữa sau 7 tháng đưa vào khai thác",
-   "u": "https://cafef.vn/cao-toc-bien-hoa-vung-tau-3-lan-sua-chua-sau-7-thang-dua-vao-khai-thac-188261223132912864.chn"
+   "t": "Tìm thấy thi thể một nữ quý tộc dưới hồ nước",
+   "u": "https://cafef.vn/tim-thay-thi-the-mot-nu-quy-toc-duoi-ho-nuoc-18826122514461114.chn"
   },
   {
    "t": "Phương Tây đang tìm cách chia rẽ Nga và Serbia",
@@ -463,14 +471,6 @@
   {
    "t": "Hợp đồng cực lớn mua 108 máy bay MS-21 đã được ký kết",
    "u": "https://cafef.vn/hop-dong-cuc-lon-mua-108-may-bay-ms-21-da-duoc-ky-ket-188261224194430526.chn"
-  },
-  {
-   "t": "'Vụ ly hôn thế kỷ' tại Hàn Quốc khép lại với thỏa thuận 700 triệu USD",
-   "u": "https://cafef.vn/vu-ly-hon-the-ky-tai-han-quoc-khep-lai-voi-thoa-thuan-700-trieu-usd-188261224194213394.chn"
-  },
-  {
-   "t": "Kinh hoàng cảnh xe buýt “điên” húc 45 ô tô ngay trước Giáng Sinh",
-   "u": "https://cafef.vn/kinh-hoang-canh-xe-buyt-dien-huc-45-o-to-ngay-truoc-giang-sinh-188261224155313204.chn"
   }
  ],
  "hh": {
@@ -490,7 +490,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (14 bài, vd: “TPHCM: Cần Giờ sắp có đường bộ kết nối trực tiếp qua cao tốc Bến Lức -”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (14 bài, vd: “Phấn đấu khai thác tuyến đường sắt đô thị Nhổn - Ga Hà Nội cuối 2027, ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Campuchia siết giao dịch liên ngân hàng vì lo tấn công mạng”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (2 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -502,8 +502,8 @@
   {
    "th": "Đầu tư công / hạ tầng",
    "n": 14,
-   "ex": "TPHCM: Cần Giờ sắp có đường bộ kết nối trực tiếp qua cao tốc Bến Lức - Long Thành",
-   "u": "https://cafef.vn/tphcm-can-gio-sap-co-duong-bo-ket-noi-truc-tiep-qua-cao-toc-ben-luc-long-thanh-188261225134831543.chn",
+   "ex": "Phấn đấu khai thác tuyến đường sắt đô thị Nhổn - Ga Hà Nội cuối 2027, hoàn thành 5 tuyến trước 2030",
+   "u": "https://cafef.vn/phan-dau-khai-thac-tuyen-duong-sat-do-thi-nhon-ga-ha-noi-cuoi-2027-hoan-thanh-5-tuyen-truoc-2030-188261225143021035.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
@@ -554,6 +554,14 @@
    "n": 1,
    "ex": "Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một \"cổ phiếu quốc dân\"",
    "u": "https://cafef.vn/khoi-ngoai-tro-lai-mua-rong-phien-vn-index-roi-34-diem-gom-manh-mot-co-phieu-quoc-dan-188261224154227915.chn",
+   "plus": [],
+   "minus": []
+  },
+  {
+   "th": "Khối ngoại bán ròng",
+   "n": 1,
+   "ex": "Một cổ phiếu VN30 bất ngờ bị khối ngoại bán ròng gần 500 tỷ đồng phiên cuối tuần",
+   "u": "https://cafef.vn/mot-co-phieu-vn30-bat-ngo-bi-khoi-ngoai-ban-rong-gan-500-ty-dong-phien-cuoi-tuan-188261225153022654.chn",
    "plus": [],
    "minus": []
   }
