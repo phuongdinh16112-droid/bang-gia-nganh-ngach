@@ -1,5 +1,5 @@
 {
-"at": "2026-12-25T13:36:02Z",
+"at": "2026-12-25T13:38:50Z",
 "s": {
 "gia": {
 "at": "2026-12-25T08:12:17Z",
@@ -10,7 +10,7 @@
 "n": "94 mã"
 },
 "tin": {
-"at": "2026-12-25T13:35:22Z",
+"at": "2026-12-25T13:37:38Z",
 "n": "27 tin 24 giờ · 23 mã có tin đáng chú ý"
 },
 "doc": {
@@ -30,7 +30,7 @@
 "n": "30 giao dịch tổ chức/nội bộ 10 ngày · 492 tin xúc tác 30 ngày"
 },
 "tp": {
-"at": "2026-12-25T13:36:02Z",
+"at": "2026-12-25T13:38:50Z",
 "n": "Phòng 5 bạn ổn"
 },
 "loc": {
@@ -42,21 +42,21 @@
 "n": "1.059 đợt cổ tức từ 2014"
 },
 "sig": {
-"at": "2026-12-25T13:35:35Z",
+"at": "2026-12-25T13:38:27Z",
 "n": "31 mã sắp GDKHQ đang theo dõi"
 },
 "vm": {
-"at": "2026-12-25T13:35:35Z",
-"n": "Brent 87.99 USD · VN-Index dưới MA50"
+"at": "2026-12-25T13:38:27Z",
+"n": "Brent — USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-25T13:36:02Z",
+"at": "2026-12-25T13:38:50Z",
 "n": "3 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-25T13:36:02Z",
+"at": "2026-12-25T13:38:50Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn · ngày ngừng giao dịch đã ghi: 25/12",
 "ev": []
 }
