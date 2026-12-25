@@ -131,7 +131,7 @@ for s_, got in NOFILL:
     msgs.append((f"nofill:{s_}:{got}", f"HUỶ chờ mua {s_}", f"Lệnh chờ mua báo ngày {dm(got)} đã hết hạn mà giá thấp nhất phiên chưa chạm mức đặt: không khớp. Đã bỏ khỏi sổ, phần vốn này trả về tiền rảnh"))
 for s_, got, p_ in RESIZE:
     msgs.append((f"resize:{s_}:{got}", f"SỬA chờ mua {s_} · 25% vốn", f"Luật mới mỗi mã tối đa 25% vốn: lệnh chờ mua báo ngày {dm(got)} giảm từ {p_ * 100:.0f}% còn 25% vốn. Mức giá đặt giữ nguyên"))
-BUYK = ("buy", "pre-buy", "dip-buy", "bn-buy", "ln-buy", "hh-buy", "cq-buy")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
+BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
 for x in C:   # mã đang giữ bị ngừng giao dịch hôm nay: báo dời lệnh bán
     if x["got"] and x["got"] < today <= x["sd"] and hl(x, today):
         msgs.append((f"halt:{x['s']}:{today}", f"{x['s']} ngừng giao dịch hôm nay", ((HALT.get("w") or {}).get(today) or "Mã tạm ngừng giao dịch") + f". Không đặt lệnh hôm nay, bán ATC {dm(x['sd'])}" + (f", trước GDKHQ {dm(x['ex'])}" if x.get("ex") else "")))
@@ -196,13 +196,9 @@ try:
     elif not hp and held:
         msgs.append((f"hh-sell:{held}", "BÁN hàng hóa " + held.replace(",", ", "), "Đã bỏ phần hàng hóa (kiểm định thật 25/12/2026): bán ATC hôm nay"))
 except Exception as e: print("hàng hóa lỗi", e)
-# Cổ thưởng (như trang: bonusHTML): báo 1 lần khi mở cửa sổ mua, và ngày GDKHQ bán cổ cũ ATC
+# Mua cổ thưởng ĐÃ GỠ 25/12/2026: cổ mới về mất trung vị 28 phiên, tính đúng thì sụt sâu. Lệnh đã báo mua trước đó vẫn được báo ngày bán
 for x in d.get("bonus") or []:
-    if x.get("fl") and len(x["fl"]) > 1 and not x.get("lock"): continue
-    a0 = add(x["ex"], -16); a = a0 if a0 > x["pub"] else add(x["pub"], 1); b = add(x["ex"], -2)
-    if a <= today <= b:
-        msgs.append((f"bn-buy:{x['s']}:{x['ex']}", f"MUA cổ thưởng {x['s']} · ≤33% vốn", f"Tỷ lệ {x['r']:.0f}% · đặt chờ mua −2% tham chiếu, từ {dm(add(x['ex'], -5))} chờ giá tham chiếu, hạn {dm(b)} · tiền rảnh ≤ 1/3 vốn · bán cổ cũ ATC {dm(x['ex'])} (GDKHQ)"))
-    if today == x["ex"]:
+    if today == x["ex"] and f"bn-buy:{x['s']}:{x['ex']}" in st:
         msgs.append((f"bn-sell:{x['s']}:{x['ex']}", f"BÁN cổ thưởng {x['s']} hôm nay", "Bán cổ cũ ATC hôm nay (GDKHQ) · cổ mới về tài khoản thì bán ngay"))
 # UPCoM lệnh chờ giá đạp (như trang: drawDip): báo 1 lần khi tới ngày đặt, và ngày bán nếu đã khớp
 for e in d["ev"]:
