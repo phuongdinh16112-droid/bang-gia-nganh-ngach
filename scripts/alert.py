@@ -127,7 +127,7 @@ for s_, got in CANCEL:
     msgs.append((f"cancel:{s_}:{got}", f"HUỶ chờ mua {s_}", f"Bỏ lệnh chờ mua báo ngày {dm(got)}" + (f": công ty đã chia sớm đợt cổ tức này ({f(v_['d'])}đ, GDKHQ {dm(v_['ex'])}), không còn lý do chờ" if v_ else "") + ". Đã đặt ở công ty chứng khoán thì tự huỷ lệnh"))
 for s_, got, p_, c_ in RESIZE:
     msgs.append((f"resize:{s_}:{got}", f"SỬA chờ mua {s_} · {pcs(c_)}% vốn", ("Mã chưa có tin cổ tức chính thức" if c_ < 0.125 else "Mỗi mã") + f" chỉ mua tối đa {pcs(c_)}% vốn: lệnh chờ mua báo ngày {dm(got)} giảm từ {pcs(p_)}% còn {pcs(c_)}% vốn. Mức giá đặt giữ nguyên"))
-BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy", "sap-buy")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
+BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy", "sap-buy", "surf-wait")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
 for x in C:   # mã đang giữ bị ngừng giao dịch hôm nay: báo dời lệnh bán
     if x["got"] and x["got"] < today <= x["sd"] and hl(x, today):
         msgs.append((f"halt:{x['s']}:{today}", f"{x['s']} ngừng giao dịch hôm nay", ((HALT.get("w") or {}).get(today) or "Mã tạm ngừng giao dịch") + f". Không đặt lệnh hôm nay, bán ATC {dm(x['sd'])}" + (f", trước GDKHQ {dm(x['ex'])}" if x.get("ex") else "")))
@@ -168,6 +168,20 @@ try:
     if pk and E.get("sell") == today:
         msgs.append((f"ln-sell:{E['q']}", "BÁN lãi đột biến " + ", ".join(pk), f"Đợt {E['q']}: bán ATC hôm nay {dm(today)}, trước khi báo cáo quý tới ra"))
 except Exception as e: print("lãi đột biến lỗi", e)
+try:   # lướt phần mua thêm của mã lãi đột biến (data/surf.json, scripts/surf.py): phần gốc cầm tới ngày bán của đợt
+    SF = json.load(open("data/surf.json"))
+    if SF.get("day") == today and ln_on:
+        goc = f"Phần gốc cầm tới {dm(E['sell'])}, không bán giữa chừng"; X_ = {s: v for s, v in SF["x"].items() if not hl({"s": s, "sx": v.get("sx")}, today)}
+        w8 = [(s, v) for s, v in X_.items() if v["st"] == "cho"]
+        if w8: msgs.append((f"surf-wait:{today}", "ĐẶT CHỜ MUA LƯỚT lãi đột biến " + ", ".join(f"{s} {f(v['lim'])}" for s, v in w8), "Chờ mua thêm −6%, số lượng bằng số cổ đang giữ, chỉ dùng tiền còn trống. Không khớp thì bỏ, mai có giá mới. " + goc))
+        for s, v in X_.items():
+            for g_, p_, o_, q_, w_ in v.get("done") or []:
+                if w_ == "chạm" and o_ >= add(today, -1): msgs.append((f"surf-tgt:{s}:{g_}", f"BÁN LƯỚT lãi đột biến {s} đã tới giá", f"Đã qua giá bán {f(q_)} (mua thêm {f(p_)}): phần mua thêm coi như bán xong. " + goc))
+            if v["st"] != "cam": continue
+            if today < v["by"]:
+                msgs.append((f"surf-got:{s}:{v['got']}", f"MUA LƯỚT lãi đột biến {s} đã tới giá", f"Đã qua giá chờ mua {f(v['px'])} ngày {dm(v['got'])}. Nếu lệnh đã khớp: từ phiên {dm(add(v['got'], 1))} đặt chờ bán đúng số mua thêm giá {f(v['tgt'])} (+8%), chưa tới thì bán hết phần này cuối phiên {dm(v['by'])}. " + goc))
+            else: msgs.append((f"surf-out:{s}:{v['got']}", f"BÁN LƯỚT lãi đột biến {s} hôm nay", f"Hết hạn lướt: bán đúng số mua thêm ngày {dm(v['got'])} " + ("trước 15:00 (UPCoM không có ATC)" if v.get("sx") == "UPCOM" else "bằng ATC") + ". " + goc))
+except Exception as e: print("lướt lỗi", e)
 cq_on = False
 try:   # cuối quý (thêm lại 26/12/2026, tối đa 3 mã × 5% vốn): mua ngày mua, bán hết trong phiên cuối quý; UPCoM không có ATC
     Qd = json.load(open("data/qend.json")); qp = Qd.get("picks") or []; qn = ", ".join(x["s"] for x in qp); qu = [x["s"] for x in qp if x.get("sx") == "UPCOM"]
