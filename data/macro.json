@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-26",
- "at": "2026-12-26T12:21:57Z",
+ "at": "2026-12-26T12:51:07Z",
  "brent": {
   "d": "2026-12-26",
   "px": 87.99,
@@ -353,6 +353,10 @@
    "u": "https://cafef.vn/huy-lenh-hoan-xuat-canh-3-5-phut-sap-ung-dung-tren-vneid-188261224152510931.chn"
   },
   {
+   "t": "Hàng chục người đổ xô xuống lòng sông ở Trung Quốc săn tìm 'kho báu'",
+   "u": "https://cafef.vn/hang-chuc-nguoi-do-xo-xuong-long-song-o-trung-quoc-san-tim-kho-bau-188261226160842637.chn"
+  },
+  {
    "t": "Khách xếp hàng dài 100 mét ngày khai trương, chuỗi trà sữa đình đám Trung Quốc vẫn 'bốc hơi' hơn 1.000 cửa hàng: Ai là người ôm lỗ?",
    "u": "https://cafef.vn/khach-xep-hang-dai-100-met-ngay-khai-truong-chuoi-tra-sua-dinh-dam-trung-quoc-van-boc-hoi-hon-1000-cua-hang-ai-la-nguoi-om-lo-188261226160618635.chn"
   },
@@ -467,10 +471,6 @@
   {
    "t": "Ông Trump ‘bênh’ Nga trong vụ nổ nhà máy ở Serbia",
    "u": "https://cafef.vn/ong-trump-benh-nga-trong-vu-no-nha-may-o-serbia-188261225191527045.chn"
-  },
-  {
-   "t": "Láng giềng Việt Nam thúc đẩy dự án nhà máy điện hạt nhân nổi 4 tỷ USD, công suất 200 MW, do Nga xây dựng và tài trợ hoàn toàn",
-   "u": "https://cafef.vn/lang-gieng-viet-nam-thuc-day-du-an-nha-may-dien-hat-nhan-noi-4-ty-usd-cong-suat-200-mw-do-nga-xay-dung-va-tai-tro-hoan-toan-188261225201436266.chn"
   }
  ],
  "hh": {
@@ -491,7 +491,7 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (16 bài, vd: “Chỉ đạo mới của Thủ tướng về siêu sân bay 16 tỷ USD của Việt Nam: Nghi”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Nguy cơ Mỹ - Iran tái xung đột gia tăng, đâu là trở ngại lớn nhất đối ”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nguy cơ Mỹ - Iran tái xung đột gia tăng, đâu là trở ngại lớn nhất đối ”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Tập đoàn Trung Quốc tin chọn Việt Nam để đặt một nhà máy quan trọng, q”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một”) Dòng tiền ngoại hỗ trợ thị trường chung.",
@@ -513,7 +513,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 5,
+   "n": 4,
    "ex": "Nguy cơ Mỹ - Iran tái xung đột gia tăng, đâu là trở ngại lớn nhất đối với đàm phán?",
    "u": "https://cafef.vn/nguy-co-my-iran-tai-xung-dot-gia-tang-dau-la-tro-ngai-lon-nhat-doi-voi-dam-phan-18826122614294659.chn",
    "plus": [
