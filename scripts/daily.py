@@ -185,10 +185,16 @@ sell = [v[0] for k, v in L.items() if v[2] == nx and SN.get(k) == "khớp"] + [x
 if sell: TD.append("Bán " + ", ".join(sorted(set(sell))))
 if E.get("buy") == nx and E.get("picks"): TD.append("Mua nhóm lãi đột biến: " + ", ".join(x["s"] for x in E["picks"]))
 if load("data/crash.json", {}).get("buy") == nx: TD.append("Mua nhóm thị trường sập")
+if load("data/crash.json", {}).get("chk") == nx: TD.append("Chờ phiên xanh để mua nhóm thị trường sập")
+S6 = load("data/six.json", {})
+if S6.get("buy") == nx and S6.get("picks") and not MH.get(last): TD.append("Mua mã 6/6: " + ", ".join(x["s"] for x in S6["picks"]))
+LD = load("data/lead.json", {}).get("pos") or {}
+if LD.get("buy") == nx: TD.append(f"Mua mã dẫn chỉ số {LD['s']}")
+if LD.get("sell") == nx and LD.get("ok"): TD.append(f"Bán mã dẫn chỉ số {LD['s']}")
 wait = [v[0] for k, v in L.items() if SN.get(k) == "chờ"]
 if wait: TD.append("Chờ khớp " + ", ".join(wait))
 sx = sorted({(h["b"], h["s"]) for h in hold if h["b"] > nx})
-if sx: TD.append("Giữ " + ", ".join(f"{s} tới {b[8:]}/{b[5:7]}" for b, s in sx))
+if sx: TD.append("Giữ " + ", ".join((f"{s} tới khi thủng trung bình 50 phiên" if b[0] == "9" else f"{s} tới {b[8:]}/{b[5:7]}") for b, s in sx))
 rec = {"d": last, "m": m_, "vni": round(vni, 2), "px": round(VX[-1][1], 2), "weak": MH.get(last), "up": up, "dn": dn, "day": round(day, 2), "cum": round((cum - 1) * 100, 2), "vcum": round((VX[-1][1] / v0 - 1) * 100, 2), "ev": ev, "hold": hold, "run": RUN, "evl": EVL, "td": TD, "nx": nx}
 if CK: rec["ck"] = CK
 if PL: rec["pl"] = PL

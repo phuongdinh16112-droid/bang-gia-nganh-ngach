@@ -110,6 +110,7 @@ for x in EARN.get("wide") or []:   # mã lãi thật mà chưa có tin nào khá
     r = RV.get(x["s"])
     if x["s"] in have or not r or "lq" not in r: continue
     have[x["s"]] = {"s": x["s"], "sc": 0, "why": [[T, f"lãi {q_}", "", 0]], "fl": f"thanh khoản ~{vn(r['lq'])} tỷ/phiên · 20 phiên {'+' if r['r20'] > 0 else ''}{vn(r['r20'])}%", "cap": round(r["lq"] * 0.2 * 3 * 1000), "lq": r["lq"], "r20": r["r20"], "r5": r["r5"], "px": r["px"]}
+SIX = [{"s": x["s"], "pg": x["pg"] if not x.get("tag") else 1, "q": r["q"], "lq": r["lq"], "px": r["px"]} for x in EARN.get("wide") or [] for r in [RV.get(x["s"])] if r and sum(r["ok"]) == 6 and r.get("lq", 0) >= 2 and not wn(x["s"])]   # đạt đủ 6 câu: scripts/six.py lập lệnh
 items = []
 for s, z in have.items():
     r = RV.get(s); w = wn(s)
@@ -138,6 +139,6 @@ for z in items:
         except Exception as e: print("ntfy lỗi", e)
     else: ok = ghnote.send(title, body)
     if ok: sent[z["s"]] = T; n += 1
-json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "ncat": sum(len(v) for v in (CAT.get("c") or {}).values()), "nearn": len(EARN.get("wide") or []), "strong": strong, "nrv": sum(1 for v in RV.values() if v), "items": items[:24], "cd": cd, "sent": sent},
+json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "ncat": sum(len(v) for v in (CAT.get("c") or {}).values()), "nearn": len(EARN.get("wide") or []), "strong": strong, "nrv": sum(1 for v in RV.values() if v), "items": items[:24], "six": SIX, "cd": cd, "sent": sent},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"Phân tích: {len(P)} mã có tin, {len(items)} nhận định:", [(z["s"], z["sc"], z["v"]) for z in items[:10]])

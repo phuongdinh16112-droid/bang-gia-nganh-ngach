@@ -53,6 +53,13 @@ jobs:
           H=$(TZ=Asia/Ho_Chi_Minh date +%H%M)
           if [ "$H" \> 1519 ] || [ "$H" \< 0900 ]; then python3 scripts/crash.py || echo "::warning::Mua lúc sập lỗi"; fi
 
+      - name: Mã dẫn chỉ số (mỗi phiên tính 1 lần sau giờ đóng cửa, sáng sớm chạy bù)
+        timeout-minutes: 6
+        continue-on-error: true
+        run: |
+          H=$(TZ=Asia/Ho_Chi_Minh date +%H%M)
+          if [ "$H" \> 1519 ] || [ "$H" \< 0900 ]; then python3 scripts/lead.py || echo "::warning::Mã dẫn chỉ số lỗi, lượt sau chạy lại"; fi
+
       - name: Thị trường yếu hay khoẻ (mỗi phiên tính 1 lần)
         timeout-minutes: 3
         continue-on-error: true
@@ -63,6 +70,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          python3 scripts/six.py || echo "::warning::Mã 6/6 lỗi"
           python3 scripts/surf.py || echo "::warning::Lướt lỗi"
           python3 scripts/alert.py || echo "::warning::Không báo được ntfy"
           python3 scripts/live.py || echo "::warning::Sổ lệnh thật lỗi"

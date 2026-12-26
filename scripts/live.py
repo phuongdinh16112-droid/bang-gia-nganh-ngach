@@ -60,8 +60,11 @@ def adj(s, a, b):   # {ngày: (tham chiếu, cao, đóng, đóng điều chỉnh
 def tran(ref, hi, cl):   # đóng cửa ở giá trần (biên độ 7/10/15%)
     g = cl / ref - 1 if ref else 0
     return cl >= hi * 0.9999 and any(m - 0.006 <= g <= m + 0.001 for m in (0.07, 0.10, 0.15))
-try: E = json.load(open("data/earn.json"))
-except Exception: E = {}
+def rdj(f):
+    try: return json.load(open(f))
+    except Exception: return {}
+SN_, S6, LD = rdj("data/alert_state.json"), rdj("data/six.json"), rdj("data/lead.json").get("pos") or {}
+E = rdj("data/earn.json")
 pk = E.get("picks") or []
 for x in pk:
     d0 = x.get("d") or E.get("buy")
@@ -69,6 +72,7 @@ for x in pk:
     k = f"LN:{x['s']}:{E['q']}"
     if k in T: T[k][2] = E["sell"]; continue
     idle = max(0, 1 - sum(b[6] or 0 for b in B if b[1] <= d0 < b[2] and (T.get(f"{b[0]}:{b[1]}") or [0] * 9)[8] == "khớp"))
+    if LD and LD["buy"] <= d0 < LD.get("sell", "9"): idle = max(0, idle - 0.05)   # mã dẫn chỉ số đang dùng 5% vốn
     w = min(idle / len(pk), 0.15, (x.get("val") or 9e9) * 0.1)   # theo tài khoản 1 tỷ, ≤ 10% giá trị giao dịch/phiên
     T[k] = [x["s"], d0, E["sell"], None, 0, round(x.get("px") or 0), round(w, 3), None, "chờ", None, None, "LN", x.get("pg")]
 try: Q_ = json.load(open("data/qend.json"))
@@ -77,11 +81,19 @@ if "2026-12-25" <= Q_.get("buy", "") <= today < Q_.get("qe", ""):   # cuối qu�
     for x in Q_.get("picks") or []:
         k = f"CQ:{x['s']}:{Q_['qe']}"
         if k not in T: T[k] = [x["s"], Q_["buy"], Q_["qe"], None, 0, round(x.get("p") or 0), round(min(Q_.get("w", 0.05), (x.get("liq") or 9e9) * 0.1), 3), None, "chờ", None, None, "CQ", x.get("avg")]
+for x in S6.get("picks") or []:   # mã 6/6: chỉ ghi mã máy đã báo mua, mua ATC, bán cùng ngày lãi đột biến
+    k = f"S6:{x['s']}:{S6['q']}"
+    if k in T: T[k][2] = S6["sell"]
+    elif x.get("d") and x["d"] <= today and not x.get("no") and f"six-buy:{S6['q']}:{x['s']}" in SN_: T[k] = [x["s"], x["d"], S6["sell"], None, 0, round(x.get("p") or 0), round(min(x.get("wt") or S6["w"], (x.get("liq") or 9e9) * 0.1), 3), None, "chờ", None, None, "S6", x.get("pg")]
+for k, v in T.items():   # mã dẫn chỉ số: chưa biết ngày bán thì ghi 9999-12-31
+    if len(v) > 11 and v[11] == "DD" and v[2] == "9999-12-31" and LD.get("s") == v[0] and LD.get("buy") == v[1] and LD.get("sell"): v[2] = LD["sell"]
+if LD and LD["buy"] <= today and f"lead-buy:{LD['s']}:{LD['buy']}" in SN_ and f"DD:{LD['s']}:{LD['buy']}" not in T:
+    T[f"DD:{LD['s']}:{LD['buy']}"] = [LD["s"], LD["buy"], LD.get("sell") or "9999-12-31", None, 0, LD.get("p") or 0, 0.05, None, "chờ", None, None, "DD", LD.get("xs")]
 try: Z = json.load(open("data/crash.json")); SENT = json.load(open("data/alert_state.json"))
 except Exception: Z, SENT = {}, {}
-if Z.get("picks") and f"sap-buy:{Z['sig']}" in SENT and Z["buy"] <= today < Z["sell"]:   # mua lúc thị trường sập: mua giá mở cửa, trần trắng thì bỏ
+if Z.get("picks") and Z.get("buy") and f"sap-buy:{Z['sig']}" in SENT and Z["buy"] <= today < Z["sell"]:   # mua lúc thị trường sập: mua giá mở cửa, trần trắng thì bỏ
     idle = max(0, 1 - sum(b[6] or 0 for b in B if b[1] <= Z["buy"] < b[2] and (T.get(f"{b[0]}:{b[1]}") or [0] * 9)[8] == "khớp"))
-    oth = sum(v[6] or 0 for v in T.values() if len(v) > 11 and v[11] in ("LN", "CQ") and v[1] <= Z["buy"] < v[2] and v[8] in ("chờ", "khớp"))
+    oth = sum(v[6] or 0 for v in T.values() if len(v) > 11 and v[11] in ("LN", "CQ", "S6", "DD") and v[1] <= Z["buy"] < v[2] and v[8] in ("chờ", "khớp"))
     for x in Z["picks"]:
         k = f"SAP:{x['s']}:{Z['sig']}"
         if k not in T: T[k] = [x["s"], Z["buy"], Z["sell"], None, 0, round(x.get("p") or 0), round(min(max(0, min(Z.get("tot", 0.2) * idle, idle - oth)) / len(Z["picks"]), (x.get("liq") or 9e9) * 0.1), 3), None, "chờ", None, None, "SAP", x.get("f")]
@@ -95,6 +107,11 @@ for k, v in T.items():
             if v[11] == "SAP":
                 if d < v[1] or d >= today: continue
                 if op and not (hi == lo and tran(ref, hi, cl)): v[8], v[9], v[10] = "khớp", d, round(op)
+                else: v[8] = "không khớp"
+                break
+            if v[11] == "DD":   # chỉ mua đúng ngày báo; mở cửa tăng từ 6% hoặc đóng cửa trần thì bỏ (như scripts/lead.py)
+                if d < v[1] or d >= today: continue
+                if d == v[1] and cl and not tran(ref, hi, cl) and not (ref and op / ref - 1 >= 0.06): v[8], v[9], v[10] = "khớp", d, round(cl)
                 else: v[8] = "không khớp"
                 break
             if d < v[1] or d >= today or d >= v[2] or not cl or tran(ref, hi, cl): continue

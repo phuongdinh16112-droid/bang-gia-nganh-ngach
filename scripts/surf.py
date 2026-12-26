@@ -84,7 +84,8 @@ def main():
     G = [("P", v[0], v[9], bk.get(k, v[2])) for k, v in (rd("data/live.json").get("t") or {}).items() if len(v) == 11 and v[8] == "khớp" and v[9]]   # cổ tức: tính từ ngày khớp thật
     q, z = rd("data/qend.json"), rd("data/crash.json")
     if q.get("picks"): G += [("Q", x["s"], q["buy"], q["qe"]) for x in q["picks"]]
-    if z.get("picks") and f"sap-buy:{z['sig']}" in rd("data/alert_state.json"): G += [("Z", x["s"], z["buy"], z["sell"]) for x in z["picks"]]
+    if z.get("picks") and z.get("buy") and f"sap-buy:{z['sig']}" in rd("data/alert_state.json"): G += [("Z", x["s"], z["buy"], z["sell"]) for x in z["picks"]]
+    x6 = rd("data/six.json"); G += [("S", x["s"], x["d"], x6["sell"]) for x in x6.get("picks") or [] if x.get("ok")]   # mã 6/6; mã dẫn chỉ số không lướt
     G = [g for g in G if g[2] and g[3] and g[2] < today < g[3]]
     if G:
         Q = {q["sym"]: q for q in get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(sorted({g[1] for g in G})))}

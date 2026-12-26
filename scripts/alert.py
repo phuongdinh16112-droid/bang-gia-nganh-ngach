@@ -132,7 +132,7 @@ for s_, got in CANCEL:
     msgs.append((f"cancel:{s_}:{got}", f"HUỶ chờ mua {s_}", f"Bỏ lệnh chờ mua báo ngày {dm(got)}" + (f": công ty đã chia sớm đợt cổ tức này ({f(v_['d'])}đ, GDKHQ {dm(v_['ex'])}), không còn lý do chờ" if v_ else "") + ". Đã đặt ở công ty chứng khoán thì tự huỷ lệnh"))
 for s_, got, p_, c_ in RESIZE:
     msgs.append((f"resize:{s_}:{got}:{today}", f"SỬA chờ mua {s_} · {pcs(c_)}% vốn", ("Thị trường yếu" if weak(today) else "Mã chưa có tin cổ tức chính thức" if c_ < 0.125 else "Thị trường khoẻ lại") + f": lệnh chờ mua báo ngày {dm(got)} đổi từ {pcs(p_)}% thành {pcs(c_)}% vốn. Mức giá đặt giữ nguyên"))
-BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy", "sap-buy", "surf-wait")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
+BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy", "sap-buy", "six-buy", "lead-buy", "surf-wait")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
 for x in C:   # mã đang giữ bị ngừng giao dịch hôm nay: báo dời lệnh bán
     if x["got"] and x["got"] < today <= x["sd"] and hl(x, today):
         msgs.append((f"halt:{x['s']}:{today}", f"{x['s']} ngừng giao dịch hôm nay", ((HALT.get("w") or {}).get(today) or "Mã tạm ngừng giao dịch") + f". Không đặt lệnh hôm nay, bán ATC {dm(x['sd'])}" + (f", trước GDKHQ {dm(x['ex'])}" if x.get("ex") else "")))
@@ -160,6 +160,10 @@ st = {k: v for k, v in st.items() if v >= add(today, -30)}
 # Tiền nhàn rỗi: lãi đột biến (mua/bán theo đợt) và hàng hóa (mua khi có tín hiệu, bán khi hết)
 ln_on = False
 idl = max(0.0, 1 - sum(x.get("pct") or 0 for x in C if x["got"] and x["got"] <= today < x["sd"]))   # phần vốn PP1 không dùng hôm nay (như trang)
+try: LD = json.load(open("data/lead.json")).get("pos") or {}
+except Exception: LD = {}
+ldw = 0.05 if LD and LD["buy"] <= today < LD.get("sell", "9") else 0   # mã dẫn chỉ số đang dùng 5% vốn
+idl = max(0.0, idl - ldw)
 vm = lambda n: f"{round(idl * 100 / n)}% vốn/mã"
 lnv = lambda n: f"{pcs(min(idl / n, 0.15))}% vốn/mã"   # lãi đột biến dùng hết vốn trống, mỗi mã tối đa 15% (từ 26/12/2026)
 try:
@@ -176,7 +180,7 @@ except Exception as e: print("lãi đột biến lỗi", e)
 try:   # lướt phần mua thêm của mã đang cầm (data/surf.json, scripts/surf.py): phần gốc cầm tới ngày bán
     SF = json.load(open("data/surf.json"))
     if SF.get("day") == today:
-        GR = [("", "lãi đột biến ", {s: {**v, "s": s, "sell": E["sell"]} for s, v in SF["x"].items()} if ln_on else {})] + [(":" + k, n, {s: v for s, v in (SF.get("y") or {}).items() if v["k"] == k}) for k, n in (("P", ""), ("Q", "cuối quý "), ("Z", "mua lúc thị trường sập "))]
+        GR = [("", "lãi đột biến ", {s: {**v, "s": s, "sell": E["sell"]} for s, v in SF["x"].items()} if ln_on else {})] + [(":" + k, n, {s: v for s, v in (SF.get("y") or {}).items() if v["k"] == k}) for k, n in (("P", ""), ("Q", "cuối quý "), ("Z", "mua lúc thị trường sập "), ("S", "mã 6/6 "))]
         for sf_, n_, X_ in GR:
             X_ = [v for v in X_.values() if not hl({"s": v["s"], "sx": v.get("sx")}, today)]
             goc = lambda v: f"Phần gốc cầm tới {dm(v['sell'])}, không bán giữa chừng" if sf_ != ":P" else f"Phần gốc vẫn theo ngày bán {dm(v['sell'])}"
@@ -191,6 +195,28 @@ try:   # lướt phần mua thêm của mã đang cầm (data/surf.json, scripts
                     msgs.append((f"surf-got:{s}:{v['got']}{sf_}", f"MUA LƯỚT {n_}{s} đã tới giá", f"Đã qua giá chờ mua {f(v['px'])} ngày {dm(v['got'])}. Nếu lệnh đã khớp: từ phiên {dm(add(v['got'], 1))} đặt chờ bán đúng số mua thêm giá {f(v['tgt'])} (+8%), chưa tới thì bán hết phần này cuối phiên {dm(v['by'])}. " + goc(v)))
                 else: msgs.append((f"surf-out:{s}:{v['got']}{sf_}", f"BÁN LƯỚT {n_}{s} hôm nay", f"Hết hạn lướt: bán đúng số mua thêm ngày {dm(v['got'])} " + ("trước 15:00 (UPCoM không có ATC)" if v.get("sx") == "UPCOM" else "bằng ATC") + ". " + goc(v)))
 except Exception as e: print("lướt lỗi", e)
+sxw = 0.0
+try:   # mã đạt 6/6 (data/six.json, scripts/six.py): mua cùng ngày lãi đột biến khi VN-Index khoẻ, dùng phần vốn còn lại sau lãi đột biến
+    S6 = json.load(open("data/six.json")); pl = [x for x in S6.get("picks") or [] if x.get("d") and not x.get("no")]
+    if S6["buy"] <= today <= S6["sell"] and pl:
+        nb_ = [x for x in pl if x["d"] == today]; od = [x for x in pl if x["d"] < today]; use = min(idl, 0.15 * len(pk)) if ln_on else 0
+        w6 = min(S6["w"], max(0, idl - use - sum(x.get("wt") or 0 for x in od)) / len(nb_)) if nb_ else 0
+        for x in nb_:
+            if w6 < 0.005 or hl({"s": x["s"], "sx": x.get("sx")}, today): continue
+            x["wt"] = round(w6, 4)
+            msgs.append((f"six-buy:{S6['q']}:{x['s']}", f"MUA mã 6/6 {x['s']} · {pcs(round(w6, 3))}% vốn" + mxl({"val": x.get("liq"), "pct": w6}), f"Mua ATC hôm nay, đóng cửa trần thì để phiên sau. Báo cáo {S6['q']} đạt đủ 6 câu mổ xẻ. Bán ATC {dm(S6['sell'])}"))
+        if any(x.get("wt") for x in nb_): json.dump(S6, open("data/six.json", "w"), ensure_ascii=False, separators=(",", ":"))
+        sxw = sum(x.get("wt") or 0 for x in pl) if today < S6["sell"] else 0
+        if S6["sell"] == today and any(x.get("ok") for x in pl):
+            msgs.append((f"six-sell:{S6['q']}", "BÁN HẾT mã 6/6 hôm nay", ", ".join(x["s"] for x in pl if x.get("ok")) + ": bán ATC hôm nay, UPCoM thì bán xong trước 15:00"))
+except FileNotFoundError: pass
+except Exception as e: print("mã 6/6 lỗi", e)
+try:   # mã dẫn chỉ số (data/lead.json, scripts/lead.py): cầm tới khi thủng trung bình 50 phiên, không lướt
+    if LD and LD["buy"] == today:
+        msgs.append((f"lead-buy:{LD['s']}:{today}", f"MUA mã dẫn chỉ số {LD['s']} · 5% vốn", f"Mua ATC hôm nay (giá ~{f(LD['p'])}); mở cửa tăng từ 6% hoặc trần thì bỏ. Mạnh hơn VN-Index {LD.get('xs')} điểm % trong 120 phiên. Chưa có ngày bán: đóng cửa dưới trung bình 50 phiên (~{f(LD['ma'])}) thì máy báo bán. Không lướt"))
+    if LD and LD.get("sell") == today and LD.get("ok"):
+        msgs.append((f"lead-sell:{LD['s']}:{LD['buy']}", f"BÁN mã dẫn chỉ số {LD['s']} hôm nay", f"Đã đóng cửa dưới trung bình 50 phiên: bán ATC hôm nay (mua từ {dm(LD['buy'])})"))
+except Exception as e: print("mã dẫn chỉ số lỗi", e)
 cq_on = False
 try:   # cuối quý (thêm lại 26/12/2026, tối đa 3 mã × 5% vốn): mua ngày mua, bán hết trong phiên cuối quý; UPCoM không có ATC
     Qd = json.load(open("data/qend.json")); qp = Qd.get("picks") or []; qn = ", ".join(x["s"] for x in qp); qu = [x["s"] for x in qp if x.get("sx") == "UPCOM"]
@@ -206,11 +232,11 @@ except Exception as e: print("cuối quý lỗi", e)
 try:   # mua lúc thị trường sập (26/12/2026): 10 mã rơi mạnh nhất, tổng 20% tiền rảnh, dùng phần còn lại sau lãi đột biến và cuối quý
     Z = json.load(open("data/crash.json")); zp = Z.get("picks") or []
     if zp:
-        used = (min(idl, 0.15 * len(pk)) if ln_on else 0) + (len(qp) * min(Qd.get("w", 0.05), idl / len(qp)) if qp and Qd["buy"] <= today < Qd["qe"] else 0)
+        used = (min(idl, 0.15 * len(pk)) if ln_on else 0) + (len(qp) * min(Qd.get("w", 0.05), idl / len(qp)) if qp and Qd["buy"] <= today < Qd["qe"] else 0) + sxw
         zw = max(0, min(Z.get("tot", 0.2) * idl, idl - used)) / len(zp); zu = [x["s"] for x in zp if x.get("sx") == "UPCOM"]
-        if Z["buy"] == today and zw >= 0.005:
+        if Z.get("buy") == today and zw >= 0.005:
             msgs.append((f"sap-buy:{Z['sig']}", f"MUA lúc thị trường sập · {pcs(round(zw, 3))}% vốn/mã", ", ".join(f"{x['s']} (~{f(x['p'])}" + mxl({"val": x.get("liq"), "pct": zw}) + ")" for x in zp) + f". Đặt ATO, qua 9:15 thì mua giá đang khớp, mã trần không khớp được thì bỏ. Bán hết {dm(Z['sell'])}"))
-        if Z["sell"] == today and f"sap-buy:{Z['sig']}" in st:
+        if Z.get("sell") == today and f"sap-buy:{Z['sig']}" in st:
             msgs.append((f"sap-sell:{Z['sig']}", "BÁN HẾT mã mua lúc thị trường sập hôm nay", ", ".join(x["s"] for x in zp) + ": bán ATC hôm nay" + (f"; {', '.join(zu)} ở UPCoM thì bán xong trước 15:00" if zu else "")))
 except Exception as e: print("mua lúc sập lỗi", e)
 try:
@@ -261,10 +287,10 @@ for key, title, body in msgs:
     if not key.startswith("halt:") and key.count(":") >= 2 and hl({"s": key.split(":")[1], "sx": SXH.get(key.split(":")[1])}, today): continue   # mã ngừng giao dịch hôm nay: không báo mua/bán
     print(title, "|", body)
     if not topic:
-        if ghnote.send(("" if "lãi đột biến" in title or "hàng hóa" in title or "cuối quý" in title or "thị trường sập" in title or title.startswith("Giám đốc") else "Cổ tức · ") + title, body): st[key] = today
+        if ghnote.send(("" if "lãi đột biến" in title or "hàng hóa" in title or "cuối quý" in title or "thị trường sập" in title or "mã 6/6" in title or "mã dẫn" in title or title.startswith("Giám đốc") else "Cổ tức · ") + title, body): st[key] = today
         continue
     try:
-        payload = {"topic": topic, "title": ("" if "lãi đột biến" in title or "hàng hóa" in title or "cuối quý" in title or "thị trường sập" in title or title.startswith("Giám đốc") else "Cổ tức · ") + title, "message": body, "priority": 4,
+        payload = {"topic": topic, "title": ("" if "lãi đột biến" in title or "hàng hóa" in title or "cuối quý" in title or "thị trường sập" in title or "mã 6/6" in title or "mã dẫn" in title or title.startswith("Giám đốc") else "Cổ tức · ") + title, "message": body, "priority": 4,
                    "tags": ["moneybag" if title.startswith("MUA") else "bell"], "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#sig"}
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps(payload).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         st[key] = today
