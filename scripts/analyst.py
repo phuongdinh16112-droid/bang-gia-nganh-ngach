@@ -1,10 +1,11 @@
 # Phòng Tin & Phân tích: ghép tin gốc (data/tin_cat.json do 6 máy Săn tin gom), lãi quý tăng mạnh (data/earn.json → wide),
-# cổ tức/thưởng lớn (data/scout.json) và dòng tiền (CafeF: khối lượng, giá đã chạy) thành nhận định đón sóng từng mã -> data/analyst.json.
-# Backtest 2016–2026 (cộng điểm tin máy móc) không thắng VN-Index ổn định ở 2022+, nên đây là NHẬN ĐỊNH để anh tự quyết, không phải lệnh.
+# cổ tức/thưởng lớn (data/scout.json) và dòng tiền (CafeF: khối lượng, giá đã chạy) -> data/analyst.json.
+# Tin chỉ để chọn mã cần mổ xẻ; kết luận từng mã do scripts/review.py chấm từ báo cáo tài chính (6 câu, đã kiểm trên dữ liệu 2016–2026).
+# Backtest 2016–2026: mua theo tin mà không chấm thì thua VN-Index ở 2022+. Đây là NHẬN ĐỊNH để anh tự quyết, không phải lệnh.
 import json, os, sys, time, datetime, statistics, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ghnote
+import ghnote, review
 from groups import UA
 NOW = datetime.datetime.now(datetime.timezone.utc); today = (NOW + datetime.timedelta(hours=7)).date(); T = today.isoformat()
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/analyst.json"
@@ -94,22 +95,41 @@ for s in cand:
     fl = [f"thanh khoản ~{vn(f['lq'])} tỷ/phiên", f"20 phiên {'+' if f['r20'] > 0 else ''}{vn(f['r20'])}%"]
     if f["vr"] >= 3 and f["vu"] >= 3: sc += 1; fl.append(f"tiền vào mạnh (khối lượng gấp {vn(f['vr'])} lần)")
     if f["r20"] >= 30: sc -= 1.5; fl.append("đã chạy xa")
-    v = "Đáng theo dõi" if sc >= 4 and f["lq"] >= 1 and f["r20"] < 30 else "Theo dõi thêm" if sc >= 3 else ""
-    if f["lq"] < 0.5: v = v and "Thanh khoản thấp"
-    if not v: continue
-    items.append({"s": s, "sc": round(sc, 1), "v": v, "why": sorted(x["why"], reverse=True)[:6], "fl": " · ".join(fl), "cap": round(f["lq"] * 0.2 * 3 * 1000), **f})
-rk = {"Đáng theo dõi": 0, "Theo dõi thêm": 1, "Thanh khoản thấp": 2}
-items.sort(key=lambda z: (rk[z["v"]], -z["sc"]))
+    items.append({"s": s, "sc": round(sc, 1), "why": sorted(x["why"], reverse=True)[:6], "fl": " · ".join(fl), "cap": round(f["lq"] * 0.2 * 3 * 1000), **f})
+items = [z for z in items if z["sc"] >= 3]
+# Mổ xẻ: mọi mã lãi quý tăng mạnh (quét nhanh, bỏ ngay mã lãi không từ kinh doanh chính) và mọi mã có tin đủ điểm
+MK = load("data/market.json", {}); strong = bool(MK.get("px") and MK.get("ma50") and MK["px"] >= MK["ma50"])
+news = [z["s"] for z in items]; codes = news + [x["s"] for x in EARN.get("wide") or [] if x["s"] not in news]
+def rv(s):
+    try: return s, review.review(s, today, full=s in news)
+    except Exception as e: print("mổ xẻ lỗi", s, repr(e)[:80]); return s, None
+with ThreadPoolExecutor(8) as ex: RV = dict(ex.map(rv, codes))
+RISK = load("data/risk.json", {}); wn = lambda s: (RISK.get(s) or [None, None])[1]
+have = {z["s"]: z for z in items}; q_ = EARN.get("wq", "")
+for x in EARN.get("wide") or []:   # mã lãi thật mà chưa có tin nào khác
+    r = RV.get(x["s"])
+    if x["s"] in have or not r or "lq" not in r: continue
+    have[x["s"]] = {"s": x["s"], "sc": 0, "why": [[T, f"lãi {q_}", "", 0]], "fl": f"thanh khoản ~{vn(r['lq'])} tỷ/phiên · 20 phiên {'+' if r['r20'] > 0 else ''}{vn(r['r20'])}%", "cap": round(r["lq"] * 0.2 * 3 * 1000), "lq": r["lq"], "r20": r["r20"], "r5": r["r5"], "px": r["px"]}
+items = []
+for s, z in have.items():
+    r = RV.get(s); w = wn(s)
+    z["v"] = review.verdict(r, z["lq"], strong, w); z["n"] = sum(r["ok"]) if r else 0; z["ok"] = r["ok"] if r else []; z["pe"] = r["pe"] if r else None; z["q"] = r["q"] if r else ""
+    z["ly"] = (["đang bị cảnh báo"] if w else []) + ((r["ly"] or r["tot"]) if r and z["v"] == "Bỏ" else (r["tot"] + r["ly"]) if r else ["ngân hàng hoặc thiếu báo cáo"])
+    if z["v"] == "Khó mua bán": z["ly"].append(f"chỉ khớp ~{vn(z['lq'])} tỷ/phiên")
+    if z["lq"] < 0.5: continue   # gần như không khớp lệnh
+    if z["sc"] or z["v"] in ("Đáng mua", "Đạt, chờ VNI khoẻ", "Chờ thêm"): items.append(z)
+rk = {"Đáng mua": 0, "Đạt, chờ VNI khoẻ": 0, "Chờ thêm": 1, "Bỏ": 2, "Khó mua bán": 3, "Chưa chấm được": 4}
+items.sort(key=lambda z: (rk[z["v"]], z["lq"] < 2, -z["n"], z["pe"] or 999))
 # Theo dõi cổ đông lớn: tổ chức/CĐL, nội bộ mua bán 10 ngày gần nhất (tin gốc)
 d10 = (today - datetime.timedelta(days=10)).isoformat()
 cd = sorted(([d, s, tg, t, u] for s, L in (CAT.get("c") or {}).items() for d, tg, w, desc, t, u in L if d >= d10 and tg in ("org", "ins", "sell")), reverse=True)[:30]
-# báo điện thoại: mã mới vào nhóm "Đáng theo dõi" (mỗi mã 1 lần / 20 ngày, tối đa 3 tin / lượt)
+# báo điện thoại: mã mới vào nhóm "Đáng mua" (mỗi mã 1 lần / 20 ngày, tối đa 3 tin / lượt)
 sent = {k: v for k, v in (old.get("sent") or {}).items() if v >= (today - datetime.timedelta(days=20)).isoformat()}
 topic = os.environ.get("NTFY_TOPIC"); n = 0
 for z in items:
-    if z["v"] != "Đáng theo dõi" or z["s"] in sent or n >= 3 or not (topic or ghnote.on()): continue
-    title = f"Phân tích: {z['s']} đáng theo dõi (điểm {vn(z['sc'])})"
-    body = "; ".join(f"{w[1]} ({w[0][8:10]}/{w[0][5:7]})" for w in z["why"][:4]) + f". Dòng tiền: {z['fl']}. Mua tối đa ~{z['cap']:,} tr trong 3 phiên.".replace(",", ".") + " Nhận định để anh tự quyết, chưa phải lệnh."
+    if z["v"] != "Đáng mua" or z["s"] in sent or n >= 3 or not (topic or ghnote.on()): continue
+    title = f"Phân tích: {z['s']} đáng mua (đạt 6/6)"
+    body = "; ".join(z["ly"]) + f". Dòng tiền: {z['fl']}. Mua tối đa ~{z['cap']:,} tr trong 3 phiên.".replace(",", ".") + " Nhận định để anh tự quyết, chưa phải lệnh."
     ok = False
     if topic:
         try:
@@ -118,6 +138,6 @@ for z in items:
         except Exception as e: print("ntfy lỗi", e)
     else: ok = ghnote.send(title, body)
     if ok: sent[z["s"]] = T; n += 1
-json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "ncat": sum(len(v) for v in (CAT.get("c") or {}).values()), "nearn": len(EARN.get("wide") or []), "items": items[:15], "cd": cd, "sent": sent},
+json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "ncat": sum(len(v) for v in (CAT.get("c") or {}).values()), "nearn": len(EARN.get("wide") or []), "strong": strong, "nrv": sum(1 for v in RV.values() if v), "items": items[:24], "cd": cd, "sent": sent},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"Phân tích: {len(P)} mã có tin, {len(items)} nhận định:", [(z["s"], z["sc"], z["v"]) for z in items[:10]])

@@ -56,8 +56,9 @@ left = (so or {}).get("left") or 0
 put("san", so, f"{(so or {}).get('scan', 0)} mã · {(so or {}).get('docs', 0)} văn bản ĐHCĐ/HĐQT 10 ngày" + (f" · còn {left} chưa đọc" if left else "") + f" · {len({x['s'] for x in si})} mã có cổ tức/thưởng lớn bất thường",
     so is not None and left <= 90, "Săn tin lỗi" if so is None else f"Săn tin tồn {left} văn bản chưa đọc")
 an = load("analyst.json"); ai = (an or {}).get("items") or []
-put("pt", an, f"{len(ai)} nhận định · {sum(1 for x in ai if x.get('v') == 'Đáng theo dõi')} mã đáng theo dõi" + (f": {', '.join(x['s'] for x in ai if x.get('v') == 'Đáng theo dõi')[:40]}" if any(x.get('v') == 'Đáng theo dõi' for x in ai) else ""),
-    an is not None, "Phân tích đón sóng lỗi")
+_dm = [x["s"] for x in ai if x.get("v") in ("Đáng mua", "Đạt, chờ VNI khoẻ")]
+put("pt", an, f"mổ xẻ {(an or {}).get('nrv', 0)} báo cáo · {len(_dm)} mã đạt 6/6" + (f": {', '.join(_dm)[:40]}" if _dm else ""),
+    an is not None, "Mổ xẻ báo cáo lỗi")
 tc = load("tin_cat.json"); ncd = len((an or {}).get("cd") or [])
 put("cd", tc, f"{ncd} giao dịch tổ chức/nội bộ 10 ngày · {sum(len(v) for v in ((tc or {}).get('c') or {}).values())} tin xúc tác 30 ngày", bool(tc and tc.get("c")), "Không gom được tin cổ đông lớn")
 _dep = [k for k in ("tin", "doc", "san", "pt", "cd") if S.get(k, {}).get("err")]
@@ -116,7 +117,7 @@ S["gs"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": (f"{len(gev)} tin th�
 
 # ---- Soát giờ: cùng luật với trang (teamSt trong page.html) ----
 OWN = {"gs": "Soi lệnh", "gia": "Nhanh tay", "nen": "Cẩn thận", "tin": "Hóng chuyện", "doc": "Ham đọc", "san": "Thính tai", "loc": "Đa nghi", "ng": "Kỹ tính", "sig": "Canh lệnh", "vm": "Nhìn xa", "bao": "Nhắc việc", "pt": "Suy luận", "cd": "Soi két"}
-NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "doc": "Đọc tài liệu", "san": "Săn tin", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô", "pt": "Phân tích đón sóng", "cd": "Cổ đông lớn"}
+NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "doc": "Đọc tài liệu", "san": "Săn tin", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô", "pt": "Mổ xẻ mã", "cd": "Cổ đông lớn"}
 KIND = {"gs": "ses", "gia": "ses", "nen": "day", "tin": "news", "doc": "day", "san": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news", "pt": "day", "cd": "day"}
 ago = lambda m: f"{m:.0f} phút" if m < 60 else f"{m / 60:.0f} giờ"
 def late(kind, at):

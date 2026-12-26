@@ -125,6 +125,6 @@ if st == "hold":
         for c in cand:
             if len(picks) >= 8: break
             if c["s"] not in have: picks.append(dict(c, d=today.isoformat())); have.add(c["s"])
-out = {"at": today.isoformat(), "q": f"Q{Lq}/{Ly}", "buy": b, "sell": e, "st": st, "n": len([1 for v in F.values() if v and (Ly, Lq) in v[0]]), "picks": picks, "wq": f"Q{Wq}/{Wy}", "wide": sorted(wide, key=lambda x: -x["pg"])[:150]}
+out = {"at": today.isoformat(), "q": f"Q{Lq}/{Ly}", "buy": b, "sell": e, "st": st, "n": len([1 for v in F.values() if v and (Ly, Lq) in v[0]]), "picks": picks, "wq": f"Q{Wq}/{Wy}", "wide": sorted(wide, key=lambda x: -x["pg"])[:400]}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False)[:600])
