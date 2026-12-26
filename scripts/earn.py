@@ -80,12 +80,13 @@ for s, v in F.items():
         cand.append({"s": s, "pg": round(pg * 100), "rg": round(rg * 100), "base": round(bs * 100), "ni": round(pc / 1e9, 1), "nib": round(pb / 1e9, 1),
                      "sh": round(sh * 100), "src": max(dl, key=dl.get), "fwd": fwd})
 def px(c):
-    d = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={c['s']}&startDate={(today - datetime.timedelta(days=45)).isoformat()}&endDate={today.isoformat()}")
+    d = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={c['s']}&startDate={(datetime.date.fromisoformat(min(b, today.isoformat())) - datetime.timedelta(days=400)).isoformat()}&endDate={today.isoformat()}")
     if not isinstance(d, list) or not d: return None
     qq = sorted((r["Date"][:10], r["Close"], r.get("Volume") or 0) for r in d)
     ref = [r for r in qq if r[0] < b] or qq
     c["val"] = round(statistics.median(r[1] * r[2] for r in ref[-20:]) / 1e9, 2); c["px"] = qq[-1][1]
     if sum(1 for r in ref[-20:] if r[2] > 0) < 18: return None
+    c["dinh"] = round((ref[-1][1] / max(r[1] for r in ref[-251:]) - 1) * 100)   # % dưới đỉnh 250 phiên
     if b in [r[0] for r in qq]: c["pb"] = next(r[1] for r in qq if r[0] == b)
     return c if c["val"] >= 1 else None
 with ThreadPoolExecutor(8) as ex: cand = [c for c in ex.map(px, cand) if c]
@@ -111,6 +112,7 @@ try:   # bỏ mã có nguy cơ huỷ niêm yết (cảnh báo, kiểm soát, h�
     RK = risk([c["s"] for c in cand[:30]]); cand = [c for c in cand if c["s"] not in RK]; print("nguy cơ huỷ niêm yết, bỏ:", RK)
 except Exception as x_: print("lọc nguy cơ huỷ lỗi", x_)
 st = "hold" if b <= today.isoformat() <= e else "wait" if today.isoformat() < b else "done"
+cand = [c for c in cand[:8] if c.get("dinh", 0) >= -30]   # 26/12/2026: trong 8 mã lãi tăng mạnh nhất, bỏ mã đã rơi quá 30% từ đỉnh 1 năm, không lấy mã khác thay (kiểm định: sụt tối đa −16,8% → −13,9%, lãi giữ nguyên)
 picks = cand[:8]
 if st == "hold":
     # đang cầm: giữ nguyên các mã đã mua; mã ra báo cáo trễ (sau ngày mua cả rổ) chỉ được mua bổ sung vào chỗ còn trống, tối đa 8 mã

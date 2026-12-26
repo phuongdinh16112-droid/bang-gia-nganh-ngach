@@ -127,7 +127,7 @@ for s_, got in CANCEL:
     msgs.append((f"cancel:{s_}:{got}", f"HUỶ chờ mua {s_}", f"Bỏ lệnh chờ mua báo ngày {dm(got)}" + (f": công ty đã chia sớm đợt cổ tức này ({f(v_['d'])}đ, GDKHQ {dm(v_['ex'])}), không còn lý do chờ" if v_ else "") + ". Đã đặt ở công ty chứng khoán thì tự huỷ lệnh"))
 for s_, got, p_, c_ in RESIZE:
     msgs.append((f"resize:{s_}:{got}", f"SỬA chờ mua {s_} · {pcs(c_)}% vốn", ("Mã chưa có tin cổ tức chính thức" if c_ < 0.125 else "Mỗi mã") + f" chỉ mua tối đa {pcs(c_)}% vốn: lệnh chờ mua báo ngày {dm(got)} giảm từ {pcs(p_)}% còn {pcs(c_)}% vốn. Mức giá đặt giữ nguyên"))
-BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
+BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy", "sap-buy")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
 for x in C:   # mã đang giữ bị ngừng giao dịch hôm nay: báo dời lệnh bán
     if x["got"] and x["got"] < today <= x["sd"] and hl(x, today):
         msgs.append((f"halt:{x['s']}:{today}", f"{x['s']} ngừng giao dịch hôm nay", ((HALT.get("w") or {}).get(today) or "Mã tạm ngừng giao dịch") + f". Không đặt lệnh hôm nay, bán ATC {dm(x['sd'])}" + (f", trước GDKHQ {dm(x['ex'])}" if x.get("ex") else "")))
@@ -180,6 +180,16 @@ try:   # cuối quý (thêm lại 26/12/2026, tối đa 3 mã × 5% vốn): mua 
         elif add(Qd["qe"], -1) == today:
             msgs.append((f"cq-pre:{Qd['qe']}", "Mai BÁN HẾT cuối quý " + qn, f"Phiên cuối quý là {dm(Qd['qe'])}. Đang có lãi thì có thể bán trước một phần hôm nay"))
 except Exception as e: print("cuối quý lỗi", e)
+try:   # mua lúc thị trường sập (26/12/2026): 10 mã rơi mạnh nhất, tổng 20% tiền rảnh, dùng phần còn lại sau lãi đột biến và cuối quý
+    Z = json.load(open("data/crash.json")); zp = Z.get("picks") or []
+    if zp:
+        used = (min(idl, 0.5, 0.125 * len(pk)) if ln_on else 0) + (len(qp) * min(Qd.get("w", 0.05), idl / len(qp)) if qp and Qd["buy"] <= today < Qd["qe"] else 0)
+        zw = max(0, min(Z.get("tot", 0.2) * idl, idl - used)) / len(zp); zu = [x["s"] for x in zp if x.get("sx") == "UPCOM"]
+        if Z["buy"] == today and zw >= 0.005:
+            msgs.append((f"sap-buy:{Z['sig']}", f"MUA lúc thị trường sập · {pcs(round(zw, 3))}% vốn/mã", ", ".join(f"{x['s']} (~{f(x['p'])}" + mxl({"val": x.get("liq"), "pct": zw}) + ")" for x in zp) + f". Đặt ATO, qua 9:15 thì mua giá đang khớp, mã trần không khớp được thì bỏ. Bán hết {dm(Z['sell'])}"))
+        if Z["sell"] == today and f"sap-buy:{Z['sig']}" in st:
+            msgs.append((f"sap-sell:{Z['sig']}", "BÁN HẾT mã mua lúc thị trường sập hôm nay", ", ".join(x["s"] for x in zp) + ": bán ATC hôm nay" + (f"; {', '.join(zu)} ở UPCoM thì bán xong trước 15:00" if zu else "")))
+except Exception as e: print("mua lúc sập lỗi", e)
 try:
     H = (json.load(open("data/macro.json")).get("hh") or {}); hp = []   # hàng hóa ĐÃ GỠ 25/12/2026 (kiểm định thật: làm 2016–21 sụt sâu hơn); đang giữ thì chỉ còn báo bán
     prev = sorted(((v, k) for k, v in st.items() if k.startswith("hh-buy:")), reverse=True)
@@ -228,10 +238,10 @@ for key, title, body in msgs:
     if not key.startswith("halt:") and key.count(":") >= 2 and hl({"s": key.split(":")[1], "sx": SXH.get(key.split(":")[1])}, today): continue   # mã ngừng giao dịch hôm nay: không báo mua/bán
     print(title, "|", body)
     if not topic:
-        if ghnote.send(("" if "lãi đột biến" in title or "hàng hóa" in title or "cuối quý" in title or title.startswith("Giám đốc") else "Cổ tức · ") + title, body): st[key] = today
+        if ghnote.send(("" if "lãi đột biến" in title or "hàng hóa" in title or "cuối quý" in title or "thị trường sập" in title or title.startswith("Giám đốc") else "Cổ tức · ") + title, body): st[key] = today
         continue
     try:
-        payload = {"topic": topic, "title": ("" if "lãi đột biến" in title or "hàng hóa" in title or "cuối quý" in title or title.startswith("Giám đốc") else "Cổ tức · ") + title, "message": body, "priority": 4,
+        payload = {"topic": topic, "title": ("" if "lãi đột biến" in title or "hàng hóa" in title or "cuối quý" in title or "thị trường sập" in title or title.startswith("Giám đốc") else "Cổ tức · ") + title, "message": body, "priority": 4,
                    "tags": ["moneybag" if title.startswith("MUA") else "bell"], "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#sig"}
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps(payload).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         st[key] = today

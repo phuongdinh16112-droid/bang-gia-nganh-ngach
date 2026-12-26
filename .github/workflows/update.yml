@@ -44,6 +44,13 @@ jobs:
             python3 scripts/news.py data/news.json || echo "::warning::Không lấy được tin"; python3 scripts/signals.py data/signals.json || echo "::warning::Không lấy được tín hiệu"; python3 scripts/macro.py data/macro.json || echo "::warning::Vĩ mô lỗi"
           fi
 
+      - name: Mua lúc thị trường sập (mỗi phiên tính 1 lần sau giờ đóng cửa, sáng sớm chạy bù)
+        timeout-minutes: 6
+        continue-on-error: true
+        run: |
+          H=$(TZ=Asia/Ho_Chi_Minh date +%H%M)
+          if [ "$H" \> 1519 ] || [ "$H" \< 0900 ]; then python3 scripts/crash.py || echo "::warning::Mua lúc sập lỗi"; fi
+
       - name: Báo lệnh cổ tức qua ntfy (8:30–14:30, mỗi lệnh một lần)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}

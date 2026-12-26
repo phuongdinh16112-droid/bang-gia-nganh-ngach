@@ -52,7 +52,7 @@ def adj(s, a, b):   # {ngày: (tham chiếu, cao, đóng, đóng điều chỉnh
         u = f"https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol={s}&StartDate={e0:%m/%d/%Y}&EndDate={e1:%m/%d/%Y}&PageIndex={pg}&PageSize=30"
         try: a_ = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))["Data"]["Data"] or []
         except Exception as er: print("live LN: không lấy được giá", s, a, b, er); return None
-        new = {datetime.datetime.strptime(r["Ngay"], "%d/%m/%Y").date().isoformat(): tuple(float(r.get(f) or 0) * 1000 for f in ("GiaThamChieu", "GiaCaoNhat", "GiaDongCua", "GiaDieuChinh")) for r in a_}
+        new = {datetime.datetime.strptime(r["Ngay"], "%d/%m/%Y").date().isoformat(): tuple(float(r.get(f) or 0) * 1000 for f in ("GiaThamChieu", "GiaCaoNhat", "GiaDongCua", "GiaDieuChinh", "GiaMoCua", "GiaThapNhat")) for r in a_}
         if not set(new) - set(out): break
         out.update(new)
         if len(a_) < 30: break
@@ -77,19 +77,32 @@ if "2026-12-25" <= Q_.get("buy", "") <= today < Q_.get("qe", ""):   # cuối qu�
     for x in Q_.get("picks") or []:
         k = f"CQ:{x['s']}:{Q_['qe']}"
         if k not in T: T[k] = [x["s"], Q_["buy"], Q_["qe"], None, 0, round(x.get("p") or 0), round(min(Q_.get("w", 0.05), (x.get("liq") or 9e9) * 0.1), 3), None, "chờ", None, None, "CQ", x.get("avg")]
+try: Z = json.load(open("data/crash.json")); SENT = json.load(open("data/alert_state.json"))
+except Exception: Z, SENT = {}, {}
+if Z.get("picks") and f"sap-buy:{Z['sig']}" in SENT and Z["buy"] <= today < Z["sell"]:   # mua lúc thị trường sập: mua giá mở cửa, trần trắng thì bỏ
+    idle = max(0, 1 - sum(b[6] or 0 for b in B if b[1] <= Z["buy"] < b[2] and (T.get(f"{b[0]}:{b[1]}") or [0] * 9)[8] == "khớp"))
+    oth = sum(v[6] or 0 for v in T.values() if len(v) > 11 and v[11] in ("LN", "CQ") and v[1] <= Z["buy"] < v[2] and v[8] in ("chờ", "khớp"))
+    for x in Z["picks"]:
+        k = f"SAP:{x['s']}:{Z['sig']}"
+        if k not in T: T[k] = [x["s"], Z["buy"], Z["sell"], None, 0, round(x.get("p") or 0), round(min(max(0, min(Z.get("tot", 0.2) * idle, idle - oth)) / len(Z["picks"]), (x.get("liq") or 9e9) * 0.1), 3), None, "chờ", None, None, "SAP", x.get("f")]
 for k, v in T.items():
     if len(v) < 12 or v[7] is not None or v[8] in ("huỷ", "không khớp") or v[1] >= today: continue
     H = adj(v[0], v[1], min(today, v[2]))
     if not H: continue
     if v[8] == "chờ":
         for d in sorted(H):
-            ref, hi, cl, _ = H[d]
+            ref, hi, cl, _, op, lo = H[d]
+            if v[11] == "SAP":
+                if d < v[1] or d >= today: continue
+                if op and not (hi == lo and tran(ref, hi, cl)): v[8], v[9], v[10] = "khớp", d, round(op)
+                else: v[8] = "không khớp"
+                break
             if d < v[1] or d >= today or d >= v[2] or not cl or tran(ref, hi, cl): continue
             v[8], v[9], v[10] = "khớp", d, round(cl); break
         else:
             if v[2] < today: v[8] = "không khớp"
     if v[8] == "khớp" and v[2] < today:
         a0, b0 = H.get(v[9]), H.get(v[2]) or H[max(H)]
-        if a0 and a0[3] and b0[3]: v[7] = round(v[10] * b0[3] / a0[3])
+        if a0 and a0[3] and b0[3]: v[7] = round((a0[2] if v[11] == "SAP" else v[10]) * b0[3] / a0[3])
 json.dump({"at": today, "from": min((v[1] for v in T.values()), default=today), "t": dict(sorted(T.items(), key=lambda z: z[1][1]))}, open("data/live.json", "w"), ensure_ascii=False, indent=0)
 print("sổ lệnh thật:", [(v[0], v[1], v[8], v[9], v[10], v[7]) for v in T.values()])

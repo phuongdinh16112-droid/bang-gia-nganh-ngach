@@ -1,0 +1,64 @@
+# Tiền nhàn rỗi · Mua lúc thị trường sập (thêm 26/12/2026). Chạy sau giờ đóng cửa, mỗi phiên 1 lần -> data/crash.json
+# Chỉ số: trung bình đều lãi/lỗ ngày của các mã GTGD TB 20 phiên ≥ 2 tỷ (cắt ±15%). Rơi ≥12% trong 10 phiên → chờ phiên bật ≥ +1,5%
+# → mở cửa phiên sau mua 10 mã rơi mạnh nhất 20 phiên (GTGD ≥ 5 tỷ, không có nguy cơ huỷ niêm yết), tổng 20% tiền rảnh, bán ATC sau 15 phiên. Hai lần mua cách nhau ≥ 20 phiên.
+# Mua cả mã mở cửa ở giá sàn, chỉ bỏ mã trần trắng (đúng như kiểm định). Kiểm định 2016–2026: 11 đợt, 8 đợt lãi; từ 2022 phần lãi thêm gần như nhờ đợt 11/2022, nên không tăng tỷ trọng.
+import json, sys, os, re, datetime, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from groups import UA
+OUT = "data/crash.json"; W, X, B, N, HOLD, LQ, TOT, GAP = 10, -0.12, 0.015, 10, 15, 5, 0.2, 20
+now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); D = datetime.date
+HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))
+is_s = lambda d: d.weekday() < 5 and d.isoformat() not in HOL
+def add(a, k):
+    d = D.fromisoformat(a); n = 0
+    while n < k: d += datetime.timedelta(days=1); n += is_s(d)
+    return d.isoformat()
+last = now.date() if now.hour * 100 + now.minute >= 1520 else now.date() - datetime.timedelta(days=1)   # phiên đã đóng cửa gần nhất
+while not is_s(last): last -= datetime.timedelta(days=1)
+last = os.environ.get("ASOF") or last.isoformat()   # ASOF: thử lại ngày cũ
+try: P = json.load(open(OUT))
+except Exception: P = {}
+if P.get("day") == last and not os.environ.get("ASOF"): print("đã tính", last); sys.exit()
+def get(u):
+    for _ in range(3):
+        try: return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read())
+        except Exception: pass
+st = (D.fromisoformat(last) - datetime.timedelta(days=240)).isoformat()
+def hist(s):
+    q = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={s}&startDate={st}&endDate={last}")
+    return s, None if q is None else {r["Date"][:10]: (r["Close"], r["Close"] * (r.get("Volume") or 0) / 1e9) for r in q if r.get("Close")}
+full = not P.get("uni") or (D.fromisoformat(last) - D.fromisoformat(P.get("ud", "2000-01-01"))).days >= 5   # quét cả thị trường mỗi 5 ngày, ngày thường chỉ mã có thanh khoản
+U = P["uni"] if not full else set(json.load(open("data/qend_uni.json"))) | {x["stock_code"] for x in get("https://bgapidatafeed.vps.com.vn/getlistallstock") or [] if x.get("type") == "S" and re.fullmatch(r"[A-Z0-9]{3}", x.get("stock_code") or "")}
+with ThreadPoolExecutor(12) as ex: R = dict(ex.map(hist, sorted(U)))
+miss = sum(v is None for v in R.values()); H = {s: h for s, h in R.items() if h}
+cnt = {}
+for h in H.values():
+    for d in h: cnt[d] = cnt.get(d, 0) + 1
+days = sorted(d for d, n in cnt.items() if n >= max(40, 0.15 * len(H)))
+if miss > 0.05 * len(R) or not days or days[-1] != last or len(days) < 110: print("chưa đủ dữ liệu phiên", last, "thiếu", miss, days[-1:]); sys.exit(1)
+C, L = {}, {}
+for s, h in H.items():
+    c, p = [], None
+    for d in days: p = h[d][0] if d in h else p; c.append(p)
+    v = [h.get(d, (0, 0))[1] for d in days]; C[s] = c; L[s] = [sum(v[max(0, i - 19):i + 1]) / 20 for i in range(len(days))]
+n = len(days); MI = [1.0] * n
+for i in range(61, n):
+    r = [max(-.15, min(.15, C[s][i] / C[s][i - 1] - 1)) for s in C if L[s][i] >= 2 and C[s][i - 60]]
+    MI[i] = MI[i - 1] * (1 + (sum(r) / len(r) if len(r) > 20 else 0))
+arm, nx, ev = False, 0, []
+for i in range(61 + W, n):
+    r = MI[i] / MI[i - W] - 1
+    if r <= X: arm = True
+    if arm and i >= nx and MI[i] / MI[i - 1] - 1 >= B: ev.append(i); nx = i + GAP; arm = False
+    elif r > -.02: arm = False
+o = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "day": last, "r": round((MI[-1] / MI[-1 - W] - 1) * 100, 1), "r1": round((MI[-1] / MI[-2] - 1) * 100, 1), "arm": arm, "tot": TOT,
+     "ud": last if full else P["ud"], "uni": sorted(s for s in L if max(L[s][-5:]) >= 0.7) if full else P["uni"]}
+if P.get("picks") and P.get("sell", "") >= add(last, 1): o.update({k: P[k] for k in ("sig", "buy", "sell", "picks")})   # đang chờ mua hoặc đang cầm: giữ nguyên
+elif ev and ev[-1] == n - 1:
+    from risk import risk
+    k = sorted((s for s in C if L[s][-1] >= LQ and C[s][-21]), key=lambda s: C[s][-1] / C[s][-21]); RK = {} if os.environ.get("ASOF") else risk(k[:30]); k = [s for s in k if s not in RK][:N]
+    F = {q.get("sym"): {"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q.get("mc")) for q in get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(k)) or []}
+    o["sig"], o["buy"] = last, add(last, 1); o["sell"] = add(o["buy"], HOLD); print("nguy cơ huỷ niêm yết, bỏ:", RK)
+    o["picks"] = [{"s": s, "p": round(C[s][-1]), "f": round((C[s][-1] / C[s][-21] - 1) * 100), "liq": round(L[s][-1], 2), "sx": F.get(s)} for s in k]
+if os.environ.get("ASOF"): print("sự kiện", [days[i] for i in ev])
+json.dump(o, open(OUT if not os.environ.get("ASOF") else os.environ["OUTT"], "w"), ensure_ascii=False, separators=(",", ":")); print(len(H), "mã", {k: v for k, v in o.items() if k != "uni"}, "mã có thanh khoản:", len(o["uni"]))
