@@ -39,7 +39,7 @@ except Exception as e: print("không lấy được giá", e)
 C = []
 for e in d["ev"]:
     p = px.get(e["s"]) or e["px"]; dy = e["d"] / p * 100
-    if dy < r["dy"] or e["val"] < r["val"] or (e.get("fl") and len(e["fl"]) > r["flags"]): continue
+    if e.get("rk") or dy < r["dy"] or e["val"] < r["val"] or (e.get("fl") and len(e["fl"]) > r["flags"]): continue
     n = sess(today, e["ex"])
     if n < 1: continue
     hi, lo = (25, 7) if dy >= 8 else (20, r["min"])   # chế độ lướt T+0
@@ -50,7 +50,7 @@ for e in d["ev"]:
 # Điểm mua theo lịch các năm trước (signals.json → pre): cùng quy tắc với trang — chỉ dùng chỗ trống, tối đa 1 mã chưa công bố
 for q in (d.get("pre") or []) if r.get("pre") else []:   # ĐÃ TẮT 25/12/2026: chỉ mua khi có thông báo chính thức (kiểm định: bớt sụt, lãi cả kỳ cao hơn)
     p = px.get(q["s"]) or q["px"]; dy = q["d"] / p * 100
-    if dy < r["dy"] or q["val"] < r["val"] or (q.get("fl") and len(q["fl"]) > r["flags"]): continue
+    if q.get("rk") or dy < r["dy"] or q["val"] < r["val"] or (q.get("fl") and len(q["fl"]) > r["flags"]): continue
     P0 = q["P"] if is_s(D.fromisoformat(q["P"])) else add(q["P"], 1)   # ngày dự kiến rơi vào ngày nghỉ -> phiên kế tiếp
     a, b, sd = add(P0, -10), add(P0, 1 if dy >= 8 else 3), add(P0, 5)
     x = next((y for y in C if y["s"] == q["s"] and not y.get("pre")), None); pd = add(x["pub"][:10], 1) if x and x.get("pub") else None
@@ -196,7 +196,7 @@ for x in d.get("bonus") or []:
         msgs.append((f"bn-sell:{x['s']}:{x['ex']}", f"BÁN cổ thưởng {x['s']} hôm nay", "Bán cổ cũ ATC hôm nay (GDKHQ) · cổ mới về tài khoản thì bán ngay"))
 # UPCoM lệnh chờ giá đạp (như trang: drawDip): báo 1 lần khi tới ngày đặt, và ngày bán nếu đã khớp
 for e in d["ev"]:
-    if e.get("sx") != "UPCOM" or not (0.05 <= e["val"] < 0.5) or e.get("z") != 0 or (e.get("fl") and len(e["fl"]) > r["flags"]): continue
+    if e.get("rk") or e.get("sx") != "UPCOM" or not (0.05 <= e["val"] < 0.5) or e.get("z") != 0 or (e.get("fl") and len(e["fl"]) > r["flags"]): continue
     p = px.get(e["s"]) or e["px"]; dy = e["d"] / p * 100
     a = add(e["ex"], -(10 if dy >= 8 else 7))
     if e.get("pub") and add(e["pub"][:10], 1) > a: a = add(e["pub"][:10], 1)

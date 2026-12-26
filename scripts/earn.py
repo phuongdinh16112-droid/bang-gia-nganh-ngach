@@ -106,6 +106,10 @@ def adv(c):
     return c
 with ThreadPoolExecutor(8) as ex: cand = [c for c in ex.map(adv, cand) if c]
 cand.sort(key=lambda c: -c["pg"])
+try:   # bỏ mã có nguy cơ huỷ niêm yết (cảnh báo, kiểm soát, hạn chế, đình chỉ)
+    from risk import risk
+    RK = risk([c["s"] for c in cand[:30]]); cand = [c for c in cand if c["s"] not in RK]; print("nguy cơ huỷ niêm yết, bỏ:", RK)
+except Exception as x_: print("lọc nguy cơ huỷ lỗi", x_)
 st = "hold" if b <= today.isoformat() <= e else "wait" if today.isoformat() < b else "done"
 picks = cand[:8]
 if st == "hold":

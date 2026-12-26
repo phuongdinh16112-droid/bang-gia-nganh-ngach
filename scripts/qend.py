@@ -43,6 +43,7 @@ QD = [i for i in range(len(days) - 1) if days[i][5:7] in ("03", "06", "09", "12"
 ref = [d for d in days if d < buy.isoformat()][-20:]   # thanh khoản: 20 phiên trước phiên mua
 def last(h, i): return next((h[days[j]][0] for j in range(i, max(-1, i - 6), -1) if days[j] in h), None)   # giá đóng cửa gần nhất có giao dịch
 picks, watch = [], []
+from risk import risk
 for s, h in H.items():
     w = [(b / a - 1) if a and b else None for a, b in ((last(h, q - K), last(h, q)) for q in QD)]
     if None in w[-2:]: continue
@@ -54,6 +55,9 @@ for s, h in H.items():
     if ok and b and i and b[2] == b[3] and b[0] > (last(h, i - 1) or b[0]): ok = False; r["tran"] = 1   # trần trắng phiên mua: không mua được
     if ok: picks.append(r)
     elif min(z[-2:]) >= 0.08 or (sum(x >= 0.08 for x in z) >= 3 and sum(z) / len(z) >= 0.10): watch.append(r)
+RK = risk([x["s"] for x in picks + watch]); print("nguy cơ huỷ niêm yết, bỏ:", RK)
+if today <= buy: picks = [x for x in picks if x["s"] not in RK]   # đã mua rồi thì giữ để còn báo ngày bán
+watch = [x for x in watch if x["s"] not in RK]
 out["picks"] = sorted(picks, key=lambda x: -x["avg"])[:N]; out["watch"] = sorted(watch + sorted(picks, key=lambda x: -x["avg"])[N:], key=lambda x: -x["avg"])[:5]
 sy = [x["s"] for x in out["picks"] + out["watch"]]
 if sy:

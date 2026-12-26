@@ -251,6 +251,19 @@ try:
         for x in L_:
             if isinstance(x, dict) and x.get("s") in FLOOR and "sx" in x: x["sx"] = FLOOR[x["s"]]
 except Exception as e: print("sàn VPS lỗi", e)
+# Mã có nguy cơ huỷ niêm yết (cảnh báo, kiểm soát, hạn chế, đình chỉ): không ra lệnh mua. Mã đang cầm thì giữ nguyên để vẫn báo ngày bán.
+try:
+    from risk import risk
+    T0_ = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date().isoformat()
+    try: HOLD_ = {b_[0] for b_ in json.load(open("data/book.json"))["buys"] if b_[1] <= T0_ <= b_[2]}
+    except Exception: HOLD_ = set()
+    RK = risk(sorted({x["s"] for L_ in (out, plan, pre) for x in L_ if x.get("dy", 0) >= 4 and x.get("val", 0) >= 1}))
+    for L_ in (out, plan, pre):
+        for x in L_:
+            if x["s"] in RK and x["s"] not in HOLD_: x["rk"] = RK[x["s"]]
+            else: x.pop("rk", None)
+    print("nguy cơ huỷ niêm yết:", RK)
+except Exception as e: print("lọc nguy cơ huỷ lỗi", e)
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
            "rule": {"dy": 5, "val": 2, "flags": 1, "win": 10, "min": 6, "run": 5, "pre": 0}, "ev": out, "fc": plan, "big": big, "bonus": bonus, "pre": pre, "void": void},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
