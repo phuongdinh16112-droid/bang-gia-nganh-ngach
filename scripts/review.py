@@ -56,12 +56,13 @@ def judge(I, B, C, shares):
     if not ok[4]: ly.append(f"vốn đã tăng {vn(dil * 100)}% trong một năm")
     if not ok[5]: ly.append(f"khách trả trước {vn(adv * 100)}% tài sản")
     return {"ok": [int(bool(x)) for x in ok], "ly": ly, "tot": tot, "q": f"Q{P[1]}/{P[0]}", "pe": round(min(pe, 999), 1), "core": round(c / t, 1), "coreb": round(c0 / t, 1), "hi": round(hi * 100, 1)}
-def verdict(r, lq, strong, warn=None):
+def verdict(r, lq, strong, warn=None):   # đã tăng > 70% trong một năm: VN-Index yếu thì từ 2022 có 28% số lần lỗ > 15% (cả nhóm 4%); VN-Index khoẻ thì vẫn mua được
     if not r: return "Chưa chấm được"
     n = sum(r["ok"]); must = r["ok"][0] and r["ok"][1]
     if warn or not must or n < 5: return "Bỏ"
     if lq < 2: return "Khó mua bán"
     if n < 6: return "Chờ thêm"
+    if not strong and (r.get("r250") or 0) >= 70: return "Đã chạy xa"
     return "Đáng mua" if strong else "Đạt, chờ VNI khoẻ"
 def review(s, today, full=True):
     """full=False: chỉ tải thêm cân đối và giá khi câu 1 đạt (đỡ tải khi quét cả danh sách lãi tăng)"""
@@ -78,7 +79,8 @@ def review(s, today, full=True):
     q = sorted((x for x in q if x.get("Close")), key=lambda x: x["Date"]); C = [x["Close"] / (x.get("AdjRatio") or 1) for x in q]
     r = judge(I, b and b[0], C, f.get("SharesOutstanding"))
     if r and len(q) >= 21:
-        r.update(lq=round(sum(x["Volume"] * x["Close"] for x in q[-20:]) / 20 / 1e9, 2), px=q[-1]["Close"], r20=round((C[-1] / C[-21] - 1) * 100, 1), r5=round((C[-1] / C[-6] - 1) * 100, 1))
+        r.update(lq=round(sum(x["Volume"] * x["Close"] for x in q[-20:]) / 20 / 1e9, 2), px=q[-1]["Close"], r20=round((C[-1] / C[-21] - 1) * 100, 1), r5=round((C[-1] / C[-6] - 1) * 100, 1), r250=round((C[-1] / C[0] - 1) * 100))
+        if r["r250"] >= 70: r["ly"].append(f"giá đã tăng {vn(r['r250'])}% trong một năm")
     return r
 if __name__ == "__main__":
     import sys

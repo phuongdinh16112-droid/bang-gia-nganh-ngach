@@ -117,8 +117,8 @@ for s, z in have.items():
     z["ly"] = (["đang bị cảnh báo"] if w else []) + ((r["ly"] or r["tot"]) if r and z["v"] == "Bỏ" else (r["tot"] + r["ly"]) if r else ["ngân hàng hoặc thiếu báo cáo"])
     if z["v"] == "Khó mua bán": z["ly"].append(f"chỉ khớp ~{vn(z['lq'])} tỷ/phiên")
     if z["lq"] < 0.5: continue   # gần như không khớp lệnh
-    if z["sc"] or z["v"] in ("Đáng mua", "Đạt, chờ VNI khoẻ", "Chờ thêm"): items.append(z)
-rk = {"Đáng mua": 0, "Đạt, chờ VNI khoẻ": 0, "Chờ thêm": 1, "Bỏ": 2, "Khó mua bán": 3, "Chưa chấm được": 4}
+    if z["sc"] or z["v"] in ("Đáng mua", "Đạt, chờ VNI khoẻ", "Đã chạy xa", "Chờ thêm"): items.append(z)
+rk = {"Đáng mua": 0, "Đạt, chờ VNI khoẻ": 0, "Đã chạy xa": 1, "Chờ thêm": 1, "Bỏ": 2, "Khó mua bán": 3, "Chưa chấm được": 4}
 items.sort(key=lambda z: (rk[z["v"]], z["lq"] < 2, -z["n"], z["pe"] or 999))
 # Theo dõi cổ đông lớn: tổ chức/CĐL, nội bộ mua bán 10 ngày gần nhất (tin gốc)
 d10 = (today - datetime.timedelta(days=10)).isoformat()
