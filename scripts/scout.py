@@ -41,8 +41,8 @@ def docs(s):
         try: d = datetime.datetime.strptime(m.group(1).strip(), "%d/%m/%Y %H:%M").date().isoformat()
         except ValueError: continue
         t = " ".join(html.unescape(m.group(3)).split()); h = m.group(2)
-        g = re.search(r"(\d{1,2})[./](\d{1,2})[./](\d{4}),? ngày GDKHQ", t); c = re.search(r"tiền mặt[^()]*\(([\d.,]+)\s*đ", t)
-        if g and c:   # "PAT:30.12.2026, ngày GDKHQ trả cổ tức bằng tiền mặt (6.000đ/cp)"; ngày sai kiểu 29.2.2026 thì bỏ
+        g = re.search(r"(\d{1,2})[./](\d{1,2})[./](\d{4}),? ngày GDKHQ", t); c = re.search(r"(?:tiền mặt|bằng tiền)[^()]*\(\s*([\d.,]+)\s*đ", t)
+        if g and c:   # "PAT:30.12.2026, ngày GDKHQ trả cổ tức bằng tiền mặt (6.000đ/cp)", mã HOSE: "GEE: 29.12.2026, ngày GDKHQ tạm ứng cổ tức năm 2026 (đợt 3) bằng tiền (500 đ/cp)"; ngày sai kiểu 29.2.2026 thì bỏ
             try:
                 v_ = float(c[1].replace(".", "").replace(",", ".")); x_ = datetime.date(int(g[3]), int(g[2]), int(g[1])).isoformat()
                 if x_ >= (today - datetime.timedelta(days=3)).isoformat() and [d, v_] not in GD.setdefault(s + ":" + x_, []): GD[s + ":" + x_].append([d, v_])
