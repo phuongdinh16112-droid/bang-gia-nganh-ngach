@@ -51,6 +51,11 @@ jobs:
           H=$(TZ=Asia/Ho_Chi_Minh date +%H%M)
           if [ "$H" \> 1519 ] || [ "$H" \< 0900 ]; then python3 scripts/crash.py || echo "::warning::Mua lúc sập lỗi"; fi
 
+      - name: Thị trường yếu hay khoẻ (mỗi phiên tính 1 lần)
+        timeout-minutes: 3
+        continue-on-error: true
+        run: python3 scripts/market.py || echo "::warning::Chưa tính được thị trường yếu hay khoẻ"
+
       - name: Báo lệnh cổ tức qua ntfy (8:30–14:30, mỗi lệnh một lần)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
