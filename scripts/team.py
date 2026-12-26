@@ -99,6 +99,7 @@ if is_s(VN.date()) and 570 <= MIN <= 870:   # 9:30–14:30: sàn có ≥ 5 mã t
         by = {}
         for q_ in Q: by.setdefault({"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q_.get("mc"), "?"), []).append(q_)
         live = {k_ for k_, v_ in by.items() if any((x_.get("lot") or 0) > 0 for x_ in v_)}
+        if not live and len(Q) >= 30 and MIN >= 600: gw.append("Cả ba sàn không khớp lệnh nào: kiểm tra có phải ngày nghỉ hoặc nguồn giá lỗi, chưa đặt lệnh theo máy")
         for k_, v_ in by.items():
             if live and k_ != "?" and len(v_) >= 5 and k_ not in live:
                 gw.append(f"Sàn {k_} không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn {k_} dời sang phiên sau")

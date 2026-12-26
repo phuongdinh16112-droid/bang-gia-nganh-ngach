@@ -2,11 +2,12 @@
 # Chỉ số: trung bình đều lãi/lỗ ngày của các mã GTGD TB 20 phiên ≥ 2 tỷ (cắt ±15%). Rơi ≥12% trong 10 phiên → chờ phiên bật ≥ +1,5%
 # → chờ thêm 1 phiên (từ 26/12/2026): 10 mã đã chọn trung bình đóng cửa không thấp hơn mở cửa (phiên xanh) thì mở cửa phiên kế mua, phiên đỏ thì bỏ đợt đó (kiểm định: 2022+ tốt hơn, sụt nông hơn)
 # → mua 10 mã rơi mạnh nhất 20 phiên (GTGD ≥ 5 tỷ, không có nguy cơ huỷ niêm yết), tổng 20% tiền rảnh, bán ATC sau 15 phiên. Hai lần mua cách nhau ≥ 20 phiên.
+# Từ 27/12/2026: phiên chờ mà mã nào vẫn giảm từ 3% thì bỏ mã đó, tiền chia cho mã còn lại (kiểm định: 27,9 -> 28,3%/năm; 2016–26 chỉ loại 3 mã DAH, PDR, NVL)
 # Mua cả mã mở cửa ở giá sàn, chỉ bỏ mã trần trắng (đúng như kiểm định). Kiểm định 2016–2026: 11 đợt, 8 đợt lãi; từ 2022 phần lãi thêm gần như nhờ đợt 11/2022, nên không tăng tỷ trọng.
 import json, sys, os, re, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
-OUT = "data/crash.json"; W, X, B, N, HOLD, LQ, TOT, GAP = 10, -0.12, 0.015, 10, 15, 5, 0.2, 20
+OUT = "data/crash.json"; W, X, B, N, HOLD, LQ, TOT, GAP, FALL = 10, -0.12, 0.015, 10, 15, 5, 0.2, 20, -0.03
 now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); D = datetime.date
 HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))
 is_s = lambda d: d.weekday() < 5 and d.isoformat() not in HOL
@@ -54,18 +55,25 @@ for i in range(61 + W, n):
     elif r > -.02: arm = False
 o = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "day": last, "r": round((MI[-1] / MI[-1 - W] - 1) * 100, 1), "r1": round((MI[-1] / MI[-2] - 1) * 100, 1), "arm": arm, "tot": TOT,
      "ud": last if full else P["ud"], "uni": sorted(s for s in L if max(L[s][-5:]) >= 0.7) if full else P["uni"]}
+def choose(i):   # 10 mã rơi mạnh nhất 20 phiên tính tới phiên bật i
+    from risk import risk
+    k = sorted((s for s in C if L[s][i] >= LQ and C[s][i - 20]), key=lambda s: C[s][i] / C[s][i - 20]); RK = {} if os.environ.get("ASOF") else risk(k[:30]); k = [s for s in k if s not in RK][:N]
+    F = {q.get("sym"): {"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q.get("mc")) for q in get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(k)) or []}
+    print("nguy cơ huỷ niêm yết, bỏ:", RK)
+    return [{"s": s, "p": round(C[s][i]), "f": round((C[s][i] / C[s][i - 20] - 1) * 100), "liq": round(L[s][i], 2), "sx": F.get(s)} for s in k]
+if P.get("done"): o["done"] = P["done"]   # phiên bật đã xét xong
 if P.get("picks") and P.get("sell", "") >= add(last, 1): o.update({k: P[k] for k in ("sig", "buy", "sell", "picks")})   # đang chờ mua hoặc đang cầm: giữ nguyên
 elif P.get("picks") and P.get("chk", "") > last: o.update({k: P[k] for k in ("sig", "chk", "picks")})   # chưa hết phiên chờ
-elif P.get("picks") and P.get("chk") == last:   # hết phiên chờ: xanh thì mua mở cửa phiên sau, đỏ thì bỏ
+elif (P.get("picks") and P.get("chk") == last) or (ev and ev[-1] == n - 2 and P.get("done") != days[-2]):   # hết phiên chờ: xanh thì mua mở cửa phiên sau, đỏ thì bỏ
+    if not (P.get("picks") and P.get("chk") == last): P = {**P, "sig": days[-2], "picks": choose(n - 2)}; print("hôm trước máy lỡ, tính bù phiên bật", days[-2])
+    o["done"] = P["sig"]
     g = [H[x["s"]][last][0] / H[x["s"]][last][2] - 1 for x in P["picks"] if last in (H.get(x["s"]) or {}) and H[x["s"]][last][2]]
     print("phiên chờ", last, round(sum(g) / max(1, len(g)) * 100, 2), "%", len(g), "mã")
-    if g and sum(g) >= 0:
+    fall = [x["s"] for x in P["picks"] if x["s"] in C and C[x["s"]][-1] / C[x["s"]][-2] - 1 <= FALL]; print("vẫn giảm từ 3%, bỏ:", fall)
+    P["picks"] = [x for x in P["picks"] if x["s"] not in fall]
+    if g and sum(g) >= 0 and P["picks"]:
         o["sig"], o["buy"], o["picks"] = P["sig"], add(last, 1), [{**x, "p": round(C[x["s"]][-1])} if x["s"] in C else x for x in P["picks"]]; o["sell"] = add(o["buy"], HOLD)
 elif ev and ev[-1] == n - 1:
-    from risk import risk
-    k = sorted((s for s in C if L[s][-1] >= LQ and C[s][-21]), key=lambda s: C[s][-1] / C[s][-21]); RK = {} if os.environ.get("ASOF") else risk(k[:30]); k = [s for s in k if s not in RK][:N]
-    F = {q.get("sym"): {"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q.get("mc")) for q in get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(k)) or []}
-    o["sig"], o["chk"] = last, add(last, 1); print("nguy cơ huỷ niêm yết, bỏ:", RK)
-    o["picks"] = [{"s": s, "p": round(C[s][-1]), "f": round((C[s][-1] / C[s][-21] - 1) * 100), "liq": round(L[s][-1], 2), "sx": F.get(s)} for s in k]
+    o["sig"], o["chk"], o["picks"] = last, add(last, 1), choose(n - 1)
 if os.environ.get("ASOF"): print("sự kiện", [days[i] for i in ev])
 json.dump(o, open(OUT if not os.environ.get("ASOF") else os.environ["OUTT"], "w"), ensure_ascii=False, separators=(",", ":")); print(len(H), "mã", {k: v for k, v in o.items() if k != "uni"}, "mã có thanh khoản:", len(o["uni"]))

@@ -13,7 +13,7 @@ def add(a, k):
 def rj(f):
     try: return json.load(open("data/" + f))
     except Exception: return {}
-MAXW = {"LN": 0.15, "CQ": 0.05, "S6": 0.05, "DD": 0.05, "SAP": 0.02, "PP1": 0.125}
+MAXW = {"LN": 0.15, "CQ": 0.05, "S6": 0.05, "DD": 0.05, "SAP": 0.04, "PP1": 0.125}
 MAXN = {"LN": 8, "CQ": 3, "S6": 8, "DD": 1, "SAP": 10, "PP1": 4}
 def run(now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); today = now.date().isoformat(); hm = now.hour * 100 + now.minute; o = []
@@ -40,6 +40,20 @@ def run(now=None):
         if S6.get("q") == E.get("q") and (S6.get("buy"), S6.get("sell")) != (E["buy"], E["sell"]): o.append("mã 6/6 lệch ngày với lãi đột biến")
     if Q.get("buy") and not (is_s(Q["buy"]) and is_s(Q["qe"])): o.append("ngày cuối quý không phải phiên giao dịch")
     if Z.get("buy") and not (is_s(Z["buy"]) and add(Z["buy"], 15) == Z["sell"]): o.append("ngày mua lúc sập sai")
+    ST = rj("stop.json").get("t") or {}
+    for k, z in ST.items():   # lệnh cắt lỗ: sổ phải đổi ngày bán theo, qua ngày bán phải có giá bán
+        v = T.get(k)
+        if v and v[7] is None and z["sell"] >= today and v[2] > z["sell"]: o.append(f"{z['s']} chạm cắt lỗ nhưng sổ chưa đổi ngày bán")
+        if not is_s(z["sell"]): o.append(f"ngày cắt lỗ {z['s']} không phải phiên giao dịch")
+    B = {f"{b[0]}:{b[1]}": b for b in rj("book.json").get("buys") or []}
+    for k, b in B.items():
+        if b[1] >= "2026-12-28" and b[1] < today and k not in T: o.append(f"{b[0]} đã báo mua nhưng chưa vào sổ")
+        if b[3] and b[2] >= b[3]: o.append(f"{b[0]} bán sau ngày GDKHQ")
+        if k in T and T[k][8] == "khớp" and T[k][7] is None and T[k][2] != b[2] and max(T[k][2], b[2]) >= today: o.append(f"{b[0]} ngày bán lệch giữa hai sổ")
+    if add(today, 60)[:4] > max(HOL)[:4]: o.append(f"chưa có lịch nghỉ năm {add(today, 60)[:4]}, cần thêm vào alert.py")
+    for g in ("LN", "S6"):   # nhóm mua theo đợt: tới 14:30 ngày mua mà chưa báo mã nào
+        J = E if g == "LN" else S6; P_ = [x for x in J.get("picks") or [] if not x.get("no") and (x.get("d") or J.get("buy")) == today]
+        if P_ and is_s(today) and hm >= 1430 and not any(f"{g}:{x['s']}:{J['q']}" in SW or f"LN:{x['s']}:{J['q']}" in SW for x in P_): o.append(f"hôm nay là ngày mua nhóm {'lãi đột biến' if g == 'LN' else '6/6'} mà chưa báo được mã nào")
     last = today if is_s(today) and hm >= 1800 else add(today, -1)   # tối vẫn chưa tính xong phiên hôm nay, hoặc trong giờ mà thiếu phiên trước
     if is_s(today) and 915 <= hm:
         for f, n in (("market.json", "yếu/khoẻ"), ("crash.json", "thị trường sập"), ("lead.json", "mã dẫn chỉ số")):
