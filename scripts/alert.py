@@ -65,13 +65,8 @@ try: LVT = json.load(open("data/live.json")).get("t") or {}   # trạng thái kh
 except Exception: LVT = {}
 NOFILL, RESIZE, CANCEL = [], [], []
 VOID = {v["s"]: v for v in d.get("void") or []}   # dự đoán theo lịch bị bỏ vì đợt cổ tức đó đã chia sớm (signals.py)
-try: MKH = json.load(open("data/market.json")).get("h") or {}   # thị trường yếu (VN-Index đóng cửa dưới trung bình 50 phiên) từng phiên, do market.py ghi
-except Exception: MKH = {}
-def weak(day):   # xét phiên đóng cửa gần nhất trước ngày mua
-    k_ = [d_ for d_ in MKH if d_ < day]
-    return bool(k_ and MKH[max(k_)])
-CAP = lambda pre, day=today: 0.0625 if pre or weak(day) else 0.125   # thị trường yếu thì một nửa (từ 26/12/2026); trần mỗi mã cổ tức 12,5% vốn (4 mã = nửa tài khoản, nửa kia cho lãi đột biến; từ 25/12/2026); chưa có tin chính thức thì một nửa
-pcs = lambda v: ("6.25" if abs(v - 0.0625) < 1e-6 else f"{v * 100:.1f}").rstrip("0").rstrip(".").replace(".", ",")
+CAP = lambda pre: 0.0625 if pre else 0.125   # trần mỗi mã cổ tức 12,5% vốn (4 mã = nửa tài khoản, nửa kia cho lãi đột biến; từ 25/12/2026); chưa có tin chính thức thì một nửa
+pcs = lambda v: f"{v * 100:.1f}".rstrip("0").rstrip(".").replace(".", ",")
 BK["buys"] = [b_ for b_ in BK["buys"] if b_[1] >= "2026-12-25"]   # sổ chạy từ 25/12/2026: lệnh ngày trước đó là máy điền lùi, chưa từng báo
 for b_ in BK["buys"]:
     s_, got, sd, ex, pre, p0 = b_[:6]
@@ -83,7 +78,7 @@ for b_ in BK["buys"]:
         if today > sd: continue
         x = {"s": s_, "ex": ex, "sd": sd, "a": got, "b": got, "p": px.get(s_) or p0, "d": 0, "dy": 0, "score": 0, "stub": True, "got": None}; C.append(x)
     x["bk"] = got; x["bpct"] = b_[6] if len(b_) > 6 else None
-    if x["bpct"] and abs(x["bpct"] - CAP(pre)) > 1e-3 and not (len(lv_) > 8 and lv_[8] == "khớp") and today < sd: RESIZE.append((s_, got, x["bpct"], CAP(pre))); x["bpct"] = CAP(pre)   # lệnh chưa khớp: theo mức vốn của hôm nay
+    if (x["bpct"] or 0) > CAP(pre) and not (len(lv_) > 8 and lv_[8] == "khớp"): RESIZE.append((s_, got, x["bpct"], CAP(pre))); x["bpct"] = CAP(pre)   # lệnh chưa khớp: hạ theo trần mới
 # Ngày mã ngừng giao dịch (data/halt.json, Giám sát tự ghi khi cả sàn không khớp lệnh): không mua; ngày bán dời sang phiên giao dịch kế tiếp
 try: HALT = json.load(open("data/halt.json"))
 except Exception: HALT = {}
@@ -106,7 +101,7 @@ def mxl(x):   # tối đa mỗi lệnh theo thanh khoản (kiểm định thật
     return (" · tối đa " + (f"{mx / 1000:.1f} tỷ" if mx >= 1000 else f"{mx:.0f} tr").replace(".", ",")) if mx < (x.get("pct") or 0.5) * 1000 else ""
 def sz(x, solo, day):   # tỷ trọng (kiểm định thật 25/12/2026): tối đa 4 mã, mỗi mã ≤ 12,5% vốn, không ký quỹ
     used = sum(y.get("pct") or 0 for y in pos.values() if y["sd"] > day)
-    return round(max(0, min(CAP(isp(x, day), day), 1 - used)), 4)
+    return round(max(0, min(CAP(isp(x, day)), 1 - used)), 3)
 if C:
     day = min([x.get("bk") or x.get("pa") or x["a"] for x in C] + [today])
     while day <= today:
@@ -131,7 +126,7 @@ for s_, got in CANCEL:
     v_ = VOID.get(s_) or {}
     msgs.append((f"cancel:{s_}:{got}", f"HUỶ chờ mua {s_}", f"Bỏ lệnh chờ mua báo ngày {dm(got)}" + (f": công ty đã chia sớm đợt cổ tức này ({f(v_['d'])}đ, GDKHQ {dm(v_['ex'])}), không còn lý do chờ" if v_ else "") + ". Đã đặt ở công ty chứng khoán thì tự huỷ lệnh"))
 for s_, got, p_, c_ in RESIZE:
-    msgs.append((f"resize:{s_}:{got}:{today}", f"SỬA chờ mua {s_} · {pcs(c_)}% vốn", ("Thị trường yếu" if weak(today) else "Mã chưa có tin cổ tức chính thức" if c_ < 0.125 else "Thị trường khoẻ lại") + f": lệnh chờ mua báo ngày {dm(got)} đổi từ {pcs(p_)}% thành {pcs(c_)}% vốn. Mức giá đặt giữ nguyên"))
+    msgs.append((f"resize:{s_}:{got}", f"SỬA chờ mua {s_} · {pcs(c_)}% vốn", ("Mã chưa có tin cổ tức chính thức" if c_ < 0.125 else "Mỗi mã") + f" chỉ mua tối đa {pcs(c_)}% vốn: lệnh chờ mua báo ngày {dm(got)} giảm từ {pcs(p_)}% còn {pcs(c_)}% vốn. Mức giá đặt giữ nguyên"))
 BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy", "sap-buy")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
 for x in C:   # mã đang giữ bị ngừng giao dịch hôm nay: báo dời lệnh bán
     if x["got"] and x["got"] < today <= x["sd"] and hl(x, today):
