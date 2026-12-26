@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-26",
- "at": "2026-12-26T02:14:16Z",
+ "at": "2026-12-26T02:17:36Z",
  "brent": {
   "d": "2026-12-26",
   "px": 87.99,
@@ -140,7 +140,8 @@
   "hold": [],
   "drop": [],
   "new": [],
-  "since": {}
+  "since": {},
+  "full": 1
  },
  "season": [],
  "long": [
@@ -352,6 +353,10 @@
    "u": "https://cafef.vn/xuat-nhap-khau-viet-nam-lap-ky-tich-chua-tung-co-voi-1255-ty-usd-dia-phuong-nao-dan-dau-188261224004145369.chn"
   },
   {
+   "t": "Cả làng hốt hoảng khi \"nữ hoàng bầu trời\" nặng 150 tấn nằm chình ình giữa cánh đồng",
+   "u": "https://cafef.vn/ca-lang-hot-hoang-khi-nu-hoang-bau-troi-nang-150-tan-nam-chinh-inh-giua-canh-dong-188261225215407992.chn"
+  },
+  {
    "t": "Giá vàng trải qua năm tồi tệ nhất kể từ 2013, Phố Wall dự báo phục hồi mạnh trong năm 2027 lên 5.000 USD/ounce",
    "u": "https://cafef.vn/gia-vang-trai-qua-nam-toi-te-nhat-ke-tu-2013-pho-wall-du-bao-phuc-hoi-manh-trong-nam-2027-len-5000-usd-ounce-188261226075018599.chn"
   },
@@ -374,10 +379,6 @@
   {
    "t": "Một lĩnh vực đang cực khát nhân lực, trả lương hơn 1 tỷ mỗi tháng vẫn không tuyển được người",
    "u": "https://cafef.vn/mot-linh-vuc-dang-cuc-khat-nhan-luc-tra-luong-hon-1-ty-moi-thang-van-khong-tuyen-duoc-nguoi-188261225213837105.chn"
-  },
-  {
-   "t": "Cả làng hốt hoảng khi chiếc máy bay chở khách khổng lồ bất ngờ xuất hiện giữa cánh đồng",
-   "u": "https://cafef.vn/ca-lang-hot-hoang-khi-chiec-may-bay-cho-khach-khong-lo-bat-ngo-xuat-hien-giua-canh-dong-188261225215407992.chn"
   },
   {
    "t": "Ông Trump ‘bênh’ Nga trong vụ nổ nhà máy ở Serbia",
@@ -472,6 +473,21 @@
    "u": "https://cafef.vn/quoc-gia-co-tiem-luc-quan-su-manh-nhat-the-gioi-che-tao-sieu-tau-san-bay-100000-tan-tri-gia-134-ty-usd-dai-gap-3-lan-san-bong-da-da-hoan-thanh-99-188261225114251755.chn"
   }
  ],
+ "hh": {
+  "brent": -11.9,
+  "brent_px": 87.99,
+  "gas": -5.0,
+  "gas_px": 3.126,
+  "act": [
+   "Nhựa"
+  ],
+  "v10": false,
+  "picks": [],
+  "held": [],
+  "prev": [],
+  "chg": null,
+  "ln": false
+ },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (14 bài, vd: “Hà Nội dự kiến hơn 15.000 tỷ đồng giải phóng mặt bằng dự án đường sắt ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
