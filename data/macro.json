@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-26",
- "at": "2026-12-26T12:03:19Z",
+ "at": "2026-12-26T12:19:29Z",
  "brent": {
   "d": "2026-12-26",
   "px": 87.99,
@@ -353,6 +353,10 @@
    "u": "https://cafef.vn/huy-lenh-hoan-xuat-canh-3-5-phut-sap-ung-dung-tren-vneid-188261224152510931.chn"
   },
   {
+   "t": "Khách xếp hàng dài 100 mét ngày khai trương, chuỗi trà sữa đình đám Trung Quốc vẫn 'bốc hơi' hơn 1.000 cửa hàng: Ai là người ôm lỗ?",
+   "u": "https://cafef.vn/khach-xep-hang-dai-100-met-ngay-khai-truong-chuoi-tra-sua-dinh-dam-trung-quoc-van-boc-hoi-hon-1000-cua-hang-ai-la-nguoi-om-lo-188261226160618635.chn"
+  },
+  {
    "t": "Loạt thủ đoạn liều lĩnh để tuồn chip NVIDIA vào Trung Quốc: Từ đóng giả làm rác thải, đến định đốt cả trung tâm dữ liệu",
    "u": "https://cafef.vn/loat-thu-doan-lieu-linh-de-tuon-chip-nvidia-vao-trung-quoc-tu-dong-gia-lam-rac-thai-den-dinh-dot-ca-trung-tam-du-lieu-188261226160424604.chn"
   },
@@ -467,10 +471,6 @@
   {
    "t": "Láng giềng Việt Nam thúc đẩy dự án nhà máy điện hạt nhân nổi 4 tỷ USD, công suất 200 MW, do Nga xây dựng và tài trợ hoàn toàn",
    "u": "https://cafef.vn/lang-gieng-viet-nam-thuc-day-du-an-nha-may-dien-hat-nhan-noi-4-ty-usd-cong-suat-200-mw-do-nga-xay-dung-va-tai-tro-hoan-toan-188261225201436266.chn"
-  },
-  {
-   "t": "82 năm chưa từng xảy ra: Phần Lan ra lệnh tiêm kích khai hỏa - Vật thể bay bí ẩn từ hướng Nga bị chặn",
-   "u": "https://cafef.vn/82-nam-chua-tung-xay-ra-phan-lan-ra-lenh-tiem-kich-khai-hoa-vat-the-bay-bi-an-tu-huong-nga-bi-chan-188261225191159646.chn"
   }
  ],
  "hh": {
@@ -490,7 +490,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (17 bài, vd: “Chỉ đạo mới của Thủ tướng về siêu sân bay 16 tỷ USD của Việt Nam: Nghi”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (16 bài, vd: “Chỉ đạo mới của Thủ tướng về siêu sân bay 16 tỷ USD của Việt Nam: Nghi”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Nguy cơ Mỹ - Iran tái xung đột gia tăng, đâu là trở ngại lớn nhất đối ”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Tập đoàn Trung Quốc tin chọn Việt Nam để đặt một nhà máy quan trọng, q”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -501,7 +501,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 17,
+   "n": 16,
    "ex": "Chỉ đạo mới của Thủ tướng về siêu sân bay 16 tỷ USD của Việt Nam: Nghiên cứu lại cách triển khai giai đoạn 2, không nhất thiết ACV làm chủ đầu tư",
    "u": "https://cafef.vn/chi-dao-moi-cua-thu-tuong-ve-sieu-san-bay-16-ty-usd-cua-viet-nam-nghien-cuu-lai-cach-trien-khai-giai-doan-2-khong-nhat-thiet-acv-lam-chu-dau-tu-188261226170921653.chn",
    "plus": [
