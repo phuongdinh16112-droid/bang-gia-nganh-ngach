@@ -169,18 +169,16 @@ try:
         msgs.append((f"ln-sell:{E['q']}", "BÁN lãi đột biến " + ", ".join(pk), f"Đợt {E['q']}: bán ATC hôm nay {dm(today)}, trước khi báo cáo quý tới ra"))
 except Exception as e: print("lãi đột biến lỗi", e)
 cq_on = False
-try:   # cuối quý: ĐÃ GỠ 25/12/2026 (không có lợi thế ngoài mẫu, xem quarter_end_bt.py) — không còn file data/qend.json nên khối này không báo gì
-    Qd = json.load(open("data/qend.json")); qp = [x["s"] for x in Qd.get("picks") or []]
-    qb = Qd["buy"]
-    try:
-        if pk and E["buy"] <= qb < E["sell"]: qb = E["sell"]   # lãi đột biến đang cầm: mua cuối quý ATC ngày lãi đột biến bán
-    except Exception: pass
-    if qp and qb < Qd["qe"]:
-        cq_on = qb <= today < Qd["qe"]
-        if qb == today and idl >= 0.05:
-            msgs.append((f"cq-buy:{Qd['qe']}", "MUA cuối quý " + ", ".join(qp) + " · " + vm(len(qp)), f"Mua ATC hôm nay mỗi mã {vm(len(qp))} (trần trắng thì bỏ), bán ATC {dm(Qd['qe'])} phiên cuối quý. Các mã này 6 quý trước hay tăng mạnh cuối quý"))
+try:   # cuối quý (thêm lại 26/12/2026, tối đa 3 mã × 5% vốn): mua ngày mua, bán hết trong phiên cuối quý; UPCoM không có ATC
+    Qd = json.load(open("data/qend.json")); qp = Qd.get("picks") or []; qn = ", ".join(x["s"] for x in qp); qu = [x["s"] for x in qp if x.get("sx") == "UPCOM"]
+    if qp:
+        qw = lambda x: pcs(min(Qd.get("w", 0.05), idl / len(qp)))
+        if Qd["buy"] == today and idl >= 0.05:
+            msgs.append((f"cq-buy:{Qd['qe']}", "MUA cuối quý " + ", ".join(f"{x['s']} {qw(x)}% vốn" + mxl({"val": x.get("liq"), "pct": min(Qd.get("w", 0.05), idl / len(qp))}) for x in qp), f"Mua cuối phiên hôm nay (trần thì bỏ), bán hết {dm(Qd['qe'])}. Giá giật rất mạnh, không mua quá mức này"))
         if Qd["qe"] == today:
-            msgs.append((f"cq-sell:{Qd['qe']}", "BÁN cuối quý " + ", ".join(qp), f"Bán ATC hôm nay {dm(today)}, phiên cuối quý"))
+            msgs.append((f"cq-sell:{Qd['qe']}", "BÁN HẾT cuối quý " + qn + " hôm nay", f"Phiên cuối quý {dm(today)}, phiên sau hay rơi mạnh. " + (f"{', '.join(qu)} ở UPCoM không có ATC: đặt bán từ 14:30, xong trước 15:00" if qu else "Bán ATC") + (". Mã khác bán ATC" if qu and len(qu) < len(qp) else "")))
+        elif add(Qd["qe"], -1) == today:
+            msgs.append((f"cq-pre:{Qd['qe']}", "Mai BÁN HẾT cuối quý " + qn, f"Phiên cuối quý là {dm(Qd['qe'])}. Đang có lãi thì có thể bán trước một phần hôm nay"))
 except Exception as e: print("cuối quý lỗi", e)
 try:
     H = (json.load(open("data/macro.json")).get("hh") or {}); hp = []   # hàng hóa ĐÃ GỠ 25/12/2026 (kiểm định thật: làm 2016–21 sụt sâu hơn); đang giữ thì chỉ còn báo bán

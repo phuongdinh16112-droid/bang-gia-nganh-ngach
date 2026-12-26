@@ -71,6 +71,12 @@ for x in pk:
     idle = max(0, 1 - sum(b[6] or 0 for b in B if b[1] <= d0 < b[2] and (T.get(f"{b[0]}:{b[1]}") or [0] * 9)[8] == "khớp"))
     w = min(min(idle, 0.5) / len(pk), 0.125, (x.get("val") or 9e9) * 0.1)   # theo tài khoản 1 tỷ, ≤ 10% giá trị giao dịch/phiên
     T[k] = [x["s"], d0, E["sell"], None, 0, round(x.get("px") or 0), round(w, 3), None, "chờ", None, None, "LN", x.get("pg")]
+try: Q_ = json.load(open("data/qend.json"))
+except Exception: Q_ = {}
+if "2026-12-25" <= Q_.get("buy", "") <= today < Q_.get("qe", ""):   # cuối quý: mua cuối phiên ngày mua, bán phiên cuối quý, cùng cách ghi với lãi đột biến
+    for x in Q_.get("picks") or []:
+        k = f"CQ:{x['s']}:{Q_['qe']}"
+        if k not in T: T[k] = [x["s"], Q_["buy"], Q_["qe"], None, 0, round(x.get("p") or 0), round(min(Q_.get("w", 0.05), (x.get("liq") or 9e9) * 0.1), 3), None, "chờ", None, None, "CQ", x.get("avg")]
 for k, v in T.items():
     if len(v) < 12 or v[7] is not None or v[8] in ("huỷ", "không khớp") or v[1] >= today: continue
     H = adj(v[0], v[1], min(today, v[2]))
