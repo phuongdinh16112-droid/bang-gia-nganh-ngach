@@ -267,7 +267,7 @@ const maxLenh = (val) => val ? val * 0.1 * 1000 : null;   // triệu: 10% GTGD/p
 const pcV = (w) => Math.abs(w - 0.0625) < 1e-6 ? '6,25' : (Math.round(w * 1000) / 10).toLocaleString('vi-VN');   // tỷ trọng: 0,125 → "12,5"
 const weakOn = (day) => { const h = (TIN.mk || {}).h || {}, k = Object.keys(h).filter((d) => d < day).sort().pop(); return !!(k && h[k]); };   // phiên trước VN-Index đóng cửa dưới trung bình 50 phiên (data/market.json)
 const CAPM = (pre, day = vnToday()) => weakOn(day) ? 0.03125 : pre ? 0.0625 : 0.125;   // thị trường yếu thì một phần tư (26/12/2026); trần mỗi mã cổ tức 12,5% vốn (4 mã = nửa tài khoản, nửa kia cho lãi đột biến)
-const wLN = (idl, n) => Math.min(idl / n, 0.15);   // lãi đột biến: dùng hết vốn trống, mỗi mã ≤ 15% (26/12/2026)
+const wLN = (idl, n) => Math.min(idl / (n || 1), 0.15);   // lãi đột biến: dùng hết vốn trống, mỗi mã ≤ 15% (26/12/2026)
 const tien = (pct, val) => {   // "50% vốn · 250 tr" ; vượt sức chứa thanh khoản thì hạ xuống
   const v = VON(), mx = maxLenh(val); let p = pcV(pct);
   if (!v) return `${p}% vốn` + (mx != null && mx < pct * 1000 ? ` · tối đa ${trTy(mx)}` : '');
@@ -436,7 +436,7 @@ $('#stx').textContent = `Ảnh chụp lúc ${B.asof} (giờ VN)`;
 
 // ---------- Live mode (installed desktop app) ----------
 const vnNow = () => new Date(Date.now() + 7 * 3600e3);
-const inSession = () => { const d = vnNow(), w = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); return w >= 1 && w <= 5 && m >= 535 && m <= 905; };
+const inSession = () => { const d = vnNow(), w = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); return w >= 1 && w <= 5 && isSess(d) && m >= 535 && m <= 905; };
 let flashSet = new Set();
 
 // ---------- News ----------
@@ -601,7 +601,7 @@ function drawTin() {
     const lv_ = ((TIN.live || {}).t || {})[`${s}:${got}`]; if (lv_ && (lv_[8] === 'không khớp' || lv_[8] === 'huỷ')) continue;   // hết hạn mà giá chưa chạm mức đặt: bỏ khỏi sổ
     let x = C.find((y) => y.s === s && !!y.pre === !!pre) || C.find((y) => y.s === s);
     if (!x) { if (today > sd) continue; x = {s, ex, sd, a: got, b: got, px: TIN.px[s] || p0, ref: p0, d: 0, dy: 0, score: 0, stub: 1}; C.push(x); }
-    x.bk = got; x.bpct = bp; if (bp && !(lv_ && lv_[8] === 'khớp') && today < sd) x.bpct = CAPM(pre);   // lệnh chưa khớp: theo mức vốn của hôm nay
+    x.bk = got; x.bpct = bp; if (bp && !(lv_ && lv_[8] === 'khớp') && today < sd) x.bpct = Math.min(bp, CAPM(pre));   // lệnh chưa khớp: theo mức vốn của hôm nay
   }
   // ngày mã ngừng giao dịch (data/halt.json: sàn chuyển hệ thống, mã bị tạm ngừng): không mua; ngày bán dời sang phiên giao dịch kế tiếp
   const haltOn = (x, day) => { const h = ((TIN.halt || {}).d || {})[day]; return !!h && (h.includes(x.s) || h.includes(x.sx || 'HOSE')); };
@@ -612,7 +612,7 @@ function drawTin() {
   const sc = (x, day) => x.pd && day < x.pd ? x.ps : x.score;
   const pos = new Map();   // mã -> ngày mua
   // tỷ trọng: mã bán ATC hôm nay trả lại sức mua
-  const sz = (x, solo, day) => { const used = [...pos.values()].reduce((t, y) => t + (y.sd > day ? y.pct || 0 : 0), 0);   // tối đa 4 mã, mỗi mã ≤ 12,5% vốn (25/12/2026)
+  const sz = (x, solo, day) => { const used = [...pos.values()].reduce((t, y) => t + (y.sd > day ? y.pct || 0 : 0), day === today ? othW(today) : 0);   // trừ cả phần các nhóm khác đang giữ; tối đa 4 mã, mỗi mã ≤ 12,5% vốn (25/12/2026)
     return Math.max(0, Math.min(CAPM(isPre(x, day), day), 1 - used)); };
   const MY = myPos(), useMine = false;
   if (useMine) {   // danh mục thật: mã anh đã đánh dấu; chỗ trống = 3 - số mã đang giữ
@@ -624,11 +624,11 @@ function drawTin() {
     while (day <= today) {
       for (const [s, x] of pos) if (x.sd < day) pos.delete(s);
       for (const x of C) if (x.bk === day && !pos.has(x.s)) { x.pct = x.bpct ?? sz(x, false, day); pos.set(x.s, x); x.got = day; }
-      if (day > BK.upto || day === today) {   // ngày đã ghi sổ thì không chọn lại
+      if (day === today) {   // chỉ chọn cho hôm nay, không điền lùi (như alert.py)
         const cand = C.filter((x) => !pos.has(x.s) && !x.bk && !x.stub && inWin(x, day) && !x.got && !haltOn(x, day)).sort((p, q) => (isPre(p, day) - isPre(q, day)) || sc(q, day) - sc(p, day));
         for (const x of cand) if (pos.size < 4) {
           if (isPre(x, day) && [...pos.values()].some((y) => isPre(y, day))) continue;
-          const pc_ = sz(x, !pos.size && cand.length === 1, day); if (pc_ < Math.min(0.05, CAPM(isPre(x, day), day)) - 1e-3 && day >= '2026-12-25') break;   // như backtest: hết sức mua thì không mua (từ 25/12/2026)
+          const pc_ = sz(x, !pos.size && cand.length === 1, day); if (pc_ < 0.01) break;   // hết tiền thì không mua
           x.pct = pc_; pos.set(x.s, x); x.got = day;
         }
       }
@@ -703,16 +703,28 @@ function drawTin() {
 }
 // PP1 · tiền nhàn rỗi theo giá hàng hóa (data/macro.json → hh)
 // % vốn rảnh hôm nay = 1 − tỷ trọng các mã PP1 còn giữ qua hôm nay (như backtest: lãi đột biến, hàng hóa dùng phần này, chia đều các mã)
-const idleNow = (t = vnToday()) => { return Math.max(0, 1 - (TIN.L || []).filter((x) => x.got && x.got <= t && x.sd > t).reduce((a, x) => a + (x.pct || 0), 0) - ldW(t)); };
+const idleNow = (t = vnToday()) => { return Math.max(0, 1 - (TIN.L || []).filter((x) => x.got && x.got <= t && x.sd > t).reduce((a, x) => a + (x.pct || 0), 0) - othW(t)); };
+// phần vốn các nhóm ngoài cổ tức đang giữ, lấy từ sổ lệnh thật (data/live.json) như alert.py: tổng mọi nhóm không quá 100% vốn
+const LVX = () => Object.entries((TIN.live || {}).t || {}).filter(([, v]) => v.length > 11), lvOf = (k) => ((TIN.live || {}).t || {})[k];
+const cqOld = () => { const Q = TIN.qe; return Q && Q.buy < '2026-12-25' ? (Q.picks || []).filter((x) => !lvOf(`CQ:${x.s}:${Q.qe}`)) : []; };   // rổ cuối quý mua trước ngày mở sổ
+const othW = (t = vnToday()) => LVX().reduce((a, [, v]) => a + ((v[8] === 'chờ' || v[8] === 'khớp') && v[1] <= t && t < v[2] ? v[6] || 0 : 0), 0) + (TIN.qe && TIN.qe.buy <= t && t < TIN.qe.qe ? cqOld().length * (TIN.qe.w || 0.05) : 0) + ldW(t);
+const lnP = () => { const E = TIN.earn, t = vnToday(); return ((E && E.picks) || []).filter((x) => (x.d || E.buy) >= t || lvOf(`LN:${x.s}:${E.q}`)); };   // mã lãi đột biến sắp mua hoặc máy đã báo mua
+const lnW = (x) => { const E = TIN.earn, v = lvOf(`LN:${x.s}:${E.q}`), d = x.d || E.buy; return v ? v[6] : wLN(idleNow(d), lnP().filter((y) => (y.d || E.buy) === d && !lvOf(`LN:${y.s}:${E.q}`)).length); };
+const OUTN = {LN: 'Lãi đột biến', S6: 'Mã 6/6', SAP: 'Thị trường sập', CQ: 'Cuối quý', DD: 'Mã dẫn chỉ số'};
+const outToday = (t = vnToday()) => {   // lệnh bán hôm nay của các nhóm ngoài cổ tức; mã ngừng giao dịch thì dời, lỡ ngày thì nhắc bù trong 3 phiên
+  const H = (TIN.halt || {}).d || {}, R = LVX().filter(([, v]) => (v[8] === 'chờ' || v[8] === 'khớp') && v[1] < t).map(([, v]) => [v[11], v[0], v[2], v[7]]);
+  for (const x of cqOld()) R.push(['CQ', x.s, TIN.qe.qe, null]);
+  return R.filter(([k, s, e]) => { let d = e; if (d > t) return false; while (d <= t && (H[d] || []).includes(s)) d = addSess(d, 1); return d === t; });
+};
 // mã dẫn chỉ số (data/lead.json): 1 mã, 5% vốn, cầm tới khi thủng trung bình 50 phiên; mã 6/6 (data/six.json): tối đa 8 mã × 5%, phần còn lại sau lãi đột biến
-const ldP = () => (TIN.ld && TIN.ld.pos) || null, ldW = (t = vnToday()) => { const L = ldP(); return L && L.buy <= t && !(L.sell && L.sell <= t) ? 0.05 : 0; };
+const ldP = () => (TIN.ld && TIN.ld.pos) || null, ldW = (t = vnToday()) => { const L = ldP(); return L && L.buy === t && L.buy >= vnToday() && !lvOf(`DD:${L.s}:${L.buy}`) ? 0.05 : 0; };
 const sxP = () => { const S = TIN.sx; return S && S.picks ? S.picks.filter((x) => !x.no) : []; }, sxW = (t = vnToday()) => { const S = TIN.sx; return S && S.buy <= t && t < S.sell ? sxP().filter((x) => x.d && x.d <= t).reduce((a, x) => a + (x.wt || 0), 0) : 0; };
 const cqBuy = () => TIN.qe && TIN.qe.buy, cqW = (idl) => Math.min((TIN.qe && TIN.qe.w) || 0.05, idl / ((TIN.qe && TIN.qe.picks.length) || 1));   // cuối quý: tối đa 3 mã × 5% vốn
 const cqOut = (x) => x.sx === 'UPCOM' ? 'bán trước 15:00' : 'bán ATC';   // UPCoM không có ATC
 const cqSt = (t = vnToday()) => { const Q = TIN.qe; if (!Q || !Q.picks || !Q.picks.length) return ''; const b = cqBuy(); if (b >= Q.qe) return 'ln'; return t < b ? 'wait' : t === b ? 'buy' : t < Q.qe ? 'hold' : t === Q.qe ? 'sell' : ''; };
 // mua lúc thị trường sập (data/crash.json): 10 mã, tổng 20% tiền rảnh, sau lãi đột biến và cuối quý
 const zSt = (t = vnToday()) => { const Z = TIN.z; return !Z || !Z.picks || !Z.picks.length ? '' : !Z.buy ? 'chk' : t < Z.buy ? 'wait' : t === Z.buy ? 'buy' : t < Z.sell ? 'hold' : t === Z.sell ? 'sell' : ''; };
-const zW = () => { const Z = TIN.z, E = TIN.earn, Q = TIN.qe, t = Z.buy || vnToday(), i = idleNow(t); const u = sxW(t) + (E && E.picks && E.picks.length && E.buy <= t && t < E.sell ? Math.min(i, 0.15 * E.picks.length) : 0) + (Q && Q.picks && Q.picks.length && Q.buy <= t && t < Q.qe ? Q.picks.length * cqW(i) : 0); return Math.max(0, Math.min((Z.tot || 0.2) * i, i - u)) / Z.picks.length; };
+const zW = () => { const Z = TIN.z, t = Z.buy || vnToday(), v = lvOf(`SAP:${Z.picks[0].s}:${Z.sig}`); if (v) return v[6]; const pp = (TIN.L || []).filter((x) => x.got && x.got <= t && x.sd > t).reduce((a, x) => a + (x.pct || 0), 0); return Math.max(0, Math.min((Z.tot || 0.2) * (1 - pp), idleNow(t) + ldW(t))) / Z.picks.length; };
 function drawHH() {
   const el = $('#hh'), h = TIN.hh; if (!el || !h) return;
   const pc = (v) => `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${sgn(v)}</span>`;
@@ -721,9 +733,9 @@ function drawHH() {
   const qv = nQ ? ` · <b>${pcV(cqW(iq))}% vốn/mã${VON() ? ' · ' + trTy(cqW(iq) * VON()) : ''}</b>` : '', qs = nQ ? cqOut(Q.picks[0]) : '';
   const cqL = !Q ? '—' : cq === 'ln' ? 'không dùng, tiền nhàn rỗi đang ở lãi đột biến' : cq === 'wait' ? `mua cuối phiên ${dmy(cqBuy())} ${qp}${qv} · ${qs} ${dmy(Q.qe)}` : cq === 'buy' ? `mua cuối phiên hôm nay ${qp}${qv} · ${qs} ${dmy(Q.qe)}` : cq === 'hold' ? `đang cầm ${qp}${qv} · <b>${qs} ${dmy(Q.qe)}</b>` : cq === 'sell' ? `<b>${qs} hôm nay</b> ${qp}` : `kỳ tới: mua ${dmy(Q.buy)}, bán ${dmy(Q.qe)}`;
   const st = h.ln ? 'không dùng, tiền nhàn rỗi đang ở lãi đột biến' : cq === 'hold' || cq === 'buy' ? 'không dùng, tiền nhàn rỗi đang ở cuối quý' : !h.act.length ? 'chưa có tín hiệu, để tiền mặt' : !h.v10 ? `${h.act.join(', ')} có tín hiệu nhưng VN-Index dưới MA10 → để tiền mặt` : h.picks.length ? 'giữ ' + h.picks.map((x) => `<b>${esc(x.s)}</b> <span class="sub">${fmtP(x.px)} · ${esc(x.g)}</span>`).join(', ') : 'không mã đủ thanh khoản';
-  const E = TIN.earn, ps = E && E.picks && E.picks.length ? E.picks.map((x) => `<b>${esc(x.s)}</b> <span class="sub">${x.d && x.d !== E.buy ? 'mua bổ sung ' + dmy(x.d).slice(0, 5) + ' · ' : ''}lãi ${x.pg > 0 ? '+' : ''}${x.pg}%${x.sh != null ? ` · ${Math.min(100, x.sh)}% từ kinh doanh chính` : ''}</span>`).join(', ') : '';
-  const idl = idleNow(E && E.st !== 'hold' && E.buy > vnToday() ? E.buy : undefined), nE = E && E.picks && E.picks.length;
-  const ln = !E ? '' : E.st === 'hold' ? `đang cầm ${ps || '—'}${nE ? ` · <b>${pcV(wLN(idl, nE))}% vốn/mã${VON() ? ' · ' + trTy(wLN(idl, nE) * VON()) : ''}</b>` : ''}${surfL()} · gốc cầm tới <b>${dmy(E.sell)}</b>, bán ATC` : `đợt ${E.q}: mua ${dmy(E.buy)} · <b>${nE ? pcV(wLN(idl, nE)) + '% vốn/mã' + (VON() ? ' · ' + trTy(wLN(idl, nE) * VON()) : '') : '~' + Math.round(idl * 100) + '% vốn' + (VON() ? ' · ' + trTy(idl * VON()) : '')}</b> · bán ${dmy(E.sell)}${ps ? ' · đang đạt: ' + ps : ''}`;
+  const E = TIN.earn, eP = lnP(), ps = eP.length ? eP.map((x) => `<b>${esc(x.s)}</b> <span class="sub">${x.d && x.d !== E.buy ? 'mua bổ sung ' + dmy(x.d).slice(0, 5) + ' · ' : ''}lãi ${x.pg > 0 ? '+' : ''}${x.pg}%${x.sh != null ? ` · ${Math.min(100, x.sh)}% từ kinh doanh chính` : ''}</span>`).join(', ') : '';
+  const idl = idleNow(E && E.buy > vnToday() ? E.buy : undefined), nE = eP.length, lw = nE ? lnW(eP[0]) : 0;
+  const ln = !E ? '' : E.buy <= vnToday() ? `${!nE ? 'đợt này không mua' : eP.every((x) => (x.d || E.buy) === vnToday()) ? '<b>mua ATC hôm nay</b> ' + ps : 'đang cầm ' + ps}${nE ? ` · <b>${pcV(lw)}% vốn/mã${VON() ? ' · ' + trTy(lw * VON()) : ''}</b>` : ''}${surfL()} · gốc cầm tới <b>${dmy(E.sell)}</b>, bán ATC` : `đợt ${E.q}: mua ${dmy(E.buy)} · <b>${nE ? pcV(lw) + '% vốn/mã' + (VON() ? ' · ' + trTy(lw * VON()) : '') : '~' + Math.round(idl * 100) + '% vốn' + (VON() ? ' · ' + trTy(idl * VON()) : '')}</b> · bán ${dmy(E.sell)}${ps ? ' · đang đạt: ' + ps : ''}`;
   const Z = TIN.z, zs = zSt(), zp = zs ? Z.picks.map((x) => { const n = TIN.px[x.s]; return `<b>${esc(x.s)}</b>${zs === 'hold' && n && x.p ? ' ' + pc(n / x.p * 100 - 100) : ''}${zs === 'hold' ? surfY('Z', x.s) : ''}`; }).join(', ') + ` · <b>${pcV(zW())}% vốn/mã${VON() ? ' · ' + trTy(zW() * VON()) : ''}</b>` : '';
   const zL = !Z ? '—' : zs === 'chk' ? `chờ phiên xanh ${dmy(Z.chk)} rồi mới mua ${zp}` : zs === 'wait' ? `<b>mua ATO ${dmy(Z.buy)}</b> ${zp} · bán ${dmy(Z.sell)}` : zs === 'buy' ? `<b>mua ATO hôm nay</b> ${zp} · bán ${dmy(Z.sell)}` : zs === 'hold' ? `đang cầm ${zp} · bán ${dmy(Z.sell)}` : zs === 'sell' ? `<b>bán hết hôm nay</b> ${zp}` : Z.arm ? `đã rơi mạnh, chờ phiên bật · 10 phiên ${pc(Z.r)}` : `chưa có tín hiệu · 10 phiên ${pc(Z.r)}`;
   const S6 = TIN.sx, sp = sxP(), nw = (x, k) => { const n = TIN.px[x.s]; return `<b>${esc(x.s)}</b>${x.d && x.d < vnToday() && n && x.p ? ' ' + pc(n / x.p * 100 - 100) : ''}${k ? surfY(k, x.s) : ''}`; };
@@ -814,17 +826,15 @@ function drawToday() {
   const E = TIN.earn, td = vnToday();   // lãi đột biến: ngày mua cả rổ, mua bổ sung, ngày bán
   const Q = TIN.qe, cq = cqSt(td);   // cuối quý: mua ATC cả rổ ngày mua, bán ATC phiên cuối quý
   if (Q && Q.picks && cq !== 'ln') for (const x of Q.picks) {
-    if (cq === 'buy' && idleNow() >= 0.05) buys.push({s: x.s, b: ['buy', 'MUA'], src: 'Cuối quý', sz: pcV(cqW(idleNow())) + '% vốn', what: `Mua cuối phiên (trần thì bỏ) · ${cqOut(x)} ${dmy(Q.qe)}`, px: TIN.px[x.s] || x.p});
-    if (Q.qe === td) sells.push({s: x.s, b: ['sell', 'BÁN hôm nay'], src: 'Cuối quý', what: `Phiên cuối quý: ${cqOut(x)}`, px: TIN.px[x.s] || x.p});
+    const qv_ = lvOf(`CQ:${x.s}:${Q.qe}`), qw_ = qv_ ? qv_[6] : cqW(idleNow()); if (cq === 'buy' && qw_ >= 0.005) buys.push({s: x.s, b: ['buy', 'MUA'], src: 'Cuối quý', sz: pcV(qw_) + '% vốn', what: `Mua cuối phiên (trần thì bỏ) · ${cqOut(x)} ${dmy(Q.qe)}`, px: TIN.px[x.s] || x.p});
   }
   const zs = zSt(td);   // mua lúc thị trường sập
-  if (zs === 'buy' && zW() >= 0.005 || zs === 'sell') for (const x of TIN.z.picks) (zs === 'buy' ? buys : sells).push({s: x.s, b: zs === 'buy' ? ['buy', 'MUA'] : ['sell', 'BÁN hôm nay'], src: 'Thị trường sập', sz: zs === 'buy' ? pcV(zW()) + '% vốn' : '', what: zs === 'buy' ? `Mua ATO · bán ${dmy(TIN.z.sell)}` : x.sx === 'UPCOM' ? 'Bán trước 15:00' : 'Bán ATC', px: TIN.px[x.s] || x.p});
-  const LP = ldP(); if (LP && LP.buy === td) buys.push({s: LP.s, b: ['buy', 'MUA'], src: 'Mã dẫn chỉ số', sz: '5% vốn', what: 'Mua ATC, mở cửa tăng từ 6% hoặc trần thì bỏ', px: TIN.px[LP.s] || LP.p});
-  if (LP && LP.ok && LP.sell === td) sells.push({s: LP.s, b: ['sell', 'BÁN hôm nay'], src: 'Mã dẫn chỉ số', what: 'Bán ATC: đã thủng trung bình 50 phiên', px: TIN.px[LP.s] || LP.p});
-  for (const x of sxP()) { if (x.d === td && x.wt) buys.push({s: x.s, b: ['buy', 'MUA'], src: 'Mã 6/6', sz: pcV(x.wt) + '% vốn', what: `Mua ATC · bán ${dmy(TIN.sx.sell)}`, px: TIN.px[x.s] || x.p}); if (x.ok && TIN.sx.sell === td) sells.push({s: x.s, b: ['sell', 'BÁN hôm nay'], src: 'Mã 6/6', what: x.sx === 'UPCOM' ? 'Bán trước 15:00' : 'Bán ATC', px: TIN.px[x.s] || x.p}); }
-  if (E && E.picks) for (const x of E.picks) {
-    if (E.st === 'hold' && (x.d || E.buy) === td) buys.push({s: x.s, b: ['buy', 'MUA'], src: 'Lãi đột biến', sz: x.d && x.d !== E.buy ? '≤ 15% vốn' : pcV(wLN(idleNow(), E.picks.length)) + '% vốn', what: `Mua ATC, lãi quý +${x.pg}% · bán ATC ${dmy(E.sell)}`, px: x.px});
-    if (E.sell === td) sells.push({s: x.s, b: ['sell', 'BÁN hôm nay'], src: 'Lãi đột biến', what: 'Bán ATC hôm nay, trước báo cáo quý tới', px: TIN.px[x.s] || x.px});
+  if (zs === 'buy' && zW() >= 0.002) for (const x of TIN.z.picks) buys.push({s: x.s, b: ['buy', 'MUA'], src: 'Thị trường sập', sz: pcV(zW()) + '% vốn', what: `Mua ATO · bán ${dmy(TIN.z.sell)}`, px: TIN.px[x.s] || x.p});
+  for (const [k, s, e, p] of outToday(td)) sells.push({s, b: ['sell', 'BÁN hôm nay'], src: OUTN[k], what: ((TIN.mc || {})[s] === 'UPCOM' ? 'Bán trước 15:00' : 'Bán ATC') + (e < td ? ` · dời từ ${dmy(e)}` : ''), px: TIN.px[s] || p});
+  const LP = ldP(); const lv5 = LP && lvOf(`DD:${LP.s}:${LP.buy}`); if (LP && LP.buy === td) buys.push({s: LP.s, b: ['buy', 'MUA'], src: 'Mã dẫn chỉ số', sz: pcV(lv5 ? lv5[6] : Math.min(0.05, idleNow() + ldW())) + '% vốn', what: 'Mua ATC, mở cửa tăng từ 6% hoặc trần thì bỏ', px: TIN.px[LP.s] || LP.p});
+  for (const x of sxP()) { if (x.d === td && x.wt) buys.push({s: x.s, b: ['buy', 'MUA'], src: 'Mã 6/6', sz: pcV(x.wt) + '% vốn', what: `Mua ATC · bán ${dmy(TIN.sx.sell)}`, px: TIN.px[x.s] || x.p}); }
+  if (E && E.picks) for (const x of lnP()) {
+    if ((x.d || E.buy) === td && lnW(x) >= 0.005) buys.push({s: x.s, b: ['buy', 'MUA'], src: 'Lãi đột biến', sz: pcV(lnW(x)) + '% vốn', what: `Mua ATC, lãi quý +${x.pg}% · bán ATC ${dmy(E.sell)}`, px: x.px});
   }
   const H = TIN.hh;   // hàng hóa: đổi rổ hôm nay thì mua mã mới, bán mã rời rổ (như máy báo)
   if (false && H && H.held && H.chg === td) {   // hàng hóa đã gỡ 25/12/2026
@@ -978,8 +988,8 @@ function flashPx(old) {
 // Giá trực tiếp cho các mã ở bảng tín hiệu / doanh nghiệp tốt / ăn theo (chưa khớp lệnh thì dùng giá tham chiếu)
 async function tinPx(force) {
   if (TIN.d && (force || inSession())) {
-    const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(TIN.d.big || []).map((c) => c.s), ...(TIN.d.fc || []).map((f) => f.s), ...(TIN.e || []).map((f) => f.s), ...((TIN.qe && TIN.qe.picks) || []).map((x) => x.s), ...((TIN.z && TIN.z.picks) || []).map((x) => x.s), ...sxP().map((x) => x.s), ...(ldP() ? [ldP().s] : []), ...(SC.d ? [...SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)), ...(SC.d.best || []).map((x) => x.s)] : [])])];
-    if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); let ch = !!force; for (const q of a) { if (q.r > 0) TIN.rf[q.sym] = [Math.round(q.r * 1000), Math.round(q.c * 1000), Math.round(q.f * 1000)]; const v = q.lastPrice > 0 ? q.lastPrice : q.r; if (v > 0 && TIN.px[q.sym] !== v * 1000) { TIN.px[q.sym] = v * 1000; ch = true; } } if (!ch) return; const old = {...TIN.shown}; drawTin(); drawSC(); drawBig(); flashPx(old); } catch {}
+    const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(TIN.d.big || []).map((c) => c.s), ...(TIN.d.fc || []).map((f) => f.s), ...(TIN.e || []).map((f) => f.s), ...((TIN.qe && TIN.qe.picks) || []).map((x) => x.s), ...((TIN.z && TIN.z.picks) || []).map((x) => x.s), ...sxP().map((x) => x.s), ...(ldP() ? [ldP().s] : []), ...(SC.d ? [...SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)), ...(SC.d.best || []).map((x) => x.s)] : [, ...LVX().filter(([, v]) => v[7] == null).map(([, v]) => v[0])])])];
+    if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); let ch = !!force; TIN.mc = TIN.mc || {}; for (const q of a) { TIN.mc[q.sym] = q.mc === '10' ? 'HOSE' : q.mc === '02' ? 'HNX' : 'UPCOM'; if (q.r > 0) TIN.rf[q.sym] = [Math.round(q.r * 1000), Math.round(q.c * 1000), Math.round(q.f * 1000)]; const v = q.lastPrice > 0 ? q.lastPrice : q.r; if (v > 0 && TIN.px[q.sym] !== v * 1000) { TIN.px[q.sym] = v * 1000; ch = true; } } if (!ch) return; const old = {...TIN.shown}; drawTin(); drawSC(); drawBig(); flashPx(old); } catch {}
   }
 }
 // ---------- Lọc theo trường phái + soi sổ sách + ngành hưởng lợi (data/screen.json) ----------
@@ -1109,7 +1119,7 @@ $('#rf').onclick = () => load();
 // ---------- Phương pháp 2 · Ngành ngách (data/macro.json → pp2) + Thông tin vĩ mô tổng hợp (chỉ để đọc) ----------
 async function drawMacro() {
   let m; try { m = await getJSON('macro.json'); } catch (e) { return; }
-  TIN.hh = m.hh; try { TIN.earn = await getJSON('earn.json'); } catch (e) {} try { TIN.sf = await getJSON('surf.json'); } catch (e) {} try { TIN.qe = await getJSON('qend.json'); } catch (e) {} try { TIN.z = await getJSON('crash.json'); } catch (e) {} try { TIN.sx = await getJSON('six.json'); } catch (e) {} try { TIN.ld = await getJSON('lead.json'); } catch (e) {} try { TIN.gate = await getJSON('gate.json'); } catch (e) {} drawHH(); drawToday(); if ((ldP() && !TIN.px[ldP().s]) || sxP().some((x) => !TIN.px[x.s])) tinPx(true);
+  TIN.hh = m.hh; try { TIN.earn = await getJSON('earn.json'); } catch (e) {} try { TIN.sf = await getJSON('surf.json'); } catch (e) {} try { TIN.qe = await getJSON('qend.json'); } catch (e) {} try { TIN.z = await getJSON('crash.json'); } catch (e) {} try { TIN.sx = await getJSON('six.json'); } catch (e) {} try { TIN.ld = await getJSON('lead.json'); } catch (e) {} try { TIN.gate = await getJSON('gate.json'); } catch (e) {} if (TIN.d) drawTin(); else { drawHH(); drawToday(); } if ((ldP() && !TIN.px[ldP().s]) || sxP().some((x) => !TIN.px[x.s])) tinPx(true);
   const sg = (v) => `<b class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${fmtN(v, 1)}%</b>`;
   const P = m.pp2 || {}, today = vnToday(), all = [...(P.hold || []), ...(P.drop || [])];
   const RF = {};

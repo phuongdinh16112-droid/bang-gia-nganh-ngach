@@ -42,7 +42,7 @@ def hist(s):   # {ngày: (đóng điều chỉnh, tham chiếu, mở, cao, đón
         if q is None: return s, None
         for r in q:
             f = lambda k: float(r.get(k) or 0); c = f("GiaDongCua")
-            if c: o[datetime.datetime.strptime(r["Ngay"], "%d/%m/%Y").date().isoformat()] = (f("GiaDieuChinh") or c, f("GiaThamChieu"), f("GiaMoCua"), f("GiaCaoNhat"), c, f("GiaTriKhopLenh"))
+            if c: o[datetime.datetime.strptime(r["Ngay"], "%d/%m/%Y").date().isoformat()] = (f("GiaDieuChinh") or c, f("GiaThamChieu"), f("GiaMoCua"), f("GiaCaoNhat"), c, f("GiaTriKhopLenh"))   # GTGD = 0: phiên ngừng giao dịch
         if len(q) < 20: break
     return s, o
 pos = P.get("pos")
@@ -64,12 +64,13 @@ vc = [V[d][4] for d in ds]
 def st(s):
     c = line(s); m = sum(c[-MA:]) / MA if c[-MA] else None
     return {"c": c[-1], "m": m, "up": bool(m and c[-1] > m), "xs": (c[-1] / c[-1 - LB] - vc[-1] / vc[-1 - LB]) if c[-1 - LB] else None, "lq": sum(H[s].get(d, (0,) * 6)[5] for d in ds[-20:]) / 20}
-SENT = load("data/alert_state.json", {}); note = ""
-if pos and pos.get("sell", "9") <= last: note = f"đã bán {pos['s']}"; pos = None
+SENT = load("data/sent.json", {}); note = ""
+if pos and pos.get("sell", "9") <= last and not (H[pos["s"]].get(pos["sell"]) or (0,) * 6)[5]: pos["sell"] = nxt(last); note = "ngày bán không giao dịch: dời"
+elif pos and pos.get("sell", "9") <= last: note = f"đã bán {pos['s']}"; pos = None
 elif pos and pos["buy"] <= last and not pos.get("ok"):   # ngày mua đã qua: máy có báo và mua được không
     r = H[pos["s"]].get(pos["buy"]); lim = max((g for g in (.07, .10, .15) if r and r[1] and r[3] <= r[1] * (1 + g) * 1.001), default=0, key=lambda g: -g)
-    if not ASOF and f"lead-buy:{pos['s']}:{pos['buy']}" not in SENT: note = f"chưa báo mua {pos['s']}: bỏ"; pos = None
-    elif not r or (r[1] and r[2] / r[1] - 1 >= GAP) or (r[4] >= r[3] and r[1] and r[4] / r[1] - 1 >= lim - .006): note = f"{pos['s']} mở cao hoặc trần: bỏ"; pos = None
+    if not ASOF and f"DD:{pos['s']}:{pos['buy']}" not in SENT: note = f"chưa báo mua {pos['s']}: bỏ"; pos = None
+    elif not r or not r[5] or (r[1] and r[2] / r[1] - 1 >= GAP) or (r[4] >= r[3] and r[1] and r[4] / r[1] - 1 >= lim - .006): note = f"{pos['s']} mở cao hoặc trần: bỏ"; pos = None
     else: pos.update(ok=1, p=round(r[4] * 1000), a=r[0])
 if pos and pos.get("ok") and pos["buy"] < last and not pos.get("sell"):
     z = st(pos["s"])

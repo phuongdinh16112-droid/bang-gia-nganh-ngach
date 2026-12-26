@@ -25,7 +25,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15   # lượt cập nhật giá/báo lệnh không được treo, tránh chặn các lượt sau
+    timeout-minutes: 30   # đủ cho mọi bước chậm nhất cộng lại (từng bước có giới hạn riêng); bị cắt giữa chừng thì mất sổ lệnh đã báo. Lượt cập nhật giá/báo lệnh không được treo, tránh chặn các lượt sau
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -66,6 +66,8 @@ jobs:
         run: python3 scripts/market.py || echo "::warning::Chưa tính được thị trường yếu hay khoẻ"
 
       - name: Báo lệnh cổ tức qua ntfy (8:30–14:30, mỗi lệnh một lần)
+        timeout-minutes: 6
+        continue-on-error: true
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           GH_TOKEN: ${{ github.token }}

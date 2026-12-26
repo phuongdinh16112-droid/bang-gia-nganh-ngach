@@ -119,14 +119,14 @@ for k, v in L.items():
     elif stt == "bán": ev.append({"a": "Bán", "s": s, "r": total(o), "w": round(w * 100, 1)})
     elif stt in ("huỷ", "không khớp"): ev.append({"a": "Huỷ" if stt == "huỷ" else "Không khớp", "s": s})
 Q = load("data/qend.json", {}); E = load("data/earn.json", {})
-W = {v[0]: wt(v) for v in L.values() if v[8] == "khớp"}
-for s, v in {**{k: v for k, v in (SF.get("x") or {}).items()}, **{k.split(":")[-1]: v for k, v in (SF.get("y") or {}).items()}}.items():   # phần mua thêm (T+)
-    if s not in W: continue
+W = {(v[11] if len(v) > 11 else "PP1", v[0]): wt(v) for v in L.values() if v[8] == "khớp"}; GK = {"P": "PP1", "Q": "CQ", "Z": "SAP", "S": "S6"}
+for g, s, v in [("LN", k, v) for k, v in (SF.get("x") or {}).items()] + [(GK[k.split(":")[0]], k.split(":")[-1], v) for k, v in (SF.get("y") or {}).items()]:   # phần mua thêm (T+)
+    if (g, s) not in W: continue
     for a, pa, b, pb, _ in v.get("done") or []:
-        if a >= START: acc(W[s], {b: pb / pa * .996 - 1})
+        if a >= START: acc(W[g, s], {b: pb / pa * .996 - 1})
         if b == last: ev.append({"a": "Bán phần mua thêm", "s": s, "p": pb, "r": round((pb / pa * .996 - 1) * 100, 1)})
     if v.get("st") == "cam":
-        o = path(s, v["got"], v["px"], "9999"); acc(W[s], o)
+        o = path(s, v["got"], v["px"], "9999"); acc(W[g, s], o)
         if v["got"] == last: ev.append({"a": "Mua thêm", "s": s, "p": v["px"], "r": total(o)})
 if Q.get("buy", "9") < START and Q["buy"] <= last < Q.get("qe", ""):   # rổ cuối quý mua trước ngày mở sổ: có theo dõi, không tính vào kết quả sổ
     for x in Q.get("picks") or []:

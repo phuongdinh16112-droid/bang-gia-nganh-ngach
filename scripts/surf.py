@@ -5,12 +5,12 @@
 # Từ 26/12/2026 quay thêm cả mã cổ tức (PP1), cuối quý, mua lúc sập đang cầm (out["y"]), kèm luật cầm: mã đang chạy mạnh hoặc còn 4 phiên tới ngày bán thì không mua thêm.
 # Kiểm định 2016–2026 (vốn 1 tỷ): 24,1 -> 24,9%/năm, từ 2022 20,8 -> 22,2%, sụt không đổi. Quay ngay trong ngày hoặc bán trước mua lại: lỗ.
 # Tính lại từ đầu mỗi lượt theo giá từng phiên (CafeF) và giá hôm nay (VPS) nên không lệ thuộc lượt chạy trước.
-import json, os, datetime, urllib.request
+import json, os, re, datetime, urllib.request
 DN, UP, MAX = 0.06, 0.08, 10
 FROM = os.environ.get("SURF_FROM", "2026-12-28")   # mã cổ tức, cuối quý, mua lúc sập: chỉ tính từ phiên đầu tiên có luật, không điền lùi
 VN = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); today = os.environ.get("SURF_DAY") or VN.date().isoformat()
 D = datetime.date
-HOL = {'2027-01-01', '2027-02-04', '2027-02-05', '2027-02-08', '2027-02-09', '2027-02-10', '2027-04-16', '2027-04-30', '2027-05-03', '2027-07-27', '2027-09-02', '2027-09-03', '2027-11-24'}   # như alert.py
+HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))   # một lịch nghỉ duy nhất, ở alert.py
 def add(a, k):
     d = D.fromisoformat(a); s = 1 if k > 0 else -1; n = 0
     while n != k:
@@ -68,24 +68,23 @@ def walk(B, sx, buy, sell, day, now=None, keep=False):   # trạng thái phần 
     return r
 def today_ok(): return D.fromisoformat(today).weekday() < 5 and today not in HOL   # ngày nghỉ: bảng giá VPS vẫn trả phiên cũ, không coi là phiên hôm nay
 def main():
-    E = json.load(open("data/earn.json")); out = {"day": today, "x": {}, "y": {}}; pk = E.get("picks") or []
-    if pk and E.get("buy", "9") <= today < E.get("sell", "0"):
-        Q = {q["sym"]: q for q in get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(x["s"] for x in pk))}
-        for x in pk:
-            s = x["s"]; buy = x.get("d") if x.get("d") and x["d"] > E["buy"] else E["buy"]
-            if buy > today: continue
-            q = Q.get(s) or {}; sx = {"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q.get("mc"), "HOSE"); n = lambda k: float(q.get(k) or 0) * 1000
-            now = (n("r"), n("openPrice"), n("highPrice"), n("lowPrice"), n("lastPrice")) if q.get("r") else None
-            try: out["x"][s] = {**walk(bars(s, buy, today), sx, buy, E["sell"], today, now), "sx": sx}
-            except Exception as e: print("lướt: không tính được", s, e)
     rd = lambda f: json.load(open(f)) if os.path.exists(f) else {}
+    out = {"day": today, "x": {}, "y": {}}; LT = rd("data/live.json").get("t") or {}
+    LG = [(v[11], v[0], v[9] or v[1], v[2]) for v in LT.values() if len(v) > 11 and v[7] is None and v[8] in ("chờ", "khớp") and v[1] < today < v[2]]   # nhóm tiền nhàn rỗi: theo sổ lệnh thật (chỉ mã đã báo, tính từ ngày khớp)
+    pk = [g for g in LG if g[0] == "LN"]
+    if pk:
+        Q = {q["sym"]: q for q in get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(g[1] for g in pk))}
+        for _, s, buy, sell in pk:
+            q = Q.get(s) or {}; sx = {"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q.get("mc"), "HOSE"); n = lambda k: float(q.get(k) or 0) * 1000
+            now = (n("r"), n("openPrice"), n("highPrice"), n("lowPrice"), n("lastPrice")) if q.get("r") and today_ok() else None
+            try: out["x"][s] = {**walk(bars(s, buy, today), sx, buy, sell, today, now), "sx": sx, "sell": sell}
+            except Exception as e: print("lướt: không tính được", s, e)
     try: bk = {f"{b[0]}:{b[1]}": b[2] for b in rd("data/book.json").get("buys") or []}
     except Exception: bk = {}
-    G = [("P", v[0], v[9], bk.get(k, v[2])) for k, v in (rd("data/live.json").get("t") or {}).items() if len(v) == 11 and v[8] == "khớp" and v[9]]   # cổ tức: tính từ ngày khớp thật
-    q, z = rd("data/qend.json"), rd("data/crash.json")
-    if q.get("picks"): G += [("Q", x["s"], q["buy"], q["qe"]) for x in q["picks"]]
-    if z.get("picks") and z.get("buy") and f"sap-buy:{z['sig']}" in rd("data/alert_state.json"): G += [("Z", x["s"], z["buy"], z["sell"]) for x in z["picks"]]
-    x6 = rd("data/six.json"); G += [("S", x["s"], x["d"], x6["sell"]) for x in x6.get("picks") or [] if x.get("ok")]   # mã 6/6; mã dẫn chỉ số không lướt
+    G = [("P", v[0], v[9], bk.get(k, v[2])) for k, v in LT.items() if len(v) == 11 and v[8] == "khớp" and v[9]]   # cổ tức: tính từ ngày khớp thật
+    q = rd("data/qend.json")
+    G += [({"CQ": "Q", "SAP": "Z", "S6": "S"}[g[0]],) + g[1:] for g in LG if g[0] in ("CQ", "SAP", "S6")]   # mã dẫn chỉ số không lướt
+    if q.get("buy", "9") < "2026-12-25": G += [("Q", x["s"], q["buy"], q["qe"]) for x in q.get("picks") or []]   # rổ mua trước ngày mở sổ
     G = [g for g in G if g[2] and g[3] and g[2] < today < g[3]]
     if G:
         Q = {q["sym"]: q for q in get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(sorted({g[1] for g in G})))}

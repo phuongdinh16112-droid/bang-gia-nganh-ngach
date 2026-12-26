@@ -1,11 +1,12 @@
 # PP1 · tiền nhàn rỗi: lãi đột biến (backtest 2016–2026, scripts trong phòng nghiên cứu):
 # quý vừa báo lãi tăng > 50% và doanh thu tăng so cùng kỳ, người mua trả trước < 10% tổng tài sản, cùng kỳ năm trước của quý đang chạy < 60% lãi TB 8 quý
 # P/E dự phóng < 15, lãi quý ≥ 5 tỷ, ≥ 30% phần lãi tăng đến từ hoạt động chính (không phải tài chính/liên kết/thanh lý) → mua 8 mã (lãi tăng mạnh nhất, GTGD trung vị 20 phiên ≥ 1 tỷ, ≥ 18/20 phiên có khớp) phiên đầu sau ngày 31 kể từ hết quý, bán sau 35 phiên. -> data/earn.json
-import json, sys, time, datetime, statistics, urllib.request
+import json, os, re, sys, time, datetime, statistics, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/earn.json"
-today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date()
+NOW = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); today = NOW.date()
+HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))   # lịch nghỉ dùng chung, ở alert.py
 def get(u):
     for i in range(3):
         try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40))
@@ -18,12 +19,12 @@ y, q = today.year, (today.month - 1) // 3 + 1
 Ly, Lq = prevq(y, q)
 vni = get(f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol=VNINDEX&startDate={(today - datetime.timedelta(days=200)).isoformat()}&endDate={today.isoformat()}") or []
 SESS = sorted({r["Date"][:10] for r in vni})
-def nth_after(d, n):  # phiên thứ n tính từ phiên đầu tiên sau ngày d (ngày tương lai: tính ngày làm việc, dự kiến)
+def nth_after(d, n):  # phiên thứ n tính từ phiên đầu tiên sau ngày d (ngày tương lai: bỏ cuối tuần và ngày nghỉ lễ)
     ds = [x for x in SESS if x > d.isoformat()]
     k = datetime.date.fromisoformat(SESS[-1]) if SESS else today
     while len(ds) <= n:
         k += datetime.timedelta(days=1)
-        if k.weekday() < 5 and k.isoformat() > d.isoformat() and k.isoformat() not in ds: ds.append(k.isoformat())
+        if k.weekday() < 5 and k.isoformat() not in HOL and k.isoformat() > d.isoformat() and k.isoformat() not in ds: ds.append(k.isoformat())
     return ds[n]
 def window(y, q):
     pub = qend(y, q) + datetime.timedelta(days=31)
@@ -122,9 +123,13 @@ if st == "hold":
     if held is None: picks = [dict(c, d=b) for c in cand[:8]]
     else:
         picks, have = list(held), {h["s"] for h in held}
+        n_ = today   # ngày mua bổ sung: hôm nay nếu còn trong giờ báo, không thì phiên kế tiếp
+        if NOW.hour >= 14: n_ += datetime.timedelta(days=1)
+        while n_.weekday() > 4 or n_.isoformat() in HOL: n_ += datetime.timedelta(days=1)
+        nxt_ = n_.isoformat()
         for c in cand:
             if len(picks) >= 8: break
-            if c["s"] not in have: picks.append(dict(c, d=today.isoformat())); have.add(c["s"])
+            if c["s"] not in have: picks.append(dict(c, d=nxt_)); have.add(c["s"])
 out = {"at": today.isoformat(), "q": f"Q{Lq}/{Ly}", "buy": b, "sell": e, "st": st, "n": len([1 for v in F.values() if v and (Ly, Lq) in v[0]]), "picks": picks, "wq": f"Q{Wq}/{Wy}", "wide": sorted(wide, key=lambda x: -x["pg"])[:400]}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False)[:600])

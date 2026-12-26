@@ -75,6 +75,10 @@ stt = lambda b_: ((lvt.get(f"{b_[0]}:{b_[1]}") or [None] * 9) + [None] * 9)[8]
 held = sorted({b_[0] for b_ in bk if b_[1] <= TODAY <= b_[2] and stt(b_) == "khớp"}); wait = sorted({b_[0] for b_ in bk if b_[1] <= TODAY <= b_[2] and stt(b_) in (None, "chờ")})
 put("sig", g, f"{len(ev)} mã sắp GDKHQ đang theo dõi" + (f" · đang giữ {', '.join(held)}" if held else "") + (f" · chờ khớp {', '.join(wait)}" if wait else ""), g is not None, "Tín hiệu lỗi")
 
+try:   # bộ tự kiểm (scripts/check.py): vốn không quá 100%, ngày mua/bán là phiên giao dịch, dữ liệu phiên trước đã tính đủ
+    import check; ck = check.run(VN)
+except Exception as e_: ck = ["tự kiểm không chạy được: " + repr(e_)[:80]]
+if ck and g is not None: S["sig"]["err"] = "Tự kiểm thấy sai: " + "; ".join(ck[:4]); bad.append(S["sig"]["err"])
 m = load("macro.json"); br = (m or {}).get("brent") or {}
 put("vm", m, f"Brent {br.get('px', '—')} USD · VN-Index {'trên' if (m or {}).get('vni', {}).get('up') else 'dưới'} MA50" if isinstance(br, dict) else "", m is not None, "Vĩ mô lỗi", "at" if (m or {}).get("at") else "asof")
 
@@ -88,7 +92,7 @@ UA = {"User-Agent": "Mozilla/5.0"}; gw = []; gev = []
 HJ = load("halt.json") or {}; HJ.setdefault("d", {}); HJ.setdefault("w", {})
 if is_s(VN.date()) and 570 <= MIN <= 870:   # 9:30–14:30: sàn có ≥ 5 mã theo dõi mà không mã nào khớp lệnh, trong khi sàn khác có khớp -> sàn đó ngừng giao dịch hôm nay
     try:
-        sy = sorted(set((b or {}).get("base") or {}) | {e_["s"] for e_ in (g or {}).get("ev") or []} | {b_[0] for b_ in bk})
+        sy = sorted(set((b or {}).get("base") or {}) | {e_["s"] for e_ in (g or {}).get("ev") or []} | {b_[0] for b_ in bk} | {v_[0] for v_ in lvt.values() if len(v_) > 7 and v_[7] is None})
         Q = []
         for i in range(0, len(sy), 60):
             Q += json.load(urllib.request.urlopen(urllib.request.Request("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(sy[i:i + 60]), headers=UA), timeout=20))
@@ -102,7 +106,7 @@ if is_s(VN.date()) and 570 <= MIN <= 870:   # 9:30–14:30: sàn có ≥ 5 mã t
                     HJ["d"][TODAY] = sorted(set(HJ["d"].get(TODAY) or []) | {k_} | {x_["sym"] for x_ in v_}); HJ["w"].setdefault(TODAY, f"Sàn {k_} ngừng giao dịch hôm nay")
                     json.dump(HJ, open(os.path.join(os.path.dirname(OUT) or ".", "halt.json"), "w"), ensure_ascii=False)
     except Exception as e_: print("giám sát: không kiểm được giao dịch", e_)
-act = {b_[0] for b_ in bk} | {e_["s"] for e_ in (g or {}).get("ev") or []}   # mã đang có lệnh
+act = {b_[0] for b_ in bk} | {v_[0] for v_ in lvt.values() if len(v_) > 7 and v_[7] is None and v_[8] in ("chờ", "khớp")} | {e_["s"] for e_ in (g or {}).get("ev") or []}   # mã đang có lệnh
 KW = r"ngừng giao dịch|tạm ngừng|chuyển sàn|chuyển niêm yết|nghỉ giao dịch|lịch nghỉ|hủy niêm yết|đình chỉ|hệ thống giao dịch|kiểm soát đặc biệt"
 try:   # nguồn gốc: "Tin từ HOSE" trên trang Sở GDCK TP.HCM, 3 ngày gần nhất
     q_ = f"https://api.hsx.vn/n/api/v1/1/news/newstype/-1/1?pageIndex=1&pageSize=100&startDate={(VN - dt.timedelta(days=3)):%Y-%m-%d}&endDate={VN:%Y-%m-%d}"

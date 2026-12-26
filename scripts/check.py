@@ -1,0 +1,48 @@
+# Bộ tự kiểm (từ 27/12/2026): chạy sau mỗi lượt (Giám đốc gọi trong team.py), sai là báo điện thoại. Chạy tay: python3 scripts/check.py
+# 1) mỗi phiên từ hôm nay tới 60 phiên nữa: tổng vốn mọi lệnh đã báo không quá 100%, đúng trần từng nhóm  2) ngày mua, bán là phiên giao dịch, bán sau mua
+# 3) phiên đã đóng cửa gần nhất đã được tính (yếu/khoẻ, sập, mã dẫn)  4) lệnh trong sổ có tin đã gửi, không còn lệnh quá ngày bán mà chưa bán  5) lịch đợt lãi đột biến đúng 35 phiên
+import json, os, re, datetime
+D = datetime.date; HERE = os.path.dirname(os.path.abspath(__file__))
+HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(HERE, "alert.py")).read().split("D = datetime.date")[0]))
+is_s = lambda x: D.fromisoformat(x).weekday() < 5 and x not in HOL
+def add(a, k):
+    d = D.fromisoformat(a); s = 1 if k > 0 else -1; n = 0
+    while n != k:
+        d += datetime.timedelta(days=s); n += s * is_s(d.isoformat())
+    return d.isoformat()
+def rj(f):
+    try: return json.load(open("data/" + f))
+    except Exception: return {}
+MAXW = {"LN": 0.15, "CQ": 0.05, "S6": 0.05, "DD": 0.05, "SAP": 0.02, "PP1": 0.125}
+MAXN = {"LN": 8, "CQ": 3, "S6": 8, "DD": 1, "SAP": 10, "PP1": 4}
+def run(now=None):
+    now = now or datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); today = now.date().isoformat(); hm = now.hour * 100 + now.minute; o = []
+    T, SW, E, Q, S6, Z = rj("live.json").get("t") or {}, rj("sent.json"), rj("earn.json"), rj("qend.json"), rj("six.json"), rj("crash.json")
+    R = []   # (nhóm, mã, mua, bán, % vốn)
+    for k, v in T.items():
+        if v[8] not in ("chờ", "khớp"): continue
+        g = v[11] if len(v) > 11 else "PP1"; R.append((g, v[0], v[1], v[2], v[6] or 0))
+        if len(v) > 11 and k not in SW and v[2] >= today: o.append(f"{v[0]} có trong sổ nhưng chưa báo")
+        if v[8] == "khớp" and v[7] is None and v[2] < add(today, -4): o.append(f"{v[0]} quá ngày bán {v[2][8:]}/{v[2][5:7]} chưa có giá bán")
+        if not is_s(v[1]) or (v[2][0] != "9" and (not is_s(v[2]) or v[2] <= v[1])): o.append(f"{v[0]} ngày mua/bán không phải phiên giao dịch")
+    if Q.get("buy", "9") < "2026-12-25": R += [("CQ", x["s"], Q["buy"], Q["qe"], Q.get("w", 0.05)) for x in Q.get("picks") or [] if f"CQ:{x['s']}:{Q['qe']}" not in T]
+    d = today
+    for _ in range(60):
+        H = [r for r in R if r[2] <= d < r[3]]; t = sum(r[4] for r in H)
+        if t > 1.002: o.append(f"tổng vốn {t * 100:.0f}% ngày {d[8:]}/{d[5:7]}"); break
+        for g in MAXN:
+            G = [r for r in H if r[0] == g]
+            if len(G) > MAXN[g]: o.append(f"nhóm {g} có {len(G)} mã"); break
+            if any(r[4] > MAXW[g] + 0.001 for r in G): o.append(f"nhóm {g} vượt trần vốn mỗi mã"); break
+        d = add(d, 1)
+    if E.get("buy") and E.get("sell"):
+        if not is_s(E["buy"]) or not is_s(E["sell"]) or (E["buy"] >= "2027-01-01" and add(E["buy"], 35) != E["sell"]): o.append(f"ngày bán lãi đột biến {E['sell']} không đúng 35 phiên")
+        if S6.get("q") == E.get("q") and (S6.get("buy"), S6.get("sell")) != (E["buy"], E["sell"]): o.append("mã 6/6 lệch ngày với lãi đột biến")
+    if Q.get("buy") and not (is_s(Q["buy"]) and is_s(Q["qe"])): o.append("ngày cuối quý không phải phiên giao dịch")
+    if Z.get("buy") and not (is_s(Z["buy"]) and add(Z["buy"], 15) == Z["sell"]): o.append("ngày mua lúc sập sai")
+    last = today if is_s(today) and hm >= 1800 else add(today, -1)   # tối vẫn chưa tính xong phiên hôm nay, hoặc trong giờ mà thiếu phiên trước
+    if is_s(today) and 915 <= hm:
+        for f, n in (("market.json", "yếu/khoẻ"), ("crash.json", "thị trường sập"), ("lead.json", "mã dẫn chỉ số")):
+            if (rj(f).get("day") or "") < last: o.append(f"chưa tính {n} phiên {last[8:]}/{last[5:7]}")
+    return list(dict.fromkeys(o))
+if __name__ == "__main__": print(run() or "ổn")

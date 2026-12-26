@@ -10,13 +10,13 @@ HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(
 def load(f, d):
     try: return json.load(open(f))
     except Exception: return d
-E, A, P, SENT, MH = load("data/earn.json", {}), load("data/analyst.json", {}), load("data/six.json", {}), load("data/alert_state.json", {}), load("data/market.json", {}).get("h") or {}
+E, A, P, SENT, MH = load("data/earn.json", {}), load("data/analyst.json", {}), load("data/six.json", {}), load("data/sent.json", {}), load("data/market.json", {}).get("h") or {}
 def main():
     if not E.get("buy") or not E.get("q"): return print("chưa có lịch lãi đột biến")
     old = P.get("picks") or [] if P.get("q") == E["q"] else []; ln = {x["s"] for x in E.get("picks") or []}
     held = [x for x in old if x.get("d")]
     for x in held:   # ngày mua đã qua mà máy chưa báo được: không tính là đã mua
-        if x["d"] < today and not x.get("ok") and not x.get("no"): x["ok" if f"six-buy:{E['q']}:{x['s']}" in SENT else "no"] = 1
+        if x["d"] < today and not x.get("ok") and not x.get("no"): x["ok" if f"S6:{x['s']}:{E['q']}" in SENT else "no"] = 1
     new = [dict(s=z["s"], pg=z["pg"], liq=z["lq"], p=z["px"], sx=z.get("sx")) for z in sorted(A.get("six") or [], key=lambda z: -z["pg"]) if z["q"] == E["q"] and z["s"] not in ln and z["s"] not in {x["s"] for x in held}][:N - len(held)]
     if today < E["buy"]: picks = new
     elif today < E["sell"] and now.weekday() < 5 and today not in HOL and 830 <= hm <= 1400:

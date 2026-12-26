@@ -2,14 +2,13 @@
 # Luật: 2 quý liền trước đều tăng ≥15% trong 8 phiên cuối quý, GTGD TB 20 phiên ≥0,3 tỷ → tối đa 3 mã × 5% vốn,
 # mua phiên thứ 8 trước phiên cuối quý, bán hết trong phiên cuối quý (phiên sau hay rơi mạnh). Quét toàn thị trường.
 # Kiểm định 2016–2026, 42 lệnh: lợi thế gần như chỉ nhờ 2 lệnh VGR, nên không tăng tỷ trọng.
-import json, sys, re, datetime, urllib.request
+import json, os, sys, re, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/qend.json"
 K, Q, X, N, LQ, W = 8, 6, 0.15, 3, 0.3, 0.05
 now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); today = now.date()
-HOL = {"2026-01-01", "2026-02-16", "2026-02-17", "2026-02-18", "2026-02-19", "2026-02-20", "2026-04-27", "2026-04-30", "2026-05-01", "2026-09-01", "2026-09-02",
-       "2027-01-01", "2027-02-04", "2027-02-05", "2027-02-08", "2027-02-09", "2027-02-10", "2027-04-16", "2027-04-30", "2027-05-03", "2027-09-02", "2027-09-03"}
+HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))
 sess = lambda d: d.weekday() < 5 and d.isoformat() not in HOL
 def qend(d):   # phiên cuối quý chứa ngày d
     m = (d.month - 1) // 3 * 3 + 3; e = datetime.date(d.year + (m == 12), m % 12 + 1, 1) - datetime.timedelta(days=1)
