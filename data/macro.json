@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-26",
- "at": "2026-12-26T01:53:03Z",
+ "at": "2026-12-26T02:14:16Z",
  "brent": {
   "d": "2026-12-26",
   "px": 87.99,
@@ -151,6 +151,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Hà Nội dự kiến hơn 15.000 tỷ đồng giải phóng mặt bằng dự án đường sắt Lào Cai- Hà Nội- Hải Phòng",
+   "u": "https://cafef.vn/ha-noi-du-kien-hon-15000-ty-dong-giai-phong-mat-bang-du-an-duong-sat-lao-cai-ha-noi-hai-phong-18826122607371451.chn"
+  },
   {
    "t": "Vành đai 2,5 đoạn Đầm Hồng - Nguyễn Trãi dự kiến hoàn thành trước Tết 2027",
    "u": "https://cafef.vn/vanh-dai-25-doan-dam-hong-nguyen-trai-du-kien-hoan-thanh-truoc-tet-2027-188261226073747411.chn"
@@ -348,8 +352,8 @@
    "u": "https://cafef.vn/xuat-nhap-khau-viet-nam-lap-ky-tich-chua-tung-co-voi-1255-ty-usd-dia-phuong-nao-dan-dau-188261224004145369.chn"
   },
   {
-   "t": "Vượt \"cơn địa chấn\", Việt Nam trở thành một trong 13 quốc gia hiếm hoi làm được điều này",
-   "u": "https://cafef.vn/vuot-con-dia-chan-viet-nam-tro-thanh-mot-trong-13-quoc-gia-hiem-hoi-lam-duoc-dieu-nay-188261223202249092.chn"
+   "t": "Giá vàng trải qua năm tồi tệ nhất kể từ 2013, Phố Wall dự báo phục hồi mạnh trong năm 2027 lên 5.000 USD/ounce",
+   "u": "https://cafef.vn/gia-vang-trai-qua-nam-toi-te-nhat-ke-tu-2013-pho-wall-du-bao-phuc-hoi-manh-trong-nam-2027-len-5000-usd-ounce-188261226075018599.chn"
   },
   {
    "t": "Rò rỉ thông tin Trung Quốc đặt mua oanh tạc cơ Il-78MK-90A của Nga",
@@ -466,43 +470,24 @@
   {
    "t": "Quốc gia có tiềm lực quân sự mạnh nhất thế giới chế tạo siêu tàu sân bay 100.000 tấn trị giá 13,4 tỷ USD, dài gấp 3 lần sân bóng đá, đã hoàn thành 99%",
    "u": "https://cafef.vn/quoc-gia-co-tiem-luc-quan-su-manh-nhat-the-gioi-che-tao-sieu-tau-san-bay-100000-tan-tri-gia-134-ty-usd-dai-gap-3-lan-san-bong-da-da-hoan-thanh-99-188261225114251755.chn"
-  },
-  {
-   "t": "Nvidia đứng trước nguy cơ mất thị trường Trung Quốc, có thể mất trắng 44 tỷ USD",
-   "u": "https://cafef.vn/nvidia-dung-truoc-nguy-co-mat-thi-truong-trung-quoc-co-the-mat-trang-44-ty-usd-188261225093752752.chn"
   }
  ],
- "hh": {
-  "brent": -11.9,
-  "brent_px": 87.99,
-  "gas": -5.0,
-  "gas_px": 3.126,
-  "act": [
-   "Nhựa"
-  ],
-  "v10": false,
-  "picks": [],
-  "held": [],
-  "prev": [],
-  "chg": null,
-  "ln": false
- },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Vành đai 2,5 đoạn Đầm Hồng - Nguyễn Trãi dự kiến hoàn thành trước Tết ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (14 bài, vd: “Hà Nội dự kiến hơn 15.000 tỷ đồng giải phóng mặt bằng dự án đường sắt ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nga khôi phục giao thông trên cây cầu trọng yếu sau các vụ tấn công củ”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Tin cước vận tải / container (2 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin cước vận tải / container (3 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Láng giềng Việt Nam thúc đẩy dự án nhà máy điện hạt nhân nổi 4 tỷ USD,”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin cao su (1 bài, vd: “Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?”) → Cao su tự nhiên chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một”) Dòng tiền ngoại hỗ trợ thị trường chung.",
   "Brent -11,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 13,
-   "ex": "Vành đai 2,5 đoạn Đầm Hồng - Nguyễn Trãi dự kiến hoàn thành trước Tết 2027",
-   "u": "https://cafef.vn/vanh-dai-25-doan-dam-hong-nguyen-trai-du-kien-hoan-thanh-truoc-tet-2027-188261226073747411.chn",
+   "n": 14,
+   "ex": "Hà Nội dự kiến hơn 15.000 tỷ đồng giải phóng mặt bằng dự án đường sắt Lào Cai- Hà Nội- Hải Phòng",
+   "u": "https://cafef.vn/ha-noi-du-kien-hon-15000-ty-dong-giai-phong-mat-bang-du-an-duong-sat-lao-cai-ha-noi-hai-phong-18826122607371451.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
@@ -527,7 +512,7 @@
   },
   {
    "th": "Cước vận tải / container",
-   "n": 2,
+   "n": 3,
    "ex": "Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến",
    "u": "https://cafef.vn/ly-do-tuyen-tau-container-can-tho-trung-quoc-4-thang-chi-co-2-chuyen-188261224071326471.chn",
    "plus": [
@@ -547,17 +532,6 @@
    ],
    "minus": [],
    "ch": "vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động"
-  },
-  {
-   "th": "Cao su",
-   "n": 1,
-   "ex": "Cổ phiếu SRC giảm sàn liên tiếp, Cao su Sao Vàng giải trình gì?",
-   "u": "https://cafef.vn/co-phieu-src-giam-san-lien-tiep-cao-su-sao-vang-giai-trinh-gi-188261224103233919.chn",
-   "plus": [
-    "Cao su tự nhiên"
-   ],
-   "minus": [],
-   "ch": "giá cao su tự nhiên đi theo dầu (cao su tổng hợp làm từ dầu) và nhu cầu lốp xe Trung Quốc → giá cao su tăng phản ánh vào lợi nhuận DN cao su 1 quý sau"
   },
   {
    "th": "Khối ngoại mua ròng",
