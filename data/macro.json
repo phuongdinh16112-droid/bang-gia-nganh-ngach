@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-26",
- "at": "2026-12-26T01:17:05Z",
+ "at": "2026-12-26T01:29:06Z",
  "brent": {
   "d": "2026-12-26",
   "px": 87.99,
@@ -151,6 +151,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Vành đai 2,5 đoạn Đầm Hồng - Nguyễn Trãi dự kiến hoàn thành trước Tết 2027",
+   "u": "https://cafef.vn/vanh-dai-25-doan-dam-hong-nguyen-trai-du-kien-hoan-thanh-truoc-tet-2027-188261226073747411.chn"
+  },
   {
    "t": "Chính thức: Chính phủ ban hành quy định các trường hợp sẽ tạm ngưng áp dụng tạm hoãn xuất cảnh, có hiệu lực từ hôm nay",
    "u": "https://cafef.vn/chinh-thuc-chinh-phu-ban-hanh-quy-dinh-cac-truong-hop-se-tam-ngung-ap-dung-tam-hoan-xuat-canh-co-hieu-luc-tu-hom-nay-188261225232858317.chn"
@@ -348,10 +352,6 @@
    "u": "https://cafef.vn/vuot-con-dia-chan-viet-nam-tro-thanh-mot-trong-13-quoc-gia-hiem-hoi-lam-duoc-dieu-nay-188261223202249092.chn"
   },
   {
-   "t": "Dự án đường Vành đai 2,5 qua Khương Đình: Vượt tiến độ nhiều mốc quan trọng",
-   "u": "https://cafef.vn/du-an-duong-vanh-dai-25-qua-khuong-dinh-vuot-tien-do-nhieu-moc-quan-trong-188261223163057535.chn"
-  },
-  {
    "t": "Ukraine đề xuất ngừng bắn liên tục trong 2 tuần",
    "u": "https://cafef.vn/ukraine-de-xuat-ngung-ban-lien-tuc-trong-2-tuan-188261226071320309.chn"
   },
@@ -489,7 +489,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Thông tin mới về 'siêu dự án' đường sắt tốc độ cao 350km/h đi qua 15 t”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (13 bài, vd: “Vành đai 2,5 đoạn Đầm Hồng - Nguyễn Trãi dự kiến hoàn thành trước Tết ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nga khôi phục giao thông trên cây cầu trọng yếu sau các vụ tấn công củ”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (2 bài, vd: “Lý do tuyến tàu container Cần Thơ - Trung Quốc 4 tháng chỉ có 2 chuyến”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Láng giềng Việt Nam thúc đẩy dự án nhà máy điện hạt nhân nổi 4 tỷ USD,”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -501,8 +501,8 @@
   {
    "th": "Đầu tư công / hạ tầng",
    "n": 13,
-   "ex": "Thông tin mới về 'siêu dự án' đường sắt tốc độ cao 350km/h đi qua 15 tỉnh thành, vốn đầu tư 67 tỷ USD",
-   "u": "https://cafef.vn/thong-tin-moi-ve-sieu-du-an-duong-sat-toc-do-cao-350km-h-di-qua-15-tinh-thanh-von-dau-tu-67-ty-usd-188261225162627919.chn",
+   "ex": "Vành đai 2,5 đoạn Đầm Hồng - Nguyễn Trãi dự kiến hoàn thành trước Tết 2027",
+   "u": "https://cafef.vn/vanh-dai-25-doan-dam-hong-nguyen-trai-du-kien-hoan-thanh-truoc-tet-2027-188261226073747411.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
