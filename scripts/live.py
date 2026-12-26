@@ -69,7 +69,7 @@ for x in pk:
     k = f"LN:{x['s']}:{E['q']}"
     if k in T: T[k][2] = E["sell"]; continue
     idle = max(0, 1 - sum(b[6] or 0 for b in B if b[1] <= d0 < b[2] and (T.get(f"{b[0]}:{b[1]}") or [0] * 9)[8] == "khớp"))
-    w = min(min(idle, 0.9) / len(pk), 0.15, (x.get("val") or 9e9) * 0.1)   # theo tài khoản 1 tỷ, ≤ 10% giá trị giao dịch/phiên
+    w = min(idle / len(pk), 0.15, (x.get("val") or 9e9) * 0.1)   # theo tài khoản 1 tỷ, ≤ 10% giá trị giao dịch/phiên
     T[k] = [x["s"], d0, E["sell"], None, 0, round(x.get("px") or 0), round(w, 3), None, "chờ", None, None, "LN", x.get("pg")]
 try: Q_ = json.load(open("data/qend.json"))
 except Exception: Q_ = {}

@@ -70,7 +70,7 @@ except Exception: MKH = {}
 def weak(day):   # xét phiên đóng cửa gần nhất trước ngày mua
     k_ = [d_ for d_ in MKH if d_ < day]
     return bool(k_ and MKH[max(k_)])
-CAP = lambda pre, day=today: 0.0625 if pre or weak(day) else 0.125   # thị trường yếu thì một nửa (từ 26/12/2026); trần mỗi mã cổ tức 12,5% vốn (4 mã = nửa tài khoản, nửa kia cho lãi đột biến; từ 25/12/2026); chưa có tin chính thức thì một nửa
+CAP = lambda pre, day=today: 0.03125 if weak(day) else 0.0625 if pre else 0.125   # thị trường yếu thì một phần tư (từ 26/12/2026); trần mỗi mã cổ tức 12,5% vốn (4 mã = nửa tài khoản, nửa kia cho lãi đột biến; từ 25/12/2026); chưa có tin chính thức thì một nửa
 pcs = lambda v: ("6.25" if abs(v - 0.0625) < 1e-6 else f"{v * 100:.1f}").rstrip("0").rstrip(".").replace(".", ",")
 BK["buys"] = [b_ for b_ in BK["buys"] if b_[1] >= "2026-12-25"]   # sổ chạy từ 25/12/2026: lệnh ngày trước đó là máy điền lùi, chưa từng báo
 for b_ in BK["buys"]:
@@ -119,7 +119,7 @@ if C:
                 if len(pos) >= 4: break
                 if isp(x, day) and any(isp(y, day) for y in pos.values()): continue
                 pc_ = sz(x, not pos and len(cl_) == 1, day)
-                if pc_ < 0.05 and day >= "2026-12-25": break   # như backtest: hết sức mua thì không mua (từ 25/12/2026)
+                if pc_ < min(0.05, CAP(isp(x, day), day)) - 1e-3 and day >= "2026-12-25": break   # như backtest: hết sức mua thì không mua (từ 25/12/2026)
                 x["pct"] = pc_; pos[x["s"]] = x; x["got"] = day
         day = add(day, 1)
 f = lambda v: f"{v:,.0f}".replace(",", ".")
@@ -161,15 +161,15 @@ st = {k: v for k, v in st.items() if v >= add(today, -30)}
 ln_on = False
 idl = max(0.0, 1 - sum(x.get("pct") or 0 for x in C if x["got"] and x["got"] <= today < x["sd"]))   # phần vốn PP1 không dùng hôm nay (như trang)
 vm = lambda n: f"{round(idl * 100 / n)}% vốn/mã"
-lnv = lambda n: f"{pcs(min(min(idl, 0.9) / n, 0.15))}% vốn/mã"   # lãi đột biến tối đa 90% vốn, mỗi mã 15% (từ 26/12/2026)
+lnv = lambda n: f"{pcs(min(idl / n, 0.15))}% vốn/mã"   # lãi đột biến dùng hết vốn trống, mỗi mã tối đa 15% (từ 26/12/2026)
 try:
     E = json.load(open("data/earn.json")); pk = [x["s"] for x in E.get("picks") or []]
     ln_on = bool(pk) and E.get("buy", "9") <= today < E.get("sell", "0")   # đang cầm lãi đột biến: tiền nhàn rỗi không sang hàng hóa
     if pk and E.get("buy") == today:
-        msgs.append((f"ln-buy:{E['q']}", "MUA lãi đột biến " + ", ".join(x["s"] + mxl({"val": x.get("val"), "pct": min(min(idl, 0.9) / len(pk), 0.15)}).replace(" · tối đa", " (≤") + (")" if mxl({"val": x.get("val"), "pct": min(min(idl, 0.9) / len(pk), 0.15)}) else "") for x in E["picks"]) + " · " + lnv(len(pk)), f"Đợt {E['q']}: mua ATC, mã đóng cửa trần không mua được thì để phiên sau; mỗi mã {lnv(len(pk))} (cả rổ tối đa 90% vốn), cầm 35 phiên, máy báo lướt phần mua thêm từ phiên thứ 3, phần gốc không bán giữa chừng, bán ATC {dm(E['sell'])}"))
+        msgs.append((f"ln-buy:{E['q']}", "MUA lãi đột biến " + ", ".join(x["s"] + mxl({"val": x.get("val"), "pct": min(idl / len(pk), 0.15)}).replace(" · tối đa", " (≤") + (")" if mxl({"val": x.get("val"), "pct": min(idl / len(pk), 0.15)}) else "") for x in E["picks"]) + " · " + lnv(len(pk)), f"Đợt {E['q']}: mua ATC, mã đóng cửa trần không mua được thì để phiên sau; mỗi mã {lnv(len(pk))}, cầm 35 phiên, máy báo lướt phần mua thêm từ phiên thứ 3, phần gốc không bán giữa chừng, bán ATC {dm(E['sell'])}"))
     for x in E.get("picks") or []:   # mã ra báo cáo trễ, mua bổ sung giữa đợt
         if x.get("d") == today and today != E.get("buy"):
-            msgs.append((f"ln-buy:{E['q']}:{x['s']}", f"MUA bổ sung lãi đột biến {x['s']} · vốn còn trống", f"Đợt {E['q']}: {x['s']} vừa ra báo cáo, lãi quý +{x.get('pg')}%. Mua ATC hôm nay phần tiền còn trống (mỗi mã tối đa 15%, cả rổ lãi đột biến tối đa 90% vốn), bán ATC {dm(E['sell'])} cùng cả đợt"))
+            msgs.append((f"ln-buy:{E['q']}:{x['s']}", f"MUA bổ sung lãi đột biến {x['s']} · vốn còn trống", f"Đợt {E['q']}: {x['s']} vừa ra báo cáo, lãi quý +{x.get('pg')}%. Mua ATC hôm nay phần tiền còn trống (mỗi mã tối đa 15%), bán ATC {dm(E['sell'])} cùng cả đợt"))
     if pk and E.get("sell") == today:
         msgs.append((f"ln-sell:{E['q']}", "BÁN lãi đột biến " + ", ".join(pk), f"Đợt {E['q']}: bán ATC hôm nay {dm(today)}, trước khi báo cáo quý tới ra"))
 except Exception as e: print("lãi đột biến lỗi", e)
@@ -202,7 +202,7 @@ except Exception as e: print("cuối quý lỗi", e)
 try:   # mua lúc thị trường sập (26/12/2026): 10 mã rơi mạnh nhất, tổng 20% tiền rảnh, dùng phần còn lại sau lãi đột biến và cuối quý
     Z = json.load(open("data/crash.json")); zp = Z.get("picks") or []
     if zp:
-        used = (min(idl, 0.9, 0.15 * len(pk)) if ln_on else 0) + (len(qp) * min(Qd.get("w", 0.05), idl / len(qp)) if qp and Qd["buy"] <= today < Qd["qe"] else 0)
+        used = (min(idl, 0.15 * len(pk)) if ln_on else 0) + (len(qp) * min(Qd.get("w", 0.05), idl / len(qp)) if qp and Qd["buy"] <= today < Qd["qe"] else 0)
         zw = max(0, min(Z.get("tot", 0.2) * idl, idl - used)) / len(zp); zu = [x["s"] for x in zp if x.get("sx") == "UPCOM"]
         if Z["buy"] == today and zw >= 0.005:
             msgs.append((f"sap-buy:{Z['sig']}", f"MUA lúc thị trường sập · {pcs(round(zw, 3))}% vốn/mã", ", ".join(f"{x['s']} (~{f(x['p'])}" + mxl({"val": x.get("liq"), "pct": zw}) + ")" for x in zp) + f". Đặt ATO, qua 9:15 thì mua giá đang khớp, mã trần không khớp được thì bỏ. Bán hết {dm(Z['sell'])}"))

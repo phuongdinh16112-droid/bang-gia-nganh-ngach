@@ -1,5 +1,5 @@
 # Thị trường yếu hay khoẻ (từ 26/12/2026): VN-Index đóng cửa dưới trung bình 50 phiên = yếu -> data/market.json {"h": {ngày: 1 yếu / 0 khoẻ}}
-# Lệnh cổ tức mua ngày nào thì xét phiên đóng cửa ngay trước ngày đó: yếu mỗi mã 6,25% vốn, khoẻ 12,5% (alert.py và trang cùng đọc file này).
+# Lệnh cổ tức mua ngày nào thì xét phiên đóng cửa ngay trước ngày đó: yếu mỗi mã 3,1% vốn, khoẻ 12,5% (alert.py và trang cùng đọc file này).
 # Kiểm định thật 2016–2026: lãi/năm 16,3 → 16,4%, sụt tối đa −16,1 → −12,0%; trung bình 20 tới 100 phiên đều cho kết quả tương tự.
 import json, sys, os, re, datetime, urllib.request
 from groups import UA
