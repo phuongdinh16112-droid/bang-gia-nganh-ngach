@@ -115,9 +115,12 @@ body:not([data-t=team]) #team{display:none!important}
 #team .m p{margin:2px 0;font-size:13px;line-height:1.4}#team .m .sch{color:var(--mut);font-size:12px}
 #team .m .res{font-size:12.5px;background:var(--bg);border-radius:8px;padding:4px 6px;margin-top:4px}
 #team .m .qr{text-align:left;font-size:12.5px;color:var(--mut);margin:1px 0}#team .m .qr b{font-size:12.5px;color:var(--fg,#e5e7eb)}#team .m .sc{font-size:12px;font-weight:700}#team .m .sc.lo{color:#eab308}
-#team .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;justify-self:center;max-width:100%;box-sizing:border-box;text-align:left}
-#team .pill::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
-#team .pill.ok{background:#12351f;color:var(--up)}#team .pill.late{background:#3a2e0a;color:#eab308}#team .pill.bad{background:#3a1518;color:var(--dn)}#team .pill.off{background:var(--line);color:var(--mut)}
+.kpi{display:grid;gap:6px;margin:6px 0 10px}.kpi>div{display:grid;grid-template-columns:96px 1fr auto auto;gap:4px 10px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.gbl{margin:4px 0 10px;padding-left:18px;line-height:1.75;font-size:14px}.gd>summary{font-size:14px;font-weight:600}
+@media(max-width:600px){.kpi>div{grid-template-columns:1fr auto}.kpi>div>span:nth-child(2){grid-row:2;grid-column:1/-1}.kpi>div>span:nth-child(3){grid-row:3;grid-column:1/-1}.kpi>div>.pill{grid-row:1;grid-column:2}}
+#jr .pill,#team .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;justify-self:center;max-width:100%;box-sizing:border-box;text-align:left}
+#jr .pill::before,#team .pill::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+#jr .pill.ok,#team .pill.ok{background:#12351f;color:var(--up)}#jr .pill.late,#team .pill.late{background:#3a2e0a;color:#eab308}#jr .pill.bad,#team .pill.bad{background:#3a1518;color:var(--dn)}#team .pill.off{background:var(--line);color:var(--mut)}
 #team .bot{position:relative;width:60px;height:66px;justify-self:center}#team .bot svg{width:60px;height:66px;display:block}#team .bot .ic{position:absolute;right:-10px;bottom:0;font-size:20px}
 #team .foot{text-align:center;color:#7aa2ff;font-weight:600;margin:14px 0 0}
 @media(max-width:600px){#team .grid{grid-template-columns:1fr 1fr;gap:8px}#team .tp{grid-template-columns:1fr}#team .tp .bot{display:none}}
@@ -1158,6 +1161,20 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
     n += m; return h; };
   el.innerHTML = `<details open id="fd"><summary>Nhật ký lệnh <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh · <b>${pc(K.c16)}</b>/năm · từ 2022 <b>${pc(K.c22)}</b>/năm · sụt tối đa ${pc(K.d16)}</span></summary><div class="fh"><span>Mua → bán</span><span>Mã</span><span>Lý do</span><span>Giá mua → bán</span><span>Lãi/lỗ</span></div><div class="fdl">${draw(60)}</div><button type="button" class="more">Xem thêm</button></details><div id="jr2"></div>`;
   el.hidden = false;
+  try {   // giao ban mỗi ngày + KPI (data/daily.json, scripts/daily.py)
+    const g = await getJSON('daily.json'), D = [...(g.d || [])].reverse(), gp = (p) => fmtN(p / 1000, 2);
+    const ln = (h, v) => v ? `<li><b>${h}:</b> ${v}</li>` : '';
+    const one = (r) => `<ul class="gbl">` + ln('Sổ lệnh', r.ev.length ? r.ev.map((e) => `${esc(e.a)} <b>${esc(e.s)}</b>${e.p ? ' ' + gp(e.p) : ''}${e.w ? ` · ${pcV(e.w / 100)}% vốn` : ''}${e.r != null ? ' ' + pc(e.r) : ''}`).join('; ') : 'không có lệnh')
+      + ln('Đang giữ', r.hold.map((h) => `<b>${esc(h.s)}</b> ${pc(h.c)}${h.r != null ? ` (từ lúc mua ${pc(h.r)})` : ''}`).join('; '))
+      + ln('Đánh giá', r.evl.map(esc).join('. '))
+      + (r.pl ? ln('Kéo chỉ số', [['lên', r.pl.up], ['xuống', r.pl.dn]].filter((z) => z[1].length).map((z) => `${z[0]} ` + z[1].map((x) => `<b>${esc(x[0])}</b> ${pc(x[1])}`).join(', ')).join(' · ')) : '')
+      + ln('Mã chạy mạnh', r.run.map((x) => `<b>${esc(x.s)}</b> ${pc(x.c)} <span class="pill ${x.t ? 'ok' : x.t === 0 ? 'bad' : 'late'}">${x.t ? 'lãi thật' : x.t === 0 ? 'theo tiền' : 'chưa chấm'}${x.n != null ? ` ${x.n}/6` : ''}</span>`).join('<br>'))
+      + ln(`Phiên ${dmy(r.nx).slice(0, 5)}`, r.td.map(esc).join('; ')) + `</ul>`;
+    const kp = {ok: ['ok', 'Đạt'], bad: ['bad', 'Trượt'], run: ['late', 'Đang chạy']};
+    if (D.length) el.insertAdjacentHTML('afterbegin', `<details open id="gb"><summary>Giao ban <span class="sub" style="font-weight:400;font-size:13px">tháng này <b>${pc(D[0].m)}</b> · đích +5%</span></summary>
+      <div class="kpi">${(g.kpi || []).map((k) => `<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span><span>${esc(k[2])}</span><span class="pill ${kp[k[3]][0]}">${kp[k[3]][1]}</span></div>`).join('')}</div>
+      ${D.slice(0, 60).map((r, i) => `<details class="gd"${i ? '' : ' open'}><summary>${dmy(r.d).slice(0, 5)} <span class="sub">tài khoản ${pc(r.day)} · VN-Index ${pc(r.vni)}</span></summary>${one(r)}</details>`).join('')}</details>`);
+  } catch (e) {}
   try {   // sổ lệnh thật: lệnh cổ tức và lãi đột biến máy đã lập từ ngày chạy, giá đặt mua → giá đóng cửa ngày bán (data/live.json, scripts/live.py)
     if (!TIN.mk) try { TIN.mk = await getJSON('market.json'); } catch (e) {}
     const lv = await getJSON('live.json'), R = Object.values(lv.t || {}).sort((a, b) => b[1].localeCompare(a[1]));

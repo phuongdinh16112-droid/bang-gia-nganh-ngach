@@ -65,6 +65,16 @@ jobs:
           python3 scripts/alert.py || echo "::warning::Không báo được ntfy"
           python3 scripts/live.py || echo "::warning::Sổ lệnh thật lỗi"
 
+      - name: Giao ban cuối phiên (ghi sổ lệnh, đánh giá, chấm KPI; mỗi phiên 1 lần, trước 9:00 sáng chạy bù)
+        timeout-minutes: 6
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          H=$(TZ=Asia/Ho_Chi_Minh date +%H%M)
+          if [ "$H" \> 1519 ] || [ "$H" \< 0900 ]; then python3 scripts/daily.py || echo "::warning::Giao ban lỗi, lượt sau chạy lại"; fi
+
       - name: Giám đốc chấm các bước
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
