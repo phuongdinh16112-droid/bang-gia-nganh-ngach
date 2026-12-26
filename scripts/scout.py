@@ -19,7 +19,7 @@ CF = os.path.join(os.path.dirname(OUT) or ".", "scout_cache.json")
 try: cache = json.load(open(CF))   # url văn bản -> kết quả đã đọc (không đọc lại)
 except Exception: cache = {}
 since = (today - datetime.timedelta(days=int(os.environ.get("DAYS", "10")))).isoformat()
-since_c = (today - datetime.timedelta(days=30)).isoformat(); CAT = {}   # tin xúc tác 30 ngày: mã -> [[ngày, loại, điểm, mô tả, tiêu đề, link]]
+since_c = (today - datetime.timedelta(days=30)).isoformat(); CAT = {}; GD = {}   # GD: GDKHQ cổ tức tiền sắp tới theo CafeF, nguồn thứ hai cho signals.py; CAT: tin xúc tác 30 ngày: mã -> [[ngày, loại, điểm, mô tả, tiêu đề, link]]
 def get(u, raw=True, t=40):
     for i in range(3):
         try:
@@ -41,6 +41,12 @@ def docs(s):
         try: d = datetime.datetime.strptime(m.group(1).strip(), "%d/%m/%Y %H:%M").date().isoformat()
         except ValueError: continue
         t = " ".join(html.unescape(m.group(3)).split()); h = m.group(2)
+        g = re.search(r"(\d{1,2})[./](\d{1,2})[./](\d{4}),? ngày GDKHQ", t); c = re.search(r"tiền mặt[^()]*\(([\d.,]+)\s*đ", t)
+        if g and c:   # "PAT:30.12.2026, ngày GDKHQ trả cổ tức bằng tiền mặt (6.000đ/cp)"; ngày sai kiểu 29.2.2026 thì bỏ
+            try:
+                v_ = float(c[1].replace(".", "").replace(",", ".")); x_ = datetime.date(int(g[3]), int(g[2]), int(g[1])).isoformat()
+                if x_ >= (today - datetime.timedelta(days=3)).isoformat() and [d, v_] not in GD.setdefault(s + ":" + x_, []): GD[s + ":" + x_].append([d, v_])
+            except ValueError: pass
         if d >= since_c:
             for tg in catalyst.tags(s, t): CAT.setdefault(s, []).append([d, tg[0], tg[1], tg[2], t[:140], (h if h.startswith("http") else "https://cafef.vn" + h).split("?")[0]])
         if d >= since and "/du-lieu/" in h and DOCT.search(t):
@@ -68,7 +74,7 @@ def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
 N_ = r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,4})?|\d{1,5}(?:[.,]\d{1,4})?)"
 BAD = re.compile(r"biểu quyết|tán thành|đồng ý|không ý kiến|sở hữu|tham dự|có mặt|phiếu hợp lệ|vốn điều lệ|room|nước ngoài|chiếm")
 BADA = re.compile(r"^.{0,25}?(tán thành|đồng ý|biểu quyết|tổng số (?:cổ phần|phiếu|cổ đông)|số cổ phần có quyền|số phiếu|cổ đông tham dự)")   # tỷ lệ phiếu đứng trước chữ tán thành
-PAR = re.compile(r"(mệnh giá|giá|vốn điều lệ)\s*(là|:|=|bằng)?\s*$")   # số ngay sau chữ "mệnh giá"/"giá" là mệnh giá hay giá, không phải cổ tức ("52% mệnh giá (500 đồng/cp)" vẫn lấy)
+PAR = re.compile(r"(mệnh giá|giá|vốn điều lệ)\s*(?:(?:một|mỗi|01|1|của)?\s*c[ổỗôốồ]\s*(?:phi[ếêềé]u|ph[ầâấ]n)(?:\s*phổ thông)?)?\s*(là|:|=|bằng)?\s*$")   # số ngay sau chữ "mệnh giá"/"giá" là mệnh giá hay giá, không phải cổ tức ("52% mệnh giá (500 đồng/cp)" vẫn lấy)
 def parse(t):
     t = " ".join(t.split()); tl = re.sub(r"c[ỗốồổ] t[ứửừự]c", "cổ tức", t.lower())
     cash, bon, snip = [], [], ""
@@ -78,6 +84,7 @@ def parse(t):
         ok = lambda a: not BAD.search(w[max(0, a.start() - 45):a.start(1)]) and not BADA.search(w[a.end():a.end() + 40])   # bỏ tỷ lệ biểu quyết, tán thành, sở hữu
         v = [num(a.group(1)) for a in re.finditer(r"(?:tỷ lệ|tiền mặt|bằng tiền)[^%\d]{0,50}?" + N_ + r"\s*%", w) if ok(a)]
         am = [num(a.group(1)) / 100 for a in re.finditer(N_ + r"\s*(?:đồng|đ)\s*/\s*(?:c[ổỗôốồ]\s*phi[ếêềé]u|cp|c[ổỗôốồ]\s*ph[ầâầ]n)", w) if ok(a) and not PAR.search(w[max(0, a.start() - 30):a.start()])]
+        am += [num(a.group(1)) / 100 for a in re.finditer(r"(?:được\s*)?nhận\s*(?:được\s*)?" + N_ + r"\s*(?:đ[ồôổ]ng|đ\b)", w)]   # "01 cổ phiếu được nhận 650 đồng"
         am = [x for x in am if 1 <= x <= 300]
         if am: v = am   # có số tiền đ/cp thì tin số tiền (bản scan hay đọc nhầm "5%" thành "52%")
         else: v += am   # bỏ mệnh giá, giá mua
@@ -110,14 +117,14 @@ with ThreadPoolExecutor(int(os.environ.get("RTH", "3"))) as ex:   # đọc 3 vă
     for (s, d, t, u), r in zip(new, ex.map(lambda x: read(x[3]), new)): cache[u] = {"s": s, "d": d, "t": t[:160], **r}
 left, nread, ndocs = sum(1 for x in D if x[3] not in cache), len(new), len(D)
 if SHARD:   # máy đọc: chỉ nộp phần việc, Giám đốc gộp sau
-    json.dump({"new": {x[3]: cache[x[3]] for x in new}, "scan": scan, "docs": ndocs, "read": nread, "left": left, "cat": CAT}, open(OUT, "w"), ensure_ascii=False)
+    json.dump({"new": {x[3]: cache[x[3]] for x in new}, "scan": scan, "docs": ndocs, "read": nread, "left": left, "cat": CAT, "gd": GD}, open(OUT, "w"), ensure_ascii=False)
     print(f"máy {SHARD}: {scan} mã, {ndocs} văn bản, đọc {nread}, còn {left}"); sys.exit(0)
 if MERGE:   # gộp phần việc của các máy đọc
     scan = ndocs = nread = left = nm = 0
     for f in sorted(os.listdir(MERGE)) if os.path.isdir(MERGE) else []:
         try: P = json.load(open(os.path.join(MERGE, f)))
         except Exception: continue
-        cache.update(P["new"]); CAT.update(P.get("cat") or {}); scan += P["scan"]; ndocs += P["docs"]; nread += P["read"]; left += P["left"]; nm += 1
+        cache.update(P["new"]); CAT.update(P.get("cat") or {}); GD.update(P.get("gd") or {}); scan += P["scan"]; ndocs += P["docs"]; nread += P["read"]; left += P["left"]; nm += 1
     print(f"gộp {nm} máy đọc")
 px, lq = {}, {}
 ser = {}
@@ -153,6 +160,7 @@ for u, v in cache.items():
         items.append(analyse({"s": v["s"], "d": v["d"], "t": v["t"], "u": u, "cash": v["cash"], "dy": dy, "bon": v.get("bon", 0), "px": p, "lq": lq.get(v["s"]), "snip": v.get("snip", "")}))
 items.sort(key=lambda x: x["d"], reverse=True); items.sort(key=lambda x: -x["pri"])   # ưu tiên trước, trong nhóm mới nhất trước
 sent = set(old.get("sent") or [])
+if MERGE and nm < 6: GD = {**{k: v for k, v in (old.get("gd") or {}).items() if k.split(":")[1] >= today.isoformat()}, **GD}   # thiếu phần của máy nào thì giữ lịch GDKHQ lần trước
 topic = os.environ.get("NTFY_TOPIC")
 for x in items:
     k = f"{x['s']}:{x['d']}"
@@ -167,7 +175,7 @@ for x in items:
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": f"Săn tin: {x['s']} {w}", "message": f"{x['t']} ({x['d']}). {x['an']}. Tin để anh xem, chưa phải lệnh.", "priority": 4, "tags": ["mag"], "click": x["u"]}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         sent.add(k)
     except Exception as e: print("ntfy lỗi", e)
-json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "docs": ndocs, "read": nread, "left": left, "m": int(SHARD.split("/")[1]) if SHARD else (nm if MERGE else 1), "items": items, "sent": sorted(sent)[-200:]},
+json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "docs": ndocs, "read": nread, "left": left, "m": int(SHARD.split("/")[1]) if SHARD else (nm if MERGE else 1), "items": items, "sent": sorted(sent)[-200:], "gd": dict(sorted(GD.items()))},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(cache, open(CF, "w"), ensure_ascii=False, separators=(",", ":"))
 if CAT or not MERGE or scan: json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "c": {k: sorted(v, reverse=True) for k, v in sorted(CAT.items())}},

@@ -13,6 +13,16 @@ def get(u):
 a, b = (today - datetime.timedelta(days=3)).isoformat(), (today + datetime.timedelta(days=45)).isoformat()
 ev = get(f"https://api-finfo.vndirect.com.vn/v4/events?q=type:DIVIDEND~locale:VN~effectiveDate:gte:{a}~effectiveDate:lte:{b}&size=2000&sort=effectiveDate:asc")["data"]
 ev = [e for e in ev if e.get("dividend") and len(e["code"]) == 3]
+# Nguồn thứ hai (26/12/2026): thông báo GDKHQ trên CafeF do Phòng Săn tin gom (scout.json → gd), chỉ thêm đợt VNDirect chưa có
+# (26/12/2026 VNDirect thiếu 5 đợt: PAT, PPH, KSV, HTC, FIC)
+CF = set()
+try:
+    for k_, v_ in (json.load(open("data/scout.json")).get("gd") or {}).items():
+        s_, x_ = k_.split(":"); xd = datetime.date.fromisoformat(x_)
+        if not (a <= x_ <= b) or xd.weekday() > 4 or any(e["code"] == s_ and abs((datetime.date.fromisoformat(e["effectiveDate"][:10]) - xd).days) <= 10 for e in ev): continue
+        ev.append({"code": s_, "effectiveDate": x_, "dividend": sum(z[1] for z in v_), "disclosureDate": min(z[0] for z in v_), "note": "CafeF"}); CF.add((s_, x_))
+except Exception as e_: print("nguồn CafeF lỗi", e_)
+if CF: print("thêm từ CafeF:", sorted(CF))
 flags = {}
 try: flags = json.load(open("data/screen.json")).get("flags", {})
 except Exception: pass
@@ -65,6 +75,7 @@ for e in ev:
     if k in seen: continue
     seen.add(k); h = H.get(e["code"])
     if not h or not h["px"]: continue
+    if (e["code"], e["effectiveDate"]) in CF and e["dividend"] > h["px"] * 0.5: print("bỏ, số tiền vô lý:", e["code"], e["dividend"], h["px"]); continue
     out.append({"s": e["code"], "ex": e["effectiveDate"], "pub": (e.get("disclosureDate") or "")[:10], "pay": (e.get("expiredDate") or "")[:10],
                 "d": e["dividend"], "px": h["px"], "dy": round(e["dividend"] / h["px"] * 100, 2), "val": h["val"], "rg": h["rg"], "bd": h.get("bd"), "vt": h.get("vt"),
                 "fl": flags.get(e["code"]), "board": e["code"] in SYMS, "sx": FLOOR.get(e["code"]), "z": h["z"],
