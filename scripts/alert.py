@@ -199,7 +199,7 @@ def take(w, n=1):
     ROOM = max(0.0, ROOM - w * n); return w
 fresh = E.get("at", "") >= today or hm >= 1030   # ngày mua cả đợt: chờ lượt tính lại buổi sáng, 10:30 chưa có thì dùng danh sách gần nhất
 # ---- MUA. Thứ tự lấy tiền: thị trường sập (mua đầu phiên) → mã dẫn chỉ số → lãi đột biến → mã 6/6 → cuối quý
-try:   # mua lúc thị trường sập (26/12/2026): 10 mã rơi mạnh nhất, tổng 20% tiền rảnh
+try:   # mua lúc thị trường sập (26/12/2026; từ 27/12 còn 5 mã rơi mạnh nhất): tổng 20% tiền rảnh
     zp = Z.get("picks") or []; zk = [f"SAP:{x['s']}:{Z.get('sig')}" for x in zp]
     if zp and Z.get("buy") == today and not any(done_(k) for k in zk):
         zw = min(Z.get("tot", 0.2) * (1 - PPW) / len(zp), ROOM / len(zp), 0.04)   # bỏ bớt mã thì chia cho mã còn lại, mỗi mã không quá 4%

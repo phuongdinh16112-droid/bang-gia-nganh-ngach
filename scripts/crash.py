@@ -1,13 +1,13 @@
 # Tiền nhàn rỗi · Mua lúc thị trường sập (thêm 26/12/2026). Chạy sau giờ đóng cửa, mỗi phiên 1 lần -> data/crash.json
 # Chỉ số: trung bình đều lãi/lỗ ngày của các mã GTGD TB 20 phiên ≥ 2 tỷ (cắt ±15%). Rơi ≥12% trong 10 phiên → chờ phiên bật ≥ +1,5%
 # → chờ thêm 1 phiên (từ 26/12/2026): 10 mã đã chọn trung bình đóng cửa không thấp hơn mở cửa (phiên xanh) thì mở cửa phiên kế mua, phiên đỏ thì bỏ đợt đó (kiểm định: 2022+ tốt hơn, sụt nông hơn)
-# → mua 10 mã rơi mạnh nhất 20 phiên (GTGD ≥ 5 tỷ, không có nguy cơ huỷ niêm yết), tổng 20% tiền rảnh, bán ATC sau 15 phiên. Hai lần mua cách nhau ≥ 20 phiên.
+# → chọn 10 mã rơi mạnh nhất 20 phiên, từ 27/12/2026 chỉ MUA 5 mã rơi mạnh nhất còn lại sau phiên chờ (kiểm định: 28,6 -> 28,9%/năm, sụt không sâu hơn; GTGD ≥ 5 tỷ, không có nguy cơ huỷ niêm yết), tổng 20% tiền rảnh, bán ATC sau 15 phiên. Hai lần mua cách nhau ≥ 20 phiên.
 # Từ 27/12/2026: phiên chờ mà mã nào vẫn giảm từ 3% thì bỏ mã đó, tiền chia cho mã còn lại (kiểm định: 27,9 -> 28,3%/năm; 2016–26 chỉ loại 3 mã DAH, PDR, NVL)
 # Mua cả mã mở cửa ở giá sàn, chỉ bỏ mã trần trắng (đúng như kiểm định). Kiểm định 2016–2026: 11 đợt, 8 đợt lãi; từ 2022 phần lãi thêm gần như nhờ đợt 11/2022, nên không tăng tỷ trọng.
 import json, sys, os, re, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
-OUT = "data/crash.json"; W, X, B, N, HOLD, LQ, TOT, GAP, FALL = 10, -0.12, 0.015, 10, 15, 5, 0.2, 20, -0.03
+OUT = "data/crash.json"; W, X, B, N, HOLD, LQ, TOT, GAP, FALL, KEEP = 10, -0.12, 0.015, 10, 15, 5, 0.2, 20, -0.03, 5
 now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); D = datetime.date
 HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))
 is_s = lambda d: d.weekday() < 5 and d.isoformat() not in HOL
@@ -53,7 +53,7 @@ for i in range(61 + W, n):
     if r <= X: arm = True
     if arm and i >= nx and MI[i] / MI[i - 1] - 1 >= B: ev.append(i); nx = i + GAP; arm = False
     elif r > -.02: arm = False
-o = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "day": last, "r": round((MI[-1] / MI[-1 - W] - 1) * 100, 1), "r1": round((MI[-1] / MI[-2] - 1) * 100, 1), "arm": arm, "tot": TOT,
+o = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "day": last, "r": round((MI[-1] / MI[-1 - W] - 1) * 100, 1), "r1": round((MI[-1] / MI[-2] - 1) * 100, 1), "arm": arm, "tot": TOT, "keep": KEEP,
      "ud": last if full else P["ud"], "uni": sorted(s for s in L if max(L[s][-5:]) >= 0.7) if full else P["uni"]}
 def choose(i):   # 10 mã rơi mạnh nhất 20 phiên tính tới phiên bật i
     from risk import risk
@@ -70,7 +70,7 @@ elif (P.get("picks") and P.get("chk") == last) or (ev and ev[-1] == n - 2 and P.
     g = [H[x["s"]][last][0] / H[x["s"]][last][2] - 1 for x in P["picks"] if last in (H.get(x["s"]) or {}) and H[x["s"]][last][2]]
     print("phiên chờ", last, round(sum(g) / max(1, len(g)) * 100, 2), "%", len(g), "mã")
     fall = [x["s"] for x in P["picks"] if x["s"] in C and C[x["s"]][-1] / C[x["s"]][-2] - 1 <= FALL]; print("vẫn giảm từ 3%, bỏ:", fall)
-    P["picks"] = [x for x in P["picks"] if x["s"] not in fall]
+    P["picks"] = [x for x in P["picks"] if x["s"] not in fall][:KEEP]   # 10 mã để xét phiên xanh, chỉ mua 5 mã rơi mạnh nhất
     if g and sum(g) >= 0 and P["picks"]:
         o["sig"], o["buy"], o["picks"] = P["sig"], add(last, 1), [{**x, "p": round(C[x["s"]][-1])} if x["s"] in C else x for x in P["picks"]]; o["sell"] = add(o["buy"], HOLD)
 elif ev and ev[-1] == n - 1:

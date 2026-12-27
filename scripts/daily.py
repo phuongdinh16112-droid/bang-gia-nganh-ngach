@@ -177,7 +177,7 @@ for x in PK:
 dn_ = [x["x"] for x in PK if "x" in x]
 KP.append(["Mã 6/6", "so VN-Index sau 20 phiên", sg(sum(dn_) / len(dn_)) if dn_ else f"chờ {len(PK)} mã", ("ok" if sum(dn_) > 0 else "bad") if dn_ else "run"])
 NG = [x for x in load("data/kpi_ng.json", []) if x["m"] == mo]   # Nghiên cứu: mỗi tháng tìm được 1 cách làm tăng lãi cả tài khoản, đã kiểm định đủ
-KP.append(["Luật mới", "lãi mỗi năm", f"{vn(NG[-1]['a'])} → {vn(NG[-1]['b'])}%" if NG else "chưa có", "ok" if NG else "bad" if endm else "run"])
+KP.append(["Luật mới", "lãi mỗi năm", f"{vn(NG[0]['a'])} → {vn(NG[-1]['b'])}%" if NG else "chưa có", "ok" if NG else "bad" if endm else "run"])
 sc_ = list((load("data/team.json", {}).get("score") or {}).values()); g_, n_ = sum(v[0] for v in sc_), sum(v[1] for v in sc_)
 if n_: KP.append(["Máy chạy đúng", "đích 95%", f"{round(100 * g_ / n_)}%", "ok" if g_ >= .95 * n_ else "bad"])
 TD = []   # việc phiên tới
