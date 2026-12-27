@@ -12,6 +12,12 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 6. Luật trong `alert.py`, `page.html`, nhật ký và lời mô tả phải giống nhau. Mở trang trên màn hình điện thoại, đọc từng số như người dùng.
 7. Gặp loại lỗi mới thì thêm vào `soat.py`. Mục nào chưa kiểm thì nói rõ. Không để chủ trang là người phát hiện lỗi.
 
+## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
+
+- Ghi kết quả luật cũ và luật mới vào một tệp JSON rồi chạy `python3 scripts/duyet.py <tệp>`. Chưa ra "ĐẠT" thì không khuyên, không hỏi chủ trang có đổi không; chỉ được nói "đang thử, chưa kết luận".
+- Viết luật thử đúng như máy chạy thật trước khi đo, nhất là phiên nào được dùng để xét. Đã từng sai: 27/12/2026 xét VN-Index sớm một phiên, khuyên đổi luật mã dẫn rồi phải rút lại.
+- Chủ trang không phải nhắc "backtest". Nếu họ phải nhắc thì bước này đã bị bỏ qua.
+
 ## Luật chung
 
 - Thước đo duy nhất là lãi của cả tài khoản và mức sụt sâu nhất. Không khuyên gì khi chưa có số kiểm định.
