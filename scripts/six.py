@@ -1,11 +1,11 @@
 # Tiền nhàn rỗi · Mã đạt 6/6 (thêm 26/12/2026) -> data/six.json. Chỉ đọc file có sẵn nên chạy trước mỗi lượt báo lệnh.
 # Mã lãi quý tăng ≥ 50% hoặc từ lỗ sang lãi, qua đủ 6 câu mổ xẻ (scripts/review.py, danh sách "six" của analyst.py), GTGD ≥ 2 tỷ, không trùng nhóm lãi đột biến:
-# mua cùng ngày với lãi đột biến, tối đa 8 mã × 5% vốn (dùng phần còn lại sau lãi đột biến), chỉ mua khi VN-Index trên trung bình 50 phiên; mã ra báo cáo trễ thì mua bổ sung. Bán cùng ngày với lãi đột biến.
+# mua cùng ngày với lãi đột biến, tối đa 4 mã lãi tăng mạnh nhất × 10% vốn (từ 27/12/2026, trước là 8 mã × 5%; dùng phần còn lại sau lãi đột biến), chỉ mua khi VN-Index trên trung bình 50 phiên; mã ra báo cáo trễ thì mua bổ sung. Bán cùng ngày với lãi đột biến.
 # Kiểm định thật 2016–2026 (vốn 1 tỷ, cả tài khoản, gồm cả luật chờ phiên xanh khi mua lúc sập): 24,9 → 26,3%/năm, từ 2022 22,2 → 22,9%, sụt −13,1 → −12,8%.
 import json, os, datetime, re
 now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)
 if os.environ.get("SIX_NOW"): now = datetime.datetime.fromisoformat(os.environ["SIX_NOW"])
-today, hm, N, W = now.date().isoformat(), now.hour * 100 + now.minute, 8, 0.05
+today, hm, N, W = now.date().isoformat(), now.hour * 100 + now.minute, 4, 0.10
 HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))
 def load(f, d):
     try: return json.load(open(f))

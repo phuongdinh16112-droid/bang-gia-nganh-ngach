@@ -13,8 +13,8 @@ def add(a, k):
 def rj(f):
     try: return json.load(open("data/" + f))
     except Exception: return {}
-MAXW = {"LN": 0.15, "CQ": 0.05, "S6": 0.05, "DD": 0.05, "SAP": 0.04, "PP1": 0.125}
-MAXN = {"LN": 8, "CQ": 3, "S6": 8, "DD": 1, "SAP": 10, "PP1": 4}
+MAXW = {"LN": 0.15, "CQ": 0.05, "S6": 0.10, "DD": 0.05, "SAP": 0.04, "PP1": 0.125}
+MAXN = {"LN": 8, "CQ": 3, "S6": 4, "DD": 1, "SAP": 5, "PP1": 4}
 def run(now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); today = now.date().isoformat(); hm = now.hour * 100 + now.minute; o = []
     T, SW, E, Q, S6, Z = rj("live.json").get("t") or {}, rj("sent.json"), rj("earn.json"), rj("qend.json"), rj("six.json"), rj("crash.json")
@@ -30,6 +30,8 @@ def run(now=None):
     for _ in range(60):
         H = [r for r in R if r[2] <= d < r[3]]; t = sum(r[4] for r in H)
         if t > 1.002: o.append(f"tổng vốn {t * 100:.0f}% ngày {d[8:]}/{d[5:7]}"); break
+        if len({r[1] for r in H}) > 12: o.append(f"{len({r[1] for r in H})} mã cùng lúc, quá 12"); break
+        if any(r[4] < 0.039 and r[0] != "SAP" for r in H): o.append("có lệnh dưới 4% vốn: " + ", ".join(sorted({r[1] for r in H if r[4] < 0.039 and r[0] != "SAP"}))); break
         for g in MAXN:
             G = [r for r in H if r[0] == g]
             if len(G) > MAXN[g]: o.append(f"nhóm {g} có {len(G)} mã"); break
@@ -58,5 +60,10 @@ def run(now=None):
     if is_s(today) and 915 <= hm:
         for f, n in (("market.json", "yếu/khoẻ"), ("crash.json", "thị trường sập"), ("lead.json", "mã dẫn chỉ số")):
             if (rj(f).get("day") or "") < last: o.append(f"chưa tính {n} phiên {last[8:]}/{last[5:7]}")
+    try:
+        from soat import soat
+        so = soat("data/")
+        if so: o.append(f"nhật ký kiểm định có {len(so)} lỗi: {so[0]}")
+    except Exception as e: o.append(f"bộ soát nhật ký lỗi {e}")
     return list(dict.fromkeys(o))
 if __name__ == "__main__": print(run() or "ổn")

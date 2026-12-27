@@ -1,11 +1,12 @@
 # Tiền nhàn rỗi · Mã dẫn chỉ số (thêm 26/12/2026). Chạy sau giờ đóng cửa, mỗi phiên 1 lần -> data/lead.json
 # 10 mã vốn hoá lớn nhất (không tính ngân hàng, chứng khoán): mã trên trung bình 50 phiên và hơn VN-Index từ 20 điểm % trong 120 phiên, lấy mã mạnh nhất, GTGD ≥ 20 tỷ
 # → phiên sau mua ATC 5% vốn (mở cửa tăng từ 6% hoặc đóng cửa trần thì bỏ). Chỉ cầm 1 mã, không lướt. Đóng cửa dưới trung bình 50 phiên → phiên sau bán ATC.
+# Cắt lỗ 15% theo giá đóng cửa (từ 27/12/2026): phiên sau bán ATC, chỉ mua mã dẫn mới sau khi mã vừa cắt đã thủng trung bình 50 phiên (đúng như kiểm định).
 # Kiểm định thật 2016–2026 (vốn 1 tỷ, cả tài khoản, mua phiên sau tín hiệu): 26,3 → 27,9%/năm, từ 2022 22,9 → 25,5%, sụt −12,8 → −13,1%. Gần hết phần thêm là nhờ VIC năm 2025: không tăng tỷ trọng.
 import json, sys, os, re, datetime, urllib.request, concurrent.futures as cf
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
-OUT = os.environ.get("OUTT") or "data/lead.json"; TOP, LB, XS, MA, LQ, W, GAP = 10, 120, 0.2, 50, 20, 0.05, 0.06
+OUT = os.environ.get("OUTT") or "data/lead.json"; TOP, LB, XS, MA, LQ, W, GAP, CUT = 10, 120, 0.2, 50, 20, 0.05, 0.06, 0.15
 UNI = "VIC VHM VGI VPL GAS HPG MCH ACV GVR VNM BSR MSN FPT VRE MSR HVN SAB BCM PLX MWG VJC VEA DGC PNJ POW NVL KBC MVN GEE GEX REE BVH VEF FOX KDH".split()
 now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); D = datetime.date
 HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))
@@ -51,7 +52,8 @@ else:
     px = {q["sym"]: float(q.get("lastPrice") or q.get("r") or 0) for q in get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(sh)) or []}
     if sum(v > 0 for v in px.values()) < 25: print("bảng giá thiếu", len(px)); sys.exit(1)
     big = sorted(sh, key=lambda s: -sh[s] * px.get(s, 0))[:TOP]
-need = sorted(set(big) | ({pos["s"]} if pos else set())) + ["VNINDEX"]
+ban = P.get("ban")   # mã vừa cắt lỗ: {"s": mã, "to": từ phiên này mới tìm mã dẫn mới}
+need = sorted(set(big) | ({pos["s"]} if pos else set()) | ({ban["s"]} if ban else set())) + ["VNINDEX"]
 with ThreadPoolExecutor(6) as ex: H = dict(ex.map(hist, need))
 V = H["VNINDEX"] or {}; ds = sorted(V)
 if not ds or ds[-1] != last or len(ds) <= LB or any(not H[s] for s in need): print("chưa đủ dữ liệu phiên", last, len(ds), [s for s in need if not H[s]]); sys.exit(1)
@@ -64,9 +66,15 @@ vc = [V[d][4] for d in ds]
 def st(s):
     c = line(s); m = sum(c[-MA:]) / MA if c[-MA] else None
     return {"c": c[-1], "m": m, "up": bool(m and c[-1] > m), "xs": (c[-1] / c[-1 - LB] - vc[-1] / vc[-1 - LB]) if c[-1 - LB] else None, "lq": sum(H[s].get(d, (0,) * 6)[5] for d in ds[-20:]) / 20}
+def loss(s, d0):   # lãi/lỗ từ giá đóng cửa ngày mua; lấy số nhẹ hơn của giá điều chỉnh và cách nối từng phiên, phòng ngày chia thưởng nguồn chưa kịp điều chỉnh
+    h, r, p = H[s], 1.0, None
+    for d in sorted(x for x in h if d0 <= x <= last and h[x][5]):
+        if p: r *= h[d][4] / (h[d][1] if h[d][1] and abs(h[d][1] / p - 1) > 0.03 else p)
+        p = h[d][4]
+    return max(r, h[last][0] / h[d0][0] if last in h and d0 in h else r) - 1
 SENT = load("data/sent.json", {}); note = ""
 if pos and pos.get("sell", "9") <= last and not (H[pos["s"]].get(pos["sell"]) or (0,) * 6)[5]: pos["sell"] = nxt(last); note = "ngày bán không giao dịch: dời"
-elif pos and pos.get("sell", "9") <= last: note = f"đã bán {pos['s']}"; pos = None
+elif pos and pos.get("sell", "9") <= last: note = f"đã bán {pos['s']}"; ban = {"s": pos["s"]} if pos.get("cut") else ban; pos = None
 elif pos and pos["buy"] <= last and not pos.get("ok"):   # ngày mua đã qua: máy có báo và mua được không
     r = H[pos["s"]].get(pos["buy"]); lim = max((g for g in (.07, .10, .15) if r and r[1] and r[3] <= r[1] * (1 + g) * 1.001), default=0, key=lambda g: -g)
     if not ASOF and f"DD:{pos['s']}:{pos['buy']}" not in SENT: note = f"chưa báo mua {pos['s']}: bỏ"; pos = None
@@ -75,10 +83,15 @@ elif pos and pos["buy"] <= last and not pos.get("ok"):   # ngày mua đã qua: m
 if pos and pos.get("ok") and pos["buy"] < last and not pos.get("sell"):
     z = st(pos["s"])
     if z["m"] and z["c"] < z["m"]: pos["sell"] = nxt(last)
+    elif loss(pos["s"], pos["buy"]) <= -CUT: pos["sell"] = nxt(last); pos["cut"] = round(loss(pos["s"], pos["buy"]) * 100, 1); note = f"cắt lỗ {pos['s']} {pos['cut']}%"
+if ban and ban.get("to", "9") <= last: ban = None
+elif ban and not ban.get("to"):
+    z = st(ban["s"])
+    if z["m"] and z["c"] < z["m"]: ban["to"] = nxt(last)
 T = [(s, st(s)) for s in big]; OKS = [(z["xs"], s) for s, z in T if z["xs"] is not None and z["xs"] >= XS and z["up"] and z["lq"] >= LQ]
-if not pos and OKS:
+if not pos and OKS and not ban:
     s = max(OKS)[1]; pos = {"s": s, "sig": last, "buy": nxt(last), "xs": round(max(OKS)[0] * 100), "p": round(H[s][last][4] * 1000)}
 if pos: z = st(pos["s"]); h_ = H[pos["s"]].get(last); pos["ma"] = round(z["m"] / z["c"] * h_[4] * 1000) if z["m"] and h_ else pos.get("ma")
-o = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "day": last, "w": W, "pos": pos, "top": [[s, round((z["xs"] or 0) * 100), int(z["up"])] for s, z in T], "sh": sh, "shd": shd}
+o = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "day": last, "w": W, "pos": pos, "ban": ban, "top": [[s, round((z["xs"] or 0) * 100), int(z["up"])] for s, z in T], "sh": sh, "shd": shd}
 json.dump(o, open(OUT, "w"), ensure_ascii=False, separators=(",", ":")); print(last, "mã dẫn:", pos, note, "| đạt:", sorted(((round(x * 100), s) for x, s in OKS), reverse=True), "| top:", o["top"])
 sys.stdout.flush(); os._exit(0)   # không đợi luồng tải chậm còn sót

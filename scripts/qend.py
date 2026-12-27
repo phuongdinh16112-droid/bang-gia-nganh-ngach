@@ -21,8 +21,8 @@ while k < K:
     buy -= datetime.timedelta(days=1); k += sess(buy)
 out = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "qe": qe.isoformat(), "buy": buy.isoformat(), "w": W, "picks": [], "watch": [],
        "rule": f"2 quý liền trước đều tăng ≥{X*100:.0f}% trong {K} phiên cuối quý, GTGD ≥{LQ} tỷ, tối đa {N} mã × {W*100:.0f}% vốn"}
-if (buy - today).days > 12:   # chưa tới gần kỳ: không tải dữ liệu
-    json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":")); print("chưa tới kỳ", out["buy"]); sys.exit()
+if qe.isoformat() > "2026-12-31" or (buy - today).days > 12:   # từ 2027 bỏ hẳn nhóm cuối quý (27/12/2026: lệnh nhỏ, kiểm định bỏ đi lãi chỉ giảm 0,1 điểm/năm); chưa tới gần kỳ thì không tải dữ liệu
+    json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":")); print("chưa tới kỳ hoặc đã bỏ nhóm này", out["buy"]); sys.exit()
 st = (today - datetime.timedelta(days=640)).isoformat()
 def get(u):
     for _ in range(3):

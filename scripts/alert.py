@@ -90,6 +90,7 @@ def weak(day):   # xét phiên đóng cửa gần nhất trước ngày mua
     k_ = [d_ for d_ in MKH if d_ < day]
     return bool(k_ and MKH[max(k_)])
 CAP = lambda pre, day=today: 0 if weak(day) else 0.0625 if pre else 0.125   # thị trường yếu thì ngừng mua cổ tức (từ 27/12/2026); trần mỗi mã cổ tức 12,5% vốn (4 mã = nửa tài khoản, nửa kia cho lãi đột biến; từ 25/12/2026); chưa có tin chính thức thì một nửa
+MAXS, MINW = 12, 0.04   # từ 27/12/2026: cả tài khoản tối đa 12 mã khác nhau; lệnh dưới 4% vốn thì bỏ (trừ mua lúc sập, chia đều 5 mã)
 pcs = lambda v: ("6.25" if abs(v - 0.0625) < 1e-6 else f"{v * 100:.1f}").rstrip("0").rstrip(".").replace(".", ",")
 BK["buys"] = [b_ for b_ in BK["buys"] if b_[1] >= "2026-12-25"]   # sổ chạy từ 25/12/2026: lệnh ngày trước đó là máy điền lùi, chưa từng báo
 fre = max(0, 1 - OTH - sum(b_[6] or 0 for b_ in BK["buys"] if len(b_) > 6 and b_[1] <= today < b_[2] and (LVT.get(f"{b_[0]}:{b_[1]}") or [0] * 9)[8] not in ("huỷ", "không khớp")))   # tiền còn trống để nâng lệnh chờ
@@ -145,11 +146,13 @@ if C:
             if x.get("bk") == day and not x.get("sold") and x["s"] not in pos: x["pct"] = x["bpct"] if x.get("bpct") is not None else sz(x, False, day); pos[x["s"]] = x; x["got"] = day
         if day == today:   # chỉ chọn cho hôm nay: ngày máy lỡ không chạy thì không điền lùi, còn trong cửa sổ thì mua hôm nay
             cl_ = sorted([x for x in C if x["s"] not in pos and not x.get("bk") and not x.get("stub") and inw(x, day) and not x["got"] and not hl(x, day)], key=lambda x: (isp(x, day), -sc(x, day)))
+            hn_ = {v[0] for v in LVT.values() if len(v) > 11 and v[8] in ("chờ", "khớp") and v[1] <= today < eff(v[0], v[2])} | {k.split(":")[1] for k, v in SW.items() if v[1] == today and k not in LVT} | {x["s"] for x in qp if Qd["buy"] <= today < Qd["qe"] and Qd["buy"] < "2026-12-25"}
             for x in cl_:
                 if len(pos) >= 4: break
+                if x["s"] not in hn_ and len(hn_ | {s_ for s_, y in pos.items() if y["sd"] > today}) >= MAXS: continue
                 if isp(x, day) and any(isp(y, day) for y in pos.values()): continue
                 pc_ = sz(x, not pos and len(cl_) == 1, day)
-                if pc_ < 0.01: break   # hết tiền thì không mua, còn ít thì mua phần còn lại (như kiểm định)
+                if pc_ < MINW: break   # còn ít tiền quá thì không mua
                 x["pct"] = pc_; pos[x["s"]] = x; x["got"] = day
         day = add(day, 1)
 f = lambda v: f"{v:,.0f}".replace(",", ".")
@@ -197,25 +200,33 @@ done_ = lambda k: k in SW or k in LVT
 def take(w, n=1):
     global ROOM
     ROOM = max(0.0, ROOM - w * n); return w
+HS = {v[0] for v in LVT.values() if len(v) > 11 and v[8] in ("chờ", "khớp") and v[1] <= today < eff(v[0], v[2])} | {k.split(":")[1] for k, v in SW.items() if v[1] == today and k not in LVT} | {x["s"] for x in C if x["got"] and x["got"] <= today < x["sd"]} | {x["s"] for x in qp if Qd["buy"] <= today < Qd["qe"] and Qd["buy"] < "2026-12-25"}   # các mã đang giữ
+def fit(X):   # chỉ lấy đủ tới 12 mã cả tài khoản, theo đúng thứ tự ưu tiên
+    o = []
+    for x in X:
+        if x["s"] in HS or len(HS) < MAXS: HS.add(x["s"]); o.append(x)
+    return o
 fresh = E.get("at", "") >= today or hm >= 1030   # ngày mua cả đợt: chờ lượt tính lại buổi sáng, 10:30 chưa có thì dùng danh sách gần nhất
 # ---- MUA. Thứ tự lấy tiền: thị trường sập (mua đầu phiên) → mã dẫn chỉ số → lãi đột biến → mã 6/6 → cuối quý
 try:   # mua lúc thị trường sập (26/12/2026; từ 27/12 còn 5 mã rơi mạnh nhất): tổng 20% tiền rảnh
     zp = Z.get("picks") or []; zk = [f"SAP:{x['s']}:{Z.get('sig')}" for x in zp]
     if zp and Z.get("buy") == today and not any(done_(k) for k in zk):
         zw = min(Z.get("tot", 0.2) * (1 - PPW) / len(zp), ROOM / len(zp), 0.04)   # bỏ bớt mã thì chia cho mã còn lại, mỗi mã không quá 4%
-        if zw >= 0.002:
+        zp = fit(zp) if zw >= 0.002 else []; zk = [f"SAP:{x['s']}:{Z.get('sig')}" for x in zp]
+        if zp:
             take(zw, len(zp)); ORD[f"sap-buy:{Z['sig']}"] = [(k, zw) for k in zk]
             msgs.append((f"sap-buy:{Z['sig']}", f"MUA lúc thị trường sập · {pcs(round(zw, 3))}% vốn/mã", ", ".join(f"{x['s']} (~{f(x['p'])}" + mxl({"val": x.get("liq"), "pct": zw}) + ")" for x in zp) + f". HOSE đặt ATO, HNX và UPCoM mua ngay từ 9:00; qua 9:15 thì mua giá đang khớp, mã trần không khớp được thì bỏ. Bán hết {dm(Z['sell'])}"))
 except Exception as e: print("mua lúc sập lỗi", e)
 try:   # mã dẫn chỉ số (data/lead.json, scripts/lead.py): cầm tới khi thủng trung bình 50 phiên, không lướt
-    if LD and LD["buy"] == today and not done_(f"DD:{LD['s']}:{today}") and ROOM >= 0.005:
+    if LD and LD["buy"] == today and not done_(f"DD:{LD['s']}:{today}") and ROOM >= MINW and fit([LD]):
         wd = take(min(0.05, ROOM)); ORD[f"lead-buy:{LD['s']}:{today}"] = [(f"DD:{LD['s']}:{today}", wd)]
         msgs.append((f"lead-buy:{LD['s']}:{today}", f"MUA mã dẫn chỉ số {LD['s']} · {pcs(round(wd, 3))}% vốn", f"Mua ATC hôm nay (giá ~{f(LD['p'])}); mở cửa tăng từ 6% hoặc trần thì bỏ. Mạnh hơn VN-Index {LD.get('xs')} điểm % trong 120 phiên. Chưa có ngày bán: đóng cửa dưới trung bình 50 phiên (~{f(LD['ma'])}) thì máy báo bán. Không lướt"))
 except Exception as e: print("mã dẫn chỉ số lỗi", e)
 try:   # lãi đột biến: chia đều tiền còn trống, mỗi mã tối đa 15% (từ 26/12/2026)
     nw = [x for x in E.get("picks") or [] if (x.get("d") or E.get("buy") or "9") <= today <= add(x.get("d") or E["buy"], 3) and today < E["sell"] and not done_(f"LN:{x['s']}:{E['q']}") and not done_(f"S6:{x['s']}:{E['q']}")]
-    if nw and fresh and ROOM / len(nw) >= 0.005:
-        wl = take(min(ROOM / len(nw), 0.15), len(nw)); lk = lambda x: (f"LN:{x['s']}:{E['q']}", wl); gh_ = lambda x: x["s"] + (mxl({"val": x.get("val"), "pct": wl}).replace(" · tối đa", " (≤") + ")" if mxl({"val": x.get("val"), "pct": wl}) else "")
+    wl = min(ROOM / len(nw), 0.15) if nw else 0; nw = fit(nw) if fresh and wl >= MINW else []
+    if nw:
+        take(wl, len(nw)); lk = lambda x: (f"LN:{x['s']}:{E['q']}", wl); gh_ = lambda x: x["s"] + (mxl({"val": x.get("val"), "pct": wl}).replace(" · tối đa", " (≤") + ")" if mxl({"val": x.get("val"), "pct": wl}) else "")
         if len(nw) > 1 and f"ln-buy:{E['q']}" not in st:
             ORD[f"ln-buy:{E['q']}"] = [lk(x) for x in nw]
             msgs.append((f"ln-buy:{E['q']}", "MUA lãi đột biến " + ", ".join(gh_(x) for x in nw) + f" · {pcs(round(wl, 3))}% vốn/mã", f"Đợt {E['q']}: " + (f"lỡ ngày mua {dm(E['buy'])}, mua bù " if E["buy"] < today else "") + f"mua ATC (UPCoM: mua trước 15:00), mã đóng cửa trần không mua được thì để phiên sau; cầm 35 phiên, máy báo lướt phần mua thêm từ phiên thứ 3, phần gốc không bán giữa chừng, bán ATC {dm(E['sell'])}"))
@@ -226,8 +237,9 @@ try:   # lãi đột biến: chia đều tiền còn trống, mỗi mã tối đ
 except Exception as e: print("lãi đột biến lỗi", e)
 try:   # mã đạt 6/6 (data/six.json, scripts/six.py): mua cùng ngày lãi đột biến khi VN-Index khoẻ
     nb_ = [x for x in S6.get("picks") or [] if x.get("d") == today and not x.get("no") and not done_(f"S6:{x['s']}:{S6['q']}") and not done_(f"LN:{x['s']}:{S6['q']}") and not hl({"s": x["s"], "sx": x.get("sx")}, today)]
-    if nb_ and fresh and ROOM / len(nb_) >= 0.005:
-        w6 = take(min(S6["w"], ROOM / len(nb_)), len(nb_))
+    w6 = min(S6["w"], ROOM / len(nb_)) if nb_ else 0; nb_ = fit(nb_) if fresh and w6 >= MINW else []
+    if nb_:
+        take(w6, len(nb_))
         for x in nb_:
             x["wt"] = round(w6, 4); ORD[f"six-buy:{S6['q']}:{x['s']}"] = [(f"S6:{x['s']}:{S6['q']}", w6)]
             msgs.append((f"six-buy:{S6['q']}:{x['s']}", f"MUA mã 6/6 {x['s']} · {pcs(round(w6, 3))}% vốn" + mxl({"val": x.get("liq"), "pct": w6}), f"Mua ATC hôm nay, đóng cửa trần thì để phiên sau. Báo cáo {S6['q']} đạt đủ 6 câu mổ xẻ. Bán ATC {dm(S6['sell'])}"))
@@ -235,7 +247,7 @@ try:   # mã đạt 6/6 (data/six.json, scripts/six.py): mua cùng ngày lãi đ
 except Exception as e: print("mã 6/6 lỗi", e)
 try:   # cuối quý (thêm lại 26/12/2026, tối đa 3 mã × 5% vốn): mua ngày mua, bán hết trong phiên cuối quý; UPCoM không có ATC
     qk = [f"CQ:{x['s']}:{Qd['qe']}" for x in qp]
-    if qp and Qd["buy"] == today and not any(done_(k) for k in qk) and ROOM / len(qp) >= 0.005:
+    if qp and Qd["buy"] == today and not any(done_(k) for k in qk) and today < "2027-01-01" and ROOM / len(qp) >= MINW:   # nhóm này bỏ từ 2027
         wq = take(min(Qd.get("w", 0.05), ROOM / len(qp)), len(qp)); ORD[f"cq-buy:{Qd['qe']}"] = [(k, wq) for k in qk]
         msgs.append((f"cq-buy:{Qd['qe']}", "MUA cuối quý " + ", ".join(f"{x['s']} {pcs(round(wq, 3))}% vốn" + mxl({"val": x.get("liq"), "pct": wq}) for x in qp), f"Mua cuối phiên hôm nay (trần thì bỏ), bán hết {dm(Qd['qe'])}. Giá giật rất mạnh, không mua quá mức này"))
     if qp and Qd["buy"] < today and add(Qd["qe"], -1) == today:
@@ -244,7 +256,7 @@ try:   # cuối quý (thêm lại 26/12/2026, tối đa 3 mã × 5% vốn): mua 
 except Exception as e: print("cuối quý lỗi", e)
 # ---- BÁN: lấy từ sổ lệnh thật. Mã ngừng giao dịch đúng ngày bán thì dời sang phiên mở lại; lỡ ngày bán vì máy không chạy thì nhắc bù trong 3 phiên
 SLT = {"CL": "CẮT LỖ ", "LN": "BÁN lãi đột biến ", "S6": "BÁN HẾT mã 6/6 ", "SAP": "BÁN HẾT mã mua lúc thị trường sập ", "CQ": "BÁN HẾT cuối quý ", "DD": "BÁN mã dẫn chỉ số "}
-WHY = {"CL": "đã lỗ từ 20% theo giá đóng cửa: bán hết, cả phần mua thêm nếu có", "LN": "trước khi báo cáo quý tới ra", "S6": "cùng ngày với nhóm lãi đột biến", "SAP": "đã cầm đủ 15 phiên", "CQ": "phiên cuối quý, phiên sau hay rơi mạnh", "DD": "đã đóng cửa dưới trung bình 50 phiên"}
+WHY = {"CL": "đã lỗ từ 20% theo giá đóng cửa: bán hết, cả phần mua thêm nếu có", "LN": "trước khi báo cáo quý tới ra", "S6": "cùng ngày với nhóm lãi đột biến", "SAP": "đã cầm đủ 15 phiên", "CQ": "phiên cuối quý, phiên sau hay rơi mạnh", "DD": "đã đóng cửa dưới trung bình 50 phiên" if not LD.get("cut") else f"đã lỗ {-LD['cut']:.0f}% theo giá đóng cửa, chạm mức cắt lỗ 15%"}
 try:
     GS = {}
     rows = [("CL" if k in STP else v[11], k.split(":")[2], v[0], v[2]) for k, v in LVT.items() if len(v) > 11 and v[8] in ("chờ", "khớp") and v[1] < today]

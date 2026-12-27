@@ -1,0 +1,19 @@
+# Ghi nhớ khi làm việc với kho này
+
+Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số tài khoản vào đây.
+
+## Sau mỗi lần kiểm định hoặc đổi luật: rà lại toàn bộ lỗ hổng, còn lỗi thì sửa và rà lại từ đầu, sạch mới báo kết quả
+
+1. `python3 scripts/soat.py` phải ra "sạch": vốn quá to, quá nhỏ, lỗ quá mức cắt lỗ, trùng lệnh, ngày sai, số mã, tổng vốn, số trên trang lệch nhau.
+2. `python3 scripts/check.py` phải ra "ổn".
+3. Độ bền: 2016-21 và từ 2022, vốn 300 triệu / 1 tỷ / 2 tỷ, trượt giá nặng, lỡ 15% lệnh, mua trễ một phiên, đổi thứ tự mua, bỏ lần thắng lớn nhất.
+4. Mua bán được thật: thanh khoản, phiên trần, phiên sàn, ngày nghỉ, ngừng giao dịch. Không dùng dữ liệu có sau lúc đặt lệnh.
+5. Con số kiểm định lãi kép từ 1 tỷ lên hơn 15 tỷ: luôn hỏi kết quả có còn đúng với tài khoản thật không.
+6. Luật trong `alert.py`, `page.html`, nhật ký và lời mô tả phải giống nhau. Mở trang trên màn hình điện thoại, đọc từng số như người dùng.
+7. Gặp loại lỗi mới thì thêm vào `soat.py`. Mục nào chưa kiểm thì nói rõ. Không để chủ trang là người phát hiện lỗi.
+
+## Luật chung
+
+- Thước đo duy nhất là lãi của cả tài khoản và mức sụt sâu nhất. Không khuyên gì khi chưa có số kiểm định.
+- Trang không có chú thích dài. Trả lời ngắn, tiếng Việt, đơn giản.
+- Lệnh thật chỉ ghi từ lúc đã báo, không điền lùi, không xoá lệnh lỗ.
