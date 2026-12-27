@@ -165,8 +165,8 @@ def comp(pre):
         if d[:len(pre)] == pre: t *= 1 + r
     return round((t - 1) * 100, 2)
 m_ = comp(mo); JY = load("data/journal.json", {}).get("y") or {}; y0 = JY.get(str(int(yr) - 1)); y1 = JY.get(yr) if yr <= START[:4] else comp(yr)
-KP = [["Cả bộ máy", f"Lãi tháng {int(mo[5:])} từ {GOAL}%", sg(m_), "ok" if m_ >= GOAL else "bad" if endm else "run"]]
-if y0 is not None and y1 is not None: KP.append(["Cả bộ máy", f"Năm {yr} lãi hơn {int(yr) - 1} ({sg(y0)})", sg(y1), "ok" if y1 > y0 else "bad" if nx[:4] != yr else "run"])
+KP = [[f"Lãi tháng {int(mo[5:])}", f"đích +{GOAL}%", sg(m_), "ok" if m_ >= GOAL else "bad" if endm else "run"]]
+if y0 is not None and y1 is not None: KP.append([f"Lãi năm {yr}", f"năm trước {sg(y0)}", sg(y1), "ok" if y1 > y0 else "bad" if nx[:4] != yr else "run"])
 PK = P.get("pk") or []; open_ = {x["s"] for x in PK if "x" not in x}   # Phòng Tin: mã đạt 6/6 phải hơn VN-Index sau 20 phiên
 for z in load("data/analyst.json", {}).get("items") or []:
     if z.get("v") in ("Đáng mua", "Đạt, chờ VNI khoẻ") and z["s"] not in open_: PK.append({"s": z["s"], "d": last})
@@ -175,11 +175,11 @@ for x in PK:
     b_ = bars(x["s"], x["d"]); e_ = max((d for d in b_ if d <= step(x["d"], 20)), default=None); V_ = {d: c for d, c, _ in VX}
     if e_ and x["d"] in b_ and x["d"] in V_ and e_ in V_: x["x"] = round(((b_[e_][5] or b_[e_][4]) / (b_[x["d"]][5] or b_[x["d"]][4]) - V_[e_] / V_[x["d"]]) * 100, 1)
 dn_ = [x["x"] for x in PK if "x" in x]
-KP.append(["Phòng Tin", "Mã đạt 6/6 hơn VN-Index sau 20 phiên", f"{sg(sum(dn_) / len(dn_))} ({len(dn_)} mã)" if dn_ else f"đang theo {len(PK)} mã", ("ok" if sum(dn_) > 0 else "bad") if dn_ else "run"])
+KP.append(["Mã 6/6", "so VN-Index sau 20 phiên", sg(sum(dn_) / len(dn_)) if dn_ else f"chờ {len(PK)} mã", ("ok" if sum(dn_) > 0 else "bad") if dn_ else "run"])
 NG = [x for x in load("data/kpi_ng.json", []) if x["m"] == mo]   # Nghiên cứu: mỗi tháng tìm được 1 cách làm tăng lãi cả tài khoản, đã kiểm định đủ
-KP.append(["Nghiên cứu", "Mỗi tháng 1 cách mới tăng lãi", f"{vn(NG[-1]['a'])}% → {vn(NG[-1]['b'])}%/năm, {NG[-1]['st']}" if NG else "chưa có", "ok" if NG else "bad" if endm else "run"])
+KP.append(["Luật mới", "lãi mỗi năm", f"{vn(NG[-1]['a'])} → {vn(NG[-1]['b'])}%" if NG else "chưa có", "ok" if NG else "bad" if endm else "run"])
 sc_ = list((load("data/team.json", {}).get("score") or {}).values()); g_, n_ = sum(v[0] for v in sc_), sum(v[1] for v in sc_)
-if n_: KP.append(["Vận hành", "Chạy đúng giờ, không lỗi từ 95%", f"{round(100 * g_ / n_)}%", "ok" if g_ >= .95 * n_ else "bad"])
+if n_: KP.append(["Máy chạy đúng", "đích 95%", f"{round(100 * g_ / n_)}%", "ok" if g_ >= .95 * n_ else "bad"])
 TD = []   # việc phiên tới
 sell = [v[0] for k, v in L.items() if v[2] == nx and SN.get(k) == "khớp"] + [x["s"] for x in Q.get("picks") or [] if Q.get("qe") == nx and x["s"] in mine]
 if sell: TD.append("Bán " + ", ".join(sorted(set(sell))))
