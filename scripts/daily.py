@@ -82,7 +82,7 @@ if dc: PL = {"up": [[s, c] for d, s, c in dc[:3] if d > 0], "dn": [[s, c] for d,
 L = load("data/live.json", {}).get("t") or {}; MH = load("data/market.json", {}).get("h") or {}; SF = load("data/surf.json", {})
 def wt(v):   # % vốn: lệnh cổ tức theo thị trường yếu/khoẻ như máy báo; nhóm khác đã ghi sẵn
     if len(v) > 11: return v[6] or 0
-    weak = MH.get(step(v[1], -1)); return min(v[6] or .125, .03125 if weak else .0625 if v[4] else .125)
+    return min(v[6] or .125, .0625 if v[4] else .125)
 BARS = {}
 def bars(s, a):
     if s not in BARS:

@@ -266,7 +266,7 @@ const trTy = (v) => v >= 1000 ? fmtN(v / 1000, 1) + ' tỷ' : fmtN(v, 0) + ' tr'
 const maxLenh = (val) => val ? val * 0.1 * 1000 : null;   // triệu: 10% GTGD/phiên (kiểm định thật 25/12/2026)
 const pcV = (w) => Math.abs(w - 0.0625) < 1e-6 ? '6,25' : (Math.round(w * 1000) / 10).toLocaleString('vi-VN');   // tỷ trọng: 0,125 → "12,5"
 const weakOn = (day) => { const h = (TIN.mk || {}).h || {}, k = Object.keys(h).filter((d) => d < day).sort().pop(); return !!(k && h[k]); };   // phiên trước VN-Index đóng cửa dưới trung bình 50 phiên (data/market.json)
-const CAPM = (pre, day = vnToday()) => weakOn(day) ? 0.03125 : pre ? 0.0625 : 0.125;   // thị trường yếu thì một phần tư (26/12/2026); trần mỗi mã cổ tức 12,5% vốn (4 mã = nửa tài khoản, nửa kia cho lãi đột biến)
+const CAPM = (pre, day = vnToday()) => weakOn(day) ? 0 : pre ? 0.0625 : 0.125;   // thị trường yếu thì ngừng mua cổ tức (27/12/2026); trần mỗi mã cổ tức 12,5% vốn (4 mã = nửa tài khoản, nửa kia cho lãi đột biến)
 const wLN = (idl, n) => Math.min(idl / (n || 1), 0.15);   // lãi đột biến: dùng hết vốn trống, mỗi mã ≤ 15% (26/12/2026)
 const tien = (pct, val) => {   // "50% vốn · 250 tr" ; vượt sức chứa thanh khoản thì hạ xuống
   const v = VON(), mx = maxLenh(val); let p = pcV(pct);
@@ -604,7 +604,7 @@ function drawTin() {
     if (x && x.ex !== ex && ex && (!x.ex || Math.abs(sessions(ex, x.ex)) > 15)) x = null;
     if (!x) { x = {s, ex, sd, a: got, b: got, px: TIN.px[s] || p0, ref: p0, d: 0, dy: 0, score: 0, stub: 1}; C.push(x); }
     const ct = ((TIN.stp || {}).t || {})[`${s}:${got}`]; if (ct) { x.sd = ct.sell; x.cut = ct.r; } else if (sd === today && x.sd < today) x.sd = today;   // cắt lỗ 20%; lỡ ngày bán thì bán hôm nay
-    x.bk = got; x.bpct = bp; if (bp && !(lv_ && lv_[8] === 'khớp') && today < sd) x.bpct = Math.min(bp, CAPM(pre));   // lệnh chưa khớp: theo mức vốn của hôm nay
+    x.bk = got; x.bpct = bp; if (bp && !(lv_ && lv_[8] === 'khớp') && today < sd && !weakOn(today)) x.bpct = Math.min(bp, CAPM(pre));   // lệnh chưa khớp: theo mức vốn của hôm nay
   }
   // ngày mã ngừng giao dịch (data/halt.json: sàn chuyển hệ thống, mã bị tạm ngừng): không mua; ngày bán dời sang phiên giao dịch kế tiếp
   const haltOn = (x, day) => { const h = ((TIN.halt || {}).d || {})[day]; return !!h && (h.includes(x.s) || h.includes(x.sx || 'HOSE')); };
@@ -666,7 +666,7 @@ function drawTin() {
     if (x.got && today > x.sd && !x.own) continue;   // đã bán
     if (x.got && (x.got < today || x.own)) st = today >= x.sd ? ['sell', today === x.sd ? 'BÁN hôm nay' : 'BÁN ngay', `${x.sx === 'UPCOM' ? 'trước 15:00' : 'ATC'} ${today === x.sd ? 'hôm nay' : 'ngay (đã qua ngày bán ' + sd + ')'}, trước GDKHQ ${dmy(x.ex)}`] : ['hold', 'GIỮ', `${x.own ? 'Đã mua' : 'Mua từ'} ${dmy(x.got)} · ${sp(x, sd)}${surfY('P', x.s)}${today <= x.b && !surfY('P', x.s) ? ((rf) => ` · <b>chưa khớp thì đặt chờ ${today >= addSess(x.b, -5) ? fmtP(rf[0]) + '' : fmtP(lvDn(rf[0], 1, x.sx || 'HOSE', rf[2]))}</b>`)(TIN.rf[x.s] || [x.ref || x.px, 0, 0]) : ''}`];
     else if (x.got === today) st = ['buy', 'MUA', `${++k > 1 || C.filter((y) => y.got === today).length > 1 ? 'Ưu tiên ' + k + ' · ' : ''}${((rf) => { const lim = lvDn(rf[0], 1, x.sx || 'HOSE', rf[2]), atc = addSess(x.b, -5); return today < atc ? `<b>Đặt chờ mua ${fmtP(lim)}</b>, không khớp thì mai đặt lại · từ ${dmy(atc)} đặt chờ giá tham chiếu` : `<b>Đặt chờ mua ${fmtP(rf[0])}</b>`; })(TIN.rf[x.s] || [x.ref || x.px, 0, 0])} · mua đến ${dmy(x.b)} · bán ATC ${sd} · ${(x.sx || 'HOSE') === 'HOSE' && x.val >= 1 ? 'TK đuôi 8, không vay thêm' : 'tiền mặt'}${x.val < 0.5 ? ` · <span class="sub">ít thanh khoản: mỗi phiên ≤ ~${fmtN(x.val * 100, 0)} tr, rải nhiều phiên</span>` : ''}`];
-    else if (x.a <= today && today <= x.b) st = !mkOk ? ['wait', 'CHỜ', 'Đang tính thị trường yếu hay khoẻ'] : ['wait', 'DỰ PHÒNG', `Đã đủ 4 mã · có chỗ trước ${dmy(x.b)} thì mua`];
+    else if (x.a <= today && today <= x.b) st = !mkOk ? ['wait', 'CHỜ', 'Đang tính thị trường yếu hay khoẻ'] : weakOn(today) ? ['wait', 'CHỜ', `Thị trường yếu, ngừng mua · mua nếu VN-Index lên lại trên trung bình 50 phiên trước ${dmy(x.b)}`] : ['wait', 'DỰ PHÒNG', `Đã đủ 4 mã · có chỗ trước ${dmy(x.b)} thì mua`];
     else if (useMine) continue;
     else if (today < x.a) st = ['wait', 'CHỜ', `Mua từ ${dmy(x.a)} · bán ATC ${sd}`];
     else { TIN.skip.add(x.s); continue; }   // hết cửa sổ mua mà không có chỗ -> bỏ qua
