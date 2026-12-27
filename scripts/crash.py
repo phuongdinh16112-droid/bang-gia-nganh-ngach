@@ -77,3 +77,17 @@ elif ev and ev[-1] == n - 1:
     o["sig"], o["chk"], o["picks"] = last, add(last, 1), choose(n - 1)
 if os.environ.get("ASOF"): print("sự kiện", [days[i] for i in ev])
 json.dump(o, open(OUT if not os.environ.get("ASOF") else os.environ["OUTT"], "w"), ensure_ascii=False, separators=(",", ":")); print(len(H), "mã", {k: v for k, v in o.items() if k != "uni"}, "mã có thanh khoản:", len(o["uni"]))
+# ---------- bề rộng và nhóm ngành cho scripts/wave.py: mã GTGD TB 20 phiên ≥ 2 tỷ ----------
+if not os.environ.get("ASOF"):
+    from wave import S as SEC
+    med = lambda v: (lambda a, k: a[k // 2] if k % 2 else (a[k // 2 - 1] + a[k // 2]) / 2)(sorted(v), len(v))
+    BR, R20 = {}, {}
+    for i in range(max(60, n - (15 if os.path.exists("data/wave.json") else 90)), n):
+        v = [C[s][i] > sum(C[s][i - 49:i + 1]) / 50 for s in C if L[s][i] >= 2 and C[s][i - 49]]
+        if len(v) > 50: BR[days[i]] = round(sum(v) / len(v) * 100, 1)
+        r = {}
+        for k, X_ in SEC.items():
+            v = sorted(((C[s][i] / C[s][i - 20] - 1) * 100, s) for s in X_ if s in C and C[s][i - 20] and L[s][i - 20] >= 2)[::-1]
+            if len(v) >= 2: r[k] = [round(med([x[0] for x in v]), 2), [[s, round(x)] for x, s in v[:3]]]
+        R20[days[i]] = r
+    json.dump({"day": last, "b": BR, "s": R20}, open("data/wave_in.json", "w"), ensure_ascii=False, separators=(",", ":")); print("bề rộng", BR.get(last), "nhóm", len(R20.get(last) or {}))

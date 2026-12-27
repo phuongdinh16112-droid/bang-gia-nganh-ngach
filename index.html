@@ -1205,6 +1205,7 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
       + ln('Đang giữ', r.hold.map((h) => `<b>${esc(h.s)}</b> ${pc(h.r != null ? h.r : h.c)}${hb(h)}`).join('<br>'))
       + ln('Thị trường', r.up != null ? `<span class="up">${r.up} mã tăng</span>, <span class="dn">${r.dn} mã giảm</span>` : '')
       + (r.pl ? ln('Kéo lên', nm(r.pl.up)) + ln('Kéo xuống', nm(r.pl.dn)) : '')
+      + (r.wv ? ln('Nhóm khoẻ', r.wv.top.map((x) => `<b>${esc(x[0])}</b> ${pc(x[1])}`).join('<br>')) + ln('Mã khoẻ', r.wv.b != null ? `${fmtN(r.wv.b, 0)}% số mã` : '') : '')
       + ln('Tăng có lãi', nm(r.run.filter((x) => x.t))) + ln('Tăng nhờ tiền', nm(r.run.filter((x) => x.t === 0)))
       + ln('Nhìn lại', r.evl.filter((x) => x.startsWith('Mã chạy nêu')).map(esc).join('. '))
       + ln('Lỗi máy', r.evl.filter((x) => x.startsWith('Máy lỗi')).map((x) => esc(x.split(': ')[1] || x)).join(', '))

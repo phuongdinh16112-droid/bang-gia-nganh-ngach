@@ -198,6 +198,10 @@ if sx: TD.append("Giữ " + ", ".join((f"{s} tới khi thủng trung bình 50 ph
 rec = {"d": last, "m": m_, "vni": round(vni, 2), "px": round(VX[-1][1], 2), "weak": MH.get(last), "up": up, "dn": dn, "day": round(day, 2), "cum": round((cum - 1) * 100, 2), "vcum": round((VX[-1][1] / v0 - 1) * 100, 2), "ev": ev, "hold": hold, "run": RUN, "evl": EVL, "td": TD, "nx": nx}
 if CK: rec["ck"] = CK
 if PL: rec["pl"] = PL
+WV = load("data/wave.json", {})   # nhóm ngành mạnh nhất 20 phiên và bề rộng thị trường (scripts/wave.py)
+if WV.get("day") == last and WV.get("top"):
+    rec["wv"] = {"b": WV.get("b"), "top": WV["top"], "wide": WV.get("wide")}
+    EVL.append("Nhóm khoẻ nhất 20 phiên: " + ", ".join(f"{x[0]} {sg(x[1])}" for x in WV["top"]) + (f"; {vn(WV['b'], 0)}% số mã trên trung bình 50 phiên" if WV.get("b") is not None else ""))
 json.dump({"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "v0": v0, "snap": SN, "kpi": KP, "pk": PK[-60:], "d": (R + [rec])[-250:]}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 dm = lambda d: f"{d[8:]}/{d[5:7]}"
 evs = "; ".join(e["a"] + " " + e["s"] + (f" {gia(e['p'])}" if e.get("p") else "") + (f" ({sg(e['r'])})" if e.get("r") is not None else "") for e in ev) or "không có lệnh"

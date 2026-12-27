@@ -312,6 +312,10 @@ for e in d["ev"]:
         msgs.append((f"dip-buy:{e['s']}:{e['ex']}", f"ĐẶT CHỜ UPCoM {e['s']}", f"Cổ tức {dy:.1f}% · mỗi phiên đặt mua ≤ −5% tham chiếu (~{f(p*0.95)}) tới {dm(last)}, không khớp thì bỏ · khớp thì bán ATC {dm(sd)} · dùng vốn rảnh"))
     if today == sd and f"dip-buy:{e['s']}:{e['ex']}" in st:   # chỉ nhắc bán mã đã báo đặt chờ
         msgs.append((f"dip-sell:{e['s']}:{e['ex']}", f"BÁN UPCoM {e['s']} hôm nay (nếu đã khớp)", f"Lệnh chờ giá đạp {e['s']} đã khớp thì bán ATC hôm nay, trước GDKHQ {dm(e['ex'])}"))
+try:   # dấu hiệu đỉnh, đáy và nhóm dẫn (data/wave.json, scripts/wave.py): tính tối hôm trước, báo sáng nay; chỉ để biết, không phải lệnh
+    for d_, k_, t_, b_ in rj("wave.json").get("ev") or []:
+        if d_ >= add(today, -1): msgs.append((f"wave:{k_}:{d_}", t_, b_))
+except Exception as e: print("đỉnh đáy lỗi", e)
 topic = os.environ.get("NTFY_TOPIC")
 SXH = {e["s"]: e.get("sx") for e in d.get("ev") or []}
 # Giám đốc duyệt trước khi gửi: giá hoặc tín hiệu cũ/thiếu thì giữ lệnh MUA (lệnh BÁN vẫn gửi); dữ liệu lành lại thì lượt sau gửi bù trong ngày

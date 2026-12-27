@@ -58,7 +58,7 @@ def run(now=None):
         if P_ and is_s(today) and hm >= 1430 and not any(f"{g}:{x['s']}:{J['q']}" in SW or f"LN:{x['s']}:{J['q']}" in SW for x in P_): o.append(f"hôm nay là ngày mua nhóm {'lãi đột biến' if g == 'LN' else '6/6'} mà chưa báo được mã nào")
     last = today if is_s(today) and hm >= 1800 else add(today, -1)   # tối vẫn chưa tính xong phiên hôm nay, hoặc trong giờ mà thiếu phiên trước
     if is_s(today) and 915 <= hm:
-        for f, n in (("market.json", "yếu/khoẻ"), ("crash.json", "thị trường sập"), ("lead.json", "mã dẫn chỉ số")):
+        for f, n in (("market.json", "yếu/khoẻ"), ("crash.json", "thị trường sập"), ("lead.json", "mã dẫn chỉ số"), ("wave.json", "đỉnh đáy và nhóm dẫn")):
             if (rj(f).get("day") or "") < last: o.append(f"chưa tính {n} phiên {last[8:]}/{last[5:7]}")
     try:
         from soat import soat
