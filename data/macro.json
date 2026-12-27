@@ -1,6 +1,12 @@
 {
  "asof": "2026-12-27",
- "at": "2026-12-27T02:37:09Z",
+ "at": "2026-12-27T03:14:29Z",
+ "brent": {
+  "d": "2026-12-27",
+  "px": 87.99,
+  "c20": -11.9,
+  "ma50": false
+ },
  "vni": {
   "px": 1573.14,
   "c20": -4.9,
@@ -138,12 +144,17 @@
  },
  "season": [],
  "long": [
+  "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
   "Cước vận tải / container: cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn."
  ],
  "news": [
+  {
+   "t": "Người bị mạo danh lập công ty cần đến cơ quan công an trình báo",
+   "u": "https://cafef.vn/nguoi-bi-mao-danh-lap-cong-ty-can-den-co-quan-cong-an-trinh-bao-188261227072419991.chn"
+  },
   {
    "t": "Hơn 22 tỷ USD vốn FDI 'rót' vào TPHCM, vượt mọi kịch bản",
    "u": "https://cafef.vn/hon-22-ty-usd-von-fdi-rot-vao-tphcm-vuot-moi-kich-ban-188261227071111121.chn"
@@ -341,8 +352,16 @@
    "u": "https://cafef.vn/tuyen-cao-toc-gan-30000-ty-o-viet-nam-khoet-3-ngon-nui-bac-93-cay-cau-chua-day-1-km-lai-co-mot-cau-188261224102609993.chn"
   },
   {
-   "t": "Phê duyệt Danh mục 36 công trình lưới điện cấp bách giai đoạn 2026-2030",
-   "u": "https://cafef.vn/phe-duyet-danh-muc-36-cong-trinh-luoi-dien-cap-bach-giai-doan-2026-2030-188261224171440139.chn"
+   "t": "CEO Meta Mark Zuckerberg có thú vui 'bình dị' mà độc lạ ít ai ngờ",
+   "u": "https://cafef.vn/ceo-meta-mark-zuckerberg-co-thu-vui-binh-di-ma-doc-la-it-ai-ngo-188261227092554193.chn"
+  },
+  {
+   "t": "Xung đột Mỹ - Iran sẽ đi về đâu trong năm 2027?",
+   "u": "https://cafef.vn/xung-dot-my-iran-se-di-ve-dau-trong-nam-2027-188261227090603103.chn"
+  },
+  {
+   "t": "Trúng số hơn 39 tỷ đồng, chàng trai mang tiền tặng người già nhặt ve chai",
+   "u": "https://cafef.vn/trung-so-hon-39-ty-dong-chang-trai-mang-tien-tang-nguoi-gia-nhat-ve-chai-188261227091131827.chn"
   },
   {
    "t": "Đằng sau những gia sản hàng tỷ USD là cách nuôi dạy con đặc biệt của các tỷ phú: Người thừa kế từng làm bồi bàn, thu ngân từ năm 17 tuổi",
@@ -451,28 +470,32 @@
   {
    "t": "Bể bơi bất ngờ sụp đổ xuyên qua 2 tầng chung cư",
    "u": "https://cafef.vn/be-boi-bat-ngo-sup-do-xuyen-qua-2-tang-chung-cu-188261226094640865.chn"
-  },
-  {
-   "t": "Tin mới về chùm ca nhiễm MERS ở Trung Quốc",
-   "u": "https://cafef.vn/tin-moi-ve-chum-ca-nhiem-mers-o-trung-quoc-188261226073422563.chn"
-  },
-  {
-   "t": "Phát minh làm rung chuyển ngành xây dựng: \"Gạch\" bền gấp 5 lần bê tông, tương lai thay thế 50% sản phẩm truyền thống",
-   "u": "https://cafef.vn/phat-minh-lam-rung-chuyen-nganh-xay-dung-gach-ben-gap-5-lan-be-tong-tuong-lai-thay-the-50-san-pham-truyen-thong-188261226101122181.chn"
-  },
-  {
-   "t": "Mỹ chuẩn bị siết xuất khẩu chip, Trung Quốc cảnh báo biện pháp đáp trả",
-   "u": "https://cafef.vn/my-chuan-bi-siet-xuat-khau-chip-trung-quoc-canh-bao-bien-phap-dap-tra-188261226090704217.chn"
   }
  ],
+ "hh": {
+  "brent": -11.9,
+  "brent_px": 87.99,
+  "gas": -5.0,
+  "gas_px": 3.126,
+  "act": [
+   "Nhựa"
+  ],
+  "v10": false,
+  "picks": [],
+  "held": [],
+  "prev": [],
+  "chg": null,
+  "ln": false
+ },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (16 bài, vd: “Chỉ đạo mới của Thủ tướng về siêu sân bay 16 tỷ USD của Việt Nam: Nghi”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Iran tuyên bố 4 tàu chở dầu trúng thủy lôi tại eo biển Hormuz”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (6 bài, vd: “Xung đột Mỹ - Iran sẽ đi về đâu trong năm 2027?”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (4 bài, vd: “Hơn 22 tỷ USD vốn FDI 'rót' vào TPHCM, vượt mọi kịch bản”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Dịch vụ hàng không."
+  "Brent -11,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
@@ -489,9 +512,9 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 5,
-   "ex": "Iran tuyên bố 4 tàu chở dầu trúng thủy lôi tại eo biển Hormuz",
-   "u": "https://cafef.vn/iran-tuyen-bo-4-tau-cho-dau-trung-thuy-loi-tai-eo-bien-hormuz-188261226204123146.chn",
+   "n": 6,
+   "ex": "Xung đột Mỹ - Iran sẽ đi về đâu trong năm 2027?",
+   "u": "https://cafef.vn/xung-dot-my-iran-se-di-ve-dau-trong-nam-2027-188261227090603103.chn",
    "plus": [
     "Dầu khí thượng nguồn",
     "Vận tải biển",
