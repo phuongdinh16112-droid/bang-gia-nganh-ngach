@@ -1,12 +1,6 @@
 {
  "asof": "2026-12-27",
- "at": "2026-12-27T02:10:03Z",
- "brent": {
-  "d": "2026-12-27",
-  "px": 87.99,
-  "c20": -11.9,
-  "ma50": false
- },
+ "at": "2026-12-27T02:37:09Z",
  "vni": {
   "px": 1573.14,
   "c20": -4.9,
@@ -144,13 +138,16 @@
  },
  "season": [],
  "long": [
-  "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
   "Cước vận tải / container: cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn."
  ],
  "news": [
+  {
+   "t": "Hơn 22 tỷ USD vốn FDI 'rót' vào TPHCM, vượt mọi kịch bản",
+   "u": "https://cafef.vn/hon-22-ty-usd-von-fdi-rot-vao-tphcm-vuot-moi-kich-ban-188261227071111121.chn"
+  },
   {
    "t": "Diện mạo cầu Hiếu Liêm bắc qua sông Đồng Nai trước ngày về đích",
    "u": "https://cafef.vn/dien-mao-cau-hieu-liem-bac-qua-song-dong-nai-truoc-ngay-ve-dich-18826122707292173.chn"
@@ -348,8 +345,8 @@
    "u": "https://cafef.vn/phe-duyet-danh-muc-36-cong-trinh-luoi-dien-cap-bach-giai-doan-2026-2030-188261224171440139.chn"
   },
   {
-   "t": "Cục Thuế gửi thông báo mới tới toàn bộ cá nhân, hộ kinh doanh đang có doanh thu trên 3 tỷ đồng/năm",
-   "u": "https://cafef.vn/cuc-thue-gui-thong-bao-moi-toi-toan-bo-ca-nhan-ho-kinh-doanh-dang-co-doanh-thu-tren-3-ty-dong-nam-188261224170112232.chn"
+   "t": "Đằng sau những gia sản hàng tỷ USD là cách nuôi dạy con đặc biệt của các tỷ phú: Người thừa kế từng làm bồi bàn, thu ngân từ năm 17 tuổi",
+   "u": "https://cafef.vn/dang-sau-nhung-gia-san-hang-ty-usd-la-cach-nuoi-day-con-dac-biet-cua-cac-ty-phu-nguoi-thua-ke-tung-lam-boi-ban-thu-ngan-tu-nam-17-tuoi-188261227090556114.chn"
   },
   {
    "t": "Phát hiện tín hiệu vô tuyến bí ẩn, hé lộ thế giới ngoài Hệ Mặt Trời",
@@ -466,36 +463,16 @@
   {
    "t": "Mỹ chuẩn bị siết xuất khẩu chip, Trung Quốc cảnh báo biện pháp đáp trả",
    "u": "https://cafef.vn/my-chuan-bi-siet-xuat-khau-chip-trung-quoc-canh-bao-bien-phap-dap-tra-188261226090704217.chn"
-  },
-  {
-   "t": "Cựu Thủ tướng Israel Netanyahu đối mặt nguy cơ bị bắt giữ",
-   "u": "https://cafef.vn/cuu-thu-tuong-israel-netanyahu-doi-mat-nguy-co-bi-bat-giu-188261226090946814.chn"
   }
  ],
- "hh": {
-  "brent": -11.9,
-  "brent_px": 87.99,
-  "gas": -5.0,
-  "gas_px": 3.126,
-  "act": [
-   "Nhựa"
-  ],
-  "v10": false,
-  "picks": [],
-  "held": [],
-  "prev": [],
-  "chg": null,
-  "ln": false
- },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (16 bài, vd: “Chỉ đạo mới của Thủ tướng về siêu sân bay 16 tỷ USD của Việt Nam: Nghi”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Iran tuyên bố 4 tàu chở dầu trúng thủy lôi tại eo biển Hormuz”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Tin fdi / khu công nghiệp (3 bài, vd: “Tập đoàn Trung Quốc tin chọn Việt Nam để đặt một nhà máy quan trọng, q”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin fdi / khu công nghiệp (4 bài, vd: “Hơn 22 tỷ USD vốn FDI 'rót' vào TPHCM, vượt mọi kịch bản”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -11,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
-  "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
+  "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Dịch vụ hàng không."
  ],
  "themes": [
   {
@@ -527,9 +504,9 @@
   },
   {
    "th": "FDI / khu công nghiệp",
-   "n": 3,
-   "ex": "Tập đoàn Trung Quốc tin chọn Việt Nam để đặt một nhà máy quan trọng, quy mô lớn nhất từ trước đến nay",
-   "u": "https://cafef.vn/tap-doan-trung-quoc-tin-chon-viet-nam-de-dat-mot-nha-may-quan-trong-quy-mo-lon-nhat-tu-truoc-den-nay-188261226150727942.chn",
+   "n": 4,
+   "ex": "Hơn 22 tỷ USD vốn FDI 'rót' vào TPHCM, vượt mọi kịch bản",
+   "u": "https://cafef.vn/hon-22-ty-usd-von-fdi-rot-vao-tphcm-vuot-moi-kich-ban-188261227071111121.chn",
    "plus": [
     "Khu công nghiệp"
    ],
