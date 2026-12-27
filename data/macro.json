@@ -1,6 +1,12 @@
 {
  "asof": "2026-12-27",
- "at": "2026-12-27T01:55:07Z",
+ "at": "2026-12-27T02:10:03Z",
+ "brent": {
+  "d": "2026-12-27",
+  "px": 87.99,
+  "c20": -11.9,
+  "ma50": false
+ },
  "vni": {
   "px": 1573.14,
   "c20": -4.9,
@@ -138,12 +144,17 @@
  },
  "season": [],
  "long": [
+  "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
   "Cước vận tải / container: cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn."
  ],
  "news": [
+  {
+   "t": "Diện mạo cầu Hiếu Liêm bắc qua sông Đồng Nai trước ngày về đích",
+   "u": "https://cafef.vn/dien-mao-cau-hieu-liem-bac-qua-song-dong-nai-truoc-ngay-ve-dich-18826122707292173.chn"
+  },
   {
    "t": "Công an yêu cầu tất cả chủ xe máy, ô tô sau khẩn trương đến nộp phạt nguội theo Nghị định 168",
    "u": "https://cafef.vn/cong-an-yeu-cau-tat-ca-chu-xe-may-o-to-sau-khan-truong-den-nop-phat-nguoi-theo-nghi-dinh-168-188261227080329941.chn"
@@ -341,8 +352,8 @@
    "u": "https://cafef.vn/cuc-thue-gui-thong-bao-moi-toi-toan-bo-ca-nhan-ho-kinh-doanh-dang-co-doanh-thu-tren-3-ty-dong-nam-188261224170112232.chn"
   },
   {
-   "t": "Tỉnh rộng nhất Việt Nam đang xây hồ chứa nước giữa rừng, dung tích trên 51 triệu m3, thời gian thực hiện trong 10 năm",
-   "u": "https://cafef.vn/tinh-rong-nhat-viet-nam-dang-xay-ho-chua-nuoc-giua-rung-dung-tich-tren-51-trieu-m3-thoi-gian-thuc-hien-trong-10-nam-188261224155911539.chn"
+   "t": "Phát hiện tín hiệu vô tuyến bí ẩn, hé lộ thế giới ngoài Hệ Mặt Trời",
+   "u": "https://cafef.vn/phat-hien-tin-hieu-vo-tuyen-bi-an-he-lo-the-gioi-ngoai-he-mat-troi-188261222162901663.chn"
   },
   {
    "t": "Nga hé lộ chiến dịch giải cứu \"nghẹt thở\" tàu 10.400 tấn mắc kẹt tại Greenland",
@@ -459,12 +470,23 @@
   {
    "t": "Cựu Thủ tướng Israel Netanyahu đối mặt nguy cơ bị bắt giữ",
    "u": "https://cafef.vn/cuu-thu-tuong-israel-netanyahu-doi-mat-nguy-co-bi-bat-giu-188261226090946814.chn"
-  },
-  {
-   "t": "Thứ được Nga tuyên bố chưa từng có trên thế giới đang nằm trong tay Moscow: Tầm vóc sau chuyến thăm của TT Putin",
-   "u": "https://cafef.vn/thu-duoc-nga-tuyen-bo-chua-tung-co-tren-the-gioi-dang-nam-trong-tay-moscow-tam-voc-sau-chuyen-tham-cua-tt-putin-188261226090108328.chn"
   }
  ],
+ "hh": {
+  "brent": -11.9,
+  "brent_px": 87.99,
+  "gas": -5.0,
+  "gas_px": 3.126,
+  "act": [
+   "Nhựa"
+  ],
+  "v10": false,
+  "picks": [],
+  "held": [],
+  "prev": [],
+  "chg": null,
+  "ln": false
+ },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (16 bài, vd: “Chỉ đạo mới của Thủ tướng về siêu sân bay 16 tỷ USD của Việt Nam: Nghi”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -472,7 +494,8 @@
   "Tin fdi / khu công nghiệp (3 bài, vd: “Tập đoàn Trung Quốc tin chọn Việt Nam để đặt một nhà máy quan trọng, q”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại trở lại mua ròng phiên VN-Index \"rơi\" 34 điểm, gom mạnh một”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Dịch vụ hàng không."
+  "Brent -11,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
