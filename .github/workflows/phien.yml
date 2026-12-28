@@ -1,0 +1,48 @@
+name: Giữ nhịp trong phiên
+
+# GitHub hay bỏ lượt hẹn giờ (28/12/2026: đáng ra ~84 lượt, chỉ chạy 11, có lúc im 60 phút). Nay một lượt tự gọi "Cập nhật giá và tin" nối tiếp
+# 5 phút/lần tới hết phiên; hẹn nhiều giờ khác nhau để ít nhất một lượt nổ, lượt nổ sau xếp hàng, tới lúc chạy thấy hết phiên thì tự nghỉ.
+on:
+  schedule:
+    - cron: "7,37 0-6 * * 1-5"   # 7:07–13:37 giờ VN
+  workflow_dispatch:
+    inputs:
+      thu: {description: "Thử ngoài giờ: số lượt nối tiếp (1–5)", default: "0"}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: phien
+  cancel-in-progress: false
+
+jobs:
+  dem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ds: ${{ steps.d.outputs.ds }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: scripts
+      - id: d
+        env:
+          THU: ${{ inputs.thu }}
+        run: python3 scripts/nhip.py dem >> "$GITHUB_OUTPUT"
+  nhip:
+    needs: dem
+    if: needs.dem.outputs.ds != '[]'
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        i: ${{ fromJSON(needs.dem.outputs.ds) }}
+    uses: ./.github/workflows/update.yml
+    with:
+      nhip: ${{ github.event_name == 'workflow_dispatch' && 60 || 300 }}
+    secrets: inherit

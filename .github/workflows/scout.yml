@@ -4,8 +4,10 @@ name: Phòng Tin & Phân tích
 # rồi gộp; Phân tích đón sóng (scripts/analyst.py) ghép tin gốc + lãi đột biến + dòng tiền thành nhận định từng mã, báo điện thoại để anh tự quyết
 on:
   schedule:
-    - cron: "40 0 * * 1-6"    # 7:40 giờ VN
+    - cron: "10 0 * * 1-6"    # 7:10 giờ VN
+    - cron: "40 2,3 * * 1-5"  # 9:40, 10:40: văn bản ra trong phiên
     - cron: "10 5 * * 1-6"    # 12:10
+    - cron: "10 7 * * 1-5"    # 14:10
     - cron: "10 10 * * 1-6"   # 17:10
     - cron: "10 13 * * 1-6"   # 20:10
     - cron: "10 16 * * 0-6"   # 23:10 (cả Chủ nhật)
