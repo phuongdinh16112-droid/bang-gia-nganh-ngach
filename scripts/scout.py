@@ -28,6 +28,11 @@ def get(u, raw=True, t=40):
             return b if raw == "b" else b.decode("utf-8", "replace") if raw else json.loads(b)
         except Exception: time.sleep(1 + 2 * i)
     return None
+def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
+    x = x.strip()
+    if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x): return float(x.replace(".", "").replace(",", "."))
+    if re.fullmatch(r"\d{1,2}(,\d{3})+(\.\d+)?", x): return float(x.replace(",", ""))   # kiểu Anh: 1,000 đồng / 24,141.88
+    return float(x.replace(",", "."))
 try:   # toàn thị trường: mọi cổ phiếu HOSE, HNX, UPCoM
     U = [] if MERGE else sorted(x["stock_code"] for x in get("https://bgapidatafeed.vps.com.vn/getlistallstock", raw=False) if x.get("type") == "S" and re.fullmatch(r"[A-Z0-9]{3}", x.get("stock_code") or ""))
 except Exception: U = []
@@ -55,7 +60,7 @@ def docs(s):
     return out
 with ThreadPoolExecutor(int(os.environ.get("LTH", "8"))) as ex: D = [x for l in ex.map(docs, U) for x in l]
 _u = set(U); _d = {x[3] for x in D}; D += [(v["s"], v["d"], v["t"], u) for u, v in AGAIN.items() if v["s"] in _u and u not in _d]
-if MERGE: cache = {**{u: {**v, "cash": 0} for u, v in AGAIN.items()}, **cache}   # máy đọc nào lỗi thì giữ kết quả cũ, lượt sau đọc lại
+if MERGE: cache = {**AGAIN, **cache}   # máy đọc nào lỗi thì giữ kết quả cũ, lượt sau đọc lại
 scan = len(U)
 HAVE = all(shutil.which(x) for x in ("pdftotext", "pdftoppm", "tesseract"))
 def ocr_pdf(b):
@@ -70,11 +75,6 @@ def ocr_pdf(b):
             run = lambda im: subprocess.run(["tesseract", im, "-", "-l", "vie"], capture_output=True, timeout=120, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout.decode("utf-8", "replace")
             with ThreadPoolExecutor(2) as ex: return "\n".join(ex.map(run, ims))
         except Exception: return t
-def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
-    x = x.strip()
-    if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x): return float(x.replace(".", "").replace(",", "."))
-    if re.fullmatch(r"\d{1,2}(,\d{3})+(\.\d+)?", x): return float(x.replace(",", ""))   # kiểu Anh: 1,000 đồng / 24,141.88
-    return float(x.replace(",", "."))
 N_ = r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,4})?|\d{1,5}(?:[.,]\d{1,4})?)"
 BAD = re.compile(r"biểu quyết|tán thành|đồng ý|không ý kiến|sở hữu|tham dự|có mặt|phiếu hợp lệ|vốn điều lệ|room|nước ngoài|chiếm")
 BADA = re.compile(r"^.{0,25}?(tán thành|đồng ý|biểu quyết|tổng số (?:cổ phần|phiếu|cổ đông)|số cổ phần có quyền|số phiếu|cổ đông tham dự)")   # tỷ lệ phiếu đứng trước chữ tán thành
@@ -148,6 +148,8 @@ if MERGE:   # gộp phần việc của các máy đọc
         except Exception: continue
         cache.update(P["new"]); CAT.update(P.get("cat") or {}); GD.update(P.get("gd") or {}); scan += P["scan"]; ndocs += P["docs"]; nread += P["read"]; left += P["left"]; nm += 1
     print(f"gộp {nm} máy đọc")
+    if not nm:   # không máy nào nộp bài: giữ nguyên số cũ, chỉ ghi lại để Não báo lỗi (28/12/2026: từng xoá hết số của TMB, CLM về 0)
+        old["m"] = 0; json.dump(old, open(OUT, "w"), ensure_ascii=False, separators=(",", ":")); sys.exit(1)
 px, lq = {}, {}
 try: TAY = json.load(open("data/canh_tay.json"))   # văn bản chỉ có trên trang công ty (CafeF đăng thiếu số tiền), đã đọc tay: [{s,d,cash (% mệnh giá),t,u,cho}]
 except Exception: TAY = []
