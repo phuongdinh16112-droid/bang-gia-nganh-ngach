@@ -1,6 +1,6 @@
 # Kiểm tra độc lập: chạy NGOÀI GitHub Actions (tác vụ hẹn giờ của Claude), không dùng chung mã với bộ máy, chỉ đọc, không sửa, không đụng luật mua bán.
 # python3 scripts/doclap.py → xem trang thật có chạy đúng giờ không, so số với nguồn khác, luật có bị đổi không. Dòng cuối "ỔN" hoặc "HỎNG: …".
-import collections, datetime as dt, json, os, random, re, subprocess, sys, urllib.request
+import collections, datetime as dt, json, os, random, re, shutil, subprocess, sys, tempfile, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 VN = dt.timezone(dt.timedelta(hours=7)); NOW = dt.datetime.now(VN); M = NOW.hour * 60 + NOW.minute; NGAY = NOW.date().isoformat()
 REPO = "phuongdinh16112-droid/bang-gia-nganh-ngach"; WEB = "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/"
@@ -74,10 +74,35 @@ def khop():   # 12 mã ngẫu nhiên mỗi ngày: giá trị khớp TB 20 phiên
     sai = [f"{s} {b:.2f} thay vì {c:.2f} tỷ" for s, c, b in R if abs(b / c - 1) > .25]
     if len(R) < 6: chua.append(f"giá trị khớp: chỉ {len(R)} mã đủ dữ liệu"); return
     (bad if len(sai) >= 2 else ok).append(f"giá trị khớp lệch {len(sai)}/{len(R)} mã" + (": " + ", ".join(sai[:4]) if sai else ""))
+HO = "https://api.hsx.vn/"
+def tai_ve(u, t=30): return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=t).read()
+def chu(b):   # chữ trong PDF của Sở; phần lớn là ảnh quét nên phải nhận chữ
+    t = subprocess.run(["pdftotext", "-l", "3", "-", "-"], input=b, capture_output=True, timeout=40).stdout.decode("utf-8", "replace")
+    if len(t.split()) > 100: return t
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run(["pdftoppm", "-r", "170", "-gray", "-l", "2", "-", d + "/p"], input=b, timeout=60, capture_output=True)
+        return "\n".join(subprocess.run(["tesseract", os.path.join(d, x), "-", "-l", "vie"], capture_output=True, timeout=90, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout.decode("utf-8", "replace") for x in sorted(os.listdir(d)))
+def so_hose(e, ID):   # True: thông báo của Sở có đúng số tiền và ngày chốt; chuỗi: Sở ghi khác; None: không lấy được ở Sở
+    if e["s"] not in ID: return None
+    L = get(f"{HO}n/api/v1/1/news/securities/{ID[e['s']]}/1?pageIndex=1&pageSize=25")["data"]["list"]
+    L = [x for x in L if re.search("ĐKCC|đăng ký cuối cùng", x["title"], re.I) and re.search("cổ tức|bằng tiền", x["title"], re.I) and NOW.timestamp() - x["postedDate"] < 75 * 86400]
+    ex = dt.date.fromisoformat(e["ex"]); ngay = [ex + dt.timedelta(days=k) for k in range(1, 6)]; co = False
+    for x in sorted(L, key=lambda x: "Thông báo" not in x["title"])[:2]:
+        for f in get(f"{HO}m/api/v1/1/mediafiles/1/{x['id']}?pageIndex=1&pageSize=9")["data"]["list"][:2]:
+            t = re.sub(r"\s+", "", chu(tai_ve("https://staticfile.hsx.vn" + urllib.parse.quote(f["filePath"][1:])))); co = co or len(t) > 300
+            tien = {float(m.replace(".", "").replace(",", ".")) for m in re.findall(r"(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?:đồng|đông|đổng|VND|VNĐ)", t, re.I)}
+            if any(abs(v - e["d"]) < .02 * e["d"] for v in tien) and any(re.search(rf"(?<!\d)0?{d.day}/0?{d.month}/{d.year}", t) for d in ngay): return True
+    return "khác" if co else None
 @viec("ngày chốt cổ tức")
-def cotuc():   # đợt cổ tức tiền sắp tới trên trang: ngày và số tiền phải khớp lịch sự kiện của CafeF
+def cotuc():   # đợt cổ tức tiền sắp tới: thông báo gốc của Sở HOSE trước; mã HNX, UPCoM hoặc Sở không có thì mới so lịch CafeF
     L = sorted((e for e in F["signals"]["ev"] if e["ex"] > NGAY and e.get("d")), key=lambda e: -(e.get("val") or 0))[:15]
+    try: ID = {x["code"]: x["id"] for x in get(HO + "l/api/v1/1/securities/stock?pageIndex=1&pageSize=600")["data"]["list"]}
+    except Exception: ID = {}; chua.append("không vào được trang Sở HOSE")
+    if not shutil.which("tesseract"): chua.append("máy này thiếu bộ nhận chữ nên không đọc được văn bản của Sở, cổ tức chỉ so CafeF")
     def f(e):
+        try: h = so_hose(e, ID)
+        except Exception: h = None
+        if h is True: return e, "", "HOSE"
         K = get(f"https://cafef.vn/du-lieu/Ajax/PageNew/LichSuKien.ashx?Symbol={e['s']}")["Data"] or []; r = {}
         for k in K:
             d = dt.datetime.fromtimestamp(int(re.search(r"-?\d+", k["Time"])[0]) / 1000, VN).date().isoformat()
@@ -85,15 +110,19 @@ def cotuc():   # đợt cổ tức tiền sắp tới trên trang: ngày và s�
                 m = re.search(r"Cổ tức bằng Tiền, tỷ lệ ([\d.,]+)%", t)
                 if m: r[d] = r.get(d, 0) + float(m[1].replace(",", ".")) * 100
         s = {d: v for d, v in r.items() if d > NGAY}
-        if not s: return e, None
-        return e, "" if any(d == e["ex"] and abs(v / e["d"] - 1) < .02 for d, v in s.items()) else f"{e['s']} trang ghi {e['ex'][8:]}/{e['ex'][5:7]} {e['d']:.0f}đ, CafeF ghi " + ", ".join(f"{d[8:]}/{d[5:7]} {v:.0f}đ" for d, v in s.items())
+        if not s: return (e, f"{e['s']} văn bản HOSE không thấy {e['d']:.0f}đ chốt sau {e['ex'][8:]}/{e['ex'][5:7]}, cần mở xem", "") if h else (e, None, "")
+        return e, "" if any(d == e["ex"] and abs(v / e["d"] - 1) < .02 for d, v in s.items()) else f"{e['s']} trang ghi {e['ex'][8:]}/{e['ex'][5:7]} {e['d']:.0f}đ, CafeF ghi " + ", ".join(f"{d[8:]}/{d[5:7]} {v:.0f}đ" for d, v in s.items()), "CafeF, HOSE đọc chưa ra" if h else "CafeF"
     with ThreadPoolExecutor(4) as ex: R = list(ex.map(f, L))
-    k = [r for _, r in R if r]; o = [e["s"] for e, r in R if r is None]
-    (bad if k else ok).append(f"cổ tức sắp chốt khớp {sum(r == '' for _, r in R)}/{len(R)} mã" + ("; lệch: " + "; ".join(k[:4]) if k else "") + ("; CafeF chưa có: " + ", ".join(o) if o else ""))
-    if len(o) > len(L) / 2: chua.append("cổ tức: CafeF thiếu quá nửa số mã")
+    k = [r for _, r, _ in R if r]; o = [e["s"] for e, r, _ in R if r is None]; g = lambda w: [e["s"] for e, r, n in R if r == "" and n == w]
+    (bad if k else ok).append(f"cổ tức sắp chốt khớp {sum(r == '' for _, r, _ in R)}/{len(R)} mã; theo HOSE: {', '.join(g('HOSE')) or 'không mã nào'}; theo CafeF (Sở không có): {', '.join(g('CafeF')) or 'không'}"
+        + (f"; HOSE có văn bản nhưng số không khớp hoặc mờ, CafeF khớp: {', '.join(g('CafeF, HOSE đọc chưa ra'))}" if g("CafeF, HOSE đọc chưa ra") else "") + ("; lệch: " + "; ".join(k[:4]) if k else "") + ("; chưa nguồn nào có: " + ", ".join(o) if o else ""))
+    if len(o) > len(L) / 2: chua.append("cổ tức: thiếu quá nửa số mã")
 @viec("lượt chạy GitHub")
 def luot():
-    R = get(f"https://api.github.com/repos/{REPO}/actions/runs?per_page=60")["workflow_runs"]; k = collections.Counter(); m = {}
+    q = f"repos/{REPO}/actions/runs?per_page=60"
+    try: R = get("https://api.github.com/" + q)["workflow_runs"]
+    except Exception: R = json.loads(subprocess.run(["gh", "api", q], capture_output=True, text=True, timeout=40).stdout)["workflow_runs"]
+    k = collections.Counter(); m = {}
     for r in R:
         if tuoi(r["created_at"])[0] < 1440 and r["name"] not in m and r["conclusion"] in ("success", "failure", "timed_out"): m[r["name"]] = r["conclusion"]   # lượt mới nhất của từng máy
     h = [n for n, c in m.items() if c != "success"]
