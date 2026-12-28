@@ -113,8 +113,6 @@ body:not([data-t=team]) #team{display:none!important}
 #team .mb>div{padding:0 12px 10px;font-size:14px;line-height:1.5}#team .mb>div p{margin:2px 0}
 #team .dot{width:9px;height:9px;border-radius:50%;background:var(--mut)}#team .dot.ok{background:var(--up)}#team .dot.late,#team .dot.bad{background:#eab308}
 #team .bot{position:relative;width:32px;height:35px}#team .bot svg{width:32px;height:35px;display:block}#team .bot .ic{position:absolute;right:-5px;bottom:-3px;font-size:13px}
-.kpi{display:grid;margin:6px 0 12px}.kpi>div{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}.kpi .v{font-weight:700;color:#eab308}.kpi .v.ok{color:var(--up)}.kpi .v.bad{color:var(--dn)}
-.gd>summary{font-size:14px;font-weight:600}.gbl{margin:2px 0 10px}.gbl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;padding:6px 0;font-size:14px;line-height:1.5}.gbl>div>span:first-child{color:var(--mut)}
 #jr .pill,#team .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;justify-self:center;max-width:100%;box-sizing:border-box;text-align:left}
 #jr .pill::before,#team .pill::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
 #jr .pill.ok,#team .pill.ok{background:#12351f;color:var(--up)}#jr .pill.late,#team .pill.late{background:#3a2e0a;color:#eab308}#jr .pill.bad,#team .pill.bad{background:#3a1518;color:var(--dn)}#team .pill.off{background:var(--line);color:var(--mut)}
@@ -137,7 +135,7 @@ body:not([data-t=team]) #team{display:none!important}
 html{scroll-padding-top:110px}
 @media (max-width:560px){#today .vn{margin-left:0;flex-basis:100%}}
 #two{display:grid;gap:14px;margin-bottom:14px}#two>section{margin:0;min-width:0}
-body:not([data-t=sig]) #two,body:not([data-t=sig]) #big,body:not([data-t=sig]) #eff,body:not([data-t=jr]) #perf{display:none!important}
+body:not([data-t=sig]) #two,body:not([data-t=sig]) #big,body:not([data-t=jr]) #perf{display:none!important}
 @media (min-width:1100px){#two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 #two td.l{white-space:normal}#two .b{white-space:nowrap}#two td,#two th{padding:6px 7px}
 #tt th:nth-child(n+8),#tt td:nth-child(n+8){display:none}#two td .sub,#two td.src,#two td.src a{white-space:nowrap}#two table{font-size:13.5px}#two h2>span:not(.mt):not(.b):not(.ttl){display:block;margin-top:6px}}
@@ -210,7 +208,6 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=jr]) 
   <section id="macro" class="card" aria-label="Thông tin vĩ mô" hidden></section>
   <section id="dip" class="card" aria-label="UPCoM lệnh chờ" hidden></section>
   <section id="big" aria-label="Cổ tức khủng" hidden></section>
-  <section id="eff" class="card" aria-label="Hiệu quả backtest" hidden></section>
   <section id="perf" class="card" hidden></section>
   <section id="jr" class="card" aria-label="Nhật ký lệnh" hidden></section>
   <section id="team" aria-label="Bộ máy"></section>
@@ -1197,23 +1194,6 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
     n += m; return h; };
   el.innerHTML = `<details open id="fd"><summary>Nhật ký lệnh <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh · <b>${pc(K.c16)}</b>/năm · từ 2022 <b>${pc(K.c22)}</b>/năm · sụt tối đa ${pc(K.d16)}</span></summary><div class="fh"><span>Mua → bán</span><span>Mã</span><span>Lý do</span><span>Giá mua → bán</span><span>Lãi/lỗ</span></div><div class="fdl">${draw(60)}</div><button type="button" class="more">Xem thêm</button></details><div id="jr2"></div>`;
   el.hidden = false;
-  try {   // giao ban mỗi ngày + KPI (data/daily.json, scripts/daily.py)
-    const g = await getJSON('daily.json'), D = [...(g.d || [])].reverse(), gp = (p) => fmtN(p / 1000, 2);
-    const ln = (h, v) => v ? `<div><span>${h}</span><span>${v}</span></div>` : '', nm = (L) => L.map((x) => `<b>${esc(x.s || x[0])}</b> ${pc(x.s ? x.c : x[1])}`).join(', ');
-    const hb = (h) => h.b ? ` · ${h.b[0] === '9' ? 'chưa có ngày bán' : 'bán ' + dmy(h.b).slice(0, 5)}` : '';
-    const one = (r) => `<div class="gbl">` + ln('Lệnh', r.ev.map((e) => `${esc(e.a)} <b>${esc(e.s)}</b>${e.p ? ' ' + gp(e.p) : ''}${e.r != null ? ' ' + pc(e.r) : ''}`).join(', ') || 'không có')
-      + ln('Đang giữ', r.hold.map((h) => `<b>${esc(h.s)}</b> ${pc(h.r != null ? h.r : h.c)}${hb(h)}`).join('<br>'))
-      + ln('Thị trường', r.up != null ? `<span class="up">${r.up} mã tăng</span>, <span class="dn">${r.dn} mã giảm</span>` : '')
-      + (r.pl ? ln('Kéo lên', nm(r.pl.up)) + ln('Kéo xuống', nm(r.pl.dn)) : '')
-      + (r.wv ? ln('Nhóm khoẻ', r.wv.top.map((x) => `<b>${esc(x[0])}</b> ${pc(x[1])}`).join('<br>')) + ln('Mã khoẻ', r.wv.b != null ? `${fmtN(r.wv.b, 0)}% số mã` : '') : '')
-      + ln('Tăng có lãi', nm(r.run.filter((x) => x.t))) + ln('Tăng nhờ tiền', nm(r.run.filter((x) => x.t === 0)))
-      + ln('Nhìn lại', r.evl.filter((x) => x.startsWith('Mã chạy nêu')).map(esc).join('. '))
-      + ln('Lỗi máy', r.evl.filter((x) => x.startsWith('Máy lỗi')).map((x) => esc(x.split(': ')[1] || x)).join(', '))
-      + ln(`Phiên ${dmy(r.nx).slice(0, 5)}`, r.td.filter((x) => !x.startsWith('Giữ ')).map(esc).join('<br>')) + `</div>`;
-    if (D.length) el.insertAdjacentHTML('afterbegin', `<details open id="gb"><summary>Giao ban</summary>
-      <div class="kpi">${(g.kpi || []).map((k) => `<div><span>${esc(k[0])}</span><span class="sub">${esc(k[1])}</span><span class="v ${k[3]}">${esc(k[2])}</span></div>`).join('')}</div>
-      ${D.slice(0, 60).map((r, i) => `<details class="gd"${i ? '' : ' open'}><summary>${dmy(r.d).slice(0, 5)} <span class="sub">tài khoản ${pc(r.day)} · VN-Index ${pc(r.vni)}</span></summary>${one(r)}</details>`).join('')}</details>`);
-  } catch (e) {}
   try {   // sổ lệnh thật: lệnh cổ tức và lãi đột biến máy đã lập từ ngày chạy, giá đặt mua → giá đóng cửa ngày bán (data/live.json, scripts/live.py)
     if (!TIN.mk) try { TIN.mk = await getJSON('market.json'); } catch (e) {}
     const lv = await getJSON('live.json'), R = Object.values(lv.t || {}).sort((a, b) => b[1].localeCompare(a[1]));
@@ -1252,15 +1232,6 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
 
 
 // ---------- Hiệu suất Lướt cổ tức so với VN-Index (data/perf.json) ----------
-const EFF = `<table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</th><th>Sụt</th></tr></thead><tbody>
-  <tr><td class="l">Lý thuyết: PP1 + tiền nhàn rỗi</td><td class="up">+42% <span class="sub">2022+</span><br>+36% <span class="sub">2016+</span></td><td class="dn">−14%<br>−14%</td></tr>
-  <tr><td class="l">Lý thuyết: PP1 riêng</td><td class="up">+14% <span class="sub">2022+</span><br>+10% <span class="sub">2016+</span></td><td class="dn">−7%<br>−7%</td></tr>
-  <tr><td class="l">Thật, đã trừ phí: vốn 300 tr</td><td class="up">+27% <span class="sub">2022+</span><br>+30% <span class="sub">2016+</span></td><td class="dn">−10%<br>−12%</td></tr>
-  <tr><td class="l">Thật, đã trừ phí: vốn 500 tr</td><td class="up">+26% <span class="sub">2022+</span><br>+29% <span class="sub">2016+</span></td><td class="dn">−9%<br>−12%</td></tr>
-  <tr><td class="l">Thật, đã trừ phí: vốn 1 tỷ</td><td class="up">+24% <span class="sub">2022+</span><br>+27% <span class="sub">2016+</span></td><td class="dn">−8%<br>−11%</td></tr>
-  <tr><td class="l">Thật, đã trừ phí: PP1 riêng</td><td class="up">+4% <span class="sub">2022+</span><br>+2% <span class="sub">2016+</span></td><td class="dn">−9%<br>−9%</td></tr>
-  <tr><td class="l">PP2</td><td class="up">+39% <span class="sub">2022+</span><br>+46% <span class="sub">2017+</span></td><td class="dn">−16%<br>−18%</td></tr>
-  <tr><td class="l">VN-Index</td><td>+1% <span class="sub">2022+</span><br>+9% <span class="sub">2016+</span></td><td class="dn">−40%<br>−45%</td></tr></tbody></table>`;
 (async () => { try {
   const d = await (await fetch('data/perf.json?t=' + Date.now(), {cache: 'no-store'})).json(), C = d.curve, el = document.querySelector('#perf');
   const f1 = (v) => (v > 0 ? '+' : '') + v.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
@@ -1275,7 +1246,6 @@ const EFF = `<table><thead><tr><th class="l">Phương pháp</th><th>Lãi/năm</t
    <div class="ch"><div class="lg"><b class="up">Tài khoản ${f1((L[1] - 1) * 100)} · ${f1(d.k ? d.k.c16 : cg(L[1]))}/năm · sụt tối đa ${f1(d.dd ?? dd(1))}</b><br><span class="sub">VN-Index ${f1((L[2] - 1) * 100)} · ${f1(cg(L[2]))}/năm · sụt tối đa ${f1(d.idd ?? dd(2))}</span>${d.k ? `<br><span class="sub">Từ 2022 <b>${f1(d.k.c22)}</b>/năm · sụt tối đa ${f1(d.k.d22)}${d.real ? ` · PP1 riêng ${f1(d.real.c16)}/năm` : ''}</span>` : ''}</div>
    <div class="pl"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}<path d="${path(2)}" fill="none" stroke="#8b9bab" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${path(1)}" fill="none" stroke="var(--up)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="yl">${yl}</div></div></div>
    <div class="yr">${d.years.map(([y, a, b]) => `<b>${y}${d.exact && y < d.exact.from ? '*' : ''}</b><div class="bar ${a < 0 ? 'n' : ''}" style="width:${Math.max(1, Math.abs(a) / mx * 100)}%"></div><span><b class="${a >= 0 ? 'up' : 'dn'}">${f1(a)}</b><i style="font-style:normal"> · </i><em style="font-style:normal;color:var(--mut)">VNI ${f1(b)}</em></span>`).join('')}</div>`;
-  const ef = document.querySelector('#eff'); ef.innerHTML = `<div class="eff"><b>Hiệu quả backtest</b>${EFF}</div>`; ef.hidden = false;   // bảng hiệu quả nằm cuối tab Tín hiệu
   el.hidden = false;
 } catch {} })();
 </script>

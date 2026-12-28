@@ -28,5 +28,6 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 ## Luật chung
 
 - Thước đo duy nhất là lãi của cả tài khoản và mức sụt sâu nhất. Không khuyên gì khi chưa có số kiểm định.
+- Trang không hiện giao ban, KPI và bảng hiệu quả backtest (chủ trang bỏ 28/12/2026). `daily.py` vẫn ghi sổ ngầm mỗi phiên.
 - Trang không có chú thích dài. Trả lời ngắn, tiếng Việt, đơn giản.
 - Lệnh thật chỉ ghi từ lúc đã báo, không điền lùi, không xoá lệnh lỗ.
