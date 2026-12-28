@@ -22,6 +22,7 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 13. Thanh khoản trong kiểm định phải tính bằng giá gốc × khối lượng khớp của phiên đó, không dùng giá đã điều chỉnh cổ tức (lỗi 28/12/2026: có mã bị ghi thấp gần 4 lần nên bị xếp nhầm là khó mua).
 14. Chủ trang bảo lưu hay nhớ điều gì thì ghi ngay vào tệp này trước khi làm việc khác, đẩy lên rồi mới báo đã lưu. Không để phải nhắc lần hai.
 15. Học được điều gì thì phải tự đào tới cùng (chủ trang nhắc lại 28/12/2026): hiểu vì sao nó đúng → viết thành luật máy đo được → kiểm định trên mọi mã, ghép vào cả tài khoản → đạt thì trình chủ trang đưa vào máy, không đạt thì ghi lý do bỏ và tự nghĩ cách khác. Không dừng ở ghi chú hay mục để xem, không đợi nhắc.
+16. **Mẫu kiểm định phải lấy cả lần hụt.** Đừng chỉ lấy đợt đã chia tiền thật, mã đã tăng thật. Ví dụ 28/12/2026: "đọc văn bản cổ tức lúc thị trường yếu" thử trên đợt đã chia thật thì tài khoản lên 34,9%/năm; lấy ngẫu nhiên mọi văn bản, chốt luật trước (44 lần) thì trung vị −0,7%, tài khoản còn 32,3%/năm, sụt −15,1%. **Đã loại, không đề nghị lại** nếu không có dữ liệu mới. Đoán sớm từ lãi chưa chia trong báo cáo tài chính (4.497 lần) cũng đã loại.
 
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
 
