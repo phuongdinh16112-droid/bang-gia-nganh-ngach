@@ -144,24 +144,24 @@ px, lq = {}, {}
 try: TAY = json.load(open("data/canh_tay.json"))   # văn bản chỉ có trên trang công ty (CafeF đăng thiếu số tiền), đã đọc tay: [{s,d,cash (% mệnh giá),t,u,cho}]
 except Exception: TAY = []
 TAY = [x for x in TAY if x["d"] >= (today - datetime.timedelta(days=60)).isoformat()]
-ser = {}
+ser, lqm = {}, {}   # lqm: giá trị khớp trung vị 20 phiên (tỷ), không bị vài phiên đột biến kéo lên
 def hist(s):   # giá đóng cửa thật (chưa điều chỉnh) 60 phiên và giá trị khớp TB 20 phiên (tỷ), nguồn CafeF
     try:
         a = [r for pg in (1, 2) for r in json.loads(get(f"https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol={s}&StartDate=&EndDate=&PageIndex={pg}&PageSize=30"))["Data"]["Data"]]   # mỗi trang tối đa 30 phiên
         z = [(datetime.datetime.strptime(x["Ngay"], "%d/%m/%Y").date().isoformat(), x["GiaDongCua"] * 1000, x.get("GiaDieuChinh") or x["GiaDongCua"]) for x in a]
-        return s, a[0]["GiaDongCua"] * 1000, sum(x.get("GiaTriKhopLenh") or 0 for x in a[:20]) / max(len(a[:20]), 1), z
-    except Exception: return s, None, None, None
+        return s, a[0]["GiaDongCua"] * 1000, sum(x.get("GiaTriKhopLenh") or 0 for x in a[:20]) / max(len(a[:20]), 1), z, sorted(x.get("GiaTriKhopLenh") or 0 for x in a[:20])[len(a[:20]) // 2]
+    except Exception: return s, None, None, None, None
 with ThreadPoolExecutor(6) as ex:
-    for s_, p_, l_, z_ in ex.map(hist, sorted({v["s"] for v in cache.values() if v.get("cash") or v.get("bon")} | {x["s"] for x in TAY})):
-        if p_: px[s_], lq[s_], ser[s_] = p_, round(l_, 2), z_
-def analyse(x):   # phân tích: giá đã chạy bao nhiêu từ ngày văn bản, mua tối đa bao nhiêu theo thanh khoản (20% GTGD × 3 phiên)
+    for s_, p_, l_, z_, m_ in ex.map(hist, sorted({v["s"] for v in cache.values() if v.get("cash") or v.get("bon")} | {x["s"] for x in TAY})):
+        if p_: px[s_], lq[s_], ser[s_], lqm[s_] = p_, round(l_, 2), z_, m_
+def analyse(x):   # phân tích: giá đã chạy bao nhiêu từ ngày văn bản, mua tối đa bao nhiêu theo thanh khoản (10% giá trị khớp trung vị × 3 phiên, đúng mức đã kiểm định; trước 28/12/2026 là 20% trung bình)
     z = ser.get(x["s"]) or []; b = [r for r in z if r[0] <= x["d"]]; x["ex"] = False; x["run"] = None
     if b and z:
         x["run"] = round((z[0][2] / b[0][2] - 1) * 100, 1)   # giá điều chỉnh: không tính phần giảm do chia cổ tức/thưởng
         x["ex"] = abs((z[0][1] / b[0][1]) - (z[0][2] / b[0][2])) > 0.03   # giá thật lệch giá điều chỉnh: đã qua ngày chốt quyền
         x["r60"] = round((z[0][2] / z[-1][2] - 1) * 100, 1)   # đã chạy bao nhiêu trong 60 phiên, kể cả trước khi có văn bản
         if x.get("cash"): x["dy"] = round(x["cash"] * 100 / b[0][1] * 100, 1)   # tỷ suất theo giá ngày văn bản
-    x["cap"] = round(x["lq"] * 0.2 * 3 * 1000) if x.get("lq") is not None else None
+    x["cap"] = round(lqm[x["s"]] * 0.1 * 3 * 1000) if lqm.get(x["s"]) is not None else None
     w = []
     if x["run"] is not None: w.append(f"giá {'+' if x['run'] > 0 else ''}{x['run']:g}% từ ngày văn bản" + (" · đã chạy nhiều" if x["run"] >= 20 else " · còn sớm" if x["run"] < 5 else ""))
     if x["ex"]: w.append("đã qua ngày chốt quyền")
