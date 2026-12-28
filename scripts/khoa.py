@@ -26,10 +26,10 @@ def tien_do():   # chỉ đếm lệnh thật đã khớp và đã có giá bán
     for k, v in (rj("live.json").get("t") or {}).items():
         if v[8] != "khớp": continue
         g = v[11] if len(v) > 11 else "PP1"
-        if g == "PP1": n += v[7] is not None
+        n += v[7] is not None   # mọi nhóm
         if g == "LN": dot[k.split(":", 2)[2]].append(v[7] is not None)
     return n, sum(all(x) for x in dot.values())
 if __name__ == "__main__":
     K, (n, d) = rj("khoa.json"), tien_do()
-    print("ĐANG KHOÁ" if khoa() else "không khoá", "từ", K.get("tu"), f"· cổ tức đã đóng {n}/{K.get('pp1')} · đợt lãi đột biến đã đóng {d}/{K.get('ln')}"); print("\n".join(loi()) or "luật chưa bị đổi")
-    if n >= K.get("pp1", 1e9) and d >= K.get("ln", 1e9): print("đủ điều kiện mở khoá: hỏi chủ trang")
+    print("ĐANG KHOÁ" if khoa() else "không khoá", "từ", K.get("tu"), f"· lệnh đã đóng {n}/{K.get('lenh')} · đợt lãi đột biến đã đóng {d}/{K.get('ln')}"); print("\n".join(loi()) or "luật chưa bị đổi")
+    if n >= K.get("lenh", 1e9) and d >= K.get("ln", 1e9): print("đủ điều kiện mở khoá: hỏi chủ trang")
