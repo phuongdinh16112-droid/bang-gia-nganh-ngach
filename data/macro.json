@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T09:54:01Z",
+ "at": "2026-12-28T10:49:01Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.63,
-  "c20": -10.6,
+  "px": 88.74,
+  "c20": -10.5,
   "ma50": false
  },
  "vni": {
@@ -152,6 +152,14 @@
   "Dịch bệnh: dịch lan rộng → du lịch, hàng không giảm ngay; dược, thiết bị y tế tăng cầu."
  ],
  "news": [
+  {
+   "t": "Lộ diện nút giao Olympic 4 tầng trên trục không gian Quốc lộ 1A rộng 90m",
+   "u": "https://cafef.vn/lo-dien-nut-giao-olympic-4-tang-tren-truc-khong-gian-quoc-lo-1a-rong-90m-188261228155950291.chn"
+  },
+  {
+   "t": "Một xã ở Việt Nam có thu nhập bình quân đầu người chỉ hơn 25 triệu đồng/năm",
+   "u": "https://cafef.vn/mot-xa-o-viet-nam-co-thu-nhap-binh-quan-dau-nguoi-chi-hon-25-trieu-dong-nam-188261228160649467.chn"
+  },
   {
    "t": "Hợp long cầu đường bộ vượt sông Hồng 1.500 tỷ đồng, dài 330m biên giới Việt Nam – Trung Quốc",
    "u": "https://cafef.vn/hop-long-cau-duong-bo-vuot-song-hong-1500-ty-dong-dai-330m-bien-gioi-viet-nam-trung-quoc-188261228151945822.chn"
@@ -345,12 +353,16 @@
    "u": "https://cafef.vn/ha-noi-mien-ve-xe-buyt-duong-sat-do-thi-dip-le-tet-nam-2027-188261226102549088.chn"
   },
   {
-   "t": "Ngày 28/12: Thông xe 17km Vành đai 3 TPHCM, kết nối cầu Nhơn Trạch với Mỹ Phước - Tân Vạn",
-   "u": "https://cafef.vn/ngay-28-12-thong-xe-17km-vanh-dai-3-tphcm-ket-noi-cau-nhon-trach-voi-my-phuoc-tan-van-188261226102002446.chn"
+   "t": "Một quốc gia Đông Nam Á vừa nhận hệ thống tên lửa S-400 có tầm đánh chặn 400 km của Nga?",
+   "u": "https://cafef.vn/mot-quoc-gia-dong-nam-a-vua-nhan-he-thong-ten-lua-s-400-co-tam-danh-chan-400-km-cua-nga-188261228164352761.chn"
   },
   {
-   "t": "Cục Thuế ra chỉ đạo mới về tạm hoãn xuất cảnh",
-   "u": "https://cafef.vn/cuc-thue-ra-chi-dao-moi-ve-tam-hoan-xuat-canh-188261226113018984.chn"
+   "t": "Truy tố hình sự công ty liên quan Alice Huang - người tình thị phi của Jensen Huang",
+   "u": "https://cafef.vn/truy-to-hinh-su-cong-ty-lien-quan-alice-huang-nguoi-tinh-thi-phi-cua-jensen-huang-188261228152724315.chn"
+  },
+  {
+   "t": "Ít nhất 21 người tử vong trong thảm kịch giẫm đạp tại show diễn của rapper nổi tiếng",
+   "u": "https://cafef.vn/quan-doi-my-tan-cong-cuba-bang-may-bay-f-35-iran-len-tieng-phan-doi-188261228152413318.chn"
   },
   {
    "t": "Nhiệt độ lao dốc bất ngờ, lục địa Australia bất ngờ đón Giáng sinh trắng hiếm thấy sau 20 năm dù đang là mùa hè",
@@ -459,25 +471,13 @@
   {
    "t": "Giáo sư hóa học trở thành ứng viên Tổng thống hàng đầu ở Serbia",
    "u": "https://cafef.vn/giao-su-hoa-hoc-tro-thanh-ung-vien-tong-thong-hang-dau-o-serbia-188261227210747289.chn"
-  },
-  {
-   "t": "7 dấu hiệu phương Tây sắp lui bước ở Ukraine",
-   "u": "https://cafef.vn/7-dau-hieu-phuong-tay-sap-lui-buoc-o-ukraine-188261227203551346.chn"
-  },
-  {
-   "t": "Vì sao tên lửa hạt nhân bí mật 9K76 Temp-S bị phá hủy?",
-   "u": "https://cafef.vn/vi-sao-ten-lua-hat-nhan-bi-mat-9k76-temp-s-bi-pha-huy-188261227210428769.chn"
-  },
-  {
-   "t": "B-21 Raider hóa ra chỉ là một máy bay ném bom tầm trung",
-   "u": "https://cafef.vn/b-21-raider-hoa-ra-chi-la-mot-may-bay-nem-bom-tam-trung-188261227210207535.chn"
   }
  ],
  "hh": {
-  "brent": -10.6,
-  "brent_px": 88.63,
-  "gas": -6.2,
-  "gas_px": 2.909,
+  "brent": -10.5,
+  "brent_px": 88.74,
+  "gas": -6.9,
+  "gas_px": 2.887,
   "act": [
    "Nhựa"
   ],
@@ -490,18 +490,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (12 bài, vd: “Tin chọn nhà thầu Trung Quốc, đường sắt 20.000 tỷ đồng của Việt Nam mấ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (11 bài, vd: “Tin chọn nhà thầu Trung Quốc, đường sắt 20.000 tỷ đồng của Việt Nam mấ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Tổng thống Donald Trump: Quân đội Mỹ đã tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin dịch bệnh (2 bài, vd: “Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Qu”) Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 12,
+   "n": 11,
    "ex": "Tin chọn nhà thầu Trung Quốc, đường sắt 20.000 tỷ đồng của Việt Nam mất 10 năm để hoàn thành, sở hữu công nghệ hiện đại, nay tiếp tục được chọn cho dự án mới",
    "u": "https://cafef.vn/tin-chon-nha-thau-trung-quoc-duong-sat-20000-ty-dong-cua-viet-nam-mat-10-nam-de-hoan-thanh-so-huu-cong-nghe-hien-dai-nay-tiep-tuc-duoc-chon-cho-du-an-moi-188261228145415334.chn",
    "plus": [
@@ -567,14 +567,6 @@
    "n": 1,
    "ex": "Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh một cổ phiếu bluechip",
    "u": "https://cafef.vn/khoi-ngoai-bat-ngo-mua-rong-phien-vn-index-giam-16-diem-gom-manh-mot-co-phieu-bluechip-188261228152852265.chn",
-   "plus": [],
-   "minus": []
-  },
-  {
-   "th": "Khối ngoại bán ròng",
-   "n": 1,
-   "ex": "Một cổ phiếu VN30 bất ngờ bị khối ngoại bán ròng gần 500 tỷ đồng phiên cuối tuần",
-   "u": "https://cafef.vn/mot-co-phieu-vn30-bat-ngo-bi-khoi-ngoai-ban-rong-gan-500-ty-dong-phien-cuoi-tuan-188261225153022654.chn",
    "plus": [],
    "minus": []
   }
