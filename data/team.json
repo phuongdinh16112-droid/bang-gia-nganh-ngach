@@ -1,8 +1,8 @@
 {
-"at": "2026-12-28T06:45:58Z",
+"at": "2026-12-28T07:44:29Z",
 "s": {
 "gia": {
-"at": "2026-12-28T06:43:27Z",
+"at": "2026-12-28T07:42:22Z",
 "n": "94 mã"
 },
 "nen": {
@@ -10,27 +10,27 @@
 "n": "94 mã"
 },
 "tin": {
-"at": "2026-12-28T06:44:27Z",
-"n": "11 tin 24 giờ · 21 mã có tin đáng chú ý"
+"at": "2026-12-28T07:43:19Z",
+"n": "14 tin 24 giờ · 21 mã có tin đáng chú ý"
 },
 "doc": {
 "at": "2026-12-28T02:09:22Z",
 "n": "4 mã có cổ tức trong tài liệu"
 },
 "san": {
-"at": "2026-12-28T06:27:25Z",
-"n": "1699 mã · 157 văn bản ĐHCĐ/HĐQT 10 ngày · 5 mã có cổ tức/thưởng lớn bất thường · 5 tài liệu cần đọc tay: TVD, HEC, BHN, SFC, MKP"
+"at": "2026-12-28T06:57:49Z",
+"n": "1699 mã · 157 văn bản ĐHCĐ/HĐQT 10 ngày · 5 mã có cổ tức/thưởng lớn bất thường · 1 tài liệu cần đọc tay: TVD"
 },
 "pt": {
-"at": "2026-12-28T06:27:40Z",
+"at": "2026-12-28T06:57:59Z",
 "n": "mổ xẻ 169 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
 "cd": {
-"at": "2026-12-28T06:27:25Z",
+"at": "2026-12-28T06:57:49Z",
 "n": "30 giao dịch tổ chức/nội bộ 10 ngày · 443 tin xúc tác 30 ngày"
 },
 "tp": {
-"at": "2026-12-28T06:45:58Z",
+"at": "2026-12-28T07:44:29Z",
 "n": "Phòng 5 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -42,21 +42,21 @@
 "n": "1.059 đợt cổ tức từ 2014"
 },
 "sig": {
-"at": "2026-12-28T06:44:38Z",
+"at": "2026-12-28T07:43:29Z",
 "n": "30 mã sắp GDKHQ đang theo dõi"
 },
 "vm": {
-"at": "2026-12-28T06:44:38Z",
-"n": "Brent 88.39 USD · VN-Index dưới MA50"
+"at": "2026-12-28T07:43:29Z",
+"n": "Brent 88.79 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-28T06:45:58Z",
+"at": "2026-12-28T07:44:29Z",
 "n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-28T06:45:58Z",
+"at": "2026-12-28T07:44:29Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
