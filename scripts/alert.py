@@ -292,8 +292,9 @@ try:   # lướt phần mua thêm của mã đang cầm (data/surf.json, scripts
             X_ = [v for v in X_.values() if not hl({"s": v["s"], "sx": v.get("sx")}, today)]
             goc = lambda v: f"Phần gốc cầm tới {dm(v['sell'])}, không bán giữa chừng" if sf_ != ":P" else f"Phần gốc vẫn theo ngày bán {dm(v['sell'])}"
             w8 = [v for v in X_ if v["st"] == "cho" and v.get("w")]
-            if w8: ORDV[f"surf-wait:{today}{sf_}"] = {f"{v['k']}:{v['s']}:{today}": [v["w"], None, None, None, None, None] for v in w8}
-            if w8: msgs.append((f"surf-wait:{today}{sf_}", f"MUA THÊM để lướt {n_}" + ", ".join(f"{v['s']} {f(v['lim'])} · {pcs(v['w'])}% vốn" for v in w8), "Chờ mua thêm −6%, chỉ dùng tiền còn trống. Không khớp thì bỏ, mai có giá mới" + (". " + goc(w8[0]) if len({v["sell"] for v in w8}) == 1 else "")))
+            for v in w8:   # mỗi mã một tin riêng (chủ trang yêu cầu 28/12/2026)
+                k8 = f"surf-wait:{today}{sf_}:{v['s']}"; ORDV[k8] = {f"{v['k']}:{v['s']}:{today}": [v["w"], None, None, None, None, None]}
+                msgs.append((k8, f"MUA THÊM {n_}{v['s']} giá {f(v['lim'])} · {pcs(v['w'])}% vốn", "Đặt chờ mua thêm để lướt. Không khớp thì bỏ, mai có giá mới. " + goc(v)))
             # mã đang cầm bắt đầu chạy mạnh: báo giữ, không lướt (3 phiên gần đây đã báo thì thôi)
             gm = [v for v in X_ if v.get("why") == "manh" and not any(k_.startswith(f"surf-hold:{v['k']}:{v['s']}:") and k_.rsplit(":", 1)[1] >= add(today, -3) for k_ in st)]
             for v in gm: msgs.append((f"surf-hold:{v['k']}:{v['s']}:{today}", f"GIỮ {n_}{v['s']}: đang chạy mạnh", "Không mua thêm, không bán lướt lúc này. " + goc(v)))

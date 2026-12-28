@@ -15,7 +15,7 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
    - Sửa `early_docs.py` hoặc `scout.py`: chạy `python3 scripts/thu_doc.py` phải ra "đọc văn bản: ổn". Mỗi ca sót mới thì thêm vào đó.
    - Sửa `alert.py` hoặc tab Tín hiệu: giả lập đủ ngày mua, đang cầm (mua thêm, bán phần mua thêm, giữ), ngày bán.
    - Một nguồn dữ liệu lỗi không được làm mất cả bảng trên trang.
-9. Mỗi mã đang cầm chỉ hiện một việc: MUA THÊM, BÁN PHẦN MUA THÊM, hoặc GIỮ (chủ trang yêu cầu 28/12/2026).
+9. Mỗi mã đang cầm có một ô riêng, hiện đúng một việc: MUA THÊM, BÁN PHẦN MUA THÊM, hoặc GIỮ; tin điện thoại cũng tách từng mã (chủ trang yêu cầu 28/12/2026).
 
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
 
