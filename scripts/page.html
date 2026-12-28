@@ -750,13 +750,13 @@ function drawHH() {
   const LP = ldP(), ldL = !TIN.ld ? '—' : !LP ? 'chưa có mã đạt' : vnToday() < LP.buy ? `<b>mua ATC ${dmy(LP.buy)}</b> ${nw(LP)} · <b>5% vốn${VON() ? ' · ' + trTy(0.05 * VON()) : ''}</b>` : vnToday() === LP.buy ? `<b>mua ATC hôm nay</b> ${nw(LP)} · <b>5% vốn${VON() ? ' · ' + trTy(0.05 * VON()) : ''}</b>` : LP.sell ? `<b>bán ATC ${LP.sell === vnToday() ? 'hôm nay' : dmy(LP.sell)}</b> ${nw({...LP, d: LP.buy})}` : `đang cầm ${nw({...LP, d: LP.buy})} · bán khi đóng cửa dưới ${fmtP(LP.ma)}`;
   el.innerHTML = `<p class="hh"><b>Tiền nhàn rỗi</b></p><div class="hhs">${[['Mã dẫn chỉ số', ldL], ['Lãi đột biến', ln || '—'], ['Mã 6/6', s6], ...(Q && Q.buy ? [['Cuối quý', cqL]] : []), ['Thị trường sập', zL]].map(([k, v]) => `<span class="sub">${k}</span><span>${v}</span>`).join('')}</div>`;
 }
-// ---------- Bộ máy: Giám đốc chấm từng bạn theo trách nhiệm sau mỗi lượt chạy (data/team.json, scripts/team.py) ----------
+// ---------- Bộ máy: Não chấm từng bạn theo trách nhiệm sau mỗi lượt chạy (data/team.json, scripts/team.py) ----------
 const TEAM = [
-  ['gia', 'Báo giá', 'Nhanh tay', '📈', 'Giá cả bảng, khối lượng, khối ngoại', '5 phút/lần trong phiên', 'ses', 'Cấp giá cho cả phòng; giá lỗi thì Giám đốc giữ lệnh MUA', '≥80% mã có giá, trong phiên không trễ quá 30 phút'],
+  ['gia', 'Báo giá', 'Nhanh tay', '📈', 'Giá cả bảng, khối lượng, khối ngoại', '5 phút/lần trong phiên', 'ses', 'Cấp giá cho cả phòng; giá lỗi thì Não giữ lệnh MUA', '≥80% mã có giá, trong phiên không trễ quá 30 phút'],
   ['nen', 'Dữ liệu', 'Cẩn thận', '🗂️', 'Giá lịch sử điều chỉnh, sàn niêm yết, bước giá', '8:30 mỗi sáng', 'day', 'Chốt giá điều chỉnh, sàn, bước giá dùng chung', 'Đủ mã mỗi sáng, không tụt quá nửa'],
   ['tin', 'Tin tức', 'Hóng chuyện', '📰', 'Công bố thông tin từ Sở GDCK (HOSE), CafeF bù mã UPCoM; gắn nhãn hợp đồng, thoái vốn, sáp nhập', '30 phút/lần, tối mỗi giờ tới 22h', 'news', 'Gắn nhãn tin cho mọi mã', 'Lấy tin ít nhất 90 phút/lần trong ngày giao dịch', 'tin'],
   ['doc', 'Đọc tài liệu', 'Ham đọc', '🔍', 'Mở PDF nghị quyết ĐHCĐ, HĐQT (cả bản scan) tìm cổ tức trước khi công bố', '8:30 mỗi sáng', 'day', 'Đưa mã có cổ tức trong tài liệu vào danh sách theo dõi', 'Có bản mới trước 10:30 mỗi ngày giao dịch', 'tin'],
-  ['san', 'Săn tin', 'Thính tai', '🕵️', '6 máy đọc song song ~240 văn bản/lượt: tài liệu, nghị quyết ĐHCĐ, HĐQT toàn thị trường ~1.700 mã (cả bản scan). Cổ tức tiền ≥15% giá, thưởng cổ phiếu ≥50% là báo ngay, kèm phân tích giá đã chạy bao nhiêu và mua tối đa bao nhiêu', '7:40, 12:10, 17:10, 20:10, 23:10', 'day', 'Báo thẳng điện thoại, không cần qua duyệt', 'Không tồn quá 90 văn bản chưa đọc', 'tin'],
+  ['san', 'Săn tin', 'Soi chữ', '🕵️', '6 máy đọc song song ~240 văn bản/lượt: tài liệu, nghị quyết ĐHCĐ, HĐQT toàn thị trường ~1.700 mã (cả bản scan). Cổ tức tiền ≥15% giá, thưởng cổ phiếu ≥50% là báo ngay, kèm phân tích giá đã chạy bao nhiêu và mua tối đa bao nhiêu', '7:40, 12:10, 17:10, 20:10, 23:10', 'day', 'Báo thẳng điện thoại, không cần qua duyệt', 'Không tồn văn bản chưa đọc; tài liệu có cổ tức mà không thấy số tiền thì báo ra', 'tin'],
   ['loc', 'Lọc cờ', 'Đa nghi', '🚩', 'Soát báo cáo tài chính: lãi ảo, phải thu, tồn kho, pha loãng', '8:30 mỗi sáng', 'day', 'Loại mã nhiều cờ đỏ khỏi lệnh', 'Soát đủ mã mỗi sáng'],
   ['ng', 'Nghiên cứu', 'Kỹ tính', '🧪', 'Backtest lại PP1, tiền nhàn rỗi trên dữ liệu từ 2014', '8:30 mỗi sáng', 'day', 'Đề xuất đổi luật, chỉ áp dụng khi lãi tài khoản tăng cả 2 giai đoạn, sụt không sâu hơn', 'Chạy lại backtest mỗi sáng'],
   ['sig', 'Tín hiệu', 'Canh lệnh', '🎯', 'Lập lệnh mua/bán PP1 theo lịch GDKHQ, giá chờ lướt', '30 phút/lần', 'news', 'Lập lệnh mua/bán', 'Lệnh đúng lịch GDKHQ, chạy ít nhất 90 phút/lần'],
@@ -772,7 +772,7 @@ let AN = null, ANS = '';
 async function loadTeam() { try { TM = await getJSON('team.json'); } catch {} try { SCT = await getJSON('scout.json'); } catch {} try { AN = await getJSON('analyst.json'); } catch {} drawTeam(); }
 const tmAgo = (m) => m < 60 ? Math.round(m) + ' phút' : m < 2880 ? Math.round(m / 60) + ' giờ' : Math.round(m / 1440) + ' ngày';
 const tmAt = (at) => { const t = new Date(Date.parse(at) + 7 * 36e5).toISOString(); return (t.slice(0, 10) === vnToday() ? '' : t.slice(8, 10) + '/' + t.slice(5, 7) + ' ') + t.slice(11, 16); };
-function teamSt(kind, x) {   // Giám đốc (scripts/team.py) đã chấm trễ/lỗi ngay sau lượt chạy; ở đây chỉ thêm Nghỉ ngoài giờ
+function teamSt(kind, x) {   // Não (scripts/team.py) đã chấm trễ/lỗi ngay sau lượt chạy; ở đây chỉ thêm Nghỉ ngoài giờ
   if (!x || !x.at) return ['bad', 'Chưa chạy'];
   if (x.err) return ['bad', x.key === false ? 'Chưa có khóa' : 'Lỗi'];
   if (x.w) return ['late', x.w.charAt(0).toUpperCase() + x.w.slice(1)];
@@ -787,8 +787,9 @@ function drawTeam() {
   const S = (TM && TM.s) || {}, now = vnNow(), m = now.getUTCHours() * 60 + now.getUTCMinutes();
   const st = TEAM.map((r) => [r, teamSt(r[6], S[r[0]]), S[r[0]] || {}]);
   const prob = st.filter(([, z]) => z[0] === 'late' || z[0] === 'bad').map(([r, z, x]) => `${r[1]}: ${x.err || z[1].toLowerCase()}`);
+  const SO = [...new Set(((SCT && SCT.sot) || []).map((x) => x.s))]; if (SO.length) prob.push(`Cần đọc tay tài liệu: ${SO.slice(0, 8).join(', ')}${SO.length > 8 ? '…' : ''}`);
   const tage = TM ? (Date.now() - Date.parse(TM.at)) / 6e4 : 1e9, stop = !TM || (isSess(now) && m >= 540 && m <= 900 && tage > 60);
-  const boss = stop ? (TM ? ['late', 'GitHub trễ lịch, lượt cuối ' + tmAt(TM.at)] : ['bad', 'Chưa có báo cáo']) : prob.length ? ['late', prob.length + ' bạn cần xem'] : ['ok', 'Cả phòng ổn'];
+  const boss = stop ? (TM ? ['late', 'GitHub trễ lịch, lượt cuối ' + tmAt(TM.at)] : ['bad', 'Chưa có báo cáo']) : prob.length ? ['late', prob.length + ' việc cần xem'] : ['ok', 'Chưa thấy lỗi'];
   const A = window.__acts || {buys: [], sells: []}, nm = (a) => [...new Set(a.map((x) => x.s))].join(', ');
   const sl = A.sells.filter((x) => x.b[0] === 'sell'), hd = A.sells.filter((x) => x.b[0] === 'hold');
   const job = [A.buys.length && `<b class="up">MUA</b> ${esc(nm(A.buys))}`, sl.length && `<b class="dn">BÁN</b> ${esc(nm(sl))}`, hd.length && `GIỮ ${esc(nm(hd))}`].filter(Boolean).join(' · ') || 'không có lệnh mới';
@@ -798,7 +799,7 @@ function drawTeam() {
     S.gs && S.gs.ev && S.gs.ev.length ? `<p>${esc(S.gs.ev.slice(0, 3).join(' · '))}</p>` : '',
     S.bao && S.bao.err ? '<p class="todo">Thêm khóa NTFY_TOPIC để nhận lệnh trên điện thoại</p>' : ''].join('');
   const mem = (r, z, x) => `<details class="mb ${z[0]}"><summary>${tmBot(r[3])}<b>${r[1]}</b><i class="dot ${z[0]}" title="${esc(z[1])}"></i></summary><div>${x.n ? `<p>${esc(x.n)}</p>` : ''}<p class="sub">${esc(r[4])}</p><p class="sub">${esc(z[1])}${x.at ? ' · ' + tmAt(x.at) : ''}${SC_[r[0]] && SC_[r[0]][1] ? ` · đạt ${SC_[r[0]][0]}/${SC_[r[0]][1]} ngày` : ''}</p></div></details>`;
-  const grp = (t, k) => { const L = st.filter(([r]) => (r[9] === 'tin') === k), bad = L.filter(([, z]) => z[0] === 'late' || z[0] === 'bad').length; return `<h4>${t} <span class="pill ${bad ? 'late' : 'ok'}">${bad ? bad + ' bạn lỗi' : L.length + ' bạn ổn'}</span></h4><div class="mbs">${L.map(([r, z, x]) => mem(r, z, x)).join('')}</div>`; };
+  const grp = (t, k) => { const L = st.filter(([r]) => (r[9] === 'tin') === k), bad = L.filter(([, z]) => z[0] === 'late' || z[0] === 'bad').length; return `<h4>${t} <span class="pill ${bad ? 'late' : 'ok'}">${bad ? bad + ' bạn lỗi' : L.length + ' bạn, chưa thấy lỗi'}</span></h4><div class="mbs">${L.map(([r, z, x]) => mem(r, z, x)).join('')}</div>`; };
   // Mã đang chấm (data/analyst.json): gom theo kết luận, bấm vào mã mới hiện lý do
   const AI = (AN && AN.items) || [], VG = [['Đáng mua', 'Đáng mua', 'ok'], ['Đạt, chờ VNI khoẻ', 'Đạt, chờ VN-Index khoẻ', 'ok'], ['Đã chạy xa', 'Đạt nhưng giá đã tăng xa', 'late'], ['Chờ thêm', 'Còn thiếu 1 điều', 'late'], ['Khó mua bán', 'Đạt nhưng khó mua bán', 'late'], ['Bỏ', 'Bỏ', 'bad']];
   const vg = VG.map(([v, t, c]) => [t, c, AI.filter((z) => z.v === v).slice(0, 12)]).filter((g) => g[2].length);
@@ -811,7 +812,7 @@ function drawTeam() {
   const cdq = ((AN && AN.cd) || []).map((c) => { const m = c[3].match(/(đăng ký mua|đã mua|đăng ký bán|đã bán)[^\d]*([\d.]+)/i); return m && {c, v: m[1].toLowerCase(), q: +m[2].replace(/\./g, '')}; }).filter((x) => x && x.q >= 1e6);
   const seen = new Set(), n2 = cdq.sort((a, b) => b.q - a.q).filter((x) => !seen.has(x.c[1]) && seen.add(x.c[1])).slice(0, 5).map((x) => row(x.c[0], x.c[1], x.c[4], `${x.v}${/quỹ/.test(x.c[3]) ? ' cổ phiếu quỹ' : ''} ${(x.q / 1e6).toLocaleString('vi-VN', {maximumFractionDigits: 1})} triệu cp`, /bán/.test(x.v) ? 'dn' : 'up'));
   const op = new Set([...el.querySelectorAll('details.mb[open] b')].map((x) => x.textContent));   // vẽ lại vẫn giữ ô đang mở
-  el.innerHTML = `<div class="tp"><h3>Giám đốc <span class="pill ${boss[0]}">${boss[1]}</span></h3><p><b>Hôm nay:</b> ${job}</p>${todo}</div>
+  el.innerHTML = `<div class="tp"><h3>Não <span class="pill ${boss[0]}">${boss[1]}</span></h3><p><b>Hôm nay:</b> ${job}</p>${todo}</div>
     ${an ? `<div class="tp"><h3>Mã đang chấm</h3>${an}</div>` : ''}
     ${n1.length || n2.length ? `<div class="tp"><h3>Tin đáng chú ý</h3>${n1.join('')}${n2.join('')}</div>` : ''}
     <div class="tp">${grp('Phòng Tin & Phân tích', true)}${grp('Phòng Lệnh & Dữ liệu', false)}</div>`;
@@ -861,7 +862,7 @@ function drawToday() {
   soon.sort((a, b) => a[0].localeCompare(b[0])); soon.splice(3);
   el.innerHTML = `<div class="card sum"><b class="h">Việc hôm nay</b>
     ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : `<span class="sub">Không phải làm gì</span>`}${soon.length ? `<div class="soon">${soon.map(([d, k, t]) => `<span class="sub">${dmy(d).slice(0, 5)}</span><span><b class="${k === 'BÁN' ? 'dn' : 'up'}">${k}</b> ${t}</span>`).join('')}</div>` : ''}
-    <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50</span>${(G_ => G_ && G_.d === vnToday() && G_.why && G_.why.length ? `<span class="vn" style="color:#eab308">Giám đốc giữ lệnh MUA: ${esc(G_.why.join('; '))}</span>` : '')(TIN.gate)}</div>`;
+    <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50</span>${(G_ => G_ && G_.d === vnToday() && G_.why && G_.why.length ? `<span class="vn" style="color:#eab308">Não giữ lệnh MUA: ${esc(G_.why.join('; '))}</span>` : '')(TIN.gate)}</div>`;
 }
 // ---------- Danh mục của tôi (lưu trên máy này, localStorage) ----------
 function myPos() { try { return JSON.parse(localStorage.getItem('myPos') || '{}'); } catch { return {}; } }

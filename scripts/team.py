@@ -1,4 +1,4 @@
-# Giám đốc: sau mỗi lượt chạy, chấm từng nhân viên theo trách nhiệm của họ (giờ chạy cuối, tự kiểm kết quả) -> data/team.json
+# Não: sau mỗi lượt chạy, chấm từng nhân viên theo trách nhiệm của họ (giờ chạy cuối, tự kiểm kết quả) -> data/team.json
 # Bảng điểm: mỗi ngày giao dịch ghi bạn nào đạt / trễ / lỗi, giữ 20 ngày. Sự cố báo điện thoại đúng tên người phụ trách; 2 giờ chưa sửa thì nhắc lần 2.
 # Trang (tab Bộ máy) so giờ chạy cuối với lịch từng bạn để báo đúng giờ / trễ / lỗi.
 # Có bạn trễ hoặc lỗi -> báo về điện thoại qua ntfy (mỗi sự cố 1 lần), chạy lại bình thường -> báo đã ổn.
@@ -52,9 +52,11 @@ e = load("early.json"); ne = len((e or {}).get("items") or [])
 put("doc", e, f"{ne} mã có cổ tức trong tài liệu", e is not None, "Đọc tài liệu lỗi")
 
 so = load("scout.json"); si = (so or {}).get("items") or []
-left = (so or {}).get("left") or 0
+left = (so or {}).get("left") or 0; cu_ = (so or {}).get("cu") or 0
 put("san", so, f"{(so or {}).get('scan', 0)} mã · {(so or {}).get('docs', 0)} văn bản ĐHCĐ/HĐQT 10 ngày" + (f" · còn {left} chưa đọc" if left else "") + f" · {len({x['s'] for x in si})} mã có cổ tức/thưởng lớn bất thường",
-    so is not None and left <= 90, "Săn tin lỗi" if so is None else f"Săn tin tồn {left} văn bản chưa đọc")
+    so is not None and left <= 90 and not cu_, "Săn tin lỗi" if so is None else f"Săn tin tồn {left} văn bản chưa đọc" if left > 90 else f"Săn tin còn {cu_} văn bản chưa đọc lại")
+sot = (so or {}).get("sot") or []   # Não kiểm nội dung, không chỉ giờ chạy: tài liệu đọc ra 0 đồng mà đáng lẽ có cổ tức
+if sot and S["san"]: S["san"]["n"] += f" · {len(sot)} tài liệu cần đọc tay: {', '.join(dict.fromkeys(x['s'] for x in sot))[:60]}"
 an = load("analyst.json"); ai = (an or {}).get("items") or []
 _dm = [x["s"] for x in ai if x.get("v") in ("Đáng mua", "Đạt, chờ VNI khoẻ")]
 put("pt", an, f"mổ xẻ {(an or {}).get('nrv', 0)} báo cáo · {len(_dm)} mã đạt 6/6" + (f": {', '.join(_dm)[:40]}" if _dm else ""),
@@ -62,7 +64,7 @@ put("pt", an, f"mổ xẻ {(an or {}).get('nrv', 0)} báo cáo · {len(_dm)} mã
 tc = load("tin_cat.json"); ncd = len((an or {}).get("cd") or [])
 put("cd", tc, f"{ncd} giao dịch tổ chức/nội bộ 10 ngày · {sum(len(v) for v in ((tc or {}).get('c') or {}).values())} tin xúc tác 30 ngày", bool(tc and tc.get("c")), "Không gom được tin cổ đông lớn")
 _dep = [k for k in ("tin", "doc", "san", "pt", "cd") if S.get(k, {}).get("err")]
-S["tp"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": "Phòng 5 bạn " + ("ổn" if not _dep else "có lỗi: " + ", ".join(_dep))}
+S["tp"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": "Phòng 5 bạn " + ("chưa thấy lỗi" if not _dep else "có lỗi: " + ", ".join(_dep))}
 sc = load("screen.json"); fl = (sc or {}).get("flags") or {}
 put("loc", sc, f"{len(fl)} mã đã soát, {sum(1 for v in fl.values() if v)} mã có cờ", bool(fl), "Lọc cờ trống")
 
@@ -121,7 +123,7 @@ gev = [w_ for w_ in gw if w_ not in gev] + gev   # sàn ngừng giao dịch là 
 S["gs"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": (f"{len(gev)} tin thị trường cần xem" if gev else "Không có tin ngừng giao dịch, chuyển sàn") + (f" · ngày ngừng giao dịch đã ghi: {', '.join(d_[8:10] + '/' + d_[5:7] for d_ in sorted(HJ['d']) if d_ >= TODAY)}" if any(d_ >= TODAY for d_ in HJ["d"]) else ""), "ev": gev[:6]}
 
 # ---- Soát giờ: cùng luật với trang (teamSt trong page.html) ----
-OWN = {"gs": "Soi lệnh", "gia": "Nhanh tay", "nen": "Cẩn thận", "tin": "Hóng chuyện", "doc": "Ham đọc", "san": "Thính tai", "loc": "Đa nghi", "ng": "Kỹ tính", "sig": "Canh lệnh", "vm": "Nhìn xa", "bao": "Nhắc việc", "pt": "Suy luận", "cd": "Soi két"}
+OWN = {"gs": "Soi lệnh", "gia": "Nhanh tay", "nen": "Cẩn thận", "tin": "Hóng chuyện", "doc": "Ham đọc", "san": "Soi chữ", "loc": "Đa nghi", "ng": "Kỹ tính", "sig": "Canh lệnh", "vm": "Nhìn xa", "bao": "Nhắc việc", "pt": "Suy luận", "cd": "Soi két"}
 NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "doc": "Đọc tài liệu", "san": "Săn tin", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô", "pt": "Mổ xẻ mã", "cd": "Cổ đông lớn"}
 KIND = {"gs": "ses", "gia": "ses", "nen": "day", "tin": "news", "doc": "day", "san": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news", "pt": "day", "cd": "day"}
 ago = lambda m: f"{m:.0f} phút" if m < 60 else f"{m / 60:.0f} giờ"
@@ -154,21 +156,23 @@ def ntfy(title, body, pri, tag):
     except Exception as e: print("ntfy lỗi", e); return False
 hi = _t0.get("hi")
 seen = _t0.get("ev") or []; nev = [t_ for t_ in gev if t_ not in seen]   # tin thị trường mới: báo 1 lần
-if nev and ntfy("Giám đốc: tin thị trường cần xem", "\n".join(nev[:5]), 4, "rotating_light"): seen = (nev + seen)[:50]   # lần đầu có khóa: gửi tin chào để anh biết điện thoại đã kết nối
-if (topic or ghnote.on()) and not hi and ntfy("Giám đốc: đã kết nối điện thoại", "Từ giờ lệnh mua/bán và báo lỗi của cả phòng sẽ về máy này.", 3, "white_check_mark"): hi = TODAY
+if nev and ntfy("Não: tin thị trường cần xem", "\n".join(nev[:5]), 4, "rotating_light"): seen = (nev + seen)[:50]   # lần đầu có khóa: gửi tin chào để anh biết điện thoại đã kết nối
+if (topic or ghnote.on()) and not hi and ntfy("Não: đã kết nối điện thoại", "Từ giờ lệnh mua/bán và báo lỗi của cả phòng sẽ về máy này.", 3, "white_check_mark"): hi = TODAY
+st_ = _t0.get("sot") or []; ns = [x for x in sot if x["u"] not in st_]   # tài liệu sót: báo mỗi văn bản 1 lần
+if ns and ntfy(f"Não: {len(ns)} tài liệu cần đọc tay", "\n".join(f"{x['s']} {x['d'][8:]}/{x['d'][5:7]}: {x['w']}" for x in ns[:8]), 4, "mag"): st_ = ([x["u"] for x in ns] + st_)[:200]
 new = {k: v for k, v in cur.items() if k not in prev}
 fix = [k for k in prev if k not in cur]
 opened = {k: v for k, v in prev.items() if k in cur}
-if new and ntfy(f"Giám đốc: {len(new)} bạn có vấn đề", "\n".join(f"{NAME[k]} ({OWN[k]}): {v}" for k, v in new.items()), 4, "warning"):
+if new and ntfy(f"Não: {len(new)} bạn có vấn đề", "\n".join(f"{NAME[k]} ({OWN[k]}): {v}" for k, v in new.items()), 4, "warning"):
     opened.update({k: NOW.strftime("%Y-%m-%dT%H:%M") for k in new})
 esc = {k: v for k, v in (_t0.get("esc") or {}).items() if k in cur}
 def _since(v):
     try: return (NOW.replace(tzinfo=None) - dt.datetime.fromisoformat(v)).total_seconds() / 3600
     except Exception: return 0
 old2 = {k: cur[k] for k, v in opened.items() if k in cur and k not in esc and len(v) > 10 and _since(v) >= 2}   # 2 giờ chưa sửa: nhắc lần 2
-if old2 and ntfy("Giám đốc nhắc lần 2: chưa sửa sau 2 giờ", "\n".join(f"{NAME[k]} ({OWN[k]}): {v}" for k, v in old2.items()), 4, "warning"):
+if old2 and ntfy("Não nhắc lần 2: chưa sửa sau 2 giờ", "\n".join(f"{NAME[k]} ({OWN[k]}): {v}" for k, v in old2.items()), 4, "warning"):
     esc.update({k: TODAY for k in old2})
-if fix and not ntfy("Giám đốc: đã ổn lại", "\n".join(f"{NAME[k]} chạy lại bình thường" for k in fix), 3, "white_check_mark"):
+if fix and not ntfy("Não: đã chạy lại", "\n".join(f"{NAME[k]} chạy lại bình thường" for k in fix), 3, "white_check_mark"):
     opened.update({k: prev[k] for k in fix})   # chưa báo được thì lần sau báo lại
 # ---- Bảng điểm: mỗi ngày giao dịch, mỗi bạn lấy mức tệ nhất trong ngày (o đạt, l trễ, b lỗi); giữ 20 ngày ----
 H = _t0.get("hist") or {}
@@ -181,7 +185,7 @@ if is_s(VN.date()):
 H = {d_: H[d_] for d_ in sorted(H)[-20:]}
 score = {k: [sum(1 for v in H.values() if v.get(k) == "o"), sum(1 for v in H.values() if k in v)] for k in list(KIND) + ["bao"]}
 gt = load("gate.json") or {}
-json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "s": S, "bad": bad + [f"{NAME[k]}: {v}" for k, v in cur.items() if k in NAME and not S[k].get("err")], "open": opened, "esc": esc, "hi": hi, "ev": seen,
+json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "s": S, "bad": bad + [f"{NAME[k]}: {v}" for k, v in cur.items() if k in NAME and not S[k].get("err")], "open": opened, "esc": esc, "hi": hi, "ev": seen, "sot": st_,
            "hist": H, "score": score, "nmax": NMAX, "gate": gt if gt.get("d") == TODAY and gt.get("why") else None},
           open(OUT, "w"), ensure_ascii=False, indent=0)
-print("giám đốc:", "; ".join(f"{NAME[k]}: {v}" for k, v in cur.items()) or "ổn", "| chưa có khóa ntfy" if not topic else "")
+print("não:", "; ".join(f"{NAME[k]}: {v}" for k, v in cur.items()) or "chưa thấy lỗi", "| chưa có khóa ntfy" if not topic else "")

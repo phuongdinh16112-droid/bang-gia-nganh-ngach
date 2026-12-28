@@ -1,4 +1,4 @@
-# Bộ tự kiểm (từ 27/12/2026): chạy sau mỗi lượt (Giám đốc gọi trong team.py), sai là báo điện thoại. Chạy tay: python3 scripts/check.py
+# Bộ tự kiểm (từ 27/12/2026): chạy sau mỗi lượt (Não gọi trong team.py), sai là báo điện thoại. Chạy tay: python3 scripts/check.py
 # 1) mỗi phiên từ hôm nay tới 60 phiên nữa: tổng vốn mọi lệnh đã báo không quá 100%, đúng trần từng nhóm  2) ngày mua, bán là phiên giao dịch, bán sau mua
 # 3) phiên đã đóng cửa gần nhất đã được tính (yếu/khoẻ, sập, mã dẫn)  4) lệnh trong sổ có tin đã gửi, không còn lệnh quá ngày bán mà chưa bán  5) lịch đợt lãi đột biến đúng 35 phiên
 import json, os, re, datetime

@@ -92,11 +92,11 @@ jobs:
           H=$(TZ=Asia/Ho_Chi_Minh date +%H%M)
           if [ "$H" \> 1519 ] || [ "$H" \< 0900 ]; then python3 scripts/daily.py || echo "::warning::Giao ban lỗi, lượt sau chạy lại"; fi
 
-      - name: Giám đốc chấm các bước
+      - name: Não soát lỗi các bước
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/team.py data/team.json || echo "::warning::Giám đốc lỗi"
+        run: python3 scripts/team.py data/team.json || echo "::warning::Não lỗi"
 
       - name: Lưu dữ liệu
         run: |

@@ -15,10 +15,10 @@ DYMIN, BONMIN, MAXDOC = 15, 50, int(os.environ.get("MAXDOC", "45"))
 old = {}
 try: old = json.load(open(OUT))
 except Exception: pass
-CF = os.path.join(os.path.dirname(OUT) or ".", "scout_cache.json")
+CF = "data/scout_cache.json" if SHARD else os.path.join(os.path.dirname(OUT) or ".", "scout_cache.json")   # máy đọc ghi phần việc ra /tmp nhưng sổ đã đọc nằm ở data/ (28/12/2026: tìm nhầm trong /tmp nên TMB không bao giờ được đọc lại)
 try: cache = json.load(open(CF))   # url văn bản -> kết quả đã đọc (không đọc lại)
 except Exception: cache = {}
-AGAIN = {u: v for u, v in cache.items() if v.get("v") != 3}; cache = {u: v for u, v in cache.items() if u not in AGAIN}   # văn bản đọc bằng bản cũ ra 0 đồng thì đọc lại một lần (28/12/2026: bản quét có chữ ký điện tử từng bị bỏ qua)
+AGAIN = {u: v for u, v in cache.items() if v.get("v") != 4}; cache = {u: v for u, v in cache.items() if u not in AGAIN}   # văn bản đọc bằng bản cũ ra 0 đồng thì đọc lại một lần (28/12/2026: bản quét có chữ ký điện tử từng bị bỏ qua)
 since = (today - datetime.timedelta(days=int(os.environ.get("DAYS", "10")))).isoformat()
 since_c = (today - datetime.timedelta(days=30)).isoformat(); CAT = {}; GD = {}   # GD: GDKHQ cổ tức tiền sắp tới theo CafeF, nguồn thứ hai cho signals.py; CAT: tin xúc tác 30 ngày: mã -> [[ngày, loại, điểm, mô tả, tiêu đề, link]]
 def get(u, raw=True, t=40):
@@ -114,23 +114,29 @@ def parse(t):
         if a and 5 <= num(a.group(1)) <= 1000: bon.append(num(a.group(1)))
         elif r and int(r.group(1)) > 0: bon.append(int(r.group(2)) / int(r.group(1)) * 100)
     return (max(cash) if cash else 0), (max(b for b in bon if b <= 1000) if bon else 0), snip[:300]
+HOI = re.compile(r"(?:ch[iỉ]\s*tr[ảaà]|tạm ứng|trả|chia|phương án)[^.;]{0,40}c[ổỗôốồ]\s*t[ứửừựưu]c[^.;]{0,40}ti[ềêéế]n", re.I)
 def read(u):
     p = get(u) or ""
-    cash = bon = 0; snip = ""
+    cash = bon = 0; snip = ""; hoi = 0; hong = 0 if p else 1
     for f in list(dict.fromkeys("https://" + x for x in re.findall(r"(?:https?:)?//((?:cafefnew|cafef1)\.mediacdn\.vn/download/[^\"'\s<>?]+?\.(?:pdf|PDF))", p)))[:6]:
         b = get(f, raw="b", t=90)
-        if not b or len(b) > 45e6: print("chưa đọc được tệp", f[-60:]); continue
-        c, bo, sn = parse(ocr_pdf(b))
+        if not b or len(b) > 45e6: print("chưa đọc được tệp", f[-60:]); hong += 1; continue
+        t_ = ocr_pdf(b); c, bo, sn = parse(t_)
+        if len(t_.split()) < 30: hong += 1
+        elif HOI.search(t_): hoi = 1
         if c > cash: cash, snip = c, sn
         bon = max(bon, bo)
-    return {"cash": round(cash, 2), "bon": round(bon, 1), "snip": snip, "v": 3}
+    return {"cash": round(cash, 2), "bon": round(bon, 1), "snip": snip, "hoi": int(hoi and not cash), "hong": hong, "v": 4}   # hoi: có nói trả cổ tức bằng tiền mà không thấy số tiền; hong: số tệp chưa đọc được
 # đọc trước tài liệu/nghị quyết ĐHCĐ, tờ trình, lấy ý kiến cổ đông; trong cùng loại đọc văn bản mới nhất trước, còn lại để lượt sau
 rk = lambda x: (0 if re.search(r"đại hội|đhđcđ|đhcđ|lấy ý kiến|tờ trình", x[2], re.I) else 1, "" if not x[1] else "".join(chr(255 - ord(c)) for c in x[1]))
 new = sorted((x for x in D if x[3] not in cache), key=rk)[:MAXDOC]
 with ThreadPoolExecutor(int(os.environ.get("RTH", "3"))) as ex:   # đọc 3 văn bản cùng lúc
-    for (s, d, t, u), r in zip(new, ex.map(lambda x: read(x[3]), new)): cache[u] = {"s": s, "d": d, "t": t[:160], **r}
+    for (s, d, t, u), r in zip(new, ex.map(lambda x: read(x[3]), new)):
+        n_ = AGAIN.get(u, {}).get("n", 0) + 1
+        if r["hong"] and n_ < 3: r.update(v=0, n=n_)   # tệp chưa đọc được: lượt sau đọc lại, tối đa 3 lần
+        cache[u] = {"s": s, "d": d, "t": t[:160], **r}
 left, nread, ndocs = sum(1 for x in D if x[3] not in cache), len(new), len(D)
-if SHARD:   # máy đọc: chỉ nộp phần việc, Giám đốc gộp sau
+if SHARD:   # máy đọc: chỉ nộp phần việc, Não gộp sau
     json.dump({"new": {x[3]: cache[x[3]] for x in new}, "scan": scan, "docs": ndocs, "read": nread, "left": left, "cat": CAT, "gd": GD}, open(OUT, "w"), ensure_ascii=False)
     print(f"máy {SHARD}: {scan} mã, {ndocs} văn bản, đọc {nread}, còn {left}"); sys.exit(0)
 if MERGE:   # gộp phần việc của các máy đọc
@@ -196,6 +202,19 @@ for v in sorted([{**v, "u": u} for u, v in cache.items() if v.get("cash")] + TAY
     x = analyse({"s": s_, "d": v["d"], "t": v["t"], "u": v["u"], "cash": v["cash"], "dy": 0, "bon": 0, "px": px[s_], "lq": lq.get(s_), "cho": v.get("cho"), "exd": EXD.get(s_)})
     if x["dy"] < 10 or x["ex"] or (x["lq"] or 0) < 0.02 or (x["run"] or 0) >= 20 or (x["exd"] and sess(x["exd"]) < 3): continue
     if s_ not in canh or x["cash"] > canh[s_]["cash"]: canh[s_] = {k: x[k] for k in ("s", "d", "t", "u", "cash", "dy", "px", "lq", "run", "r60", "cap", "cho", "exd")}
+# Não soát sót: văn bản nói trả cổ tức bằng tiền mà không thấy số tiền, tệp hỏng, hoặc đã có thông báo cổ tức lớn mà tài liệu họp trước đó đọc ra 0 đồng
+_co = {}
+for v in list(cache.values()) + TAY:
+    if v.get("cash"): _co.setdefault(v["s"], []).append(v["d"])
+near = lambda s, d: any(abs((datetime.date.fromisoformat(d) - datetime.date.fromisoformat(x)).days) <= 45 for x in _co.get(s, []))
+_gd = {k.split(":")[0]: max(a[1] for a in v) for k, v in {**(old.get("gd") or {}), **GD}.items() if v}
+sot = []
+for u, v in cache.items():
+    if v["d"] < since or v.get("cash") or near(v["s"], v["d"]): continue
+    w = "có cổ tức tiền, không thấy số" if v.get("hoi") else "tệp chưa đọc được" if v.get("hong") else f"đã báo cổ tức {_gd[v['s']]:.0f}đ mà đọc ra 0" if _gd.get(v["s"], 0) >= 1000 and re.search(r"tài liệu|tờ trình|nghị quyết (?:đại hội|đhđcđ|đhcđ)", v["t"], re.I) else ""
+    if w: sot.append({"s": v["s"], "d": v["d"], "t": v["t"], "u": u, "w": w})
+sot.sort(key=lambda x: x["d"], reverse=True)
+cu = sum(1 for v in cache.values() if v.get("v") != 4)   # còn bao nhiêu văn bản đọc bằng bản cũ
 canh = sorted(canh.values(), key=lambda x: -x["dy"])[:8]
 if MERGE and nm < 6: GD = {**{k: v for k, v in (old.get("gd") or {}).items() if k.split(":")[1] >= today.isoformat()}, **GD}   # thiếu phần của máy nào thì giữ lịch GDKHQ lần trước
 topic = os.environ.get("NTFY_TOPIC")
@@ -222,7 +241,7 @@ for x in items:
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": f"Săn tin: {x['s']} {w}", "message": f"{x['t']} ({x['d']}). {x['an']}. Tin để anh xem, chưa phải lệnh.", "priority": 4, "tags": ["mag"], "click": x["u"]}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         sent.add(k)
     except Exception as e: print("ntfy lỗi", e)
-json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "docs": ndocs, "read": nread, "left": left, "m": int(SHARD.split("/")[1]) if SHARD else (nm if MERGE else 1), "items": items, "canh": canh, "sent": sorted(sent)[-200:], "gd": dict(sorted(GD.items()))},
+json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "docs": ndocs, "read": nread, "left": left, "m": int(SHARD.split("/")[1]) if SHARD else (nm if MERGE else 1), "items": items, "canh": canh, "sot": sot[:40], "cu": cu, "sent": sorted(sent)[-200:], "gd": dict(sorted(GD.items()))},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(cache, open(CF, "w"), ensure_ascii=False, separators=(",", ":"))
 if CAT or not MERGE or scan: json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "c": {k: sorted(v, reverse=True) for k, v in sorted(CAT.items())}},

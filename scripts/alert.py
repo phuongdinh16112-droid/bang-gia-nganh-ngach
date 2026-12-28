@@ -174,7 +174,7 @@ upc = lambda x: (x.get("sx") or MC.get(x["s"])) == "UPCOM"
 atc = lambda x: f"Bán hôm nay {dm(today)} trước 15:00 (UPCoM không có ATC, đặt từ 14:30)" if upc(x) else f"Đặt bán ATC hôm nay {dm(today)}"
 ttl = lambda x: f"CẮT LỖ {x['s']} hôm nay" if x.get("cut") else f"BÁN {x['s']} " + ("NGAY (đã lỡ ngày bán)" if x.get("late") else "hôm nay")
 cut_ = lambda x: f". Đã lỗ {-x['cut']:.0f}% theo giá đóng cửa, chạm mức cắt lỗ 20%: bán hết, cả phần mua thêm nếu có" if x.get("cut") else ""
-BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy", "sap-buy", "six-buy", "lead-buy", "surf-wait")   # Giám đốc chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
+BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy", "sap-buy", "six-buy", "lead-buy", "surf-wait")   # Não chỉ giữ lệnh MUA, lệnh bán (kể cả ĐẶT CHỜ BÁN) luôn gửi
 for x in C:   # mã đang giữ bị ngừng giao dịch hôm nay: báo dời lệnh bán
     if x["got"] and x["got"] < today <= x["sd"] and hl(x, today):
         msgs.append((f"halt:{x['s']}:{today}", f"{x['s']} ngừng giao dịch hôm nay", ((HALT.get("w") or {}).get(today) or "Mã tạm ngừng giao dịch") + f". Không đặt lệnh hôm nay, bán ATC {dm(x['sd'])}" + (f", trước GDKHQ {dm(x['ex'])}" if x.get("ex") else "")))
@@ -338,7 +338,7 @@ try:   # dấu hiệu đỉnh, đáy và nhóm dẫn (data/wave.json, scripts/wa
 except Exception as e: print("đỉnh đáy lỗi", e)
 topic = os.environ.get("NTFY_TOPIC")
 SXH = {e["s"]: e.get("sx") for e in d.get("ev") or []}
-# Giám đốc duyệt trước khi gửi: giá hoặc tín hiệu cũ/thiếu thì giữ lệnh MUA (lệnh BÁN vẫn gửi); dữ liệu lành lại thì lượt sau gửi bù trong ngày
+# Não duyệt trước khi gửi: giá hoặc tín hiệu cũ/thiếu thì giữ lệnh MUA (lệnh BÁN vẫn gửi); dữ liệu lành lại thì lượt sau gửi bù trong ngày
 def _age(f):
     try: return (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(json.load(open(f))["at"].replace("Z", "+00:00"))).total_seconds() / 60
     except Exception: return 1e9
@@ -353,7 +353,7 @@ if gate or gate2:
     for key, title, body in msgs:
         if key not in st and key.split(":")[0] in (BUYK if gate else WKB): held.append(title)
     gate += gate2
-    if held: msgs.append((f"gate:{today}", "Giám đốc giữ lệnh MUA", "Dữ liệu lỗi: " + "; ".join(gate) + ". Đang giữ: " + "; ".join(held[:5]) + ". Sửa xong lượt sau gửi bù."))
+    if held: msgs.append((f"gate:{today}", "Não giữ lệnh MUA", "Dữ liệu lỗi: " + "; ".join(gate) + ". Đang giữ: " + "; ".join(held[:5]) + ". Sửa xong lượt sau gửi bù."))
 try: json.dump({"d": today, "why": gate, "held": held}, open("data/gate.json", "w"), ensure_ascii=False)
 except Exception: pass
 PRE = lambda key: "Cổ tức · " if key.split(":")[0] in ("buy", "pre-buy", "dip-buy", "sell", "pre-sell", "dip-sell", "sellup", "nofill", "cancel", "resize") else ""
@@ -368,7 +368,7 @@ if CHO and not HOLDK and ROOM + 0.001 < sum(a_[0] for a_ in CHO.values()):
     msgs[:0] = [(k8, f"HUỶ đặt mua thêm {k8.split(':')[1]}", "Tiền để dành cho lệnh mua mới. Lệnh chờ mua thêm nào chưa khớp thì huỷ. Đã khớp rồi thì giữ, và mua lệnh mới ít đi đúng phần tiền đã khớp") for k8 in HUY]
 for key, title, body in msgs:
     if key in st: continue
-    if key.split(":")[0] in HOLDK: continue   # Giám đốc giữ lại lệnh mua
+    if key.split(":")[0] in HOLDK: continue   # Não giữ lại lệnh mua
     if not key.startswith("halt:") and key.count(":") >= 2 and hl({"s": key.split(":")[1], "sx": SXH.get(key.split(":")[1])}, today): continue   # mã ngừng giao dịch hôm nay: không báo mua/bán
     print(title, "|", body)
     if not topic:
