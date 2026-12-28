@@ -323,7 +323,7 @@ function sectors() {
 }
 const DF = (s) => (B.dfn && B.dfn[s]) || {};
 const pc1 = (v) => v == null ? '—' : (v > 0 ? '+' : '') + fmtN(v, 1) + '%';
-const dn2 = (a, b) => { const f = (d) => dmy(d).slice(0, 5) + (b && a.slice(0, 4) !== b.slice(0, 4) ? '/' + d.slice(2, 4) : ''); return `${f(a)} → ${b ? f(b) : '…'}`; };   // khác năm thì ghi thêm năm
+const dn2 = (a, b) => { const f = (d) => dmy(d).slice(0, 5); return b && a.slice(0, 4) !== b.slice(0, 4) ? `<i style="font-style:normal;font-size:.84em;white-space:nowrap">${f(a)} → ${f(b)}/${b.slice(2, 4)}</i>` : `${f(a)} → ${b ? f(b) : '…'}`; };   // bán khác năm thì ghi năm ở ngày bán
 const dmy = (d) => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
 // Gợi ý vào/ra theo kết quả backtest 12 năm: lợi thế rõ nhất ở mã cổ tức ≥ 5% giá, vào sớm, bán ngay phiên GDKHQ (vẫn nhận cổ tức)
 const BT = {d: null}, RS = {d: null, f: 'dy5', m: 'eb'};
