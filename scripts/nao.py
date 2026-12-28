@@ -28,6 +28,7 @@ if __name__ == "__main__":
     J = json.load(open(F)); now = datetime.datetime.now(VN); hom = now.date().isoformat(); xong = now.hour * 100 + now.minute >= 1515
     for x in J["t"]:
         if x["st"] in ("bán", "bỏ"): continue
+        x.setdefault("last", x["d"])   # mã mới thêm: chỉ tính từ phiên sau ngày ghi, khớp với tin báo điện thoại
         try: chay(x, [k for k in nen(x["s"], x["last"]) if k[0] < hom or xong])
         except Exception as e: print("::warning::Não tự chọn: chưa lấy được giá", x["s"], type(e).__name__)
         print(x["s"], x["st"], x["last"])
