@@ -17,6 +17,7 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
    - Một nguồn dữ liệu lỗi không được làm mất cả bảng trên trang.
 9. Mỗi mã đang cầm có một ô riêng, hiện đúng một việc: MUA THÊM, BÁN PHẦN MUA THÊM, hoặc GIỮ; tin điện thoại cũng tách từng mã (chủ trang yêu cầu 28/12/2026).
 10. Tab Tín hiệu có mục Canh mua (mã thanh khoản thấp có văn bản chia tiền ≥10% giá): chỉ báo, không phải lệnh, không ghi sổ. Số tiền bất thường phải mở văn bản gốc kiểm trước khi tin.
+11. Kiểm định là để đo bộ lọc, không để nhật ký đẹp. Lần nào cũng báo đủ: lệnh lãi, lệnh lỗ, và các mã tăng mạnh cùng thời gian mà bộ lọc bỏ lỡ, kèm lúc còn sớm nó bị chặn ở điều kiện nào. Bắt được nhiều mã hơn chỉ tính là tốt hơn khi lãi cả tài khoản tăng trên mọi mã, không chỉnh cho vừa vài mã đã biết.
 
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
 
