@@ -1,8 +1,8 @@
 {
-"at": "2026-12-28T07:58:59Z",
+"at": "2026-12-28T08:03:58Z",
 "s": {
 "gia": {
-"at": "2026-12-28T07:58:26Z",
+"at": "2026-12-28T08:03:55Z",
 "n": "94 mã"
 },
 "nen": {
@@ -13,25 +13,17 @@
 "at": "2026-12-28T07:45:46Z",
 "n": "14 tin 24 giờ · 21 mã có tin đáng chú ý"
 },
-"doc": {
-"at": "2026-12-28T02:09:22Z",
-"n": "4 mã có cổ tức trong tài liệu"
-},
 "san": {
 "at": "2026-12-28T06:57:49Z",
-"n": "1699 mã · 157 văn bản ĐHCĐ/HĐQT 10 ngày · 5 mã có cổ tức/thưởng lớn bất thường · 1 tài liệu cần đọc tay: TVD"
+"n": "1699 mã · 157 văn bản ĐHCĐ/HĐQT 10 ngày · 5 mã có cổ tức/thưởng lớn bất thường · 1 tài liệu cần đọc tay: TVD · 30 giao dịch tổ chức/nội bộ"
 },
 "pt": {
 "at": "2026-12-28T06:57:59Z",
 "n": "mổ xẻ 169 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
-"cd": {
-"at": "2026-12-28T06:57:49Z",
-"n": "30 giao dịch tổ chức/nội bộ 10 ngày · 443 tin xúc tác 30 ngày"
-},
 "tp": {
-"at": "2026-12-28T07:58:59Z",
-"n": "Phòng 5 bạn chưa thấy lỗi"
+"at": "2026-12-28T08:03:58Z",
+"n": "Phòng 3 bạn chưa thấy lỗi"
 },
 "loc": {
 "at": "2026-12-28T01:53:19Z",
@@ -50,13 +42,13 @@
 "n": "Brent 88.81 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-28T07:58:59Z",
+"at": "2026-12-28T08:03:58Z",
 "n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-28T07:58:59Z",
+"at": "2026-12-28T08:03:58Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
@@ -124,10 +116,6 @@
 2,
 2
 ],
-"doc": [
-2,
-2
-],
 "san": [
 2,
 2
@@ -149,10 +137,6 @@
 2
 ],
 "pt": [
-2,
-2
-],
-"cd": [
 2,
 2
 ],
