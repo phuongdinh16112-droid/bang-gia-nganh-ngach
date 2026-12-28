@@ -1,4 +1,4 @@
-# Sổ "Não tự chọn" (data/nao.json): mã Não đã mổ báo cáo gốc và kết luận đáng canh, chủ trang bảo cho vào nhật ký 28/12/2026.
+# data/nao.json: mã Não đã mổ báo cáo gốc và kết luận đáng canh, chủ trang bảo cho vào nhật ký 28/12/2026.
 # Ghi TRƯỚC khi biết kết quả, lãi lỗ đều giữ, không xoá. Tính riêng, không vào sổ máy (live.json), không đặt lệnh, không dùng vốn của máy.
 # Mỗi mã: vùng mua lo–hi, giá chốt tp, giá cắt sl, hạn canh han (nghìn đồng); ok=false là còn chờ điều kiện (cho), ex = ngày GDKHQ thì bán phiên liền trước.
 import json, os, datetime, urllib.request
