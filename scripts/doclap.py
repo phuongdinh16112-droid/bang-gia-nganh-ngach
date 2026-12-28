@@ -96,7 +96,7 @@ def so_hose(e, ID):   # True: thông báo của Sở có đúng số tiền và 
 @viec("ngày chốt cổ tức")
 def cotuc():   # đợt cổ tức tiền sắp tới: thông báo gốc của Sở HOSE trước; mã HNX, UPCoM hoặc Sở không có thì mới so lịch CafeF
     L = sorted((e for e in F["signals"]["ev"] if e["ex"] > NGAY and e.get("d")), key=lambda e: -(e.get("val") or 0))[:15]
-    try: ID = {x["code"]: x["id"] for x in get(HO + "l/api/v1/1/securities/stock?pageIndex=1&pageSize=600")["data"]["list"]}
+    try: ID = {x["code"]: x["id"] for x in get(HO + "l/api/v1/1/securities/stock?pageIndex=1&pageSize=2000")["data"]["list"]}
     except Exception: ID = {}; chua.append("không vào được trang Sở HOSE")
     if not shutil.which("tesseract"): chua.append("máy này thiếu bộ nhận chữ nên không đọc được văn bản của Sở, cổ tức chỉ so CafeF")
     def f(e):

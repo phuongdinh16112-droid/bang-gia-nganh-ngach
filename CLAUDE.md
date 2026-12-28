@@ -37,6 +37,19 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
     - **Ca mẫu bị lỡ, nhà than TKV 2026**: 17/07 Thanh tra Chính phủ ký Kết luận 466/KL-TTCP: 8 công ty con của TKV phải chia hết lãi giữ lại tới 2024, gần 1.988 tỷ; 6 công ty hoàn nhập quỹ đầu tư phát triển 96,94 tỷ để chia. 21/10 TKV gửi công văn 7377 bắt thực hiện. 09/11 TMB trình chia 24.142đ, 25/11 CLM 25.409đ, 07/12 CST, 12/2026 KSV, MVB, TVD. Số lãi treo này nằm sẵn trong báo cáo tài chính nhiều quý liền (dòng "LNST chưa phân phối lũy kế đến cuối kỳ trước" đứng yên: TMB 360 tỷ trên vốn 150 tỷ, CLM 370 tỷ trên vốn 110 tỷ). Lỗi: thấy TMB mà không hỏi vì sao, không nghĩ tiếp sang CLM và cả nhà.
     - **Phân tích xong 28/12/2026, để tự chấm**: cộng lãi treo tới 2024 của KSV 514, DTK 577, CLM 370, TMB 360, CST 131, MVB 36 = 1.988 tỷ, khớp tổng của Thanh tra, tức 6 mã này gần như là toàn bộ danh sách (tự suy ra, văn bản không nêu tên hết). DTK, TMB, CLM đã qua ngày chốt, KSV chốt 29/12, chỉ CST chưa. TVD, NBC, THT, MDC, HLC, TD6 không thuộc khoản này: đừng mua vì đoán "sắp tới lượt". Vì sao TMB, CLM chạy còn DTK, KSV, MVB giảm: TMB, CLM chia 1/3 giá và lãi 9 tháng tăng 48%, 23%, ít hàng; DTK, KSV chỉ chia 2–9% giá. CST: chia 3.802đ, đủ tiền (196 tỷ, cần 163), nhưng lãi 9 tháng giảm 32% (15,9 so 23,4 tỷ), quý 3 lỗ 4,4 tỷ; giá trước tin 12,3 + cổ tức sau thuế 3,6 = 15,9, giá 15,3 đã ăn gần hết. Kết luận: không đuổi ở 15,3; đáng xem lại khi về 14,0–14,2 và họp 29/12 đã thông qua. Sai nếu CST vượt 16,5 trước ngày chốt.
     - Giá điều chỉnh của CafeF cho CLM ngày 17/12 sai (coi cổ tức tiền 254% là cổ phiếu): lãi thật từ 25/11 là +46%, không phải +119%. Có chia lớn thì tự tính: số cổ phiếu sau thưởng × giá + tiền nhận.
+28. **Mổ từng doanh nghiệp rồi mới nói tới mua; quét số chỉ để lập danh sách** (chủ trang dặn 28/12/2026: "không được nghĩ máy móc", "phải phân tích báo cáo tài chính", "nêu ra được gốc vấn đề, tại sao, lý do đầu tư một mã"). Mỗi mã phải viết ra được 7 ý, thiếu một ý thì chưa kết luận mua:
+    1. **Gốc vấn đề, một câu**: điều gì đang thay đổi ở công ty này, và vì sao xảy ra lúc này chứ không phải năm ngoái. Tìm trong hoạt động thật (mảng nào, khách nào, ai ép), không tìm ở đồ thị giá.
+    2. **Tiền chung**: tiền đang bị siết hay được nới, tỷ giá, lãi vay. Tiền bị siết thì mã tốt vẫn giảm, nên vào nhỏ hoặc đợi.
+    3. **Lãi thật hay lãi một lần**: xem biên lãi gộp 6–8 quý liền và tách theo mảng; bỏ khoản bán tài sản, thoái vốn, hoàn nhập, tỷ giá. Biên tăng đều nhiều quý vì đổi mảng kinh doanh thì đáng tin; một quý nhảy vọt thì chưa.
+    4. **Tiền có về không**: dòng tiền kinh doanh, phải thu, tồn kho (dở dang có đơn hàng khác với hàng ế), nợ vay so với vốn, lãi vay ăn bao nhiêu phần lãi gộp, phát hành thêm làm loãng bao nhiêu. Tính cả nợ của cổ đông lớn cầm bằng cổ phiếu.
+    5. **Ai cầm lái**: cổ đông lớn cần gì (cần tiền, bị buộc chia, muốn bán vốn, muốn giữ tiền để xây tiếp), nội bộ mua hay bán.
+    6. **Điểm rơi và giá**: quý nào khoản lãi mới vào sổ; giá hiện tại đã trả trước bao nhiêu; ước lãi năm × mức P/E thận trọng ra vùng giá, ghi rõ là ước tính.
+    7. **Điều gì làm lý do này hỏng**, kèm số và ngày xem lại. Hỏng thì ra, không đổi lý do để giữ.
+    - Rẻ không phải lý do mua. Phải trả lời "vì sao rẻ, và điều gì sẽ khiến nó hết rẻ". Nhiều tiền mặt mà cổ đông lớn định đem xây hoặc mua tài sản thì tiền đó chưa phải của cổ đông nhỏ.
+    - Người chọn mã giỏi vẫn hay sai lúc vào lệnh. Tách hai câu: "công ty có đáng không" và "bây giờ đã nên mua chưa".
+    - Nhận định của người khác chỉ là đầu mối: tự lấy báo cáo gốc tính lại từng con số trước khi dùng.
+    - Danh sách của Sở HOSE nay 711 mã sau khi nhận mã HNX: gọi pageSize 600 thì mất 111 mã vần T–Y (VIC, VHM, VPB, VGC, TVD). Đã sửa ở scout.py và doclap.py ngày 28/12/2026; gọi danh sách nào cũng phải so với totalCount.
+
 
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
 

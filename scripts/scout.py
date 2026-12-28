@@ -75,7 +75,7 @@ def ocr_pdf(b):
 HO, HID = "https://api.hsx.vn/", {}
 def hose(s, d, t):   # tệp ở CafeF hỏng thì lấy văn bản gốc ở Sở HOSE: cùng mã, lệch tối đa 4 ngày, tiêu đề giống nhất
     try:
-        if not HID: HID.update({x["code"]: x["id"] for x in json.loads(get(HO + "l/api/v1/1/securities/stock?pageIndex=1&pageSize=600"))["data"]["list"]})
+        if not HID: HID.update({x["code"]: x["id"] for x in json.loads(get(HO + "l/api/v1/1/securities/stock?pageIndex=1&pageSize=2000"))["data"]["list"]})
         if s not in HID: return []
         D0 = datetime.date.fromisoformat(d); w = lambda x: set(re.findall(r"\w+", x.lower())) - {s.lower()}; k = datetime.timedelta(days=4); best = (0, None)
         for x in json.loads(get(f"{HO}n/api/v1/1/news/securities/{HID[s]}/1?pageIndex=1&pageSize=50&startDate={D0 - k}&endDate={D0 + k}"))["data"]["list"]:
