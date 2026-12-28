@@ -55,6 +55,7 @@ cand = [s for s in chg if chg[s] >= 4 and val[s] >= 5]
 with ThreadPoolExecutor(8) as ex: H = dict(ex.map(hist, sorted(PV | set(cand) | {"VNINDEX"})))
 VX = H.pop("VNINDEX") or []; H = {s: h for s, h in H.items() if h}
 if len(TB) < .7 * max(len(U), 1) or len(VX) < 2 or VX[-1][0] != last or any(s not in H or H[s][-1][0] != last for s in cand): print("chưa đủ dữ liệu phiên", last, "bảng giá", len(TB), "VN-Index", VX[-1:]); sys.exit(1)
+if not __import__("chot").chot(last, VX[-1][1]): sys.exit(1)
 vni = (VX[-1][1] / VX[-2][1] - 1) * 100
 up = sum(v > 0 for v in chg.values()); dn = sum(v < 0 for v in chg.values())
 run = []
@@ -207,9 +208,5 @@ dm = lambda d: f"{d[8:]}/{d[5:7]}"
 evs = "; ".join(e["a"] + " " + e["s"] + (f" {gia(e['p'])}" if e.get("p") else "") + (f" ({sg(e['r'])})" if e.get("r") is not None else "") for e in ev) or "không có lệnh"
 body = "\n".join([f"KPI tháng: {sg(m_)} / đích {GOAL}%", f"Sổ lệnh: {evs}", "Đánh giá: " + ". ".join(EVL)] + ([("Mã chạy mạnh: " + ", ".join(f"{x['s']} {sg(x['c'])}" + (" lãi thật" if x["t"] else "") for x in RUN[:6]))] if RUN else []) + ([f"Phiên {dm(nx)}: " + "; ".join(TD)] if TD else []))
 print(f"Giao ban {dm(last)}\n{body}")
-topic = os.environ.get("NTFY_TOPIC")
-if topic:
-    try: urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": f"Giao ban {dm(last)}", "message": body, "priority": 3, "tags": ["memo"], "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#jr"}).encode(), headers={"Content-Type": "application/json"}), timeout=20)
-    except Exception as e: print("ntfy lỗi", e)
-elif ghnote.on(): ghnote.send(f"Giao ban {dm(last)}", body)
+# chỉ ghi sổ, không gửi điện thoại (chủ trang bỏ giao ban 28/12/2026)
 sys.stdout.flush(); os._exit(0)   # không đợi luồng tải chậm còn sót

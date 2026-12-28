@@ -6,6 +6,7 @@
 import json, sys, os, re, datetime, urllib.request, concurrent.futures as cf
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
+from chot import chot
 OUT = os.environ.get("OUTT") or "data/lead.json"; TOP, LB, XS, MA, LQ, W, GAP, CUT = 10, 120, 0.2, 50, 20, 0.05, 0.06, 0.15
 UNI = "VIC VHM VGI VPL GAS HPG MCH ACV GVR VNM BSR MSN FPT VRE MSR HVN SAB BCM PLX MWG VJC VEA DGC PNJ POW NVL KBC MVN GEE GEX REE BVH VEF FOX KDH".split()
 now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); D = datetime.date
@@ -57,6 +58,7 @@ need = sorted(set(big) | ({pos["s"]} if pos else set()) | ({ban["s"]} if ban els
 with ThreadPoolExecutor(6) as ex: H = dict(ex.map(hist, need))
 V = H["VNINDEX"] or {}; ds = sorted(V)
 if not ds or ds[-1] != last or len(ds) <= LB or any(not H[s] for s in need): print("chưa đủ dữ liệu phiên", last, len(ds), [s for s in need if not H[s]]); sys.exit(1)
+if not ASOF and not chot(last, V[last][4]): sys.exit(1)
 if ASOF: big = sorted((s for s in sh if last in H[s]), key=lambda s: -sh[s] * H[s][last][4])[:TOP]
 def line(s):   # giá điều chỉnh theo lịch VN-Index, phiên không khớp giữ giá cũ; mã mới lên sàn: chưa đủ 120 phiên thì None
     h, c, p = H[s], [], None

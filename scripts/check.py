@@ -65,6 +65,18 @@ def run(now=None):
     if is_s(today) and 915 <= hm:
         for f, n in (("market.json", "yếu/khoẻ"), ("crash.json", "thị trường sập"), ("lead.json", "mã dẫn chỉ số"), ("wave.json", "đỉnh đáy và nhóm dẫn")):
             if (rj(f).get("day") or "") < last: o.append(f"chưa tính {n} phiên {last[8:]}/{last[5:7]}")
+    try:   # trang phải đúng bằng khuôn dựng ra, và còn đủ các mục chủ trang yêu cầu (28/12/2026: sửa thẳng index.html, máy dựng lại từ khuôn cũ làm mất Canh mua, Danh sách chờ, ô từng mã)
+        from build_page import dung
+        tr = open("index.html").read()
+        if tr != dung(): o.append("trang lệch với khuôn page.html: có sửa đổi sẽ bị mất khi dựng lại")
+        mat = [m for m in ("Việc hôm nay", "Canh mua", "Danh sách chờ", "Tin đáng chú ý", "BÁN PHẦN MUA THÊM", "Nhật ký lệnh") if m not in tr]
+        if mat: o.append("trang mất mục: " + ", ".join(mat))
+    except Exception as e: o.append(f"không so được trang với khuôn {e}")
+    px = {}   # cùng một phiên thì VN-Index mọi nơi phải bằng nhau
+    for f, d_, p_ in (("market.json",) + tuple(rj("market.json").get(k) for k in ("day", "px")), ("wave.json",) + tuple(rj("wave.json").get(k) for k in ("day", "px")), ("macro.json",) + tuple((rj("macro.json").get("vni") or {}).get(k) for k in ("d", "px")), *((("daily.json", r["d"], r.get("px")) for r in (rj("daily.json").get("d") or [])[-1:]))):
+        if d_ and p_: px.setdefault(d_, {})[f] = round(p_, 2)
+    for d_, v in px.items():
+        if max(v.values()) - min(v.values()) > 0.02: o.append(f"VN-Index phiên {d_[8:]}/{d_[5:7]} không thống nhất: {v}")
     try:
         from soat import soat
         so = soat("data/")

@@ -38,7 +38,7 @@ jobs:
       - name: Đọc văn bản (máy ${{ matrix.i }})
         env:
           SHARD: ${{ matrix.i }}/6
-          MAXDOC: "40"
+          MAXDOC: "60"
           LTH: "4"
         run: mkdir -p /tmp/p && python3 scripts/scout.py /tmp/p/part_${{ matrix.i }}.json
       - uses: actions/upload-artifact@v4

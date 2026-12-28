@@ -49,6 +49,7 @@ def main():
     if P.get("day") == last: print("đã tính", last); return
     import urllib.request
     from groups import UA
+    from chot import chot
     D = datetime.date
     def fa():
         u = f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol=VNINDEX&startDate={(D.fromisoformat(last) - datetime.timedelta(days=420)).isoformat()}&endDate={last}"
@@ -64,7 +65,7 @@ def main():
     for f in (fa, cf):
         try: V = {d: c for d, c in f().items() if d <= last}
         except Exception as e: print(f.__name__, "lỗi", e); V = {}
-        if len(V) >= 180 and max(V) == last: break
+        if len(V) >= 180 and max(V) == last and chot(last, V[last]): break
     else: print("chưa có VN-Index phiên", last); sys.exit(1)
     k = sorted(V); W = [V[d] for d in k]; z = P.get("z") or {}; ev = P.get("ev") or []; new = [i for i, d in enumerate(k) if i >= 120 and d in I["b"] and d > P.get("day", "")]
     for i in new: ev += [list(x) for x in step(z, i, k, W, I["b"], I["s"])]

@@ -3,6 +3,7 @@
 # Kiểm định thật 2016–2026: lãi/năm 16,3 → 16,4%, sụt tối đa −16,1 → −12,0%; trung bình 20 tới 100 phiên đều cho kết quả tương tự.
 import json, sys, os, re, datetime, urllib.request
 from groups import UA
+from chot import chot
 OUT = "data/market.json"; D = datetime.date
 now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)
 HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))
@@ -27,7 +28,7 @@ V = {}
 for f in (fa, cf):
     try: V = {d: c for d, c in f().items() if d <= last}
     except Exception as e: print(f.__name__, "lỗi", e); V = {}
-    if len(V) >= 60 and max(V) == last: break
+    if len(V) >= 60 and max(V) == last and chot(last, V[last]): break
 else: print("chưa có VN-Index phiên", last); sys.exit(1)
 k = sorted(V); c = [V[d] for d in k]; m = lambda i: sum(c[i - 49:i + 1]) / 50
 h = {k[i]: int(c[i] < m(i)) for i in range(max(49, len(k) - 40), len(k))}

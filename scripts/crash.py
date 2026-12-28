@@ -7,6 +7,7 @@
 import json, sys, os, re, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
+from chot import chot, fa
 OUT = "data/crash.json"; W, X, B, N, HOLD, LQ, TOT, GAP, FALL, KEEP = 10, -0.12, 0.015, 10, 15, 5, 0.3, 20, -0.03, 5
 now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); D = datetime.date
 HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))
@@ -21,6 +22,7 @@ last = os.environ.get("ASOF") or last.isoformat()   # ASOF: thử lại ngày c�
 try: P = json.load(open(OUT))
 except Exception: P = {}
 if P.get("day") == last and not os.environ.get("ASOF"): print("đã tính", last); sys.exit()
+if not os.environ.get("ASOF") and not chot(last, fa(last)): sys.exit(1)
 def get(u):
     for _ in range(3):
         try: return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read())

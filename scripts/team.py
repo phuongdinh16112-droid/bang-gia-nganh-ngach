@@ -51,7 +51,7 @@ put("tin", n, f"{n24} tin 24 giờ · {len((n or {}).get('tags') or {})} mã có
 so = load("scout.json"); si = (so or {}).get("items") or []
 left = (so or {}).get("left") or 0; cu_ = (so or {}).get("cu") or 0
 put("san", so, f"{(so or {}).get('scan', 0)} mã · {(so or {}).get('docs', 0)} văn bản ĐHCĐ/HĐQT 10 ngày" + (f" · còn {left} chưa đọc" if left else "") + f" · {len({x['s'] for x in si})} mã có cổ tức/thưởng lớn bất thường",
-    so is not None and left <= 90 and not cu_ and so.get("m", 6) >= 6, "Săn tin lỗi" if so is None else f"Săn tin chỉ {so.get('m')}/6 máy chạy được" if so.get("m", 6) < 6 else f"Săn tin tồn {left} văn bản chưa đọc" if left > 90 else f"Săn tin còn {cu_} văn bản chưa đọc lại")
+    so is not None and left <= 90 and cu_ <= left and so.get("m", 6) >= 6, "Săn tin lỗi" if so is None else f"Săn tin chỉ {so.get('m')}/6 máy chạy được" if so.get("m", 6) < 6 else f"Săn tin tồn {left} văn bản chưa đọc" if left > 90 else f"Săn tin còn {cu_} văn bản chưa đọc lại")
 sot = (so or {}).get("sot") or []   # Não kiểm nội dung, không chỉ giờ chạy: tài liệu đọc ra 0 đồng mà đáng lẽ có cổ tức
 if sot and S["san"]: S["san"]["n"] += f" · {len(sot)} tài liệu cần đọc tay: {', '.join(dict.fromkeys(x['s'] for x in sot))[:60]}"
 an = load("analyst.json"); ai = (an or {}).get("items") or []

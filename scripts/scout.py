@@ -218,6 +218,7 @@ for x in items:
     k = f"{x['s']}:{x['d']}"
     if k in sent or not (topic or ghnote.on()): continue
     if x.get("ex") or (x.get("run") or 0) >= 20: sent.add(k); continue   # đã qua ngày chốt quyền hoặc giá đã chạy ≥20%: không báo nữa
+    if x["dy"] < DYMIN or (x.get("cap") or 0) < 10: sent.add(k); continue   # chỉ thưởng cổ phiếu (chủ trang đã bỏ), hoặc gần như không mua được: để trên trang, không báo điện thoại
     w = " · ".join(z for z in [f"cổ tức tiền {x['cash']:g}% mệnh giá (~{x['dy']:g}% giá)" if x["dy"] >= DYMIN else "", f"thưởng/cổ tức cổ phiếu {x['bon']:g}%" if x["bon"] >= BONMIN else "",
                           f"thanh khoản thấp ~{x['lq'] * 1000:.0f} tr/phiên" if x.get("lq") is not None and x["lq"] < 1 else ""] if z)
     if not topic:

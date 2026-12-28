@@ -1,135 +1,136 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T12:51:08Z",
+ "at": "2026-12-28T13:32:04Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.38,
-  "c20": -10.8,
+  "px": 88.6,
+  "c20": -10.6,
   "ma50": false
  },
  "vni": {
-  "px": 1573.14,
-  "c20": -4.9,
-  "ma50": 1690.4,
+  "d": "2026-12-28",
+  "px": 1556.94,
+  "c20": -5.8,
+  "ma50": 1687.4,
   "up": false
  },
  "groups": [
   {
    "g": "Than",
-   "r10": 22.0,
+   "r10": 15.9,
    "n": 2
   },
   {
    "g": "Đường mía",
-   "r10": -0.7,
+   "r10": -0.9,
    "n": 2
   },
   {
    "g": "Vận tải biển",
-   "r10": -1.3,
+   "r10": -3.7,
    "n": 3
   },
   {
    "g": "Điện tái tạo & thủy điện",
-   "r10": -1.7,
+   "r10": -4.3,
    "n": 5
   },
   {
-   "g": "Dệt may & sợi",
-   "r10": -2.4,
-   "n": 3
-  },
-  {
    "g": "Nhựa",
-   "r10": -3.2,
-   "n": 3
-  },
-  {
-   "g": "Dịch vụ hàng không",
-   "r10": -3.3,
-   "n": 2
-  },
-  {
-   "g": "Thủy sản",
-   "r10": -3.5,
+   "r10": -4.4,
    "n": 3
   },
   {
    "g": "Đá & VLXD",
-   "r10": -3.8,
-   "n": 2
-  },
-  {
-   "g": "Phân bón & hóa chất",
-   "r10": -4.9,
-   "n": 6
-  },
-  {
-   "g": "Chăn nuôi",
-   "r10": -4.9,
+   "r10": -4.7,
    "n": 3
   },
   {
-   "g": "Cao su tự nhiên",
-   "r10": -7.1,
-   "n": 6
+   "g": "Dệt may & sợi",
+   "r10": -6.5,
+   "n": 3
+  },
+  {
+   "g": "Chăn nuôi",
+   "r10": -6.5,
+   "n": 3
+  },
+  {
+   "g": "Dịch vụ hàng không",
+   "r10": -7.0,
+   "n": 2
+  },
+  {
+   "g": "Thủy sản",
+   "r10": -7.7,
+   "n": 3
   },
   {
    "g": "Khu công nghiệp",
-   "r10": -7.2,
+   "r10": -8.6,
    "n": 5
   },
   {
-   "g": "Dầu khí thượng nguồn",
-   "r10": -7.8,
+   "g": "Cảng biển",
+   "r10": -8.7,
    "n": 4
   },
   {
-   "g": "Cảng biển",
-   "r10": -10.2,
+   "g": "Phân bón & hóa chất",
+   "r10": -9.1,
+   "n": 6
+  },
+  {
+   "g": "Dầu khí thượng nguồn",
+   "r10": -10.8,
    "n": 4
+  },
+  {
+   "g": "Cao su tự nhiên",
+   "r10": -10.9,
+   "n": 6
   }
  ],
  "top": [
   {
-   "s": "TMB",
-   "g": "Than",
-   "r20": 37.1,
-   "liq": 1.1,
-   "ma20": true,
-   "px": 25900.0
-  },
-  {
    "s": "VCP",
    "g": "Điện tái tạo & thủy điện",
-   "r20": 26.1,
-   "liq": 8.2,
+   "r20": 30.3,
+   "liq": 8.3,
    "ma20": true,
-   "px": 37700.0
+   "px": 37800.0
+  },
+  {
+   "s": "TMB",
+   "g": "Than",
+   "r20": 26.4,
+   "liq": 1.3,
+   "ma20": true,
+   "px": 24100.0
   },
   {
    "s": "CST",
    "g": "Than",
-   "r20": 13.7,
+   "r20": 7.7,
    "liq": 1.7,
    "ma20": true,
-   "px": 15800.0
+   "px": 15300.0
   },
   {
    "s": "HAH",
    "g": "Vận tải biển",
-   "r20": 5.6,
-   "liq": 12.0,
+   "r20": 6.0,
+   "liq": 12.7,
    "ma20": true,
-   "px": 47000.0
+   "px": 47150.0
   },
   {
-   "s": "DPR",
-   "g": "Cao su tự nhiên",
-   "r20": 4.0,
-   "liq": 5.1,
+   "s": "NTP",
+   "g": "Nhựa",
+   "r20": 3.8,
+   "liq": 7.4,
    "ma20": true,
-   "px": 16950.0
+   "px": 55000.0
   }
  ],
  "pp2": {
@@ -474,10 +475,10 @@
   }
  ],
  "hh": {
-  "brent": -10.8,
-  "brent_px": 88.43,
-  "gas": -6.5,
-  "gas_px": 2.9,
+  "brent": -10.6,
+  "brent_px": 88.6,
+  "gas": -6.7,
+  "gas_px": 2.893,
   "act": [
    "Nhựa"
   ],
@@ -495,7 +496,7 @@
   "Tin fdi / khu công nghiệp (3 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin dịch bệnh (2 bài, vd: “Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Qu”) Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [

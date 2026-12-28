@@ -33,16 +33,19 @@ except Exception as e: print("brent lỗi", e)
 syms = sorted({s for k, v in G.items() if k != "Danh mục theo dõi" for s in v})
 with ThreadPoolExecutor(8) as ex: H = dict(ex.map(hist, syms + ["VNINDEX"]))
 v = H.get("VNINDEX") or []
-v = [x for x in v if x[0] < today.isoformat()] or v
-if len(v) > 50:
-    c = [x[1] for x in v]
-    out["vni"] = {"px": c[-1], "c20": round((c[-1] / c[-21] - 1) * 100, 1), "ma50": round(sum(c[-50:]) / 50, 1), "up": c[-1] > sum(c[-50:]) / 50}
+T_ = today.isoformat(); DONG = bool(v) and v[-1][0] == T_ and __import__("chot").chot(T_, v[-1][1])   # phiên hôm nay đã chốt giá thì phần hiển thị tính cả hôm nay
+da = lambda q: [x for x in q if x[0] < T_ or DONG]
+w_ = da(v) or v
+v = [x for x in v if x[0] < T_] or v
+if len(w_) > 50:
+    c = [x[1] for x in w_]
+    out["vni"] = {"d": w_[-1][0], "px": c[-1], "c20": round((c[-1] / c[-21] - 1) * 100, 1), "ma50": round(sum(c[-50:]) / 50, 1), "up": c[-1] > sum(c[-50:]) / 50}
 grp, stk = [], []
 for k, ss in G.items():
     if k == "Danh mục theo dõi": continue
     r = []
     for s in ss:
-        q = [x for x in H.get(s) or [] if x[0] < today.isoformat()]
+        q = da(H.get(s) or [])
         if len(q) < 25: continue
         liq = sum(x[2] for x in q[-20:]) / 20 / 1e9
         r10, r20 = q[-1][1] / q[-11][1] - 1, q[-1][1] / q[-21][1] - 1
