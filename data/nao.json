@@ -3,15 +3,16 @@
   {
    "s": "VCP",
    "d": "2026-12-28",
-   "lo": 33,
-   "hi": 34,
-   "tp": 42,
-   "sl": 31.3,
+   "lo": 31,
+   "hi": 32,
+   "tp": 40,
+   "sl": 29.5,
    "han": "2027-01-31",
    "ok": true,
    "ly": "Mảng rác, phế liệu lãi mạnh",
    "st": "canh",
-   "last": "2026-12-28"
+   "last": "2026-12-28",
+   "sua": "28/12 tối, trước khi khớp: hạ vùng mua vì khấu hao trong báo cáo quý 3 ghi hai số lệch nhau 62 tỷ"
   },
   {
    "s": "CST",
