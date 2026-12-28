@@ -48,9 +48,6 @@ def ts(p):
 n24 = sum(1 for x in it if ts(x.get("p", "")) >= d24)
 put("tin", n, f"{n24} tin 24 giờ · {len((n or {}).get('tags') or {})} mã có tin đáng chú ý", bool(it), "Không lấy được tin")
 
-e = load("early.json"); ne = len((e or {}).get("items") or [])
-put("doc", e, f"{ne} mã có cổ tức trong tài liệu", e is not None, "Đọc tài liệu lỗi")
-
 so = load("scout.json"); si = (so or {}).get("items") or []
 left = (so or {}).get("left") or 0; cu_ = (so or {}).get("cu") or 0
 put("san", so, f"{(so or {}).get('scan', 0)} mã · {(so or {}).get('docs', 0)} văn bản ĐHCĐ/HĐQT 10 ngày" + (f" · còn {left} chưa đọc" if left else "") + f" · {len({x['s'] for x in si})} mã có cổ tức/thưởng lớn bất thường",
@@ -62,9 +59,11 @@ _dm = [x["s"] for x in ai if x.get("v") in ("Đáng mua", "Đạt, chờ VNI kho
 put("pt", an, f"mổ xẻ {(an or {}).get('nrv', 0)} báo cáo · {len(_dm)} mã đạt 6/6" + (f": {', '.join(_dm)[:40]}" if _dm else ""),
     an is not None, "Mổ xẻ báo cáo lỗi")
 tc = load("tin_cat.json"); ncd = len((an or {}).get("cd") or [])
-put("cd", tc, f"{ncd} giao dịch tổ chức/nội bộ 10 ngày · {sum(len(v) for v in ((tc or {}).get('c') or {}).values())} tin xúc tác 30 ngày", bool(tc and tc.get("c")), "Không gom được tin cổ đông lớn")
-_dep = [k for k in ("tin", "doc", "san", "pt", "cd") if S.get(k, {}).get("err")]
-S["tp"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": "Phòng 5 bạn " + ("chưa thấy lỗi" if not _dep else "có lỗi: " + ", ".join(_dep))}
+if S["san"] and not S["san"].get("err"):   # Săn tin gom luôn giao dịch của tổ chức, nội bộ
+    S["san"]["n"] += f" · {ncd} giao dịch tổ chức/nội bộ"
+    if not (tc and tc.get("c")): S["san"]["err"] = "Săn tin không gom được giao dịch tổ chức, nội bộ"; bad.append(S["san"]["err"])
+_dep = [k for k in ("tin", "san", "pt") if S.get(k, {}).get("err")]
+S["tp"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": "Phòng 3 bạn " + ("chưa thấy lỗi" if not _dep else "có lỗi: " + ", ".join(_dep))}
 sc = load("screen.json"); fl = (sc or {}).get("flags") or {}
 put("loc", sc, f"{len(fl)} mã đã soát, {sum(1 for v in fl.values() if v)} mã có cờ", bool(fl), "Lọc cờ trống")
 
@@ -123,9 +122,9 @@ gev = [w_ for w_ in gw if w_ not in gev] + gev   # sàn ngừng giao dịch là 
 S["gs"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": (f"{len(gev)} tin thị trường cần xem" if gev else "Không có tin ngừng giao dịch, chuyển sàn") + (f" · ngày ngừng giao dịch đã ghi: {', '.join(d_[8:10] + '/' + d_[5:7] for d_ in sorted(HJ['d']) if d_ >= TODAY)}" if any(d_ >= TODAY for d_ in HJ["d"]) else ""), "ev": gev[:6]}
 
 # ---- Soát giờ: cùng luật với trang (teamSt trong page.html) ----
-OWN = {"gs": "Soi lệnh", "gia": "Nhanh tay", "nen": "Cẩn thận", "tin": "Hóng chuyện", "doc": "Ham đọc", "san": "Soi chữ", "loc": "Đa nghi", "ng": "Kỹ tính", "sig": "Canh lệnh", "vm": "Nhìn xa", "bao": "Nhắc việc", "pt": "Suy luận", "cd": "Soi két"}
-NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "doc": "Đọc tài liệu", "san": "Săn tin", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô", "pt": "Mổ xẻ mã", "cd": "Cổ đông lớn"}
-KIND = {"gs": "ses", "gia": "ses", "nen": "day", "tin": "news", "doc": "day", "san": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news", "pt": "day", "cd": "day"}
+OWN = {"gs": "Soi lệnh", "gia": "Nhanh tay", "nen": "Cẩn thận", "tin": "Hóng chuyện", "san": "Soi chữ", "loc": "Đa nghi", "ng": "Kỹ tính", "sig": "Canh lệnh", "vm": "Nhìn xa", "bao": "Nhắc việc", "pt": "Suy luận"}
+NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "san": "Săn tin", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô", "pt": "Mổ xẻ mã"}
+KIND = {"gs": "ses", "gia": "ses", "nen": "day", "tin": "news", "san": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news", "pt": "day"}
 ago = lambda m: f"{m:.0f} phút" if m < 60 else f"{m / 60:.0f} giờ"
 def late(kind, at):
     if not at: return "chưa chạy lần nào"

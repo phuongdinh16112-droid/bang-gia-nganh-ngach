@@ -26,6 +26,13 @@ def get(s):
     return s, None
 with ThreadPoolExecutor(8) as ex: res = dict(ex.map(get, SYMS + ["VNINDEX"]))
 today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date().isoformat()
+def real(s):   # giá trị khớp thật từng phiên (giá chưa điều chỉnh × khối lượng khớp). Giá điều chỉnh × khối lượng thật làm mã vừa chia thưởng ra số quá thấp (28/12/2026: TMB 1,13 tỷ, thật 2,87 tỷ)
+    u = f"https://www.fireant.vn/api/Data/Companies/HistoricalQuotes?symbol={s}&startDate={(datetime.date.today() - datetime.timedelta(days=60)).isoformat()}&endDate={today}"
+    for i in range(3):
+        try: return s, {r["Date"][:10]: r["PriceClose"] * r["DealVolume"] / 1e9 for r in json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30)) if r.get("PriceClose") and r.get("DealVolume") is not None}
+        except Exception: time.sleep(2)
+    return s, {}
+with ThreadPoolExecutor(8) as ex: RV = dict(ex.map(real, SYMS))
 base = {}
 for s in SYMS:
     q = sorted(res.get(s) or [], key=lambda r: r["Date"])
@@ -34,7 +41,7 @@ for s in SYMS:
     c = [r["Close"] for r in q]; v = [r["Volume"] for r in q]
     hi = [r.get("High") or r["Close"] for r in q]; lo = [r.get("Low") or r["Close"] for r in q]
     ex = EXL.get(s) or ("HNX" if s in HNX else "UPCoM" if s in UPCOM else "HOSE")
-    val = [a * b / 1e9 for a, b in zip(c, v)]
+    val = [RV.get(s, {}).get(r["Date"][:10], a * b / 1e9) for r, a, b in zip(q, c, v)]
     av20 = sum(val[-20:]) / 20
     ma20 = sum(c[-20:]) / 20; ma50 = sum(c[-50:]) / 50
     atr = sum(max(hi[i] - lo[i], abs(hi[i] - c[i-1]), abs(lo[i] - c[i-1])) for i in range(len(c) - 14, len(c))) / 14
