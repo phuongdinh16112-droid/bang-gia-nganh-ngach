@@ -322,6 +322,7 @@ function sectors() {
 }
 const DF = (s) => (B.dfn && B.dfn[s]) || {};
 const pc1 = (v) => v == null ? '—' : (v > 0 ? '+' : '') + fmtN(v, 1) + '%';
+const dn2 = (a, b) => { const f = (d) => dmy(d).slice(0, 5) + (b && a.slice(0, 4) !== b.slice(0, 4) ? '/' + d.slice(2, 4) : ''); return `${f(a)} → ${b ? f(b) : '…'}`; };   // khác năm thì ghi thêm năm
 const dmy = (d) => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
 // Gợi ý vào/ra theo kết quả backtest 12 năm: lợi thế rõ nhất ở mã cổ tức ≥ 5% giá, vào sớm, bán ngay phiên GDKHQ (vẫn nhận cổ tức)
 const BT = {d: null}, RS = {d: null, f: 'dy5', m: 'eb'};
@@ -1190,7 +1191,7 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
       const d = x[0], open = !x[1] || x[1] > today;
       if (d.slice(0, 4) !== yr) { yr = d.slice(0, 4); h += `<div class="fy"><b>${yr}</b><span>cả tài khoản ${pc(j.y && j.y[yr])}</span><span class="sub">VN-Index ${pc(j.vy && j.vy[yr])}</span></div>`; }
       if (d.slice(0, 7) !== mo) { mo = d.slice(0, 7); h += `<div class="fm">Tháng ${+mo.slice(5)}</div>`; }
-      h += `<div class="fr"><span class="sub">${dmy(d).slice(0, 5)} → ${open ? '…' : dmy(x[1]).slice(0, 5)}</span><b>${esc(x[2])}</b><span class="w">${why(x)}${x[10] != null ? ` · <b>${x[9] === 'HH' ? '~' : ''}${pcV(x[10])}% vốn</b>` : ''}</span><span class="sub p">${fmtN(x[6], 2)} → ${open ? '…' : fmtN(x[7], 2)}</span><span>${open ? '<span class="sub">đang giữ</span>' : pc(x[8])}</span></div>`;
+      h += `<div class="fr"><span class="sub">${dn2(d, open ? '' : x[1])}</span><b>${esc(x[2])}</b><span class="w">${why(x)}${x[10] != null ? ` · <b>${x[9] === 'HH' ? '~' : ''}${pcV(x[10])}% vốn</b>` : ''}</span><span class="sub p">${fmtN(x[6], 2)} → ${open ? '…' : fmtN(x[7], 2)}</span><span>${open ? '<span class="sub">đang giữ</span>' : pc(x[8])}</span></div>`;
     }
     n += m; return h; };
   el.innerHTML = `<details open id="fd"><summary>Nhật ký lệnh <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh · <b>${pc(K.c16)}</b>/năm · từ 2022 <b>${pc(K.c22)}</b>/năm · sụt tối đa ${pc(K.d16)}</span></summary><div class="fh"><span>Mua → bán</span><span>Mã</span><span>Lý do</span><span>Giá mua → bán</span><span>Lãi/lỗ</span></div><div class="fdl">${draw(60)}</div><button type="button" class="more">Xem thêm</button></details><div id="jr2"></div>`;
@@ -1202,13 +1203,13 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
       const bp = (x) => x[10] || x[5], done = R.filter((x) => x[7] && x[2] <= today && !['không khớp', 'chờ', 'huỷ'].includes(x[8])), g = done.reduce((a, x) => a * (1 + (x[7] / bp(x) * 0.996 - 1) * Math.min(x[6] || 0.5, 1)), 1);
       el.querySelector('.fdl').insertAdjacentHTML('afterbegin', `<div class="fy"><b>Lệnh thật</b><span>máy lập từ ${dmy(lv.from).slice(0, 5)} · ${done.length} lệnh đã bán${done.length ? ` · cộng dồn ${pc((g - 1) * 100)}` : ''}</span></div>` +
         R.map((x) => { const nf = x[8] === 'không khớp' || x[8] === 'huỷ', wt = x[8] === 'chờ', op = nf || wt || !x[7] || x[2] > today, r = op ? null : (x[7] / bp(x) * 0.996 - 1) * 100;
-          return `<div class="fr"><span class="sub">${dmy(x[1]).slice(0, 5)} → ${x[2] > '9' ? '…' : dmy(x[2]).slice(0, 5)}</span><b>${esc(x[0])}</b><span class="w">${x[11] === 'CQ' ? 'Cuối quý' : x[11] === 'SAP' ? 'Lúc sập' : x[11] === 'S6' ? 'Mã 6/6' : x[11] === 'DD' ? 'Dẫn chỉ số' : x[11] === 'LN' ? `Lãi đột biến${x[12] ? `<i class="dt"> · lãi quý +${x[12]}%</i>` : ''}` : 'Cổ tức'}${x[3] ? '<i class="dt"> · GDKHQ ' + dmy(x[3]).slice(0, 5) + '</i>' : ''}${x[6] && x[8] !== 'huỷ' ? ` · <b>${pcV(x[8] === 'khớp' || x.length > 11 ? x[6] : Math.min(x[6], CAPM(x[4])))}% vốn</b>` : ''}</span><span class="sub p">${fmtN(bp(x) / 1000, 2)} → ${op ? '…' : fmtN(x[7] / 1000, 2)}</span><span>${op ? `<span class="sub">${nf ? (x[8] === 'huỷ' ? 'đã huỷ' : 'không khớp') : wt ? 'chờ khớp' : 'đang giữ'}</span>` : pc(r)}</span></div>`; }).join(''));
+          return `<div class="fr"><span class="sub">${dn2(x[1], x[2] > '9' ? '' : x[2])}</span><b>${esc(x[0])}</b><span class="w">${x[11] === 'CQ' ? 'Cuối quý' : x[11] === 'SAP' ? 'Lúc sập' : x[11] === 'S6' ? 'Mã 6/6' : x[11] === 'DD' ? 'Dẫn chỉ số' : x[11] === 'LN' ? `Lãi đột biến${x[12] ? `<i class="dt"> · lãi quý +${x[12]}%</i>` : ''}` : 'Cổ tức'}${x[3] ? '<i class="dt"> · GDKHQ ' + dmy(x[3]).slice(0, 5) + '</i>' : ''}${x[6] && x[8] !== 'huỷ' ? ` · <b>${pcV(x[8] === 'khớp' || x.length > 11 ? x[6] : Math.min(x[6], CAPM(x[4])))}% vốn</b>` : ''}</span><span class="sub p">${fmtN(bp(x) / 1000, 2)} → ${op ? '…' : fmtN(x[7] / 1000, 2)}</span><span>${op ? `<span class="sub">${nf ? (x[8] === 'huỷ' ? 'đã huỷ' : 'không khớp') : wt ? 'chờ khớp' : 'đang giữ'}</span>` : pc(r)}</span></div>`; }).join(''));
     }
   } catch (e) {}
   try {   // lệnh chủ trang tự mua (data/own.json): chỉ để xem, không tính vào sổ máy, trần vốn hay số lệnh chấm máy
     const O = (await getJSON('own.json')).t || [];
     if (O.length) {
-      el.querySelector('.fdl').insertAdjacentHTML('afterbegin', `<div class="fy"><b>Lệnh bạn tự mua</b></div>` + O.map((x) => `<div class="fr own" data-s="${esc(x.s)}" data-p="${x.p}"><span class="sub">${dmy(x.b).slice(0, 5)} → ${dmy(x.e).slice(0, 5)}</span><b>${esc(x.s)}</b><span class="w">Cuối quý<i class="dt"> · mua ${fmtN(x.p / 1000, 2)}</i></span><span class="sub p">${fmtN(x.p / 1000, 2)} → <i style="font-style:normal">${x.x ? fmtN(x.x / 1000, 2) : '…'}</i></span><span class="r">${x.x ? pc((x.x / x.p * 0.996 - 1) * 100) : '<span class="sub">đang giữ</span>'}</span></div>`).join(''));
+      el.querySelector('.fdl').insertAdjacentHTML('afterbegin', `<div class="fy"><b>Lệnh bạn tự mua</b></div>` + O.map((x) => `<div class="fr own" data-s="${esc(x.s)}" data-p="${x.p}"><span class="sub">${dn2(x.b, x.e)}</span><b>${esc(x.s)}</b><span class="w">Cuối quý<i class="dt"> · mua ${fmtN(x.p / 1000, 2)}</i></span><span class="sub p">${fmtN(x.p / 1000, 2)} → <i style="font-style:normal">${x.x ? fmtN(x.x / 1000, 2) : '…'}</i></span><span class="r">${x.x ? pc((x.x / x.p * 0.996 - 1) * 100) : '<span class="sub">đang giữ</span>'}</span></div>`).join(''));
       const up = () => O.forEach((x, i) => { const n = TIN.px && TIN.px[x.s], q = el.querySelectorAll('.own')[i]; if (x.x || !n || !q) return; q.querySelector('.p i').textContent = fmtN(n / 1000, 2); q.querySelector('.r').innerHTML = pc((n / x.p * 0.996 - 1) * 100); });
       up(); setInterval(up, 5000);
     }
@@ -1221,7 +1222,7 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
     const g = Object.values(k.y).reduce((a, v) => a * (1 + v / 100), 1), n = Object.keys(k.y).length, y2 = Object.keys(k.y).filter((y) => y >= '2022'), g2 = y2.reduce((a, y) => a * (1 + k.y[y] / 100), 1);
     const qn = (d) => { const m = +d.slice(5, 7), y = +d.slice(0, 4); return m <= 3 ? `Q4/${y - 1}` : m <= 6 ? `Q1/${y}` : m <= 9 ? `Q2/${y}` : `Q3/${y}`; };
     const chip = (x) => `<i class="${x[1] >= 0.5 ? 'up' : x[1] <= -0.5 ? 'dn' : ''}">${esc(x[0])} ${Math.abs(x[1]) < 0.5 ? '0' : (x[1] > 0 ? '+' : '') + fmtN(x[1], 0)}%</i>`;
-    const row = (w) => `<div class="ew"><div class="a"><b>Báo cáo ${qn(w[0])}</b><span class="sub">${dmy(w[0]).slice(0, 5)} → ${dmy(w[1]).slice(0, 5)}</span></div>
+    const row = (w) => `<div class="ew"><div class="a"><b>Báo cáo ${qn(w[0])}</b><span class="sub">${dn2(w[0], w[1])}</span></div>
       <div class="b">${w[4].length ? `<b class="${w[2] >= 0 ? 'up' : 'dn'}">${w[2] > 0 ? '+' : ''}${fmtN(w[2], 1)}%</b><span class="sub">VN-Index ${w[3] > 0 ? '+' : ''}${fmtN(w[3], 1)}%</span>` : '<span class="sub">không mã đạt, để tiền</span>'}</div>
       <div class="c">${[...w[4]].sort((a, b) => b[1] - a[1]).map(chip).join('')}</div></div>`;
     $('#jr2').innerHTML = `<details open><summary>Nhật ký lãi đột biến <span class="sub" style="font-weight:400;font-size:13px">${k.w.length} đợt · tính riêng 100% vốn · <b>${pc((g ** (1 / n) - 1) * 100)}</b>/năm · từ 2022 <b>${pc((g2 ** (1 / y2.length) - 1) * 100)}</b>/năm</span></summary>
