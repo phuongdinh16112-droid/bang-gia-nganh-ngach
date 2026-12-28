@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T06:21:07Z",
+ "at": "2026-12-28T06:44:38Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.46,
+  "px": 88.39,
   "c20": -10.8,
   "ma50": false
  },
@@ -152,6 +152,10 @@
   "Cước vận tải / container: cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn."
  ],
  "news": [
+  {
+   "t": "Thông xe 17km đường Vành đai 3 TP.HCM, xe nào được phép lưu thông?",
+   "u": "https://cafef.vn/thong-xe-17km-duong-vanh-dai-3-tphcm-xe-nao-duoc-phep-luu-thong-188261228132937972.chn"
+  },
   {
    "t": "Đúng 10 giờ 20 phút ngày 1/1/2027, sân bay Điện Biên sẽ ghi nhận một máy bay đặc biệt hạ cánh",
    "u": "https://cafef.vn/dung-10-gio-20-phut-ngay-1-1-2027-san-bay-dien-bien-se-ghi-nhan-mot-may-bay-dac-biet-ha-canh-188261228113805015.chn"
@@ -349,8 +353,8 @@
    "u": "https://cafef.vn/chinh-thuc-chinh-phu-ban-hanh-quy-dinh-cac-truong-hop-se-tam-ngung-ap-dung-tam-hoan-xuat-canh-co-hieu-luc-tu-hom-nay-188261225232858317.chn"
   },
   {
-   "t": "'Thoát' 22km đèo dốc, hành trình rút ngắn từ 1 giờ xuống còn 10 phút: Việt Nam tăng tốc đào hầm xuyên núi ở nơi cao nhất cả nước",
-   "u": "https://cafef.vn/thoat-22km-deo-doc-hanh-trinh-rut-ngan-tu-1-gio-xuong-con-10-phut-viet-nam-tang-toc-dao-ham-xuyen-nui-o-noi-cao-nhat-ca-nuoc-188261225201540154.chn"
+   "t": "Lịch nghỉ Tết 2027 của sinh viên châu Á",
+   "u": "https://cafef.vn/lich-nghi-tet-2027-cua-sinh-vien-chau-a-188261228112516765.chn"
   },
   {
    "t": "Khoan thăm dò 79.000 m, phát hiện mỏ vàng gần 30 tấn, trị giá tới 3,2 tỷ USD",
@@ -467,17 +471,13 @@
   {
    "t": "Các nước Trung Á tăng cường kiểm soát biên giới sau khi Trung Quốc ghi nhận ca nhiễm MERS",
    "u": "https://cafef.vn/cac-nuoc-trung-a-tang-cuong-kiem-soat-bien-gioi-sau-khi-trung-quoc-ghi-nhan-ca-nhiem-mers-188261227091131556.chn"
-  },
-  {
-   "t": "Vai trò mới dành cho tiêm kích MiG-23 Ukraine",
-   "u": "https://cafef.vn/vai-tro-moi-danh-cho-tiem-kich-mig-23-ukraine-188261227154441305.chn"
   }
  ],
  "hh": {
   "brent": -10.8,
-  "brent_px": 88.46,
-  "gas": -5.2,
-  "gas_px": 2.938,
+  "brent_px": 88.39,
+  "gas": -5.4,
+  "gas_px": 2.934,
   "act": [
    "Nhựa"
   ],
@@ -490,7 +490,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Đúng 10 giờ 20 phút ngày 1/1/2027, sân bay Điện Biên sẽ ghi nhận một m”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (14 bài, vd: “Thông xe 17km đường Vành đai 3 TP.HCM, xe nào được phép lưu thông?”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin fdi / khu công nghiệp (4 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Nga tấn công nhà máy nhiệt điện Kiev, đánh trúng tàu hàng quân sự”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -501,9 +501,9 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 13,
-   "ex": "Đúng 10 giờ 20 phút ngày 1/1/2027, sân bay Điện Biên sẽ ghi nhận một máy bay đặc biệt hạ cánh",
-   "u": "https://cafef.vn/dung-10-gio-20-phut-ngay-1-1-2027-san-bay-dien-bien-se-ghi-nhan-mot-may-bay-dac-biet-ha-canh-188261228113805015.chn",
+   "n": 14,
+   "ex": "Thông xe 17km đường Vành đai 3 TP.HCM, xe nào được phép lưu thông?",
+   "u": "https://cafef.vn/thong-xe-17km-duong-vanh-dai-3-tphcm-xe-nao-duoc-phep-luu-thong-188261228132937972.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
