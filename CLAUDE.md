@@ -21,6 +21,7 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 12. **Chủ trang nhắc lại nhiều lần (28/12/2026), không được quên.** Kiểm định phải cho đủ mọi mã vào chạy, kể cả mã ít thanh khoản và mã chủ trang nêu tên. Chủ trang hỏi "sao mã này không có trong nhật ký" thì việc phải làm là chạy bộ lọc trên mọi mã có mã đó rồi báo số, không phải ngồi giải thích vì sao không có, cũng không trả lời "điền vào là làm đẹp nhật ký". Bộ lọc bắt được đúng lúc còn sớm thì là bộ lọc tốt hơn; không bắt được thì nói rõ chặn ở đâu và thử cách sửa. Nhật ký kiểm định khác sổ lệnh thật: chỉ sổ lệnh thật mới cấm điền lùi.
 13. Thanh khoản trong kiểm định phải tính bằng giá gốc × khối lượng khớp của phiên đó, không dùng giá đã điều chỉnh cổ tức (lỗi 28/12/2026: có mã bị ghi thấp gần 4 lần nên bị xếp nhầm là khó mua).
 14. Chủ trang bảo lưu hay nhớ điều gì thì ghi ngay vào tệp này trước khi làm việc khác, đẩy lên rồi mới báo đã lưu. Không để phải nhắc lần hai.
+15. Học được điều gì thì phải tự đào tới cùng (chủ trang nhắc lại 28/12/2026): hiểu vì sao nó đúng → viết thành luật máy đo được → kiểm định trên mọi mã, ghép vào cả tài khoản → đạt thì trình chủ trang đưa vào máy, không đạt thì ghi lý do bỏ và tự nghĩ cách khác. Không dừng ở ghi chú hay mục để xem, không đợi nhắc.
 
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
 
