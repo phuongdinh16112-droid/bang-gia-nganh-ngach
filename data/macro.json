@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T05:45:09Z",
+ "at": "2026-12-28T06:21:07Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.35,
-  "c20": -10.9,
+  "px": 88.46,
+  "c20": -10.8,
   "ma50": false
  },
  "vni": {
@@ -152,6 +152,10 @@
   "Cước vận tải / container: cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn."
  ],
  "news": [
+  {
+   "t": "Đúng 10 giờ 20 phút ngày 1/1/2027, sân bay Điện Biên sẽ ghi nhận một máy bay đặc biệt hạ cánh",
+   "u": "https://cafef.vn/dung-10-gio-20-phut-ngay-1-1-2027-san-bay-dien-bien-se-ghi-nhan-mot-may-bay-dac-biet-ha-canh-188261228113805015.chn"
+  },
   {
    "t": "Ngay trong tuần này, loạt chính sách mới về thuế, tiền lương, BHXH... sẽ chính thức có hiệu lực, người lao động lưu ý!",
    "u": "https://cafef.vn/ngay-trong-tuan-nay-loat-chinh-sach-moi-ve-thue-tien-luong-bhxh-se-chinh-thuc-co-hieu-luc-nguoi-lao-dong-luu-y-18826122811460165.chn"
@@ -349,8 +353,8 @@
    "u": "https://cafef.vn/thoat-22km-deo-doc-hanh-trinh-rut-ngan-tu-1-gio-xuong-con-10-phut-viet-nam-tang-toc-dao-ham-xuyen-nui-o-noi-cao-nhat-ca-nuoc-188261225201540154.chn"
   },
   {
-   "t": "Thông tin mới về 'siêu dự án' đường sắt tốc độ cao 350km/h đi qua 15 tỉnh thành, vốn đầu tư 67 tỷ USD",
-   "u": "https://cafef.vn/thong-tin-moi-ve-sieu-du-an-duong-sat-toc-do-cao-350km-h-di-qua-15-tinh-thanh-von-dau-tu-67-ty-usd-188261225162627919.chn"
+   "t": "Khoan thăm dò 79.000 m, phát hiện mỏ vàng gần 30 tấn, trị giá tới 3,2 tỷ USD",
+   "u": "https://cafef.vn/khoan-tham-do-79000-m-phat-hien-mo-vang-gan-30-tan-tri-gia-toi-32-ty-usd-188261228112403952.chn"
   },
   {
    "t": "Nga lại sẵn sàng xây nhà máy điện hạt nhân mới cho một nước châu Á",
@@ -467,17 +471,13 @@
   {
    "t": "Vai trò mới dành cho tiêm kích MiG-23 Ukraine",
    "u": "https://cafef.vn/vai-tro-moi-danh-cho-tiem-kich-mig-23-ukraine-188261227154441305.chn"
-  },
-  {
-   "t": "Mất nguồn cung khí đốt Nga khiến giá nhiên liệu tăng cao, dân châu Âu phải dùng tới cách này để sưởi ấm giữa mùa đông",
-   "u": "https://cafef.vn/mat-nguon-cung-khi-dot-nga-khien-gia-nhien-lieu-tang-cao-dan-chau-au-phai-dung-toi-cach-nay-de-suoi-am-giua-mua-dong-188261227125737107.chn"
   }
  ],
  "hh": {
-  "brent": -10.9,
-  "brent_px": 88.35,
-  "gas": -4.8,
-  "gas_px": 2.952,
+  "brent": -10.8,
+  "brent_px": 88.46,
+  "gas": -5.2,
+  "gas_px": 2.938,
   "act": [
    "Nhựa"
   ],
@@ -490,20 +490,20 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Hình ảnh mới nhất bên trong ga hành khách sân bay Long Thành”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (13 bài, vd: “Đúng 10 giờ 20 phút ngày 1/1/2027, sân bay Điện Biên sẽ ghi nhận một m”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin fdi / khu công nghiệp (4 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Nga tấn công nhà máy nhiệt điện Kiev, đánh trúng tàu hàng quân sự”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại bán ròng (1 bài, vd: “Một cổ phiếu VN30 bất ngờ bị khối ngoại bán ròng gần 500 tỷ đồng phiên”) Áp lực bán từ khối ngoại.",
-  "Brent -10,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
    "n": 13,
-   "ex": "Hình ảnh mới nhất bên trong ga hành khách sân bay Long Thành",
-   "u": "https://cafef.vn/hinh-anh-moi-nhat-ben-trong-ga-hanh-khach-san-bay-long-thanh-188261228075211412.chn",
+   "ex": "Đúng 10 giờ 20 phút ngày 1/1/2027, sân bay Điện Biên sẽ ghi nhận một máy bay đặc biệt hạ cánh",
+   "u": "https://cafef.vn/dung-10-gio-20-phut-ngay-1-1-2027-san-bay-dien-bien-se-ghi-nhan-mot-may-bay-dac-biet-ha-canh-188261228113805015.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
