@@ -1,7 +1,7 @@
 # Rà soát sau mỗi lần kiểm định (từ 27/12/2026): soi từng lệnh trong nhật ký và cả tài khoản từng ngày. Còn lỗi thì thoát mã 1, không được đăng.
 # python3 scripts/soat.py   (check.py gọi lại hàm soat())
 import json, sys, collections, datetime
-MAXW = {"PP1": .125, "LN": .15, "S6": .10, "DD": .05, "SAP": .04}; MAXN = {"PP1": 4, "LN": 8, "S6": 4, "DD": 1, "SAP": 5}
+MAXW = {"PP1": .125, "LN": .15, "S6": .10, "DD": .05, "SAP": .06, "CQ": .10}; MAXN = {"PP1": 4, "LN": 8, "S6": 4, "DD": 1, "SAP": 5, "CQ": 3}
 STOP = {"PP1": 25, "S6": 25, "DD": 22}   # cắt lỗ 20% / 20% / 15%, cộng thêm phần giá rơi tiếp trong phiên bán (tối đa 1 phiên sàn)
 MINW, NAMES = 0.039, 12
 def soat(D="data/"):

@@ -13,7 +13,7 @@ def add(a, k):
 def rj(f):
     try: return json.load(open("data/" + f))
     except Exception: return {}
-MAXW = {"LN": 0.15, "CQ": 0.05, "S6": 0.10, "DD": 0.05, "SAP": 0.04, "PP1": 0.125}
+MAXW = {"LN": 0.15, "CQ": 0.10, "S6": 0.10, "DD": 0.05, "SAP": 0.06, "PP1": 0.125}
 MAXN = {"LN": 8, "CQ": 3, "S6": 4, "DD": 1, "SAP": 5, "PP1": 4}
 def run(now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); today = now.date().isoformat(); hm = now.hour * 100 + now.minute; o = []

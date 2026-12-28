@@ -30,7 +30,7 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 - Không đổi luật mua bán, tỷ trọng, cắt lỗ. Chỉ được sửa lỗi. Danh sách và tiến độ: `python3 scripts/khoa.py`.
 - Mở khoá khi đủ 30 lệnh thật đã đóng (mọi nhóm) và 2 đợt lãi đột biến thật đã đóng, và phải do chủ trang quyết. Chủ trang đòi đổi luật sớm hơn thì nhắc đang khoá, hỏi có mở khoá không rồi mới làm.
 - Khi chấm phải nêu cả số lần mua khác nhau (cùng nhóm, mua cùng ngày tính một lần); nhóm nào ít lần quá thì ghi "chưa đủ để kết luận".
-- Ý mới vẫn được kiểm định, nhưng để riêng, không đưa vào máy. Bỏ nhóm cuối quý từ 2027 đã chốt trước ngày khoá, vẫn áp dụng.
+- Ý mới vẫn được kiểm định, nhưng để riêng, không đưa vào máy. Chủ trang đã mở khoá một lần ngày 28/12/2026 cho hai thay đổi (nhóm cuối quý 3 mã × 10% từ kỳ 31/3/2027; mua lúc sập tổng 30% tiền rảnh, mỗi mã tối đa 6%), rồi khoá lại.
 
 ## Luật chung
 

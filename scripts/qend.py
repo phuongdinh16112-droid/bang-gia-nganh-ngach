@@ -1,12 +1,12 @@
 # Tiền nhàn rỗi · Cuối quý: mã hay được kéo giá những phiên cuối quý (kiểu VGR). Thêm lại 26/12/2026 theo yêu cầu, tỷ trọng nhỏ.
-# Luật: 2 quý liền trước đều tăng ≥15% trong 8 phiên cuối quý, GTGD TB 20 phiên ≥0,3 tỷ → tối đa 3 mã × 5% vốn,
+# Luật: 2 quý liền trước đều tăng ≥15% trong 8 phiên cuối quý, GTGD TB 20 phiên ≥0,3 tỷ → tối đa 3 mã × 10% vốn (chủ trang chốt 28/12/2026, bắt đầu từ kỳ 31/3/2027),
 # mua phiên thứ 8 trước phiên cuối quý, bán hết trong phiên cuối quý (phiên sau hay rơi mạnh). Quét toàn thị trường.
-# Kiểm định 2016–2026, 42 lệnh: lợi thế gần như chỉ nhờ 2 lệnh VGR, nên không tăng tỷ trọng.
+# Kiểm định 2016–2026, quy mô vốn giữ ở 1 tỷ, giá khớp trung bình phiên mua và phiên bán: 31,5 → 32,8%/năm, sụt không đổi; bỏ VGR ra thì 31,9%, nên không tăng quá 10%.
 import json, os, sys, re, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/qend.json"
-K, Q, X, N, LQ, W = 8, 6, 0.15, 3, 0.3, 0.05
+K, Q, X, N, LQ, W = 8, 6, 0.15, 3, 0.3, 0.10
 now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); today = now.date()
 HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))
 sess = lambda d: d.weekday() < 5 and d.isoformat() not in HOL
@@ -19,10 +19,10 @@ if qe < today: qe = qend(qe + datetime.timedelta(days=5))
 buy, k = qe, 0
 while k < K:
     buy -= datetime.timedelta(days=1); k += sess(buy)
-out = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "qe": qe.isoformat(), "buy": buy.isoformat(), "w": W, "picks": [], "watch": [],
+out = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "qe": qe.isoformat(), "buy": buy.isoformat(), "w": W if buy.isoformat() > "2026-12-28" else 0.05, "picks": [], "watch": [],
        "rule": f"2 quý liền trước đều tăng ≥{X*100:.0f}% trong {K} phiên cuối quý, GTGD ≥{LQ} tỷ, tối đa {N} mã × {W*100:.0f}% vốn"}
-if qe.isoformat() > "2026-12-31" or (buy - today).days > 12:   # từ 2027 bỏ hẳn nhóm cuối quý (27/12/2026: lệnh nhỏ, kiểm định bỏ đi lãi chỉ giảm 0,1 điểm/năm); chưa tới gần kỳ thì không tải dữ liệu
-    json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":")); print("chưa tới kỳ hoặc đã bỏ nhóm này", out["buy"]); sys.exit()
+if (buy - today).days > 12:   # chưa tới gần kỳ thì không tải dữ liệu
+    json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":")); print("chưa tới kỳ", out["buy"]); sys.exit()
 st = (today - datetime.timedelta(days=640)).isoformat()
 def get(u):
     for _ in range(3):

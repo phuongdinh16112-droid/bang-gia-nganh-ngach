@@ -7,7 +7,7 @@
 import json, sys, os, re, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from groups import UA
-OUT = "data/crash.json"; W, X, B, N, HOLD, LQ, TOT, GAP, FALL, KEEP = 10, -0.12, 0.015, 10, 15, 5, 0.2, 20, -0.03, 5
+OUT = "data/crash.json"; W, X, B, N, HOLD, LQ, TOT, GAP, FALL, KEEP = 10, -0.12, 0.015, 10, 15, 5, 0.3, 20, -0.03, 5
 now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); D = datetime.date
 HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))
 is_s = lambda d: d.weekday() < 5 and d.isoformat() not in HOL

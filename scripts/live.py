@@ -71,6 +71,13 @@ for k, v in T.items():
 def tran(ref, hi, cl):   # đóng cửa ở giá trần (biên độ 7/10/15%)
     g = cl / ref - 1 if ref else 0
     return cl >= hi * 0.9999 and any(m - 0.006 <= g <= m + 0.001 for m in (0.07, 0.10, 0.15))
+def tbp(s, d, h):   # giá khớp trung bình phiên (nhóm cuối quý mua bán rải trong phiên, giá đóng cửa bị kéo nên không dùng); không lấy được thì trung bình cao, thấp, đóng
+    try:
+        q = json.load(urllib.request.urlopen(urllib.request.Request(f"https://www.fireant.vn/api/Data/Companies/HistoricalQuotes?symbol={s}&startDate={d}&endDate={d}", headers={"User-Agent": "Mozilla/5.0"}), timeout=30))[0]
+        t = q["TotalValue"] / q["Volume"] / q["PriceClose"] * h[2]
+        if h[5] * 0.995 <= t <= h[1] * 1.005: return t
+    except Exception as er: print("live: không lấy được giá trung bình", s, d, er)
+    return (h[1] + h[5] + h[2]) / 3
 def rdj(f):
     try: return json.load(open(f))
     except Exception: return {}
@@ -106,13 +113,13 @@ for k, v in T.items():
                 else: v[8] = "không khớp"
                 break
             if d < v[1] or d >= today or d >= v[2] or not cl or tran(ref, hi, cl): continue
-            v[8], v[9], v[10] = "khớp", d, round(cl); break
+            v[8], v[9], v[10] = "khớp", d, round(tbp(v[0], d, H[d]) if v[11] == "CQ" else cl); break
         else:
             if v[2] < today: v[8] = "không khớp"
     if v[8] == "khớp" and v[2] < today:   # bán ở phiên có giao dịch đầu tiên từ ngày bán (mã ngừng giao dịch thì dời)
         b_ = next((d for d in sorted(H) if v[2] <= d < today and H[d][6]), None) if v[2] in H else None
         a0 = H.get(v[9])
-        if b_ and a0 and a0[3] and H[b_][3]: v[2] = b_; v[7] = round((a0[2] if v[11] == "SAP" else v[10]) * H[b_][3] / a0[3])
+        if b_ and a0 and a0[3] and H[b_][3]: v[2] = b_; v[7] = round((a0[2] if v[11] in ("SAP", "CQ") else v[10]) * H[b_][3] / a0[3] * (tbp(v[0], b_, H[b_]) / H[b_][2] if v[11] == "CQ" and H[b_][2] else 1))
 # Cắt lỗ 20% cho lệnh cổ tức và mã 6/6 (từ 27/12/2026): từ phiên thứ 2 sau khi khớp, đóng cửa lỗ từ 20% so với giá khớp thì phiên kế tiếp bán hết -> data/stop.json
 # Kiểm định 2016–2026 (vốn 1 tỷ): lãi 28,3 -> 28,5%/năm, sụt không đổi, 6 lần cắt. Mức 7–15% hay cắt cả nhóm lãi đột biến, mua lúc sập: lãi thấp hơn
 CUT, NEW = 0.20, False

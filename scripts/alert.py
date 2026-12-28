@@ -211,10 +211,10 @@ def fit(X):   # chỉ lấy đủ tới 12 mã cả tài khoản, theo đúng th
     return o
 fresh = E.get("at", "") >= today or hm >= 1030   # ngày mua cả đợt: chờ lượt tính lại buổi sáng, 10:30 chưa có thì dùng danh sách gần nhất
 # ---- MUA. Thứ tự lấy tiền: thị trường sập (mua đầu phiên) → mã dẫn chỉ số → lãi đột biến → mã 6/6 → cuối quý
-try:   # mua lúc thị trường sập (26/12/2026; từ 27/12 còn 5 mã rơi mạnh nhất): tổng 20% tiền rảnh
+try:   # mua lúc thị trường sập (5 mã rơi mạnh nhất): tổng 30% tiền rảnh (từ 28/12/2026, trước đó 20%)
     zp = Z.get("picks") or []; zk = [f"SAP:{x['s']}:{Z.get('sig')}" for x in zp]
     if zp and Z.get("buy") == today and not any(done_(k) for k in zk):
-        zw = min(Z.get("tot", 0.2) * (1 - PPW) / len(zp), ROOM / len(zp), 0.04)   # bỏ bớt mã thì chia cho mã còn lại, mỗi mã không quá 4%
+        zw = min(Z.get("tot", 0.3) * (1 - PPW) / len(zp), ROOM / len(zp), 0.06)   # bỏ bớt mã thì chia cho mã còn lại, mỗi mã không quá 6%
         zp = fit(zp) if zw >= 0.002 else []; zk = [f"SAP:{x['s']}:{Z.get('sig')}" for x in zp]
         if zp:
             take(zw, len(zp)); ORD[f"sap-buy:{Z['sig']}"] = [(k, zw) for k in zk]
@@ -248,11 +248,11 @@ try:   # mã đạt 6/6 (data/six.json, scripts/six.py): mua cùng ngày lãi đ
             msgs.append((f"six-buy:{S6['q']}:{x['s']}", f"MUA mã 6/6 {x['s']} · {pcs(round(w6, 3))}% vốn" + mxl({"val": x.get("liq"), "pct": w6}), f"Mua ATC hôm nay, đóng cửa trần thì để phiên sau. Báo cáo {S6['q']} đạt đủ 6 câu mổ xẻ. Bán ATC {dm(S6['sell'])}"))
         json.dump(S6, open("data/six.json", "w"), ensure_ascii=False, separators=(",", ":"))
 except Exception as e: print("mã 6/6 lỗi", e)
-try:   # cuối quý (thêm lại 26/12/2026, tối đa 3 mã × 5% vốn): mua ngày mua, bán hết trong phiên cuối quý; UPCoM không có ATC
+try:   # cuối quý (từ kỳ 31/3/2027, tối đa 3 mã × 10% vốn): mua ngày mua, bán hết trong phiên cuối quý; UPCoM không có ATC
     qk = [f"CQ:{x['s']}:{Qd['qe']}" for x in qp]
-    if qp and Qd["buy"] == today and not any(done_(k) for k in qk) and today < "2027-01-01" and ROOM / len(qp) >= MINW:   # nhóm này bỏ từ 2027
-        wq = take(min(Qd.get("w", 0.05), ROOM / len(qp)), len(qp)); ORD[f"cq-buy:{Qd['qe']}"] = [(k, wq) for k in qk]
-        msgs.append((f"cq-buy:{Qd['qe']}", "MUA cuối quý " + ", ".join(f"{x['s']} {pcs(round(wq, 3))}% vốn" + mxl({"val": x.get("liq"), "pct": wq}) for x in qp), f"Mua cuối phiên hôm nay (trần thì bỏ), bán hết {dm(Qd['qe'])}. Giá giật rất mạnh, không mua quá mức này"))
+    if qp and Qd["buy"] == today and not any(done_(k) for k in qk) and ROOM / len(qp) >= MINW:
+        wq = take(min(Qd.get("w", 0.10), ROOM / len(qp)), len(qp)); ORD[f"cq-buy:{Qd['qe']}"] = [(k, wq) for k in qk]
+        msgs.append((f"cq-buy:{Qd['qe']}", "MUA cuối quý " + ", ".join(f"{x['s']} {pcs(round(wq, 3))}% vốn" + mxl({"val": x.get("liq"), "pct": wq}) for x in qp), f"Mua rải trong phiên hôm nay (trần thì bỏ), bán hết rải trong phiên {dm(Qd['qe'])}, đừng để tới phiên sau. Giá giật rất mạnh, không mua quá mức này"))
     if qp and Qd["buy"] < today and add(Qd["qe"], -1) == today:
         qh = [x["s"] for x, k in zip(qp, qk) if done_(k) or Qd["buy"] < "2026-12-25"]
         if qh: msgs.append((f"cq-pre:{Qd['qe']}", "Mai BÁN HẾT cuối quý " + ", ".join(qh), f"Phiên cuối quý là {dm(Qd['qe'])}. Đang có lãi thì có thể bán trước một phần hôm nay"))
@@ -270,7 +270,7 @@ try:
         elif e_ <= today <= add(e_, 3): GS.setdefault((kd, id_, e_), []).append(s_)
     for (kd, id_, e_), ss in sorted(GS.items()):
         up_ = [s_ for s_ in ss if MC.get(s_) == "UPCOM"]
-        msgs.append((f"out:{kd}:{id_}:{e_}", SLT[kd] + ", ".join(ss) + (" hôm nay" if e_ == today else f" NGAY (quá ngày bán {dm(e_)})"), f"Bán ATC hôm nay {dm(today)}, {WHY[kd]}" + (f". {', '.join(up_)} ở UPCoM không có ATC: đặt bán từ 14:30, xong trước 15:00" if up_ else "")))
+        msgs.append((f"out:{kd}:{id_}:{e_}", SLT[kd] + ", ".join(ss) + (" hôm nay" if e_ == today else f" NGAY (quá ngày bán {dm(e_)})"), (f"Bán rải cả phiên hôm nay {dm(today)}, xong trước 15:00, {WHY[kd]}" if kd == "CQ" else f"Bán ATC hôm nay {dm(today)}, {WHY[kd]}") + (f". {', '.join(up_)} ở UPCoM không có ATC: đặt bán từ 14:30, xong trước 15:00" if up_ and kd != "CQ" else "")))
 except Exception as e: print("lệnh bán lỗi", e)
 try:   # lướt phần mua thêm của mã đang cầm (data/surf.json, scripts/surf.py): phần gốc cầm tới ngày bán
     SF = json.load(open("data/surf.json"))
