@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T08:06:47Z",
+ "at": "2026-12-28T08:10:31Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.39,
-  "c20": -10.8,
+  "px": 88.19,
+  "c20": -11.0,
   "ma50": false
  },
  "vni": {
@@ -474,10 +474,10 @@
   }
  ],
  "hh": {
-  "brent": -10.8,
-  "brent_px": 88.39,
-  "gas": -6.5,
-  "gas_px": 2.898,
+  "brent": -11.0,
+  "brent_px": 88.19,
+  "gas": -6.4,
+  "gas_px": 2.903,
   "act": [
    "Nhựa"
   ],
@@ -495,7 +495,7 @@
   "Tin fdi / khu công nghiệp (4 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin dịch bệnh (2 bài, vd: “Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Qu”) Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -11,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
