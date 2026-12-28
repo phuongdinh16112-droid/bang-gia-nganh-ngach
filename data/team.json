@@ -1,8 +1,8 @@
 {
-"at": "2026-12-28T04:22:28Z",
+"at": "2026-12-28T04:39:52Z",
 "s": {
 "gia": {
-"at": "2026-12-28T04:19:36Z",
+"at": "2026-12-28T04:39:15Z",
 "n": "94 mã"
 },
 "nen": {
@@ -30,7 +30,7 @@
 "n": "30 giao dịch tổ chức/nội bộ 10 ngày · 437 tin xúc tác 30 ngày"
 },
 "tp": {
-"at": "2026-12-28T04:22:28Z",
+"at": "2026-12-28T04:39:52Z",
 "n": "Phòng 5 bạn ổn"
 },
 "loc": {
@@ -50,13 +50,13 @@
 "n": "Brent 88.24 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-28T04:22:28Z",
+"at": "2026-12-28T04:39:52Z",
 "n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-28T04:22:28Z",
+"at": "2026-12-28T04:39:52Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
