@@ -3,7 +3,7 @@
 import json, os, collections
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "..", "data")
 LUAT = {
-    "alert.py": ["(25, 7) if dy >= 8 else (20, r[\"min\"])", "\"sd\": add(e[\"ex\"], -3)", "0 if weak(day) else 0.0625 if pre else 0.125", "MAXS, MINW = 12, 0.04",
+    "alert.py": ["(25, 7) if dy >= 8 else (20, r[\"min\"])", "\"sd\": add(e[\"ex\"], -3)", "0 if weak(day) else 0.0625 if pre else 0.125", "MAXS, MINW = 12, 0.04", "CAPM = 0.20 ", "ROOM / len(WA), CAPM - hs",
                  'BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy", "sap-buy", "six-buy", "lead-buy", "surf-wait")'],
     "signals.py": ["\"rule\": {\"dy\": 5, \"val\": 2, \"flags\": 1, \"win\": 10, \"min\": 6, \"run\": 5, \"pre\": 0}"],
     "earn.py": ["if pg > 0.5 and rg > 0 and bs < 0.6 and pc >= 5e9 and sh >= 0.3:", "c[\"val\"] >= 1", "c.get(\"adv\", 0) >= 10", "c[\"pe\"] >= 15", "for c in cand[:8] if c.get(\"dinh\", 0) >= -30"],

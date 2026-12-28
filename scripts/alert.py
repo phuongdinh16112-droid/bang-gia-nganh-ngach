@@ -92,6 +92,7 @@ def weak(day):   # xét phiên đóng cửa gần nhất trước ngày mua
     k_ = [d_ for d_ in MKH if d_ < day]
     return bool(k_ and MKH[max(k_)])
 CAP = lambda pre, day=today: 0 if weak(day) else 0.0625 if pre else 0.125   # thị trường yếu thì ngừng mua cổ tức (từ 27/12/2026); trần mỗi mã cổ tức 12,5% vốn (4 mã = nửa tài khoản, nửa kia cho lãi đột biến; từ 25/12/2026); chưa có tin chính thức thì một nửa
+CAPM = 0.20   # trần vốn mỗi mã khi mua thêm
 MAXS, MINW = 12, 0.04   # từ 27/12/2026: cả tài khoản tối đa 12 mã khác nhau; lệnh dưới 4% vốn thì bỏ (trừ mua lúc sập, chia đều 5 mã)
 pcs = lambda v: ("6.25" if abs(v - 0.0625) < 1e-6 else f"{v * 100:.1f}").rstrip("0").rstrip(".").replace(".", ",")
 BK["buys"] = [b_ for b_ in BK["buys"] if b_[1] >= "2026-12-25"]   # sổ chạy từ 25/12/2026: lệnh ngày trước đó là máy điền lùi, chưa từng báo
@@ -275,11 +276,12 @@ try:   # lướt phần mua thêm của mã đang cầm (data/surf.json, scripts
     SF = json.load(open("data/surf.json"))
     if SF.get("day") == today:
         GR = [("", "lãi đột biến ", {s: {**v, "s": s, "k": "L"} for s, v in SF["x"].items()})] + [(":" + k, n, {s: v for s, v in (SF.get("y") or {}).items() if v["k"] == k}) for k, n in (("P", ""), ("Q", "cuối quý "), ("Z", "mua lúc thị trường sập "), ("S", "mã 6/6 "))]
-        # chia đều tiền còn trống cho các lệnh chờ, mỗi lệnh không quá phần gốc; dưới 1% vốn thì không đặt. Đã báo trong ngày thì giữ nguyên số đã báo
+        # chia đều tiền còn trống cho các lệnh chờ, mỗi lệnh không quá phần gốc, mỗi mã kể cả phần mua thêm không quá 20% vốn (chủ trang chốt 28/12/2026; kiểm định: 27,9 → 27,4%/năm, sụt −11,1 → −10,5%); dưới 1% vốn thì không đặt. Đã báo trong ngày thì giữ nguyên số đã báo
         KG = {"P": "PP1", "L": "LN", "Z": "SAP", "S": "S6", "Q": "CQ"}; WA = [v for g_ in GR for v in g_[2].values() if v["st"] == "cho" and not hl({"s": v["s"], "sx": v.get("sx")}, today)]
         for v in WA:
             wg = max((u[6] or 0 for u in LVT.values() if u[0] == v["s"] and u[8] == "khớp" and u[7] is None and (u[11] if len(u) > 11 else "PP1") == KG[v["k"]]), default=0)
-            a = AV.get(f"{v['k']}:{v['s']}:{today}"); v["w"] = a[0] if a else int(min(wg, ROOM / len(WA)) * 1000) / 1000
+            hs = sum(u[6] or 0 for u in LVT.values() if u[0] == v["s"] and u[8] == "khớp" and u[7] is None) + sum(z[0] for k_, z in AV.items() if k_.split(":")[1] == v["s"] and z[1] and not z[3])   # cả mã đang chiếm bao nhiêu vốn
+            a = AV.get(f"{v['k']}:{v['s']}:{today}"); v["w"] = a[0] if a else int(max(0, min(wg, ROOM / len(WA), CAPM - hs)) * 1000 + 1e-6) / 1000
             if v["w"] < 0.01: v["w"] = 0
         for g_ in GR:
             for v in g_[2].values():

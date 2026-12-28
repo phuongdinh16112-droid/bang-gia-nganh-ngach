@@ -35,6 +35,8 @@ def run(now=None):
         if t > 1.002: o.append(f"tổng vốn {t * 100:.0f}% ngày {d[8:]}/{d[5:7]}"); break
         if len({r[1] for r in H}) > 12: o.append(f"{len({r[1] for r in H})} mã cùng lúc, quá 12"); break
         if any(r[4] < 0.039 and r[0] not in ("SAP", "LUOT") for r in H): o.append("có lệnh dưới 4% vốn: " + ", ".join(sorted({r[1] for r in H if r[4] < 0.039 and r[0] not in ("SAP", "LUOT")}))); break
+        lt = {r[1] for r in H if r[0] == "LUOT"}; qua = sorted(m for m in lt if sum(r[4] for r in H if r[1] == m) > 0.202)
+        if qua: o.append("mã mua thêm quá 20% vốn: " + ", ".join(qua)); break
         for g in MAXN:
             G = [r for r in H if r[0] == g]
             if len(G) > MAXN[g]: o.append(f"nhóm {g} có {len(G)} mã"); break
