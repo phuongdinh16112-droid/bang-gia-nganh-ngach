@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T05:40:35Z",
+ "at": "2026-12-28T05:45:09Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.38,
-  "c20": -10.8,
+  "px": 88.35,
+  "c20": -10.9,
   "ma50": false
  },
  "vni": {
@@ -474,10 +474,10 @@
   }
  ],
  "hh": {
-  "brent": -10.8,
-  "brent_px": 88.38,
-  "gas": -4.7,
-  "gas_px": 2.955,
+  "brent": -10.9,
+  "brent_px": 88.35,
+  "gas": -4.8,
+  "gas_px": 2.952,
   "act": [
    "Nhựa"
   ],
@@ -495,7 +495,7 @@
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Nga tấn công nhà máy nhiệt điện Kiev, đánh trúng tàu hàng quân sự”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại bán ròng (1 bài, vd: “Một cổ phiếu VN30 bất ngờ bị khối ngoại bán ròng gần 500 tỷ đồng phiên”) Áp lực bán từ khối ngoại.",
-  "Brent -10,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
