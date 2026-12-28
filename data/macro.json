@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T02:31:56Z",
+ "at": "2026-12-28T02:44:03Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.17,
-  "c20": -11.1,
+  "px": 88.46,
+  "c20": -10.8,
   "ma50": false
  },
  "vni": {
@@ -353,6 +353,10 @@
    "u": "https://cafef.vn/niem-vui-lon-cua-ga-khong-lo-45-tuoi-giua-bien-khoi-viet-nam-188261225135127246.chn"
   },
   {
+   "t": "Tàu chở dầu bị trúng vật thể lạ ngoài khơi Oman",
+   "u": "https://cafef.vn/tau-cho-dau-bi-trung-vat-the-la-ngoai-khoi-oman-188261228083255667.chn"
+  },
+  {
    "t": "Phát hiện chiến hạm chìm nghi chứa kho vàng trị giá 36.000 tỷ đồng, quan chức lập tức vào cuộc",
    "u": "https://cafef.vn/phat-hien-chien-ham-chim-nghi-chua-kho-vang-tri-gia-36000-ty-dong-quan-chuc-lap-tuc-vao-cuoc-188261228082221688.chn"
   },
@@ -467,17 +471,13 @@
   {
    "t": "Nổ mỏ than trái phép ở Ấn Độ, ít nhất 8 công nhân thiệt mạng",
    "u": "https://cafef.vn/no-mo-than-trai-phep-o-an-do-it-nhat-8-cong-nhan-thiet-mang-188261226235823943.chn"
-  },
-  {
-   "t": "Bộ Quốc phòng Mỹ công khai tài liệu giải mật về \"hiện tượng bất thường không xác định\" ở Hàn Quốc",
-   "u": "https://cafef.vn/bo-quoc-phong-my-cong-khai-tai-lieu-giai-mat-ve-hien-tuong-bat-thuong-khong-xac-dinh-o-han-quoc-188261226204240148.chn"
   }
  ],
  "hh": {
-  "brent": -11.0,
-  "brent_px": 88.2,
-  "gas": -4.1,
-  "gas_px": 2.972,
+  "brent": -10.8,
+  "brent_px": 88.47,
+  "gas": -4.2,
+  "gas_px": 2.971,
   "act": [
    "Nhựa"
   ],
@@ -490,18 +490,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (16 bài, vd: “Hình ảnh mới nhất bên trong ga hành khách sân bay Long Thành”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (15 bài, vd: “Hình ảnh mới nhất bên trong ga hành khách sân bay Long Thành”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nga tấn công nhà máy nhiệt điện Kiev, đánh trúng tàu hàng quân sự”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (4 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại bán ròng (1 bài, vd: “Một cổ phiếu VN30 bất ngờ bị khối ngoại bán ròng gần 500 tỷ đồng phiên”) Áp lực bán từ khối ngoại.",
-  "Brent -11,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 16,
+   "n": 15,
    "ex": "Hình ảnh mới nhất bên trong ga hành khách sân bay Long Thành",
    "u": "https://cafef.vn/hinh-anh-moi-nhat-ben-trong-ga-hanh-khach-san-bay-long-thanh-188261228075211412.chn",
    "plus": [
