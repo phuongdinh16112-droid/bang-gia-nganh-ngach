@@ -47,9 +47,9 @@ def parse(t):
         w = tl[max(0, m.start() - 400):m.end() + 120]
         if re.search(r"giá chào bán|chào bán cho cổ đông hiện hữu|esop|người lao động", w) or not re.search(r"vốn chủ sở hữu|thưởng|cổ tức bằng cổ phiếu|tăng vốn", w): continue
         a = re.search(r"(?:phát hành|thực hiện quyền|thưởng)[^%\d]{0,30}?" + N_ + r"\s*%", tl[m.start():m.end() + 60])
-        r = re.search(r"(\d{1,7})\s*:\s*(\d{1,7})", tl[m.start():m.end() + 60])
+        r = re.search(r"(\d{1,7})\s*:\s*(\d{1,7}(?:,\d{1,4})?)", tl[m.start():m.end() + 60])
         if a and 5 <= num(a.group(1)) <= 1000: bon.append(num(a.group(1)))
-        elif r and int(r.group(1)) > 0: bon.append(int(r.group(2)) / int(r.group(1)) * 100)
+        elif r and int(r.group(1)) > 0: bon.append(round(float(r.group(2).replace(",", ".")) / int(r.group(1)) * 100, 2))   # "10:11,739" là 117,39% (DLT 12/2026)
     return (max(cash) if cash else 0), (max(b for b in bon if b <= 1000) if bon else 0), snip[:300]
 NGHI = re.compile(r"t[ốôó]i [đd]a|không (?:thống nhất |được )?thông qua|tạm hoãn|bằng tiền(?: mặt)?\s*(?:và)?\s*/?\s*hoặc[^.;]{0,30}cổ phiếu|không thực hiện ch[iỉ]\s*trả|đã\s*(?:thực hiện\s*)?(?:hoàn tất\s*)?(?:việc\s*)?(?:ch[iỉ]\s*trả|tạm ứng)")
 def chac(t, c):   # soát lại số vừa đọc: đếm số cách ghi độc lập cùng ra một số (đồng/cp, %, tổng tiền chia số cổ phiếu) và câu làm số đó chưa chắc. Dưới 2 cách hoặc có câu nghi thì phải đọc tay (28/12/2026: DGW đọc nhầm phiếu bầu 100% thành cổ tức 10.000đ)
