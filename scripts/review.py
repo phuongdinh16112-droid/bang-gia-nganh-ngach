@@ -69,9 +69,11 @@ def tien(s, I, P):
     o = []; pt = I.get("15") or {}; ks = [prev(P, j) for j in range(4)]; fi = (I.get("6") or {}).get(P) or 0
     if pt.get(P) and pt[P] > 0 and fi >= .2 * pt[P]: o.append(f"tiền gửi, cho vay góp {vn(fi / pt[P] * 100)}% lãi quý")
     for ty in (4, 3):
-        a = rows(s, ty, P, 4)
+        a = rows(s, ty, P, 5)
         v = next((a[0][i] for i, n in a[1].items() if "thuần từ hoạt động kinh doanh" in n.lower() and a[0][i]), None) if a else None
         if v and all(k in v for k in ks) and all(k in pt for k in ks):
+            kh = next((a[0][i] for i, n in a[1].items() if "khấu hao" in n.lower() and a[0][i]), {}); k0, k4 = kh.get(P) or 0, kh.get(prev(P, 4)) or 0; dp = (pt.get(P) or 0) - (pt.get(prev(P, 4)) or 0)
+            if k0 > 0 and dp > 0 and k4 - k0 >= .25 * dp: o.append(f"khấu hao giảm {vn((k4 - k0) / 1e9)} tỷ, bằng {vn((k4 - k0) / dp * 100)}% phần lãi tăng")
             c, l = sum(v[k] for k in ks) / 1e9, sum(pt[k] for k in ks) / 1e9
             o.append(f"tiền kinh doanh 4 quý {vn(c)} tỷ trên lãi trước thuế {vn(l)} tỷ" + (", tiền chưa về" if c < .5 * l else "")); break
     return o

@@ -336,6 +336,7 @@ try:   # dấu hiệu đỉnh, đáy và nhóm dẫn (data/wave.json, scripts/wa
     for d_, k_, t_, b_ in rj("wave.json").get("ev") or []:
         if d_ >= add(today, -1): msgs.append((f"wave:{k_}:{d_}", t_, b_))
 except Exception as e: print("đỉnh đáy lỗi", e)
+NAO_ = rj("nao.json").get("t") or []   # mã Não canh/giữ (data/nao.json): báo khi giá tới vùng, dưới đây sau khi biết giá có cũ không
 topic = os.environ.get("NTFY_TOPIC")
 SXH = {e["s"]: e.get("sx") for e in d.get("ev") or []}
 # Não duyệt trước khi gửi: giá hoặc tín hiệu cũ/thiếu thì giữ lệnh MUA (lệnh BÁN vẫn gửi); dữ liệu lành lại thì lượt sau gửi bù trong ngày
@@ -349,6 +350,16 @@ WKB = ("buy", "pre-buy", "six-buy")
 if not QQ or _nq < 0.8 * len(QQ): gate.append(f"bảng giá chỉ có {_nq}/{len(QQ)} mã có giá")
 if (920 <= hm <= 1130 or 1310 <= hm <= 1430) and _age("data/quotes.json") > 30: gate.append(f"giá cũ {_age('data/quotes.json'):.0f} phút")   # quotes.py không ghi lại khi giá không đổi (nghỉ trưa): chỉ xét trong giờ khớp lệnh liên tục
 if _age("data/signals.json") > 26 * 60: gate.append("Tín hiệu chưa chạy lại từ hôm qua")
+if not gate and 915 <= hm:   # chỉ báo để anh tự quyết, không phải lệnh máy, không tính vào sổ máy
+    k_ = lambda v: f"{v:g}".replace(".", ",")
+    for x_ in NAO_:
+        q_ = QQ.get(x_["s"]) or []; p_ = (q_[3] or 0) / 1000 if len(q_) > 4 and q_[4] > 0 else 0   # chưa khớp lệnh hôm nay thì chưa báo
+        if not p_: continue
+        if x_["st"] == "canh" and x_.get("ok") and x_["d"] < today <= x_["han"] and not (x_.get("ex") and today >= x_["ex"]) and x_["sl"] < p_ <= x_["hi"]:
+            msgs.append((f"nao-vung:{x_['s']}:{x_['d']}", f"CANH MUA {x_['s']}: giá đã về vùng", f"Giá {k_(p_)} · vùng {k_(x_['lo'])}–{k_(x_['hi'])} · chốt {k_(x_['tp'])} · cắt {k_(x_['sl'])} · {x_['ly']}. Nhận định riêng, không phải lệnh máy"))
+        elif x_["st"] == "giữ" and sess(x_["b"], today) >= 3 and (p_ >= x_["tp"] or p_ <= x_["sl"]):
+            t_ = "CHỐT" if p_ >= x_["tp"] else "CẮT"
+            msgs.append((f"nao-ban:{x_['s']}:{x_['b']}", f"{t_} {x_['s']}", f"Giá {k_(p_)} chạm mức {'chốt ' + k_(x_['tp']) if t_ == 'CHỐT' else 'cắt ' + k_(x_['sl'])} · mua {k_(x_['p'])}. Nếu anh có mua theo thì bán"))
 if gate or gate2:
     for key, title, body in msgs:
         if key not in st and key.split(":")[0] in (BUYK if gate else WKB): held.append(title)

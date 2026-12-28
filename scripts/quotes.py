@@ -1,6 +1,8 @@
 # Giá trực tiếp từ FireAnt Quotes -> data/quotes.json
 import json, sys, urllib.request, datetime
 from groups import SYMS, UA
+try: SYMS = list(SYMS) + [x["s"] for x in json.load(open("data/nao.json"))["t"] if x["st"] in ("canh", "giữ") and x["s"] not in SYMS]   # mã Não đang canh hoặc giữ mà ngoài các ngành trên bảng
+except Exception as e: print("nao.json lỗi", e)
 req = urllib.request.Request("https://www.fireant.vn/api/Data/Markets/Quotes?symbols=" + ",".join(SYMS), headers=UA)
 L = json.load(urllib.request.urlopen(req, timeout=30))
 n = lambda v: round(v or 0)
