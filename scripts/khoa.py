@@ -3,7 +3,8 @@
 import json, os, collections
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "..", "data")
 LUAT = {
-    "alert.py": ["(25, 7) if dy >= 8 else (20, r[\"min\"])", "\"sd\": add(e[\"ex\"], -3)", "0 if weak(day) else 0.0625 if pre else 0.125", "MAXS, MINW = 12, 0.04"],
+    "alert.py": ["(25, 7) if dy >= 8 else (20, r[\"min\"])", "\"sd\": add(e[\"ex\"], -3)", "0 if weak(day) else 0.0625 if pre else 0.125", "MAXS, MINW = 12, 0.04",
+                 'BUYK = ("buy", "pre-buy", "dip-buy", "ln-buy", "hh-buy", "cq-buy", "sap-buy", "six-buy", "lead-buy", "surf-wait")'],
     "signals.py": ["\"rule\": {\"dy\": 5, \"val\": 2, \"flags\": 1, \"win\": 10, \"min\": 6, \"run\": 5, \"pre\": 0}"],
     "earn.py": ["if pg > 0.5 and rg > 0 and bs < 0.6 and pc >= 5e9 and sh >= 0.3:", "c[\"val\"] >= 1", "c.get(\"adv\", 0) >= 10", "c[\"pe\"] >= 15", "for c in cand[:8] if c.get(\"dinh\", 0) >= -30"],
     "six.py": ["now.hour * 100 + now.minute, 4, 0.10"],
@@ -22,14 +23,15 @@ def loi():
     if not khoa(): return []
     return [f"luật đang khoá nhưng {f} bị đổi: {z[:60]}" for f, L in LUAT.items() for t in [open(os.path.join(H, f)).read()] for z in L if z not in t]
 def tien_do():   # chỉ đếm lệnh thật đã khớp và đã có giá bán
-    n, dot = 0, collections.defaultdict(list)
+    n, dot, lan = 0, collections.defaultdict(list), set()
     for k, v in (rj("live.json").get("t") or {}).items():
         if v[8] != "khớp": continue
         g = v[11] if len(v) > 11 else "PP1"
         n += v[7] is not None   # mọi nhóm
+        if v[7] is not None: lan.add((g, v[1]))   # cùng nhóm, mua cùng ngày: một lần đặt cược
         if g == "LN": dot[k.split(":", 2)[2]].append(v[7] is not None)
-    return n, sum(all(x) for x in dot.values())
+    return n, sum(all(x) for x in dot.values()), len(lan)
 if __name__ == "__main__":
-    K, (n, d) = rj("khoa.json"), tien_do()
-    print("ĐANG KHOÁ" if khoa() else "không khoá", "từ", K.get("tu"), f"· lệnh đã đóng {n}/{K.get('lenh')} · đợt lãi đột biến đã đóng {d}/{K.get('ln')}"); print("\n".join(loi()) or "luật chưa bị đổi")
+    K, (n, d, c) = rj("khoa.json"), tien_do()
+    print("ĐANG KHOÁ" if khoa() else "không khoá", "từ", K.get("tu"), f"· lệnh đã đóng {n}/{K.get('lenh')} ({c} lần mua khác nhau) · đợt lãi đột biến đã đóng {d}/{K.get('ln')}"); print("\n".join(loi()) or "luật chưa bị đổi")
     if n >= K.get("lenh", 1e9) and d >= K.get("ln", 1e9): print("đủ điều kiện mở khoá: hỏi chủ trang")

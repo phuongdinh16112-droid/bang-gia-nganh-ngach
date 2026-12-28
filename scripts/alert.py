@@ -49,6 +49,8 @@ def eff(s_, e_):   # ngày bán thật: mã ngừng giao dịch thì dời sang 
 OTH = sum(v[6] or 0 for v in LVT.values() if len(v) > 11 and v[8] in ("chờ", "khớp") and v[1] <= today < eff(v[0], v[2]))   # chưa bán được vì ngừng giao dịch thì vốn vẫn kẹt
 OTH += sum(v[0] for k, v in SW.items() if v[1] == today and k not in LVT)   # vừa báo hôm nay, sổ chưa kịp ghi
 if qp and Qd["buy"] <= today < Qd["qe"]: OTH += sum(Qd.get("w", 0.05) for x in qp if f"CQ:{x['s']}:{Qd['qe']}" not in LVT and f"CQ:{x['s']}:{Qd['qe']}" not in SW and Qd["buy"] < "2026-12-25")   # rổ cuối quý mua trước ngày mở sổ
+AV, ORDV = rj("surfv.json"), {}   # sổ phần mua thêm khi giảm 6% (surf.py): phần đang cầm cũng chiếm vốn, trước 28/12/2026 bị bỏ sót
+OTH += sum(a[0] for a in AV.values() if a[1] and (today <= a[3] if a[3] else True))
 try:
     syms = ",".join(sorted({e["s"] for e in d["ev"] + (d.get("pre") or [])} | {v[0] for v in LVT.values() if len(v) > 11 or v[8] == "chờ"}))
     for q in json.load(urllib.request.urlopen(urllib.request.Request("https://bgapidatafeed.vps.com.vn/getliststockdata/" + syms, headers={"User-Agent": "Mozilla/5.0"}), timeout=20)):
@@ -272,15 +274,27 @@ except Exception as e: print("lệnh bán lỗi", e)
 try:   # lướt phần mua thêm của mã đang cầm (data/surf.json, scripts/surf.py): phần gốc cầm tới ngày bán
     SF = json.load(open("data/surf.json"))
     if SF.get("day") == today:
-        GR = [("", "lãi đột biến ", {s: {**v, "s": s} for s, v in SF["x"].items()})] + [(":" + k, n, {s: v for s, v in (SF.get("y") or {}).items() if v["k"] == k}) for k, n in (("P", ""), ("Q", "cuối quý "), ("Z", "mua lúc thị trường sập "), ("S", "mã 6/6 "))]
+        GR = [("", "lãi đột biến ", {s: {**v, "s": s, "k": "L"} for s, v in SF["x"].items()})] + [(":" + k, n, {s: v for s, v in (SF.get("y") or {}).items() if v["k"] == k}) for k, n in (("P", ""), ("Q", "cuối quý "), ("Z", "mua lúc thị trường sập "), ("S", "mã 6/6 "))]
+        # chia đều tiền còn trống cho các lệnh chờ, mỗi lệnh không quá phần gốc; dưới 1% vốn thì không đặt. Đã báo trong ngày thì giữ nguyên số đã báo
+        KG = {"P": "PP1", "L": "LN", "Z": "SAP", "S": "S6", "Q": "CQ"}; WA = [v for g_ in GR for v in g_[2].values() if v["st"] == "cho" and not hl({"s": v["s"], "sx": v.get("sx")}, today)]
+        for v in WA:
+            wg = max((u[6] or 0 for u in LVT.values() if u[0] == v["s"] and u[8] == "khớp" and u[7] is None and (u[11] if len(u) > 11 else "PP1") == KG[v["k"]]), default=0)
+            a = AV.get(f"{v['k']}:{v['s']}:{today}"); v["w"] = a[0] if a else int(min(wg, ROOM / len(WA)) * 1000) / 1000
+            if v["w"] < 0.01: v["w"] = 0
+        for g_ in GR:
+            for v in g_[2].values():
+                o_ = SF["x"].get(v["s"]) if v["k"] == "L" else SF["y"].get(f"{v['k']}:{v['s']}")
+                if o_ is not None: o_["w"] = v.get("w") if v["st"] == "cho" else (AV.get(f"{v['k']}:{v['s']}:{v.get('got')}") or [0])[0]
+        json.dump(SF, open("data/surf.json", "w"), ensure_ascii=False)
         for sf_, n_, X_ in GR:
             X_ = [v for v in X_.values() if not hl({"s": v["s"], "sx": v.get("sx")}, today)]
             goc = lambda v: f"Phần gốc cầm tới {dm(v['sell'])}, không bán giữa chừng" if sf_ != ":P" else f"Phần gốc vẫn theo ngày bán {dm(v['sell'])}"
-            w8 = [v for v in X_ if v["st"] == "cho"]
-            if w8: msgs.append((f"surf-wait:{today}{sf_}", f"ĐẶT CHỜ MUA LƯỚT {n_}" + ", ".join(f"{v['s']} {f(v['lim'])}" for v in w8), "Chờ mua thêm −6%, số lượng bằng số cổ đang giữ, chỉ dùng tiền còn trống. Không khớp thì bỏ, mai có giá mới. " + goc(w8[0]) if len({v["sell"] for v in w8}) == 1 else "Chờ mua thêm −6%, số lượng bằng số cổ đang giữ, chỉ dùng tiền còn trống. Không khớp thì bỏ, mai có giá mới"))
+            w8 = [v for v in X_ if v["st"] == "cho" and v.get("w")]
+            if w8: ORDV[f"surf-wait:{today}{sf_}"] = {f"{v['k']}:{v['s']}:{today}": [v["w"], None, None, None, None, None] for v in w8}
+            if w8: msgs.append((f"surf-wait:{today}{sf_}", f"ĐẶT CHỜ MUA LƯỚT {n_}" + ", ".join(f"{v['s']} {f(v['lim'])} · {pcs(v['w'])}% vốn" for v in w8), "Chờ mua thêm −6%, chỉ dùng tiền còn trống. Không khớp thì bỏ, mai có giá mới" + (". " + goc(w8[0]) if len({v["sell"] for v in w8}) == 1 else "")))
             for v in X_:
                 s = v["s"]
-                for g_, p_, o_, q_, w_ in v.get("done") or []:
+                for g_, p_, o_, q_, w_, *_r in v.get("done") or []:
                     if w_ == "chạm" and o_ >= add(today, -1): msgs.append((f"surf-tgt:{s}:{g_}{sf_}", f"BÁN LƯỚT {n_}{s} đã tới giá", f"Đã qua giá bán {f(q_)} (mua thêm {f(p_)}): phần mua thêm coi như bán xong. " + goc(v)))
                 if v["st"] != "cam": continue
                 if today < v["by"]:
@@ -338,7 +352,7 @@ try: json.dump({"d": today, "why": gate, "held": held}, open("data/gate.json", "
 except Exception: pass
 PRE = lambda key: "Cổ tức · " if key.split(":")[0] in ("buy", "pre-buy", "dip-buy", "sell", "pre-sell", "dip-sell", "sellup", "nofill", "cancel", "resize") else ""
 def save_():   # lưu ngay sau từng tin: bị cắt giữa chừng không mất dấu tin đã gửi
-    json.dump(st, open(st_f, "w"), ensure_ascii=False, indent=0); json.dump(SW, open("data/sent.json", "w"), ensure_ascii=False, indent=0)
+    json.dump(st, open(st_f, "w"), ensure_ascii=False, indent=0); json.dump(SW, open("data/sent.json", "w"), ensure_ascii=False, indent=0); json.dump(AV, open("data/surfv.json", "w"), ensure_ascii=False, indent=0)
 HOLDK = BUYK if gate and gate != gate2 else WKB if gate2 else ()
 for key, title, body in msgs:
     if key in st: continue
@@ -346,13 +360,13 @@ for key, title, body in msgs:
     if not key.startswith("halt:") and key.count(":") >= 2 and hl({"s": key.split(":")[1], "sx": SXH.get(key.split(":")[1])}, today): continue   # mã ngừng giao dịch hôm nay: không báo mua/bán
     print(title, "|", body)
     if not topic:
-        if ghnote.send(PRE(key) + title, body): st[key] = today; SW.update({k_: [round(w_, 4), today] for k_, w_ in ORD.get(key) or []}); save_()
+        if ghnote.send(PRE(key) + title, body): st[key] = today; SW.update({k_: [round(w_, 4), today] for k_, w_ in ORD.get(key) or []}); AV.update(ORDV.get(key) or {}); save_()
         continue
     try:
         payload = {"topic": topic, "title": PRE(key) + title, "message": body, "priority": 4,
                    "tags": ["moneybag" if title.startswith("MUA") else "bell"], "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#sig"}
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps(payload).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
-        st[key] = today; SW.update({k_: [round(w_, 4), today] for k_, w_ in ORD.get(key) or []}); save_()
+        st[key] = today; SW.update({k_: [round(w_, 4), today] for k_, w_ in ORD.get(key) or []}); AV.update(ORDV.get(key) or {}); save_()
     except Exception as e: print("ntfy lỗi", e)
 save_()
 keep = add(today, -60); nb = {(b_[0], b_[1]): b_ for b_ in BK["buys"] if (b_[0], b_[1]) not in CANCEL + WKC or f"cancel:{b_[0]}:{b_[1]}" not in st}   # tin huỷ chưa gửi được thì lượt sau gửi lại

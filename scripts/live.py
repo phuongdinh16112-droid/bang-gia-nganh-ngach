@@ -33,7 +33,7 @@ def hist(s, a, b):   # giá thật (chưa điều chỉnh) từ a tới b: {ngà
     except Exception as er: print("live: không lấy được giá", s, a, b, er); return None
 def adj(s, a, b):   # {ngày: (tham chiếu, cao, đóng, đóng điều chỉnh)}; CafeF trả tối đa ~30 phiên mỗi trang nên lấy nhiều trang
     e0, e1 = datetime.date.fromisoformat(a), datetime.date.fromisoformat(b); out = {}
-    for pg in range(1, 6):
+    for pg in range(1, 41):   # tới khi hết phiên: mã dẫn chỉ số có thể cầm trên 150 phiên
         u = f"https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol={s}&StartDate={e0:%m/%d/%Y}&EndDate={e1:%m/%d/%Y}&PageIndex={pg}&PageSize=30"
         try: a_ = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))["Data"]["Data"] or []
         except Exception as er: print("live LN: không lấy được giá", s, a, b, er); return None

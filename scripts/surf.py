@@ -29,8 +29,8 @@ def bars(s, a, b):   # {ngày: (tham chiếu, mở, cao, thấp, đóng, đóng 
         for r in r_: out[datetime.datetime.strptime(r["Ngay"], "%d/%m/%Y").date().isoformat()] = tuple(float(r.get(f) or 0) * 1000 for f in ("GiaThamChieu", "GiaMoCua", "GiaCaoNhat", "GiaThapNhat", "GiaDongCua", "GiaDieuChinh"))
         if len(r_) < 30 or len(out) == n: break
     return out
-def walk(B, sx, buy, sell, day, now=None, keep=False):   # trạng thái phần lướt tới hôm nay
-    """B: phiên đã đóng cửa; now: (tham chiếu, mở, cao, thấp, đóng) hôm nay hoặc None"""
+def walk(B, sx, buy, sell, day, now=None, keep=False, fund=None):   # trạng thái phần lướt tới hôm nay
+    """B: phiên đã đóng cửa; now: (tham chiếu, mở, cao, thấp, đóng) hôm nay hoặc None; fund(ngày): hôm đó máy có báo đặt chờ và có tiền không"""
     B = {d: v for d, v in B.items() if d < day and v[0] > 0 and v[4] > 0}; ds = sorted(d for d in B if d > buy)
     f = {d: (B[d][5] or B[d][4]) / B[d][4] for d in B}   # hệ số điều chỉnh cổ tức, chia tách
     if now and now[0]:
@@ -48,14 +48,14 @@ def walk(B, sx, buy, sell, day, now=None, keep=False):   # trạng thái phần 
         if d < buy: continue
         if pos is None and free <= d <= last and not (keep and run(d) is not False):
             lim = dn(ref * (1 - DN), sx)
-            if lo and lo < lim:   # thủng hẳn mức đặt mới coi là khớp
+            if lo and lo < lim and (fund is None or fund(d)):   # thủng hẳn mức đặt mới coi là khớp
                 px = min(op, lim) if op else lim
                 pos = {"got": d, "px": round(px), "t": px * (1 + UP), "f": f[d], "by": min(add(d, MAX), end)}
         elif pos and d > pos["got"]:
             t = up(pos["t"] * pos["f"] / f[d], sx); out = None
             if hi > t: out = ("chạm", t)
             elif d >= pos["by"] and d < day: out = ("hết hạn", cl)
-            if out: done.append([pos["got"], pos["px"], d, round(max(out[1], op) if out[0] == "chạm" else out[1]), out[0]]); pos = None; free = add(d, 3)
+            if out: q_ = max(out[1], op) if out[0] == "chạm" else out[1]; done.append([pos["got"], pos["px"], d, round(q_), out[0], round((q_ * f[d] / (pos["px"] * pos["f"]) - 1) * 100, 2)]); pos = None; free = add(d, 3)
     r = {"done": done}
     if pos:
         r.update(st="cam", got=pos["got"], px=pos["px"], tgt=up(pos["t"] * pos["f"] / f[max(f)], sx), by=pos["by"])
@@ -68,6 +68,13 @@ def walk(B, sx, buy, sell, day, now=None, keep=False):   # trạng thái phần 
     return r
 def today_ok(): return D.fromisoformat(today).weekday() < 5 and today not in HOL   # ngày nghỉ: bảng giá VPS vẫn trả phiên cũ, không coi là phiên hôm nay
 def main():
+    AF = "data/surfv.json"; AV = json.load(open(AF)) if os.path.exists(AF) else {}   # sổ phần mua thêm: {"nhóm:mã:ngày": [% vốn, giá mua, hạn bán, ngày bán, giá bán, % lãi]}; alert.py ghi % vốn khi gửi tin đặt chờ
+    def note(k, s, v):   # chép giá khớp, giá bán vào sổ
+        for g, p, o, q, _, r in v["done"]:
+            if f"{k}:{s}:{g}" in AV: AV[f"{k}:{s}:{g}"][1:] = [p, o, o, q, r]
+        if v["st"] == "cam" and f"{k}:{s}:{v['got']}" in AV: AV[f"{k}:{s}:{v['got']}"][1:3] = [v["px"], v["by"]]
+        return v
+    fd = lambda k, s: lambda d: f"{k}:{s}:{d}" in AV
     rd = lambda f: json.load(open(f)) if os.path.exists(f) else {}
     out = {"day": today, "x": {}, "y": {}}; LT = rd("data/live.json").get("t") or {}
     LG = [(v[11], v[0], v[9] or v[1], v[2]) for v in LT.values() if len(v) > 11 and v[7] is None and v[8] in ("chờ", "khớp") and v[1] < today < v[2]]   # nhóm tiền nhàn rỗi: theo sổ lệnh thật (chỉ mã đã báo, tính từ ngày khớp)
@@ -77,7 +84,7 @@ def main():
         for _, s, buy, sell in pk:
             q = Q.get(s) or {}; sx = {"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q.get("mc"), "HOSE"); n = lambda k: float(q.get(k) or 0) * 1000
             now = (n("r"), n("openPrice"), n("highPrice"), n("lowPrice"), n("lastPrice")) if q.get("r") and today_ok() else None
-            try: out["x"][s] = {**walk(bars(s, buy, today), sx, buy, sell, today, now), "sx": sx, "sell": sell}
+            try: out["x"][s] = {**note("L", s, walk(bars(s, buy, today), sx, buy, sell, today, now, fund=fd("L", s))), "sx": sx, "sell": sell}
             except Exception as e: print("lướt: không tính được", s, e)
     try: bk = {f"{b[0]}:{b[1]}": b[2] for b in rd("data/book.json").get("buys") or []}
     except Exception: bk = {}
@@ -91,7 +98,14 @@ def main():
         for k, s, buy, sell in G:
             q = Q.get(s) or {}; sx = {"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q.get("mc"), "HOSE"); n = lambda c: float(q.get(c) or 0) * 1000
             now = (n("r"), n("openPrice"), n("highPrice"), n("lowPrice"), n("lastPrice")) if q.get("r") and today_ok() else None
-            try: out["y"][f"{k}:{s}"] = {**walk(bars(s, add(buy, -30), today), sx, buy, sell, today, now, True), "sx": sx, "k": k, "s": s, "sell": sell}
+            try: out["y"][f"{k}:{s}"] = {**note(k, s, walk(bars(s, add(buy, -30), today), sx, buy, sell, today, now, True, fd(k, s))), "sx": sx, "k": k, "s": s, "sell": sell}
             except Exception as e: print("lướt: không tính được", s, e)
+    for k, a in AV.items():   # phần mua thêm bán cùng lúc mã gốc hết hạn: mã đã ra khỏi danh sách nên lấy giá đóng cửa ngày hết hạn
+        if a[1] and a[5] is None and a[2] < today:
+            try:
+                g = k.split(":"); H = {d: v for d, v in bars(g[1], g[2], today).items() if v[4] and v[0]}; o = min(d for d in H if a[2] <= d < today); c = lambda d: H[d][5] or H[d][4]
+                a[3:] = [o, round(H[o][4]), round((c(o) / c(g[2]) * H[g[2]][4] / a[1] - 1) * 100, 2)]
+            except Exception as e: print("lướt: chưa chốt được", k, e)
+    json.dump(AV, open(AF, "w"), ensure_ascii=False, indent=0)
     json.dump(out, open("data/surf.json", "w"), ensure_ascii=False); print("lướt:", {s: v["st"] + (" " + v["why"] if v.get("why") else "") for s, v in {**out["x"], **out["y"]}.items()})
 if __name__ == "__main__": main()

@@ -26,12 +26,15 @@ def run(now=None):
         if v[8] == "khớp" and v[7] is None and v[2] < add(today, -4): o.append(f"{v[0]} quá ngày bán {v[2][8:]}/{v[2][5:7]} chưa có giá bán")
         if not is_s(v[1]) or (v[2][0] != "9" and (not is_s(v[2]) or v[2] <= v[1])): o.append(f"{v[0]} ngày mua/bán không phải phiên giao dịch")
     if Q.get("buy", "9") < "2026-12-25": R += [("CQ", x["s"], Q["buy"], Q["qe"], Q.get("w", 0.05)) for x in Q.get("picks") or [] if f"CQ:{x['s']}:{Q['qe']}" not in T]
+    for k, a in rj("surfv.json").items():   # phần mua thêm khi giảm 6%
+        if a[1] and not a[3]: R.append(("LUOT", k.split(":")[1], k.split(":")[2], a[2], a[0]))
+        if a[1] and a[5] is None and a[2] < add(today, -4): o.append(f"phần mua thêm {k} quá hạn chưa có giá bán")
     d = today
     for _ in range(60):
         H = [r for r in R if r[2] <= d < r[3]]; t = sum(r[4] for r in H)
         if t > 1.002: o.append(f"tổng vốn {t * 100:.0f}% ngày {d[8:]}/{d[5:7]}"); break
         if len({r[1] for r in H}) > 12: o.append(f"{len({r[1] for r in H})} mã cùng lúc, quá 12"); break
-        if any(r[4] < 0.039 and r[0] != "SAP" for r in H): o.append("có lệnh dưới 4% vốn: " + ", ".join(sorted({r[1] for r in H if r[4] < 0.039 and r[0] != "SAP"}))); break
+        if any(r[4] < 0.039 and r[0] not in ("SAP", "LUOT") for r in H): o.append("có lệnh dưới 4% vốn: " + ", ".join(sorted({r[1] for r in H if r[4] < 0.039 and r[0] not in ("SAP", "LUOT")}))); break
         for g in MAXN:
             G = [r for r in H if r[0] == g]
             if len(G) > MAXN[g]: o.append(f"nhóm {g} có {len(G)} mã"); break

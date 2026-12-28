@@ -560,9 +560,9 @@ const t0Mode = () => true;   // lướt T+0: mở cửa sổ mua sớm hơn (≥
 // Lướt −1/2/3%, +1/2/3% mỗi ngày ĐÃ GỠ 26/12/2026 (tính đủ phí, khớp chắc: lỗ). Chỉ còn lướt phần mua thêm của mã lãi đột biến (data/surf.json, scripts/surf.py)
 // mã cổ tức, cuối quý, mua lúc sập đang cầm (surf.json → y): điểm quay, hoặc cầm khi mã chạy mạnh / gần ngày bán
 const surfY = (k, s) => { const S = TIN.sf, v = S && S.day === vnToday() && S.y ? S.y[k + ':' + s] : null; if (!v) return '';
-  return v.st === 'cho' ? ` · <b>chờ mua lướt ${fmtP(v.lim)}</b>` : v.st === 'cam' ? ` · <b>chờ bán lướt ${fmtP(v.tgt)}</b> (tới ${dmy(v.by).slice(0, 5)})` : v.why === 'manh' ? ' · <b>đang chạy mạnh: cầm, không quay</b>' : v.why === 'gan' ? ' · <b>gần ngày bán: cầm, không quay</b>' : ''; };
-const surfL = () => { const S = TIN.sf; if (!S || S.day !== vnToday()) return ''; const a = Object.entries(S.x || {}), w = a.filter(([, v]) => v.st === 'cho'), c = a.filter(([, v]) => v.st === 'cam');
-  return (w.length ? ' · <b>chờ mua lướt</b> ' + w.map(([s, v]) => `${esc(s)} ${fmtP(v.lim)}`).join(', ') : '') + (c.length ? ' · <b>chờ bán lướt</b> ' + c.map(([s, v]) => `${esc(s)} ${fmtP(v.tgt)} (tới ${dmy(v.by).slice(0, 5)})`).join(', ') : ''); };
+  return v.st === 'cho' ? (v.w ? ` · <b>chờ mua lướt ${fmtP(v.lim)} (${pcV(v.w)}% vốn)</b>` : '') : v.st === 'cam' ? ` · <b>chờ bán lướt ${fmtP(v.tgt)}</b> (tới ${dmy(v.by).slice(0, 5)})` : v.why === 'manh' ? ' · <b>đang chạy mạnh: cầm, không quay</b>' : v.why === 'gan' ? ' · <b>gần ngày bán: cầm, không quay</b>' : ''; };
+const surfL = () => { const S = TIN.sf; if (!S || S.day !== vnToday()) return ''; const a = Object.entries(S.x || {}), w = a.filter(([, v]) => v.st === 'cho' && v.w), c = a.filter(([, v]) => v.st === 'cam');
+  return (w.length ? ' · <b>chờ mua lướt</b> ' + w.map(([s, v]) => `${esc(s)} ${fmtP(v.lim)} (${pcV(v.w)}% vốn)`).join(', ') : '') + (c.length ? ' · <b>chờ bán lướt</b> ' + c.map(([s, v]) => `${esc(s)} ${fmtP(v.tgt)} (tới ${dmy(v.by).slice(0, 5)})`).join(', ') : ''); };
 document.addEventListener('change', (e) => { if (e.target && e.target.id === 'von') { try { localStorage.setItem('von', String(Math.max(0, +e.target.value || 0))); } catch {} drawTin(); } });
 function drawTin() {
   const d = TIN.d; if (!d) return;
