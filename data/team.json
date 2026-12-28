@@ -1,5 +1,5 @@
 {
-"at": "2026-12-28T08:14:55Z",
+"at": "2026-12-28T08:15:46Z",
 "s": {
 "gia": {
 "at": "2026-12-28T08:03:55Z",
@@ -14,15 +14,15 @@
 "n": "15 tin 24 giờ · 21 mã có tin đáng chú ý"
 },
 "san": {
-"at": "2026-12-28T06:57:49Z",
-"n": "1699 mã · 157 văn bản ĐHCĐ/HĐQT 10 ngày · 5 mã có cổ tức/thưởng lớn bất thường · 1 tài liệu cần đọc tay: TVD · 30 giao dịch tổ chức/nội bộ"
+"at": "2026-12-28T08:11:50Z",
+"n": "1699 mã · 160 văn bản ĐHCĐ/HĐQT 10 ngày · 6 mã có cổ tức/thưởng lớn bất thường · 1 tài liệu cần đọc tay: IDV · 30 giao dịch tổ chức/nội bộ"
 },
 "pt": {
-"at": "2026-12-28T06:57:59Z",
+"at": "2026-12-28T08:12:00Z",
 "n": "mổ xẻ 169 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-28T08:14:55Z",
+"at": "2026-12-28T08:15:46Z",
 "n": "Phòng 3 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -42,13 +42,13 @@
 "n": "Brent 88.26 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-28T08:14:55Z",
+"at": "2026-12-28T08:15:46Z",
 "n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-28T08:14:55Z",
+"at": "2026-12-28T08:15:46Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
@@ -61,6 +61,7 @@
 "Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
 ],
 "sot": [
+"https://cafef.vn/du-lieu/IDV-3047145/idv-tai-lieu-hop-dai-hoi-dong-co-dong.chn",
 "https://cafef.vn/du-lieu/TVD-3049791/tvd-nghi-quyet-dai-hoi-dong-co-dong-bat-thuong-nam-2026-lan-3.chn",
 "https://cafef.vn/du-lieu/HEC-3050042/hec-tai-lieu-hop-dai-hoi-dong-co-dong.chn",
 "https://cafef.vn/du-lieu/BHN-3049423/bhn-bien-ban-kiem-phieu-va-nghi-quyet-dhdcd-ve-viec-lay-y-kien-co-dong-bang-van-ban.chn",
