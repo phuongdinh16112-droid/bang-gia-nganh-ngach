@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T03:15:24Z",
+ "at": "2026-12-28T03:53:26Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.07,
-  "c20": -11.2,
+  "px": 88.19,
+  "c20": -11.0,
   "ma50": false
  },
  "vni": {
@@ -152,6 +152,14 @@
   "Cước vận tải / container: cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn."
  ],
  "news": [
+  {
+   "t": "Xử lý mã số thuế “treo” trên 10 năm",
+   "u": "https://cafef.vn/xu-ly-ma-so-thue-treo-tren-10-nam-188261228094630265.chn"
+  },
+  {
+   "t": "Thuế TP.HCM cảnh báo loạt mốc thời gian quan trọng khi quyết toán thuế 2026: Có khoản được miễn nhưng vẫn phải nộp hồ sơ",
+   "u": "https://cafef.vn/thue-tphcm-canh-bao-loat-moc-thoi-gian-quan-trong-khi-quyet-toan-thue-2026-co-khoan-duoc-mien-nhung-van-phai-nop-ho-so-188261228094748046.chn"
+  },
   {
    "t": "5 chính sách BHYT được trông chờ trong năm 2027 giúp người dân giảm chi tiền túi",
    "u": "https://cafef.vn/5-chinh-sach-bhyt-duoc-trong-cho-trong-nam-2027-giup-nguoi-dan-giam-chi-tien-tui-188261228094211412.chn"
@@ -345,12 +353,16 @@
    "u": "https://cafef.vn/viet-nam-thanh-cong-xay-2-cong-trinh-lon-nhat-dong-nam-a-tai-2-tinh-sat-vach-nhau-188261225150347995.chn"
   },
   {
-   "t": "TPHCM: Cần Giờ sắp có đường bộ kết nối trực tiếp qua cao tốc Bến Lức - Long Thành",
-   "u": "https://cafef.vn/tphcm-can-gio-sap-co-duong-bo-ket-noi-truc-tiep-qua-cao-toc-ben-luc-long-thanh-188261225134831543.chn"
+   "t": "Vì sao thành phố New York lại có chữ \"New\" (Mới)? Vậy \"Old York\" (York cũ) nằm ở đâu?",
+   "u": "https://cafef.vn/vi-sao-thanh-pho-new-york-lai-co-chu-new-moi-vay-old-york-york-cu-nam-o-dau-188261228094528678.chn"
   },
   {
-   "t": "Công an đề nghị 218 chủ xe vi phạm nhanh chóng nộp phạt nguội theo Nghị định 168",
-   "u": "https://cafef.vn/cong-an-de-nghi-218-chu-xe-vi-pham-nhanh-chong-nop-phat-nguoi-theo-nghi-dinh-168-188261225140226873.chn"
+   "t": "Cựu lãnh đạo quân đội Ukraine cảnh báo năm 2027 là bước ngoặt của châu Âu",
+   "u": "https://cafef.vn/cuu-lanh-dao-quan-doi-ukraine-canh-bao-nam-2027-la-buoc-ngoat-cua-chau-au-188261228092758179.chn"
+  },
+  {
+   "t": "Nhóm nghị sĩ Mỹ lên tiếng về chính sách của Nhà Trắng đối với Cuba",
+   "u": "https://cafef.vn/nhom-nghi-si-my-len-tieng-ve-chinh-sach-cua-nha-trang-doi-voi-cuba-188261228091046869.chn"
   },
   {
    "t": "Tổng thống Trump: FED là kẻ thù nguy hiểm nhất của nước Mỹ",
@@ -459,25 +471,13 @@
   {
    "t": "Đằng sau những gia sản hàng tỷ USD là cách nuôi dạy con đặc biệt của các tỷ phú: Người thừa kế từng làm bồi bàn, thu ngân từ năm 17 tuổi",
    "u": "https://cafef.vn/dang-sau-nhung-gia-san-hang-ty-usd-la-cach-nuoi-day-con-dac-biet-cua-cac-ty-phu-nguoi-thua-ke-tung-lam-boi-ban-thu-ngan-tu-nam-17-tuoi-188261227090556114.chn"
-  },
-  {
-   "t": "Phát hiện tín hiệu vô tuyến bí ẩn, hé lộ thế giới ngoài Hệ Mặt Trời",
-   "u": "https://cafef.vn/phat-hien-tin-hieu-vo-tuyen-bi-an-he-lo-the-gioi-ngoai-he-mat-troi-188261222162901663.chn"
-  },
-  {
-   "t": "Nga hé lộ chiến dịch giải cứu \"nghẹt thở\" tàu 10.400 tấn mắc kẹt tại Greenland",
-   "u": "https://cafef.vn/nga-he-lo-chien-dich-giai-cuu-nghet-tho-tau-10400-tan-mac-ket-tai-greenland-18826122708525582.chn"
-  },
-  {
-   "t": "Trung Quốc phát triển vật liệu cách nhiệt siêu mỏng, chịu nhiệt 1.000°C",
-   "u": "https://cafef.vn/trung-quoc-phat-trien-vat-lieu-cach-nhiet-sieu-mong-chiu-nhiet-1000c-188261226235920503.chn"
   }
  ],
  "hh": {
-  "brent": -11.2,
-  "brent_px": 88.01,
-  "gas": -4.3,
-  "gas_px": 2.967,
+  "brent": -11.0,
+  "brent_px": 88.24,
+  "gas": -4.5,
+  "gas_px": 2.96,
   "act": [
    "Nhựa"
   ],
@@ -490,18 +490,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (15 bài, vd: “Hình ảnh mới nhất bên trong ga hành khách sân bay Long Thành”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (14 bài, vd: “Hình ảnh mới nhất bên trong ga hành khách sân bay Long Thành”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nga tấn công nhà máy nhiệt điện Kiev, đánh trúng tàu hàng quân sự”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (4 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại bán ròng (1 bài, vd: “Một cổ phiếu VN30 bất ngờ bị khối ngoại bán ròng gần 500 tỷ đồng phiên”) Áp lực bán từ khối ngoại.",
-  "Brent -11,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -11,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 15,
+   "n": 14,
    "ex": "Hình ảnh mới nhất bên trong ga hành khách sân bay Long Thành",
    "u": "https://cafef.vn/hinh-anh-moi-nhat-ben-trong-ga-hanh-khach-san-bay-long-thanh-188261228075211412.chn",
    "plus": [
