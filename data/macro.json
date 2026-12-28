@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T07:43:29Z",
+ "at": "2026-12-28T07:46:34Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.79,
+  "px": 88.81,
   "c20": -10.4,
   "ma50": false
  },
@@ -353,6 +353,10 @@
    "u": "https://cafef.vn/ha-noi-du-kien-hon-15000-ty-dong-giai-phong-mat-bang-du-an-duong-sat-lao-cai-ha-noi-hai-phong-18826122607371451.chn"
   },
   {
+   "t": "Chỉ có thể là Nhật Bản: Shipper vẫn đạp xe giao đồ ăn giữa bão tuyết",
+   "u": "https://cafef.vn/chi-co-the-la-nhat-ban-shipper-van-dap-xe-giao-do-an-giua-bao-tuyet-188261228134216707.chn"
+  },
+  {
    "t": "Cameroon: Giẫm đạp kinh hoàng tại concert, hơn 50 người thương vong",
    "u": "https://cafef.vn/cameroon-giam-dap-kinh-hoang-tai-concert-hon-50-nguoi-thuong-vong-188261228134400038.chn"
   },
@@ -467,17 +471,13 @@
   {
    "t": "Biến chó lạc thành 'sao mạng', người tốt bụng bị chủ cũ kiện",
    "u": "https://cafef.vn/bien-cho-lac-thanh-sao-mang-nguoi-tot-bung-bi-chu-cu-kien-188261227163953569.chn"
-  },
-  {
-   "t": "Nga tấn công nhà máy nhiệt điện Kiev, đánh trúng tàu hàng quân sự",
-   "u": "https://cafef.vn/nga-tan-cong-nha-may-nhiet-dien-kiev-danh-trung-tau-hang-quan-su-188261226142703728.chn"
   }
  ],
  "hh": {
   "brent": -10.4,
-  "brent_px": 88.79,
-  "gas": -6.0,
-  "gas_px": 2.915,
+  "brent_px": 88.81,
+  "gas": -6.2,
+  "gas_px": 2.907,
   "act": [
    "Nhựa"
   ],
