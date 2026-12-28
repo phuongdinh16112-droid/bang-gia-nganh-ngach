@@ -64,6 +64,17 @@ def verdict(r, lq, strong, warn=None):   # đã tăng > 70% trong một năm: VN
     if n < 6: return "Chờ thêm"
     if not strong and (r.get("r250") or 0) >= 70: return "Đã chạy xa"
     return "Đáng mua" if strong else "Đạt, chờ VNI khoẻ"
+def tien(s, I, P):
+    """Chỉ để đọc, KHÔNG đổi 6 câu: tiền kinh doanh 4 quý có theo kịp lãi không, lãi có dựa vào tiền gửi/cho vay không (1.506 lần lãi tăng mạnh 2016–2026: đạt thì hơn 1–2,5 điểm sau 35 phiên, nhỏ nên chưa đủ làm luật)"""
+    o = []; pt = I.get("15") or {}; ks = [prev(P, j) for j in range(4)]; fi = (I.get("6") or {}).get(P) or 0
+    if pt.get(P) and pt[P] > 0 and fi >= .2 * pt[P]: o.append(f"tiền gửi, cho vay góp {vn(fi / pt[P] * 100)}% lãi quý")
+    for ty in (4, 3):
+        a = rows(s, ty, P, 4)
+        v = next((a[0][i] for i, n in a[1].items() if "thuần từ hoạt động kinh doanh" in n.lower() and a[0][i]), None) if a else None
+        if v and all(k in v for k in ks) and all(k in pt for k in ks):
+            c, l = sum(v[k] for k in ks) / 1e9, sum(pt[k] for k in ks) / 1e9
+            o.append(f"tiền kinh doanh 4 quý {vn(c)} tỷ trên lãi trước thuế {vn(l)} tỷ" + (", tiền chưa về" if c < .5 * l else "")); break
+    return o
 def review(s, today, full=True):
     """full=False: chỉ tải thêm cân đối và giá khi câu 1 đạt (đỡ tải khi quét cả danh sách lãi tăng)"""
     k = last(today); a = rows(s, 2, k, 8)
@@ -80,6 +91,9 @@ def review(s, today, full=True):
     r = judge(I, b and b[0], C, f.get("SharesOutstanding"))
     if r and len(q) >= 21:
         r.update(lq=round(sum(x["Volume"] * x["Close"] for x in q[-20:]) / 20 / 1e9, 2), px=q[-1]["Close"], r20=round((C[-1] / C[-21] - 1) * 100, 1), r5=round((C[-1] / C[-6] - 1) * 100, 1), r60=round((C[-1] / C[-min(61, len(C))] - 1) * 100, 1), r250=round((C[-1] / C[0] - 1) * 100))
+        if sum(r["ok"]) >= 5:
+            try: r["ly"] += tien(s, I, P)
+            except Exception as e: print("đọc dòng tiền lỗi", s, repr(e)[:80])   # chỉ là thông tin thêm, không được làm rớt mã
         if r["r250"] >= 70: r["ly"].append(f"giá đã tăng {vn(r['r250'])}% trong một năm")
     return r
 if __name__ == "__main__":
