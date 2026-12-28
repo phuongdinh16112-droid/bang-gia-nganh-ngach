@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T13:37:35Z",
+ "at": "2026-12-28T14:17:58Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.51,
-  "c20": -10.7,
+  "px": 88.35,
+  "c20": -10.9,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/mo-rong-nguon-cai-cach-tien-luong-khong-de-no-luong-can-bo-cong-chuc-188261226134207614.chn"
   },
   {
+   "t": "300 tàu được cho là hư hại! Nga tập kích Ukraine lúc 0h14 bằng \"tên lửa bí mật\" – Bộ trưởng Belousov ký lệnh quan trọng",
+   "u": "https://cafef.vn/300-tau-duoc-cho-la-hu-hai-nga-tap-kich-ukraine-luc-0h14-bang-ten-lua-bi-mat-bo-truong-belousov-ky-lenh-quan-trong-188261228210410754.chn"
+  },
+  {
    "t": "Nga gửi tin không vui cho châu Âu",
    "u": "https://cafef.vn/nga-gui-tin-khong-vui-cho-chau-au-18826122817315305.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Ông Putin ca ngợi quan hệ với ông Trump, hy vọng xung đột Ukraine sớm kết thúc",
    "u": "https://cafef.vn/ong-putin-ca-ngoi-quan-he-voi-ong-trump-hy-vong-xung-dot-ukraine-som-ket-thuc-188261228074007178.chn"
-  },
-  {
-   "t": "19.720 tấm gương được xếp thành hình tròn khổng lồ, láng giềng Việt Nam chính thức vận hành nhà máy điện 170 triệu kWh, phát năng lượng cả ngày lẫn đêm",
-   "u": "https://cafef.vn/19720-tam-guong-duoc-xep-thanh-hinh-tron-khong-lo-lang-gieng-viet-nam-chinh-thuc-van-hanh-nha-may-dien-170-trieu-kwh-phat-nang-luong-ca-ngay-lan-dem-188261227230145606.chn"
   }
  ],
  "hh": {
-  "brent": -10.7,
-  "brent_px": 88.51,
-  "gas": -6.6,
-  "gas_px": 2.895,
+  "brent": -10.9,
+  "brent_px": 88.35,
+  "gas": -8.7,
+  "gas_px": 2.83,
   "act": [
    "Nhựa"
   ],
@@ -492,11 +492,11 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (10 bài, vd: “Tin chọn nhà thầu Trung Quốc, đường sắt 20.000 tỷ đồng của Việt Nam sở”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Tổng thống Donald Trump: Quân đội Mỹ đã tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Tổng thống Donald Trump: Quân đội Mỹ đã tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin dịch bệnh (2 bài, vd: “Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Qu”) Bất lợi cho Dịch vụ hàng không.",
-  "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -10,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
+  "Brent -10,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
@@ -514,7 +514,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 4,
+   "n": 3,
    "ex": "Tổng thống Donald Trump: Quân đội Mỹ đã tấn công Cuba",
    "u": "https://cafef.vn/tong-thong-donald-trump-quan-doi-my-da-tan-cong-cuba-188261228151231498.chn",
    "plus": [
@@ -550,18 +550,6 @@
     "Dịch vụ hàng không"
    ],
    "ch": "dịch lan rộng → du lịch, hàng không giảm ngay; dược, thiết bị y tế tăng cầu"
-  },
-  {
-   "th": "Cước vận tải / container",
-   "n": 1,
-   "ex": "Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực",
-   "u": "https://cafef.vn/cuoc-tau-va-phu-phi-tang-doanh-nghiep-xuat-khau-them-ap-luc-188261226085437908.chn",
-   "plus": [
-    "Vận tải biển",
-    "Cảng biển"
-   ],
-   "minus": [],
-   "ch": "cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn"
   },
   {
    "th": "Khối ngoại mua ròng",
