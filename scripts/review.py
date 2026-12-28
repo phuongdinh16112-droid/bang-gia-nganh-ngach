@@ -79,7 +79,7 @@ def review(s, today, full=True):
     q = sorted((x for x in q if x.get("Close")), key=lambda x: x["Date"]); C = [x["Close"] / (x.get("AdjRatio") or 1) for x in q]
     r = judge(I, b and b[0], C, f.get("SharesOutstanding"))
     if r and len(q) >= 21:
-        r.update(lq=round(sum(x["Volume"] * x["Close"] for x in q[-20:]) / 20 / 1e9, 2), px=q[-1]["Close"], r20=round((C[-1] / C[-21] - 1) * 100, 1), r5=round((C[-1] / C[-6] - 1) * 100, 1), r250=round((C[-1] / C[0] - 1) * 100))
+        r.update(lq=round(sum(x["Volume"] * x["Close"] for x in q[-20:]) / 20 / 1e9, 2), px=q[-1]["Close"], r20=round((C[-1] / C[-21] - 1) * 100, 1), r5=round((C[-1] / C[-6] - 1) * 100, 1), r60=round((C[-1] / C[-min(61, len(C))] - 1) * 100, 1), r250=round((C[-1] / C[0] - 1) * 100))
         if r["r250"] >= 70: r["ly"].append(f"giá đã tăng {vn(r['r250'])}% trong một năm")
     return r
 if __name__ == "__main__":

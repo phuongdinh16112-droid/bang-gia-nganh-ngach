@@ -75,7 +75,7 @@ def flow(s):   # dòng tiền 60 phiên: thanh khoản, giá đã chạy, phiên
     C = [x.get("GiaDieuChinh") or x["GiaDongCua"] for x in a]; V = [x.get("GiaTriKhopLenh") or 0 for x in a]
     a20 = statistics.mean(V[-25:-5]) or 1e-9
     vr = max((V[k] / a20, (C[k] / C[k - 1] - 1) * 100) for k in range(len(a) - 5, len(a)))
-    return s, {"lq": round(statistics.mean(V[-20:]), 2), "r5": round((C[-1] / C[-6] - 1) * 100, 1), "r20": round((C[-1] / C[-21] - 1) * 100, 1),
+    return s, {"lq": round(statistics.mean(V[-20:]), 2), "r5": round((C[-1] / C[-6] - 1) * 100, 1), "r20": round((C[-1] / C[-21] - 1) * 100, 1), "r60": round((C[-1] / C[0] - 1) * 100, 1),
                "vr": round(vr[0], 1), "vu": round(vr[1], 1), "hi": round((C[-1] / max(C) - 1) * 100, 1), "px": a[-1]["GiaDongCua"] * 1000}
 with ThreadPoolExecutor(6) as ex: F = dict(ex.map(flow, cand))
 items = []
@@ -109,12 +109,13 @@ have = {z["s"]: z for z in items}; q_ = EARN.get("wq", "")
 for x in EARN.get("wide") or []:   # mã lãi thật mà chưa có tin nào khác
     r = RV.get(x["s"])
     if x["s"] in have or not r or "lq" not in r: continue
-    have[x["s"]] = {"s": x["s"], "sc": 0, "why": [[T, f"lãi {q_}", "", 0]], "fl": f"thanh khoản ~{vn(r['lq'])} tỷ/phiên · 20 phiên {'+' if r['r20'] > 0 else ''}{vn(r['r20'])}%", "cap": round(r["lq"] * 0.2 * 3 * 1000), "lq": r["lq"], "r20": r["r20"], "r5": r["r5"], "px": r["px"]}
+    have[x["s"]] = {"s": x["s"], "sc": 0, "why": [[T, f"lãi {q_}", "", 0]], "fl": f"thanh khoản ~{vn(r['lq'])} tỷ/phiên · 20 phiên {'+' if r['r20'] > 0 else ''}{vn(r['r20'])}%", "cap": round(r["lq"] * 0.2 * 3 * 1000), "lq": r["lq"], "r20": r["r20"], "r60": r["r60"], "r5": r["r5"], "px": r["px"]}
 SIX = [{"s": x["s"], "pg": x["pg"] if not x.get("tag") else 1, "q": r["q"], "lq": r["lq"], "px": r["px"]} for x in EARN.get("wide") or [] for r in [RV.get(x["s"])] if r and sum(r["ok"]) == 6 and r.get("lq", 0) >= 2 and not wn(x["s"])]   # đạt đủ 6 câu: scripts/six.py lập lệnh
 items = []
 for s, z in have.items():
     r = RV.get(s); w = wn(s)
     z["v"] = review.verdict(r, z["lq"], strong, w); z["n"] = sum(r["ok"]) if r else 0; z["ok"] = r["ok"] if r else []; z["pe"] = r["pe"] if r else None; z["q"] = r["q"] if r else ""
+    if z.get("r60") is None and r: z["r60"] = r.get("r60")   # chỉ để xếp nhóm trên trang (đã chạy ≥25% trong 60 phiên), không đổi kết luận z["v"] mà lệnh đang dùng
     z["ly"] = (["đang bị cảnh báo"] if w else []) + ((r["ly"] or r["tot"]) if r and z["v"] == "Bỏ" else (r["tot"] + r["ly"]) if r else ["ngân hàng hoặc thiếu báo cáo"])
     if z["v"] == "Khó mua bán": z["ly"].append(f"chỉ khớp ~{vn(z['lq'])} tỷ/phiên")
     if z["lq"] < 0.5: continue   # gần như không khớp lệnh

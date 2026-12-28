@@ -159,6 +159,7 @@ def analyse(x):   # phân tích: giá đã chạy bao nhiêu từ ngày văn b�
     if b and z:
         x["run"] = round((z[0][2] / b[0][2] - 1) * 100, 1)   # giá điều chỉnh: không tính phần giảm do chia cổ tức/thưởng
         x["ex"] = abs((z[0][1] / b[0][1]) - (z[0][2] / b[0][2])) > 0.03   # giá thật lệch giá điều chỉnh: đã qua ngày chốt quyền
+        x["r60"] = round((z[0][2] / z[-1][2] - 1) * 100, 1)   # đã chạy bao nhiêu trong 60 phiên, kể cả trước khi có văn bản
         if x.get("cash"): x["dy"] = round(x["cash"] * 100 / b[0][1] * 100, 1)   # tỷ suất theo giá ngày văn bản
     x["cap"] = round(x["lq"] * 0.2 * 3 * 1000) if x.get("lq") is not None else None
     w = []
@@ -194,7 +195,7 @@ for v in sorted([{**v, "u": u} for u, v in cache.items() if v.get("cash")] + TAY
     if not px.get(s_) or v["cash"] * 100 / px[s_] < 0.08: continue
     x = analyse({"s": s_, "d": v["d"], "t": v["t"], "u": v["u"], "cash": v["cash"], "dy": 0, "bon": 0, "px": px[s_], "lq": lq.get(s_), "cho": v.get("cho"), "exd": EXD.get(s_)})
     if x["dy"] < 10 or x["ex"] or (x["lq"] or 0) < 0.02 or (x["run"] or 0) >= 20 or (x["exd"] and sess(x["exd"]) < 3): continue
-    if s_ not in canh or x["cash"] > canh[s_]["cash"]: canh[s_] = {k: x[k] for k in ("s", "d", "t", "u", "cash", "dy", "px", "lq", "run", "cap", "cho", "exd")}
+    if s_ not in canh or x["cash"] > canh[s_]["cash"]: canh[s_] = {k: x[k] for k in ("s", "d", "t", "u", "cash", "dy", "px", "lq", "run", "r60", "cap", "cho", "exd")}
 canh = sorted(canh.values(), key=lambda x: -x["dy"])[:8]
 if MERGE and nm < 6: GD = {**{k: v for k, v in (old.get("gd") or {}).items() if k.split(":")[1] >= today.isoformat()}, **GD}   # thiếu phần của máy nào thì giữ lịch GDKHQ lần trước
 topic = os.environ.get("NTFY_TOPIC")
@@ -203,7 +204,8 @@ def day_(ti, bo, u, pr=4):
     try:
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": ti, "message": bo, "priority": pr, "tags": ["eyes"], "click": u}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20); return True
     except Exception as e: print("ntfy lỗi", e)
-for x in canh:   # mỗi mã một tin, một lần
+for x in canh:   # mỗi mã một tin, một lần; đã chạy ≥25% trong 60 phiên thì không báo (kiểm định 2016–2026: bỏ 3 lần tốt nhất còn −3 tới −4% ở nhóm 25–40%)
+    if x.get("r60") is None or x["r60"] >= 25: continue
     k = f"canh:{x['s']}:{x['cash']:.0f}"
     if k in sent or not (topic or ghnote.on()): continue
     if day_(f"CANH MUA {x['s']}: chia {x['cash'] * 100:,.0f}đ (~{x['dy']:.0f}% giá)".replace(",", "."), f"Giá {x['px']:,.0f}. Mua tối đa ~{x['cap']:,} tr trong 3 phiên. ".replace(",", ".") + (f"{x['cho']}. " if x.get("cho") else "") + "Chỉ để canh, chưa phải lệnh của máy.", x["u"]): sent.update({k, f"{x['s']}:{x['d']}"})
