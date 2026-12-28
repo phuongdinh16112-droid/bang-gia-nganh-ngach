@@ -1,5 +1,5 @@
 {
-"at": "2026-12-28T14:20:59Z",
+"at": "2026-12-28T14:53:57Z",
 "s": {
 "gia": {
 "at": "2026-12-28T08:03:55Z",
@@ -10,19 +10,19 @@
 "n": "94 mã"
 },
 "tin": {
-"at": "2026-12-28T14:20:20Z",
+"at": "2026-12-28T14:52:23Z",
 "n": "30 tin 24 giờ · 22 mã có tin đáng chú ý"
 },
 "san": {
-"at": "2026-12-28T14:15:38Z",
+"at": "2026-12-28T14:36:54Z",
 "n": "1699 mã · 109 văn bản ĐHCĐ/HĐQT 10 ngày · 6 mã có cổ tức/thưởng lớn bất thường · 30 giao dịch tổ chức/nội bộ"
 },
 "pt": {
-"at": "2026-12-28T14:15:54Z",
+"at": "2026-12-28T14:37:14Z",
 "n": "mổ xẻ 169 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-28T14:20:59Z",
+"at": "2026-12-28T14:53:57Z",
 "n": "Phòng 3 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -30,21 +30,21 @@
 "n": "589 mã đã soát, 417 mã có cờ"
 },
 "sig": {
-"at": "2026-12-28T14:20:29Z",
+"at": "2026-12-28T14:52:34Z",
 "n": "30 mã sắp GDKHQ đang theo dõi"
 },
 "vm": {
-"at": "2026-12-28T14:20:29Z",
-"n": "Brent 88.34 USD · VN-Index dưới MA50"
+"at": "2026-12-28T14:52:34Z",
+"n": "Brent 88.0 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-28T14:20:59Z",
+"at": "2026-12-28T14:53:57Z",
 "n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-28T14:20:59Z",
+"at": "2026-12-28T14:53:57Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }

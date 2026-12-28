@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T14:20:29Z",
+ "at": "2026-12-28T14:52:34Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.34,
-  "c20": -10.9,
+  "px": 88.0,
+  "c20": -11.2,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/mo-rong-nguon-cai-cach-tien-luong-khong-de-no-luong-can-bo-cong-chuc-188261226134207614.chn"
   },
   {
+   "t": "Nga có ưu thế không thể tranh cãi",
+   "u": "https://cafef.vn/nga-co-uu-the-khong-the-tranh-cai-188261228210753088.chn"
+  },
+  {
    "t": "300 tàu được cho là hư hại! Nga tập kích Ukraine lúc 0h14 bằng \"tên lửa bí mật\" – Bộ trưởng Belousov ký lệnh quan trọng",
    "u": "https://cafef.vn/300-tau-duoc-cho-la-hu-hai-nga-tap-kich-ukraine-luc-0h14-bang-ten-lua-bi-mat-bo-truong-belousov-ky-lenh-quan-trong-188261228210410754.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Phát hiện chiến hạm chìm nghi chứa kho vàng trị giá 36.000 tỷ đồng, quan chức lập tức vào cuộc",
    "u": "https://cafef.vn/phat-hien-chien-ham-chim-nghi-chua-kho-vang-tri-gia-36000-ty-dong-quan-chuc-lap-tuc-vao-cuoc-188261228082221688.chn"
-  },
-  {
-   "t": "Ông Putin ca ngợi quan hệ với ông Trump, hy vọng xung đột Ukraine sớm kết thúc",
-   "u": "https://cafef.vn/ong-putin-ca-ngoi-quan-he-voi-ong-trump-hy-vong-xung-dot-ukraine-som-ket-thuc-188261228074007178.chn"
   }
  ],
  "hh": {
-  "brent": -10.9,
-  "brent_px": 88.34,
-  "gas": -8.8,
-  "gas_px": 2.826,
+  "brent": -11.2,
+  "brent_px": 88.06,
+  "gas": -10.4,
+  "gas_px": 2.777,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (3 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin dịch bệnh (2 bài, vd: “Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Qu”) Bất lợi cho Dịch vụ hàng không.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -10,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -11,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
