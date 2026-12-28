@@ -65,5 +65,8 @@ def run(now=None):
         so = soat("data/")
         if so: o.append(f"nhật ký kiểm định có {len(so)} lỗi: {so[0]}")
     except Exception as e: o.append(f"bộ soát nhật ký lỗi {e}")
+    try:
+        import khoa; o += khoa.loi()
+    except Exception as e: o.append(f"bộ khoá luật lỗi {e}")
     return list(dict.fromkeys(o))
 if __name__ == "__main__": print(run() or "ổn")

@@ -16,4 +16,4 @@ def duyet(d):   # "loai": "sua" (sửa luật có sẵn) hoặc "them" (thêm m�
         if k == "goc" and round(max(b[0] - a[0], b[2] - a[2]), 2) <= SAI: loi.append(f"lãi thêm không đáng kể: {a[0]} → {b[0]}, từ 2022 {a[2]} → {b[2]}")
     return loi + [f"chưa xác nhận: {n}" for k, n in XN.items() if x.get(k) is not True]
 if __name__ == "__main__":
-    l = duyet(json.load(open(sys.argv[1]))); print("ĐẠT" if not l else "KHÔNG ĐẠT\n- " + "\n- ".join(l)); sys.exit(bool(l))
+    l = duyet(json.load(open(sys.argv[1]))); print(("ĐẠT, nhưng luật đang khoá: chỉ ghi lại, chưa đưa vào máy" if __import__("khoa").khoa() else "ĐẠT") if not l else "KHÔNG ĐẠT\n- " + "\n- ".join(l)); sys.exit(bool(l))

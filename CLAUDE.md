@@ -18,6 +18,12 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 - Viết luật thử đúng như máy chạy thật trước khi đo, nhất là phiên nào được dùng để xét. Đã từng sai: 27/12/2026 xét VN-Index sớm một phiên, khuyên đổi luật mã dẫn rồi phải rút lại.
 - Chủ trang không phải nhắc "backtest". Nếu họ phải nhắc thì bước này đã bị bỏ qua.
 
+## Luật máy đang khoá (chủ trang chốt 28/12/2026)
+
+- Không đổi luật mua bán, tỷ trọng, cắt lỗ. Chỉ được sửa lỗi. Danh sách và tiến độ: `python3 scripts/khoa.py`.
+- Mở khoá khi đủ 30 lệnh cổ tức thật đã đóng và 2 đợt lãi đột biến thật đã đóng, và phải do chủ trang quyết. Chủ trang đòi đổi luật sớm hơn thì nhắc đang khoá, hỏi có mở khoá không rồi mới làm.
+- Ý mới vẫn được kiểm định, nhưng để riêng, không đưa vào máy. Bỏ nhóm cuối quý từ 2027 đã chốt trước ngày khoá, vẫn áp dụng.
+
 ## Luật chung
 
 - Thước đo duy nhất là lãi của cả tài khoản và mức sụt sâu nhất. Không khuyên gì khi chưa có số kiểm định.
