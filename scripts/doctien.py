@@ -2,7 +2,7 @@
 # parse(chữ) -> (cổ tức tiền % mệnh giá, thưởng cổ phiếu %, đoạn trích); chac(chữ, số) -> (số cách ghi độc lập khớp nhau, câu đáng nghi).
 # Số chỉ được dùng khi khớp từ 2 cách ghi và không có câu đáng nghi; còn lại phải đọc tay. Sửa file này phải chạy: python3 scripts/thu_tien.py và thu_doc.py
 import re
-VER = 6   # số bản bộ đọc: sửa cách đọc thì tăng, sổ đã đọc bằng bản cũ sẽ được đọc lại
+VER = 7   # số bản bộ đọc: sửa cách đọc thì tăng, sổ đã đọc bằng bản cũ sẽ được đọc lại
 def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
     x = x.strip()
     if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x): return float(x.replace(".", "").replace(",", "."))
@@ -55,18 +55,19 @@ NGHI = re.compile(r"t[ốôó]i [đd]a|không (?:thống nhất |được )?thô
 def chac(t, c):   # soát lại số vừa đọc: đếm số cách ghi độc lập cùng ra một số (đồng/cp, %, tổng tiền chia số cổ phiếu) và câu làm số đó chưa chắc. Dưới 2 cách hoặc có câu nghi thì phải đọc tay (28/12/2026: DGW đọc nhầm phiếu bầu 100% thành cổ tức 10.000đ)
     if not c: return 0, ""
     tl = re.sub(r"b[ằăâ]ng ti[êềễếé]n\b", "bằng tiền", re.sub(r"c[ỗốồổôỏ] phi[ếêềểễé]u|c[ỗốồổôỏ] ph[ầâấă]n", "cổ phiếu", re.sub(r"c[ỗốồổôỏó] t[ứửừựưữ]c", "cổ tức", " ".join(t.split()).lower())))
+    phieu = lambda i: bool(re.search(r"cổ tức (?:năm \d{4} )?bằng cổ phiếu(?:(?!tiền).){0,150}$", tl[max(0, i - 190):i]))   # số đi liền sau "cổ tức bằng cổ phiếu ... tỷ lệ" là phần trả bằng cổ phiếu (LSS 11/2022: 6,5%)
     A = c * 100; near_ = lambda x: abs(x - A) <= max(1, A * .001); vt = []; k = set()
     for m in re.finditer(N_ + r"\s*(?:đ[ồôổ]ng|đ|vnđ)\s*(?:/|trên|một|cho)?\s*(?:0?1|một|mỗi)?\s*(?:cổ phiếu|cp)|nhận\s*(?:được\s*)?" + N_ + r"\s*đ", tl):
         if near_(num(m[1] or m[2])) and not (A == 10000 and "nhận" not in m[0]): k.add("dong"); vt.append(m.start())
     for m in ENG.finditer(tl):
         if near_(num((m[1] or m[2]).rstrip(".,"))): k.add("dong"); vt.append(m.start())
     for m in re.finditer(N_ + r"\s*%", tl):
-        if abs(num(m[1]) - c) <= max(.006, c * .001) and not PHI.search(tl[m.start():m.end() + 14]) and "cổ tức" in tl[max(0, m.start() - 260):m.end() + 160]: k.add("pt"); vt.append(m.start())
+        if abs(num(m[1]) - c) <= max(.006, c * .001) and not PHI.search(tl[m.start():m.end() + 14]) and not phieu(m.start()) and "cổ tức" in tl[max(0, m.start() - 260):m.end() + 160]: k.add("pt"); vt.append(m.start())
     if c > 100 and round(c, 1) != c and sum(1 for m in re.finditer(N_ + r"\s*%", tl) if abs(num(m[1]) - c) < .006 and re.search(r"cổ tức|dividend|bằng tiền|in cash", tl[max(0, m.start() - 160):m.end() + 90])) >= 2: k.add("lap")   # "254,0932%" lặp lại nhiều chỗ: trên 100% và lẻ thì không thể là tỷ lệ phiếu (CLM 11/2026)
     cp = {num(m[1]) for m in re.finditer(r"(\d{1,3}(?:\.\d{3}){2,3})\s*(?:cổ phiếu|cp)\b", tl)}; vd = {num(m[1]) for m in re.finditer(r"vốn điều lệ[^\d]{0,60}(\d{1,3}(?:\.\d{3}){3,4})", tl)}
     for m in re.finditer(r"(\d{1,3}(?:\.\d{3}){3,4})(?:,\d+)?", tl):
         T_ = num(m[1])
-        if "cổ tức" in tl[max(0, m.start() - 200):m.end() + 120] and (any(abs(T_ / n - A) <= A * .003 for n in cp if n > 1e6) or any(abs(T_ / v * 100 - c) <= c * .003 for v in vd)): k.add("tong"); vt.append(m.start())
+        if not phieu(m.start()) and "cổ tức" in tl[max(0, m.start() - 200):m.end() + 120] and (any(abs(T_ / n - A) <= A * .003 for n in cp if n > 1e6) or any(abs(T_ / v * 100 - c) <= c * .003 for v in vd)): k.add("tong"); vt.append(m.start())
     ng = next((m[0] for i in vt for m in [NGHI.search(tl[max(0, i - 220):i + 130])] if m), "")
     return len(k), ng
 HOI = re.compile(r"(?:thông qua|phương án|tờ trình|quyết định|mức|nghị quyết|tạm ứng)[^.;]{0,60}(?:ch[iỉ]\s*tr[ảaà]|trả|chia|tạm ứng)[^.;]{0,20}c[ổỗôốồỏ]\s*t[ứửừựưu]c[^.;]{0,40}b[ằăâ]ng ti[ềêéế]n", re.I)   # không bắt các câu quy định chung trong điều lệ

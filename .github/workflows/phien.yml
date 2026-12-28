@@ -45,4 +45,5 @@ jobs:
     uses: ./.github/workflows/update.yml
     with:
       nhip: ${{ github.event_name == 'workflow_dispatch' && 60 || 300 }}
+      luot: ${{ matrix.i }}
     secrets: inherit

@@ -141,9 +141,9 @@ for s in U:
             qv = [x["Value"] for x in qn["Values"]] if qn else []
             if len(qv) == 8 and all(x is not None for x in qv):
                 f["q"] = [round(x / 1e9, 1) for x in qv]; f["qp"] = [x["Period"] for x in qn["Values"]]
-                fl["qdrop"] = qv[-1] < 0 or (qv[-5] > 0 and qv[-1] < 0.7 * qv[-5])
-                l4 = qv[-4:]
-                fl["spike"] = sum(l4) > 0 and max(l4) > 0.6 * sum(l4)
+            qv = [x for x in qv if x is not None] if all(x is not None for x in qv[-5:]) else []   # mã mới lên sàn chưa đủ 8 quý vẫn phải soát (TD6 quý 3/2026 lỗ mà không bị cắm cờ)
+            if qv: fl["qdrop"] = qv[-1] < 0 or (len(qv) >= 5 and qv[-5] > 0 and qv[-1] < 0.7 * qv[-5])
+            if len(qv) >= 4: fl["spike"] = sum(qv[-4:]) > 0 and max(qv[-4:]) > 0.6 * sum(qv[-4:])
         fl["dilute"] = (v.get("CharterCapitalGrowth_TTM") or 0) > 0.2
         f["flags"] = [k for k, x in fl.items() if x]
     F[s] = f
