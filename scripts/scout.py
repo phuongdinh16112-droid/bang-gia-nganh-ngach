@@ -72,15 +72,32 @@ def ocr_pdf(b):
             run = lambda im: subprocess.run(["tesseract", im, "-", "-l", "vie"], capture_output=True, timeout=120, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout.decode("utf-8", "replace")
             with ThreadPoolExecutor(2) as ex: return "\n".join(ex.map(run, ims))
         except Exception: return t
-def read(u):
-    p = get(u) or ""
-    cash = bon = 0; snip = ""; ch = 0; ng = ""; hoi = 0; hong = 0 if p else 1
-    for f in list(dict.fromkeys("https://" + x for x in re.findall(r"(?:https?:)?//((?:cafefnew|cafef1)\.mediacdn\.vn/download/[^\"'\s<>?]+?\.(?:pdf|PDF))", p)))[:6]:
+HO, HID = "https://api.hsx.vn/", {}
+def hose(s, d, t):   # tệp ở CafeF hỏng thì lấy văn bản gốc ở Sở HOSE: cùng mã, lệch tối đa 4 ngày, tiêu đề giống nhất
+    try:
+        if not HID: HID.update({x["code"]: x["id"] for x in json.loads(get(HO + "l/api/v1/1/securities/stock?pageIndex=1&pageSize=600"))["data"]["list"]})
+        if s not in HID: return []
+        D0 = datetime.date.fromisoformat(d); w = lambda x: set(re.findall(r"\w+", x.lower())) - {s.lower()}; k = datetime.timedelta(days=4); best = (0, None)
+        for x in json.loads(get(f"{HO}n/api/v1/1/news/securities/{HID[s]}/1?pageIndex=1&pageSize=50&startDate={D0 - k}&endDate={D0 + k}"))["data"]["list"]:
+            a, b = w(x["title"]), w(t); g = len(a & b) / max(1, len(a | b))
+            if abs((datetime.datetime.fromtimestamp(x["postedDate"], datetime.timezone.utc) + datetime.timedelta(hours=7)).date() - D0) <= k and g > best[0]: best = (g, x["id"])
+        if best[0] < .6: return []
+        return ["https://staticfile.hsx.vn" + urllib.parse.quote(m["filePath"].replace("~", "")) for m in json.loads(get(f"{HO}m/api/v1/1/mediafiles/1/{best[1]}?pageIndex=1&pageSize=9"))["data"]["list"] if m["filePath"].lower().endswith(".pdf")][:6]
+    except Exception as e: print("Sở HOSE lỗi", s, type(e).__name__); return []
+def read(u, s=None, d=None, t=""):
+    p = get(u) or ""; F_ = re.findall(r"(?:https?:)?//((?:cafefnew|cafef1)\.mediacdn\.vn/download/[^\"'\s<>?]+?\.(?:pdf|PDF))", p); r = tep(F_, 0 if p else 1)
+    if (r["hong"] or not F_) and s:   # tệp hỏng, hoặc trang CafeF không kèm tệp nào
+        L = hose(s, d, t); r2 = tep([x[8:] for x in L], 0) if L else None
+        if r2 and not r2["hong"]: r2["ngu"] = "HOSE"; return r2
+    return r
+def tep(FS_, hong):
+    cash = bon = 0; snip = ""; ch = 0; ng = ""; hoi = 0
+    for f in list(dict.fromkeys("https://" + x for x in FS_))[:6]:
         b = get(f, raw="b", t=90)
         if not b or len(b) > 45e6: print("chưa đọc được tệp", f[-60:]); hong += 1; continue
         t_ = ocr_pdf(b); c, bo, sn = parse(t_)
         if len(t_.split()) < 30: hong += 1
-        elif HOI.search(t_): hoi = 1
+        elif hoi_(t_): hoi = 1
         if c > cash: cash, snip = c, sn; ch, ng = chac(t_, c)
         bon = max(bon, bo)
     return {"cash": round(cash, 2), "bon": round(bon, 1), "snip": snip, "hoi": int(hoi and not cash), "hong": hong, "ch": ch, "ng": ng, "v": VER}   # hoi: có nói trả cổ tức bằng tiền mà không thấy số tiền; hong: số tệp chưa đọc được
@@ -88,7 +105,7 @@ def read(u):
 rk = lambda x: (0 if re.search(r"đại hội|đhđcđ|đhcđ|lấy ý kiến|tờ trình", x[2], re.I) else 1, "" if not x[1] else "".join(chr(255 - ord(c)) for c in x[1]))
 new = sorted((x for x in D if x[3] not in cache), key=rk)[:MAXDOC]
 with ThreadPoolExecutor(int(os.environ.get("RTH", "3"))) as ex:   # đọc 3 văn bản cùng lúc
-    for (s, d, t, u), r in zip(new, ex.map(lambda x: read(x[3]), new)):
+    for (s, d, t, u), r in zip(new, ex.map(lambda x: read(x[3], x[0], x[1], x[2]), new)):
         n_ = AGAIN.get(u, {}).get("n", 0) + 1
         if r["hong"] and n_ < 3: r.update(v=0, n=n_)   # tệp chưa đọc được: lượt sau đọc lại, tối đa 3 lần
         cache[u] = {"s": s, "d": d, "t": t[:160], **r}

@@ -14,4 +14,6 @@ CHU = [("Tỷ lệ trả cổ tức bằng tiền: 9% mệnh giá (01 cổ phi�
 for t, so, ok in CHU:
     c = doctien.parse(t)[0]; k, ng = doctien.chac(t, c)
     if (bool(c) and k >= 2 and not ng) != bool(ok) or (ok and abs(c - so) > .02): sai.append(f"câu '{t[:60]}': đọc {c:g}%, khớp {k}, nghi '{ng}'")
+for t in ("Chỉ cổ tức cho cổ đông 90%/VĐL 84,5 tỷ 76.050.000.000 (Trong đó: 47%/VĐL bằng tiền mặt, 43%/VĐL bằng cổ phiếu thưởng", "Xin ý kiến ĐHĐCĐ thực hiện chia cổ tức 20% bằng tiền hay mua vào cổ phiếu quỹ"):
+    if not doctien.parse(t)[0] and not doctien.hoi_(t): sai.append(f"sót im lặng, không nhắc đọc tay: {t[:70]}")
 print("đọc số tiền: ổn" if not sai else "đọc số tiền LỖI:\n" + "\n".join(sai)); sys.exit(bool(sai))

@@ -24,4 +24,6 @@ with ThreadPoolExecutor(4) as ex:
         ten, c, a = f_.result()
         ok = abs(a - c[3]) <= 1; print("đúng" if ok else "SAI", ten, "·", c[0], "cần", c[3], "đọc ra", a, flush=True)
         if not ok: loi.append(f"{ten} {c[0]}")
+r = S["read"](B + "LDG-786355/ldg-nghi-quyet-dhdcd-thong-qua-phuong-an-phat-hanh-co-phieu-de-tra-co-tuc.chn", "LDG", "2016-08-03", "LDG: Nghị quyết ĐHĐCĐ thông qua phương án phát hành cổ phiếu để trả cổ tức")   # tệp CafeF không có: phải tự sang Sở HOSE lấy bản gốc
+ok = r.get("ngu") == "HOSE" and not r["hong"]; print("đúng" if ok else "SAI", "lấy ở Sở HOSE khi CafeF hỏng"); loi += [] if ok else ["không sang được Sở HOSE"]
 print("đọc văn bản: ổn" if not loi else "đọc văn bản LỖI: " + "; ".join(loi)); sys.exit(bool(loi))

@@ -2,7 +2,7 @@
 # parse(chữ) -> (cổ tức tiền % mệnh giá, thưởng cổ phiếu %, đoạn trích); chac(chữ, số) -> (số cách ghi độc lập khớp nhau, câu đáng nghi).
 # Số chỉ được dùng khi khớp từ 2 cách ghi và không có câu đáng nghi; còn lại phải đọc tay. Sửa file này phải chạy: python3 scripts/thu_tien.py và thu_doc.py
 import re
-VER = 8   # số bản bộ đọc: sửa cách đọc thì tăng, sổ đã đọc bằng bản cũ sẽ được đọc lại
+VER = 9   # số bản bộ đọc: sửa cách đọc thì tăng, sổ đã đọc bằng bản cũ sẽ được đọc lại
 def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
     x = x.strip()
     if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x): return float(x.replace(".", "").replace(",", "."))
@@ -71,3 +71,5 @@ def chac(t, c):   # soát lại số vừa đọc: đếm số cách ghi độc 
     ng = next((m[0] for i in vt for m in [NGHI.search(tl[max(0, i - 220):i + 130])] if m), "")
     return len(k), ng
 HOI = re.compile(r"(?:thông qua|phương án|tờ trình|quyết định|mức|nghị quyết|tạm ứng)[^.;]{0,60}(?:ch[iỉ]\s*tr[ảaà]|trả|chia|tạm ứng)[^.;]{0,20}c[ổỗôốồỏ]\s*t[ứửừựưu]c[^.;]{0,40}b[ằăâ]ng ti[ềêéế]n", re.I)   # không bắt các câu quy định chung trong điều lệ
+HOI2 = re.compile(r"c[ổỗôốồỏ]\s*t[ứửừựưu]c[^;]{0,140}?\d{1,3}(?:[.,]\d{1,2})?\s*%[^;.%]{0,30}?b[ằăâ]ng\s*ti[ềêéế]n", re.I)   # "chi cổ tức 90%/VĐL (trong đó 47%/VĐL bằng tiền mặt)": không đọc ra số thì phải nhắc đọc tay (DSN 2016, KBC 2022)
+def hoi_(t): t = " ".join(t.split()); return bool(HOI.search(t) or HOI2.search(t))
