@@ -8,7 +8,7 @@ on:
     - cron: "0 9-15 * * 1-5"     # 16:00–22:00 giờ VN mỗi giờ: tin doanh nghiệp công bố sau giờ giao dịch
   push:                          # sửa giao diện: đưa lên ngay, không tính lại dữ liệu nặng
     branches: [main]
-    paths: ["index.html", "scripts/page.html"]
+    paths: ["index.html", "scripts/page.html", "data/nao.json"]
   workflow_dispatch:   # tính lại toàn bộ: chạy tay workflow "Tính lại toàn bộ"
   workflow_call:       # phien.yml gọi nối tiếp trong phiên
     inputs:
