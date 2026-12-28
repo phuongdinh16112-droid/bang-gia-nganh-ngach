@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T02:44:03Z",
+ "at": "2026-12-28T03:01:48Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.46,
-  "c20": -10.8,
+  "px": 88.23,
+  "c20": -11.0,
   "ma50": false
  },
  "vni": {
@@ -152,6 +152,14 @@
   "Cước vận tải / container: cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn."
  ],
  "news": [
+  {
+   "t": "5 chính sách BHYT được trông chờ trong năm 2027 giúp người dân giảm chi tiền túi",
+   "u": "https://cafef.vn/5-chinh-sach-bhyt-duoc-trong-cho-trong-nam-2027-giup-nguoi-dan-giam-chi-tien-tui-188261228094211412.chn"
+  },
+  {
+   "t": "Vượt Bangkok, New York và Melbourne, một thành phố Việt Nam lần đầu giành danh hiệu hàng đầu thế giới",
+   "u": "https://cafef.vn/vuot-bangkok-new-york-va-melbourne-mot-thanh-pho-viet-nam-lan-dau-gianh-danh-hieu-hang-dau-the-gioi-188261228094104273.chn"
+  },
   {
    "t": "Khơi thông bốn dòng chảy cho tăng trưởng năm 2027",
    "u": "https://cafef.vn/khoi-thong-bon-dong-chay-cho-tang-truong-nam-2027-188261228075033358.chn"
@@ -345,14 +353,6 @@
    "u": "https://cafef.vn/cong-an-de-nghi-218-chu-xe-vi-pham-nhanh-chong-nop-phat-nguoi-theo-nghi-dinh-168-188261225140226873.chn"
   },
   {
-   "t": "Tin mới nhất về hầm xuyên ngọn núi hình đầu rồng nổi tiếng ở \"thị trấn trên mây\", dài 1,4km, vốn 2.500 tỷ đồng",
-   "u": "https://cafef.vn/tin-moi-nhat-ve-ham-xuyen-ngon-nui-hinh-dau-rong-noi-tieng-o-thi-tran-tren-may-dai-14km-von-2500-ty-dong-188261225144003831.chn"
-  },
-  {
-   "t": "Niềm vui lớn của \"gã khổng lồ\" 45 tuổi giữa biển khơi Việt Nam",
-   "u": "https://cafef.vn/niem-vui-lon-cua-ga-khong-lo-45-tuoi-giua-bien-khoi-viet-nam-188261225135127246.chn"
-  },
-  {
    "t": "Tàu chở dầu bị trúng vật thể lạ ngoài khơi Oman",
    "u": "https://cafef.vn/tau-cho-dau-bi-trung-vat-the-la-ngoai-khoi-oman-188261228083255667.chn"
   },
@@ -474,8 +474,8 @@
   }
  ],
  "hh": {
-  "brent": -10.8,
-  "brent_px": 88.47,
+  "brent": -11.0,
+  "brent_px": 88.23,
   "gas": -4.2,
   "gas_px": 2.971,
   "act": [
@@ -495,7 +495,7 @@
   "Tin fdi / khu công nghiệp (4 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin cước vận tải / container (1 bài, vd: “Cước tàu và phụ phí tăng, doanh nghiệp xuất khẩu thêm áp lực”) → Vận tải biển, Cảng biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại bán ròng (1 bài, vd: “Một cổ phiếu VN30 bất ngờ bị khối ngoại bán ròng gần 500 tỷ đồng phiên”) Áp lực bán từ khối ngoại.",
-  "Brent -10,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -11,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
