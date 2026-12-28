@@ -293,15 +293,18 @@ try:   # lướt phần mua thêm của mã đang cầm (data/surf.json, scripts
             goc = lambda v: f"Phần gốc cầm tới {dm(v['sell'])}, không bán giữa chừng" if sf_ != ":P" else f"Phần gốc vẫn theo ngày bán {dm(v['sell'])}"
             w8 = [v for v in X_ if v["st"] == "cho" and v.get("w")]
             if w8: ORDV[f"surf-wait:{today}{sf_}"] = {f"{v['k']}:{v['s']}:{today}": [v["w"], None, None, None, None, None] for v in w8}
-            if w8: msgs.append((f"surf-wait:{today}{sf_}", f"ĐẶT CHỜ MUA LƯỚT {n_}" + ", ".join(f"{v['s']} {f(v['lim'])} · {pcs(v['w'])}% vốn" for v in w8), "Chờ mua thêm −6%, chỉ dùng tiền còn trống. Không khớp thì bỏ, mai có giá mới" + (". " + goc(w8[0]) if len({v["sell"] for v in w8}) == 1 else "")))
+            if w8: msgs.append((f"surf-wait:{today}{sf_}", f"MUA THÊM để lướt {n_}" + ", ".join(f"{v['s']} {f(v['lim'])} · {pcs(v['w'])}% vốn" for v in w8), "Chờ mua thêm −6%, chỉ dùng tiền còn trống. Không khớp thì bỏ, mai có giá mới" + (". " + goc(w8[0]) if len({v["sell"] for v in w8}) == 1 else "")))
+            # mã đang cầm bắt đầu chạy mạnh: báo giữ, không lướt (3 phiên gần đây đã báo thì thôi)
+            gm = [v for v in X_ if v.get("why") == "manh" and not any(k_.startswith(f"surf-hold:{v['k']}:{v['s']}:") and k_.rsplit(":", 1)[1] >= add(today, -3) for k_ in st)]
+            for v in gm: msgs.append((f"surf-hold:{v['k']}:{v['s']}:{today}", f"GIỮ {n_}{v['s']}: đang chạy mạnh", "Không mua thêm, không bán lướt lúc này. " + goc(v)))
             for v in X_:
                 s = v["s"]
                 for g_, p_, o_, q_, w_, *_r in v.get("done") or []:
-                    if w_ == "chạm" and o_ >= add(today, -1): msgs.append((f"surf-tgt:{s}:{g_}{sf_}", f"BÁN LƯỚT {n_}{s} đã tới giá", f"Đã qua giá bán {f(q_)} (mua thêm {f(p_)}): phần mua thêm coi như bán xong. " + goc(v)))
+                    if w_ == "chạm" and o_ >= add(today, -1): msgs.append((f"surf-tgt:{s}:{g_}{sf_}", f"BÁN PHẦN MUA THÊM {n_}{s}: đã tới giá", f"Đã qua giá bán {f(q_)} (mua thêm {f(p_)}): phần mua thêm coi như bán xong. " + goc(v)))
                 if v["st"] != "cam": continue
                 if today < v["by"]:
-                    msgs.append((f"surf-got:{s}:{v['got']}{sf_}", f"MUA LƯỚT {n_}{s} đã tới giá", f"Đã qua giá chờ mua {f(v['px'])} ngày {dm(v['got'])}. Nếu lệnh đã khớp: từ phiên {dm(add(v['got'], 1))} đặt chờ bán đúng số mua thêm giá {f(v['tgt'])} (+8%), chưa tới thì bán hết phần này cuối phiên {dm(v['by'])}. " + goc(v)))
-                else: msgs.append((f"surf-out:{s}:{v['got']}{sf_}", f"BÁN LƯỚT {n_}{s} hôm nay", f"Hết hạn lướt: bán đúng số mua thêm ngày {dm(v['got'])} " + ("trước 15:00 (UPCoM không có ATC)" if v.get("sx") == "UPCOM" else "bằng ATC") + ". " + goc(v)))
+                    msgs.append((f"surf-got:{s}:{v['got']}{sf_}", f"MUA THÊM {n_}{s}: đã tới giá", f"Đã qua giá chờ mua {f(v['px'])} ngày {dm(v['got'])}. Nếu lệnh đã khớp: từ phiên {dm(add(v['got'], 1))} đặt chờ bán đúng số mua thêm giá {f(v['tgt'])} (+8%), chưa tới thì bán hết phần này cuối phiên {dm(v['by'])}. " + goc(v)))
+                else: msgs.append((f"surf-out:{s}:{v['got']}{sf_}", f"BÁN PHẦN MUA THÊM {n_}{s} hôm nay", f"Hết hạn lướt: bán đúng số mua thêm ngày {dm(v['got'])} " + ("trước 15:00 (UPCoM không có ATC)" if v.get("sx") == "UPCOM" else "bằng ATC") + ". " + goc(v)))
 except Exception as e: print("lướt lỗi", e)
 try:
     H = (json.load(open("data/macro.json")).get("hh") or {}); hp = []   # hàng hóa ĐÃ GỠ 25/12/2026 (kiểm định thật: làm 2016–21 sụt sâu hơn); đang giữ thì chỉ còn báo bán

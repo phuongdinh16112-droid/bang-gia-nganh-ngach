@@ -11,6 +11,11 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 5. Con số kiểm định lãi kép từ 1 tỷ lên hơn 15 tỷ: luôn hỏi kết quả có còn đúng với tài khoản thật không.
 6. Luật trong `alert.py`, `page.html`, nhật ký và lời mô tả phải giống nhau. Mở trang trên màn hình điện thoại, đọc từng số như người dùng.
 7. Gặp loại lỗi mới thì thêm vào `soat.py`. Mục nào chưa kiểm thì nói rõ. Không để chủ trang là người phát hiện lỗi.
+8. Rà soát cả phần đọc tin, văn bản, bộ lọc, tin báo và trang, không chỉ lệnh. Phần nào chưa thử bằng dữ liệu thật thì coi như chưa rà.
+   - Sửa `early_docs.py` hoặc `scout.py`: chạy `python3 scripts/thu_doc.py` phải ra "đọc văn bản: ổn". Mỗi ca sót mới thì thêm vào đó.
+   - Sửa `alert.py` hoặc tab Tín hiệu: giả lập đủ ngày mua, đang cầm (mua thêm, bán phần mua thêm, giữ), ngày bán.
+   - Một nguồn dữ liệu lỗi không được làm mất cả bảng trên trang.
+9. Mỗi mã đang cầm chỉ hiện một việc: MUA THÊM, BÁN PHẦN MUA THÊM, hoặc GIỮ (chủ trang yêu cầu 28/12/2026).
 
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
 

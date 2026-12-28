@@ -733,7 +733,7 @@ const cqSt = (t = vnToday()) => { const Q = TIN.qe; if (!Q || !Q.picks || !Q.pic
 const zSt = (t = vnToday()) => { const Z = TIN.z; return !Z || !Z.picks || !Z.picks.length ? '' : !Z.buy ? 'chk' : t < Z.buy ? 'wait' : t === Z.buy ? 'buy' : t < Z.sell ? 'hold' : t === Z.sell ? 'sell' : ''; };
 const zW = () => { const Z = TIN.z, t = Z.buy || vnToday(), zn = Math.min(Z.picks.length, Z.keep || 5), v = lvOf(`SAP:${Z.picks[0].s}:${Z.sig}`); if (v) return v[6]; const pp = (TIN.L || []).filter((x) => x.got && x.got <= t && x.sd > t).reduce((a, x) => a + (x.pct || 0), 0); return Math.max(0, Math.min((Z.tot || 0.2) * (1 - pp) / zn, (idleNow(t) + ldW(t)) / zn, 0.04)); };
 function drawHH() {
-  const el = $('#hh'), h = TIN.hh; if (!el || !h) return;
+  const el = $('#hh'), h = TIN.hh || {act: []}; if (!el) return;   // nguồn giá hàng hóa lỗi thì vẫn phải hiện bảng tiền nhàn rỗi
   const pc = (v) => `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${sgn(v)}</span>`;
   const Q = TIN.qe, cq = cqSt(), nQ = Q && Q.picks ? Q.picks.length : 0, iq = Q ? idleNow(cq === 'wait' ? cqBuy() : undefined) : 0;
   const qp = nQ ? Q.picks.map((x) => { const nowp = TIN.px[x.s], ow = (TIN.own || []).find((y) => y.s === x.s && !y.x), p0 = ow ? ow.p : x.p, ch = nowp && p0 && cq !== 'wait' ? nowp / p0 * 100 - 100 : null; return `<b>${esc(x.s)}</b>${ch != null ? ' ' + pc(ch) : ''}${cq === 'hold' ? surfY('Q', x.s) : ''}`; }).join(', ') : '';
@@ -859,8 +859,13 @@ function drawToday() {
   if (LP && !LP.sell) sn(LP.buy, 'MUA', bs([LP])); if (LP && LP.sell) sn(LP.sell, 'BÁN', bs([LP]));
   if (E) { const p = lnP(); if (E.buy > td) sn(E.buy, 'MUA', 'nhóm lãi đột biến'); else if (p.length) sn(E.sell, 'BÁN', bs([...p, ...sxP()])); }
   soon.sort((a, b) => a[0].localeCompare(b[0])); soon.splice(3);
+  // mã đang cầm: mỗi mã đúng một việc (data/surf.json): MUA THÊM / BÁN PHẦN MUA THÊM / GIỮ
+  const sold = new Set(sells.filter((x) => x.b[0] === 'sell').map((x) => x.s)), SFd = TIN.sf && TIN.sf.day === td ? TIN.sf : {}, d5 = (d) => dmy(d).slice(0, 5);
+  const held = [...Object.entries(SFd.x || {}).map(([s, v]) => ({...v, s})), ...Object.values(SFd.y || {}), ...(LP && LP.buy < td && !(LP.sell <= td) ? [{s: LP.s, st: 'goc'}] : [])].filter((v) => !sold.has(v.s)).map((v) => [v.s,
+    ...(v.st === 'cho' && v.w ? ['up', 'MUA THÊM', `giá ${fmtP(v.lim)} · ${pcV(v.w)}% vốn`] : v.st === 'cam' ? ['dn', 'BÁN PHẦN MUA THÊM', v.by <= td ? 'cuối phiên hôm nay' : `giá ${fmtP(v.tgt)}, hạn ${d5(v.by)}`]
+      : ['ref', 'GIỮ', v.why === 'manh' ? 'đang chạy mạnh, không lướt' : v.sell ? `tới ${d5(v.sell)} bán hết` : 'tới khi máy báo bán'])]);
   el.innerHTML = `<div class="card sum"><b class="h">Việc hôm nay</b>
-    ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : `<span class="sub">Không phải làm gì</span>`}${soon.length ? `<div class="soon">${soon.map(([d, k, t]) => `<span class="sub">${dmy(d).slice(0, 5)}</span><span><b class="${k === 'BÁN' ? 'dn' : 'up'}">${k}</b> ${t}</span>`).join('')}</div>` : ''}
+    ${buys.length || sells.length ? [...buys, ...sells].map(chip).join('') : held.some((h) => h[2] !== 'GIỮ') ? '' : `<span class="sub">Không phải mua bán</span>`}${held.length ? `<div class="soon">${held.map(([s, c, k, t]) => `<b>${esc(s)}</b><span><b class="${c}">${k}</b> ${t}</span>`).join('')}</div>` : ''}${soon.length ? `<div class="soon">${soon.map(([d, k, t]) => `<span class="sub">${dmy(d).slice(0, 5)}</span><span><b class="${k === 'BÁN' ? 'dn' : 'up'}">${k}</b> ${t}</span>`).join('')}</div>` : ''}
     <span class="vn ${vu ? 'up' : vu === false ? 'dn' : ''}">VN-Index ${vu ? 'trên' : vu === false ? 'dưới' : '—'} MA50</span>${(G_ => G_ && G_.d === vnToday() && G_.why && G_.why.length ? `<span class="vn" style="color:#eab308">Giám đốc giữ lệnh MUA: ${esc(G_.why.join('; '))}</span>` : '')(TIN.gate)}</div>`;
 }
 // ---------- Danh mục của tôi (lưu trên máy này, localStorage) ----------

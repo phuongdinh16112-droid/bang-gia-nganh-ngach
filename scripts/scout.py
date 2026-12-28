@@ -18,6 +18,7 @@ except Exception: pass
 CF = os.path.join(os.path.dirname(OUT) or ".", "scout_cache.json")
 try: cache = json.load(open(CF))   # url văn bản -> kết quả đã đọc (không đọc lại)
 except Exception: cache = {}
+cache = {u: v for u, v in cache.items() if v.get("cash") or v.get("v") == 2}   # văn bản đọc bằng bản cũ ra 0 đồng thì đọc lại một lần (28/12/2026: bản quét có chữ ký điện tử từng bị bỏ qua)
 since = (today - datetime.timedelta(days=int(os.environ.get("DAYS", "10")))).isoformat()
 since_c = (today - datetime.timedelta(days=30)).isoformat(); CAT = {}; GD = {}   # GD: GDKHQ cổ tức tiền sắp tới theo CafeF, nguồn thứ hai cho signals.py; CAT: tin xúc tác 30 ngày: mã -> [[ngày, loại, điểm, mô tả, tiêu đề, link]]
 def get(u, raw=True, t=40):
@@ -60,7 +61,7 @@ def ocr_pdf(b):
         f = os.path.join(td, "a.pdf"); open(f, "wb").write(b)
         try: t = subprocess.run(["pdftotext", "-l", "60", f, "-"], capture_output=True, timeout=90).stdout.decode("utf-8", "replace")
         except Exception: t = ""
-        if len(re.findall(r"cổ|của|được|công ty", t.lower())) >= 8 or not HAVE: return t
+        if not HAVE or (len(re.findall(r"cổ|của|được|công ty", t.lower())) >= 8 and len(t.split()) >= 80 * min(40, t.count("\f") or 1)): return t   # bản quét chỉ có chữ của chữ ký điện tử thì vẫn phải OCR
         try:   # bản scan: OCR tiếng Việt 30 trang đầu
             subprocess.run(["pdftoppm", "-r", "150", "-gray", "-f", "1", "-l", "40", f, os.path.join(td, "p")], timeout=240, check=True)
             ims = sorted(os.path.join(td, x) for x in os.listdir(td) if x.startswith("p"))
@@ -70,11 +71,14 @@ def ocr_pdf(b):
 def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
     x = x.strip()
     if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x): return float(x.replace(".", "").replace(",", "."))
+    if re.fullmatch(r"\d{1,2}(,\d{3})+(\.\d+)?", x): return float(x.replace(",", ""))   # kiểu Anh: 1,000 đồng / 24,141.88
     return float(x.replace(",", "."))
 N_ = r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,4})?|\d{1,5}(?:[.,]\d{1,4})?)"
 BAD = re.compile(r"biểu quyết|tán thành|đồng ý|không ý kiến|sở hữu|tham dự|có mặt|phiếu hợp lệ|vốn điều lệ|room|nước ngoài|chiếm")
 BADA = re.compile(r"^.{0,25}?(tán thành|đồng ý|biểu quyết|tổng số (?:cổ phần|phiếu|cổ đông)|số cổ phần có quyền|số phiếu|cổ đông tham dự)")   # tỷ lệ phiếu đứng trước chữ tán thành
 PAR = re.compile(r"(mệnh giá|giá|vốn điều lệ)\s*(?:(?:một|mỗi|01|1|của)?\s*c[ổỗôốồ]\s*(?:phi[ếêềé]u|ph[ầâấ]n)(?:\s*phổ thông)?)?\s*(là|:|=|bằng)?\s*$")   # số ngay sau chữ "mệnh giá"/"giá" là mệnh giá hay giá, không phải cổ tức ("52% mệnh giá (500 đồng/cp)" vẫn lấy)
+PCV = re.compile(r"(?:bằng ti[ềêé]n)\s*:?\s*(\d{1,3})[.,]\.?(\d{1,4})\s*%[^%]{0,40}(?:v[ốôó]n đi[ềêé]u l[ệêe]|m[ệêe]nh giá)")
+ENG = re.compile(r"vnd\s*(\d{1,2}(?:,\d{3})+(?:\.\d+)?|\d{3})\s*(?:per|/)\s*share|dividend per share[^\d]{0,25}(\d{1,2}(?:,\d{3})+(?:\.\d+)?|\d{3})(?![\d,]*\d)")
 def parse(t):
     t = " ".join(t.split()); tl = re.sub(r"c[ỗốồổ] t[ứửừự]c", "cổ tức", t.lower())
     cash, bon, snip = [], [], ""
@@ -92,6 +96,12 @@ def parse(t):
         if v:
             cash += v
             if not snip: snip = t[max(0, m.start() - 80):m.end() + 200]
+    if re.search(r"cổ tức|dividend", tl):   # "trả bằng tiền: 254,0932% trên vốn điều lệ"; bản tiếng Anh: "VND 300 per share", "dividend per share VND 24,141.88"
+        x_ = [(float(f"{a}.{b}"), m_) for m_ in PCV.finditer(tl) for a, b in [m_.groups()]]
+        x_ += [(num((m_[1] or m_[2]).rstrip(".,")) / 100, m_) for m_ in ENG.finditer(tl) if not re.search(r"par value|price|face value", tl[max(0, m_.start() - 45):m_.start()])]
+        for a, m_ in x_:
+            if 1 <= a <= 300 and a != 100:
+                cash.append(a); snip = snip or t[max(0, m_.start() - 80):m_.end() + 200]
     for m in re.finditer(r"tỷ lệ (?:phát hành|thực hiện quyền|thưởng)", tl):
         w = tl[max(0, m.start() - 400):m.end() + 120]
         if re.search(r"giá chào bán|chào bán cho cổ đông hiện hữu|esop|người lao động", w) or not re.search(r"vốn chủ sở hữu|thưởng|cổ tức bằng cổ phiếu|tăng vốn", w): continue
@@ -105,11 +115,11 @@ def read(u):
     cash = bon = 0; snip = ""
     for f in list(dict.fromkeys("https://" + x for x in re.findall(r"(?:https?:)?//((?:cafefnew|cafef1)\.mediacdn\.vn/download/[^\"'\s<>?]+?\.(?:pdf|PDF))", p)))[:3]:
         b = get(f, raw="b", t=90)
-        if not b or len(b) > 30e6: continue
+        if not b or len(b) > 45e6: print("chưa đọc được tệp", f[-60:]); continue
         c, bo, sn = parse(ocr_pdf(b))
         if c > cash: cash, snip = c, sn
         bon = max(bon, bo)
-    return {"cash": round(cash, 2), "bon": round(bon, 1), "snip": snip}
+    return {"cash": round(cash, 2), "bon": round(bon, 1), "snip": snip, "v": 2}
 # đọc trước tài liệu/nghị quyết ĐHCĐ, tờ trình, lấy ý kiến cổ đông; trong cùng loại đọc văn bản mới nhất trước, còn lại để lượt sau
 rk = lambda x: (0 if re.search(r"đại hội|đhđcđ|đhcđ|lấy ý kiến|tờ trình", x[2], re.I) else 1, "" if not x[1] else "".join(chr(255 - ord(c)) for c in x[1]))
 new = sorted((x for x in D if x[3] not in cache), key=rk)[:MAXDOC]

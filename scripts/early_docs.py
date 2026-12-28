@@ -41,6 +41,13 @@ OFFICIAL = re.compile(r"ngày giao dịch không hưởng quyền|ngày đăng k
                       r"báo cáo cập nhật|báo cáo lần đầu|earnings|update|ipo", re.I)
 CASH = re.compile(r"(tạm ứng|chia|trả|chi trả|thông qua|phân phối|dự kiến)[^.]{0,40}cổ tức[^.]{0,60}(tiền|đ/cp|đồng/cp|đồng/cổ phiếu|\d%)")
 STOCKDIV = re.compile(r"cổ tức[^.]{0,40}bằng (cổ phiếu|cp)")
+# số tiền lẻ (24.141,88 đồng/cổ phiếu; dividend per share VND 24,141.88): chỉ nhận khi ghi rõ là tính trên một cổ phiếu
+EXA = re.compile(r"(?<![\d.,])(\d{1,2}[.,]\d{3}|\d{3})(?:[.,]\d{1,2})?\s*(?:đồng|đ|vnd)\s*/\s*(?:0?1\s*)?(?:cp|c[ổồỗôỏ]\s*phi[ếêéề]u|c[ổồỗôỏ]\s*ph[ầâàà]n|share)|dividend per share[^\d]{0,25}(\d{1,2}[.,]\d{3}|\d{3})(?:[.,]\d{1,2})?(?![\d.,]*\d)", re.I)
+PCV = re.compile(r"(?:bằng ti[ềêé]n|in cash)\s*:?\s*(\d{1,3})[.,]\.?(\d{1,4})\s*%[^%]{0,40}(?:v[ốôó]n đi[ềêé]u l[ệêe]|charter capital|m[ệêe]nh giá|par value)", re.I)   # "trả bằng tiền: 254,0932% trên vốn điều lệ"
+def exact(t):
+    v = [int(re.sub(r"[.,]", "", a or b)) for a, b in EXA.findall(t)]
+    v += [int(float(f"{a}.{b}") * 100) for a, b in PCV.findall(t)]
+    return [x for x in v if 100 <= x <= 60000 and x != 10000]   # 10.000 là mệnh giá
 def amounts(t):
     out = []
     for m in DIVW.finditer(t):
@@ -55,35 +62,49 @@ CACHE_F = "data/pdfcache.json"
 try: PC = json.load(open(CACHE_F))
 except Exception: PC = {}
 HAVE = all(shutil.which(x) for x in ("pdftotext", "pdftoppm", "tesseract"))
-DOCT = re.compile(r"nghị quyết|biên bản|lấy ý kiến|tạm ứng cổ tức", re.I)
-def pdf_text(url):
+DOCT = re.compile(r"nghị quyết|biên bản|lấy ý kiến|tạm ứng cổ tức|tài liệu họp", re.I)
+MEET = re.compile(r"tài liệu họp|nghị quyết đại hội|nghị quyết đhđcđ|nghị quyết đhcđ", re.I)   # hồ sơ họp cổ đông dài 20-60 trang, số tiền chia thường nằm giữa: đọc tới 30 trang
+OCR_END = time.time() + 540   # tối đa 9 phút đọc bản quét mỗi lượt, văn bản chưa kịp đọc để lượt sau
+def pdf_text(url, pages=3):
     with tempfile.TemporaryDirectory() as td:
         f = os.path.join(td, "a.pdf")
         try:
             b = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
-            if len(b) > 15e6: return ""
+            if len(b) > 45e6: print("tệp quá nặng, chưa đọc:", url[-60:]); return ""
             open(f, "wb").write(b)
             t = subprocess.run(["pdftotext", "-l", "40", "-layout", f, "-"], capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
         except Exception: return ""
         # chữ đọc được (có dấu tiếng Việt chuẩn) thì dùng luôn, không thì OCR 6 trang đầu
-        if len(re.findall(r"của|được|cổ|đồng|công ty", t.lower())) >= 5: return t
-        try:
-            subprocess.run(["pdftoppm", "-r", "200", "-gray", "-f", "1", "-l", "3", f, os.path.join(td, "p")], timeout=120, check=True)
+        # chữ ký điện tử cũng có vài dòng chữ ("CÔNG TY CỔ PHẦN..."): bản quét chỉ có chữ ký thì mỗi trang rất ít chữ, phải OCR (lỗi 28/12/2026: sót TMB, CST)
+        if len(re.findall(r"của|được|cổ|đồng|công ty", t.lower())) >= 5 and len(t.split()) >= 80 * min(40, t.count("\f") or 1): return t
+        try:   # đọc từng trang; hồ sơ dài thì dừng khi đã gặp số tiền trên một cổ phiếu
             out = []
-            for img in sorted(x for x in os.listdir(td) if x.startswith("p")):
-                out.append(subprocess.run(["tesseract", os.path.join(td, img), "-", "-l", "vie"], capture_output=True, timeout=120, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout.decode("utf-8", "replace"))
+            for n in range(1, pages + 1):
+                if time.time() > OCR_END: return None   # hết giờ: không ghi nhớ, lượt sau đọc lại
+                g = os.path.join(td, "p")
+                subprocess.run(["pdftoppm", "-r", "200" if pages <= 3 else "150", "-gray", "-singlefile", "-f", str(n), "-l", str(n), f, g], timeout=60, capture_output=True)
+                if not os.path.exists(g + ".pgm"): break
+                w = subprocess.run(["tesseract", g + ".pgm", "-", "-l", "vie"], capture_output=True, timeout=120, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout.decode("utf-8", "replace")
+                os.remove(g + ".pgm"); out.append(w)
+                if pages > 3 and exact(w): break
             return "\n".join(out)
         except Exception: return t
 WHEN = re.compile(r"((?:thời gian|thời điểm|ngày) (?:thực hiện|chi trả|chỉ trả|thanh toán|dự kiến)[^\n]{0,90})", re.I)
 RD = re.compile(r"(?:ngày đăng ký cuối cùng|last (?:day of )?registration|record date)(?:(?!\d{1,2}/\d{1,2}/\d{4}).){0,110}?(\d{1,2}/\d{1,2}/\d{4})", re.I)
-def read_doc(page_url, d):
-    if page_url in PC: return PC[page_url]
-    res = {"d": d, "amt": [], "snip": "", "when": "", "rd": ""}
+def read_doc(page_url, d, deep=False):
+    if page_url in PC and (PC[page_url]["amt"] or PC[page_url].get("v") == 2): return PC[page_url]   # v = 2: đã đọc bằng cách mới
+    res = {"v": 2, "d": d, "amt": [], "snip": "", "when": "", "rd": ""}
     p = get(page_url, raw=True) or ""
     for u in list(dict.fromkeys("https://" + x for x in re.findall(r"(?:https?:)?//((?:cafefnew|cafef1)\.mediacdn\.vn/download/[^\"'\s<>?]+?\.(?:pdf|PDF))", p)))[:3]:
-        t = " ".join(pdf_text(u).split())
+        t = pdf_text(u, 30 if deep else 3)
+        if t is None: return res
+        t = " ".join(t.split())
         tl = t.lower()
-        for m in re.finditer(r"cổ tức", tl):
+        x_ = exact(t) if deep and re.search(r"c[ổồỗô]\s*t[ứưú]c[^.]{0,80}ti[ềêé]n|cash dividend", tl) else []
+        if x_:
+            v = max(set(x_), key=x_.count); m = EXA.search(t) or PCV.search(t); res["amt"] = [v]
+            res["snip"] = t[max(0, m.start() - 60):m.end() + 170]
+        for m in [] if x_ else re.finditer(r"cổ tức", tl):
             w = tl[max(0, m.start() - 160):m.end() + 200]
             if STOCKDIV.search(w) or not CASH.search(w) or re.search(r"ưu đãi cổ tức|giá chào bán|sau khi trừ", w): continue
             a = amounts(w)
@@ -130,7 +151,7 @@ def scan(s):
         a = amounts(t)
         if a: hits.append({"d": d, "src": src, "t": ti[:160], "amt": max(set(a), key=a.count)})
     for d, ti, u in pdfs[:6]:
-        x = read_doc(u, d)
+        x = read_doc(u, d, bool(MEET.search(ti)) and d >= (today - datetime.timedelta(days=60)).isoformat())
         if x["amt"] and not DONE.search(x["snip"]):
             hits.append({"d": d, "src": "PDF", "t": ti[:160], "amt": max(set(x["amt"]), key=x["amt"].count), "snip": x["snip"], "when": x["when"], "rd": x.get("rd", ""), "u": u})
     hits.sort(key=lambda h: h["d"])
@@ -143,7 +164,7 @@ for s, hits in R.items():
     if not hits or s in upcoming: continue
     pdfh = [h for h in hits if h["src"] == "PDF"]
     amt = (pdfh or hits)[-1]["amt"]; dy = amt / px[s] * 100
-    if dy < 3 or dy > 40: continue
+    if dy < 3 or dy > (100 if pdfh else 40): continue
     rd = max((h.get("rd") or "" for h in hits), default="")
     if rd and rd < today.isoformat(): continue          # đợt này đã chốt xong
     ex = None
