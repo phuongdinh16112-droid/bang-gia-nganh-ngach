@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T02:12:12Z",
+ "at": "2026-12-28T02:24:54Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 87.72,
-  "c20": -11.5,
+  "px": 87.84,
+  "c20": -11.4,
   "ma50": false
  },
  "vni": {
@@ -473,6 +473,21 @@
    "u": "https://cafef.vn/bo-quoc-phong-my-cong-khai-tai-lieu-giai-mat-ve-hien-tuong-bat-thuong-khong-xac-dinh-o-han-quoc-188261226204240148.chn"
   }
  ],
+ "hh": {
+  "brent": -11.4,
+  "brent_px": 87.84,
+  "gas": -4.1,
+  "gas_px": 2.973,
+  "act": [
+   "Nhựa"
+  ],
+  "v10": false,
+  "picks": [],
+  "held": [],
+  "prev": [],
+  "chg": null,
+  "ln": false
+ },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (16 bài, vd: “Hình ảnh mới nhất bên trong ga hành khách sân bay Long Thành”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
