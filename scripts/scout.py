@@ -18,7 +18,7 @@ except Exception: pass
 CF = os.path.join(os.path.dirname(OUT) or ".", "scout_cache.json")
 try: cache = json.load(open(CF))   # url văn bản -> kết quả đã đọc (không đọc lại)
 except Exception: cache = {}
-cache = {u: v for u, v in cache.items() if v.get("cash") or v.get("v") == 2}   # văn bản đọc bằng bản cũ ra 0 đồng thì đọc lại một lần (28/12/2026: bản quét có chữ ký điện tử từng bị bỏ qua)
+AGAIN = {u: v for u, v in cache.items() if not v.get("cash") and v.get("v") != 2}; cache = {u: v for u, v in cache.items() if u not in AGAIN}   # văn bản đọc bằng bản cũ ra 0 đồng thì đọc lại một lần (28/12/2026: bản quét có chữ ký điện tử từng bị bỏ qua)
 since = (today - datetime.timedelta(days=int(os.environ.get("DAYS", "10")))).isoformat()
 since_c = (today - datetime.timedelta(days=30)).isoformat(); CAT = {}; GD = {}   # GD: GDKHQ cổ tức tiền sắp tới theo CafeF, nguồn thứ hai cho signals.py; CAT: tin xúc tác 30 ngày: mã -> [[ngày, loại, điểm, mô tả, tiêu đề, link]]
 def get(u, raw=True, t=40):
@@ -54,6 +54,8 @@ def docs(s):
             out.append((s, d, t, (h if h.startswith("http") else "https://cafef.vn" + h).split("?")[0]))
     return out
 with ThreadPoolExecutor(int(os.environ.get("LTH", "8"))) as ex: D = [x for l in ex.map(docs, U) for x in l]
+_u = set(U); _d = {x[3] for x in D}; D += [(v["s"], v["d"], v["t"], u) for u, v in AGAIN.items() if v["s"] in _u and u not in _d]
+if MERGE: cache = {**AGAIN, **cache}   # máy đọc nào lỗi thì giữ kết quả cũ, lượt sau đọc lại
 scan = len(U)
 HAVE = all(shutil.which(x) for x in ("pdftotext", "pdftoppm", "tesseract"))
 def ocr_pdf(b):
