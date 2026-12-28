@@ -19,8 +19,11 @@ S = {"__name__": "thu", "__file__": os.path.abspath("scout.py"), "sys": sys}   #
 z = open("scout.py").read()
 exec(z[:z.index("SHARD, MERGE =")] + z[z.index("def get("):z.index("try:   # toàn thị trường")] + z[z.index("HAVE = all"):z.index("# đọc trước tài liệu")], S)
 CS = [(n, u, 0, v) for n, u, _, v in CA] + [
-    ("ICN nghị quyết (1,000 đồng)", B + "ICN-3043420/icn-nghi-quyet-hoi-dong-quan-tri-tam-ung-co-tuc-dot-2-nam-2026-bang-tien.chn", 0, 1000), ("FIC nghị quyết (bản tiếng Anh)", B + "FIC-3044076/fic-nghi-quyet-hoi-dong-quan-tri-tam-ung-co-tuc-nam-2026.chn", 0, 300), ("BCM trả bằng cổ phiếu", B + "BCM-3045015/bcm-nghi-quyet-hdqt-ve-ngay-chot-danh-sach-co-dong-de-thuc-hien-quyen-tra-co-tuc-nam-2025-bang-co-phieu.chn", 0, 0)]
+    ("ICN nghị quyết (1,000 đồng)", B + "ICN-3043420/icn-nghi-quyet-hoi-dong-quan-tri-tam-ung-co-tuc-dot-2-nam-2026-bang-tien.chn", 0, 1000), ("FIC nghị quyết (bản tiếng Anh)", B + "FIC-3044076/fic-nghi-quyet-hoi-dong-quan-tri-tam-ung-co-tuc-nam-2026.chn", 0, 300), ("MVB nghị quyết (17.074 là giá trị sổ sách, cổ tức ở tệp sau)", B + "MVB-3046388/mvb-nghi-quyet-dai-hoi-dong-co-dong-bat-thuong-nam-2026.chn", 0, 340), ("MKP phát hành cho nhân viên (15.000 là giá bán)", B + "MKP-3044842/mkp-nghi-quyet-hdqt-trien-khai-phuong-an-phat-hanh-co-phieu-theo-chuong-trinh-lua-chon-cho-nguoi-lao-dong-nam-2026.chn", 0, 0),
+    ("IDV tài liệu họp (25% gồm 15% tiền, 10% cổ phiếu)", B + "IDV-3047145/idv-tai-lieu-hop-dai-hoi-dong-co-dong.chn", 0, 1500),
+    ("BCM trả bằng cổ phiếu", B + "BCM-3045015/bcm-nghi-quyet-hdqt-ve-ngay-chot-danh-sach-co-dong-de-thuc-hien-quyen-tra-co-tuc-nam-2025-bang-co-phieu.chn", 0, 0)]
 def gs(c): return "săn tin", c, int(S["read"](c[1])["cash"] * 100 + 1e-6)
+if len(sys.argv) > 1: CA = CA if sys.argv[1] == "som" else []; CS = CS if sys.argv[1] == "san" else []   # chạy từng nửa cho nhanh: som / san
 with ThreadPoolExecutor(4) as ex:
     for f_ in [ex.submit(go, c) for c in CA] + [ex.submit(gs, c) for c in CS]:
         ten, c, a = f_.result()

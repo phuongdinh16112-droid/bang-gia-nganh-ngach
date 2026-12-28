@@ -99,15 +99,15 @@ footer{color:var(--mut);font-size:13px;max-width:900px}
 #tabs button[aria-selected=true]{color:var(--fg,#e6e9ee);border-bottom-color:#4ade80;font-weight:600}
 body:not([data-t=sig]) #today,body:not([data-t=sig]) #tin,body:not([data-t=sig]) #sc{display:none!important}
 body:not([data-t=board]) #lay{display:none!important}
-body:not([data-t=team]) #team{display:none!important}
-#team{display:grid;gap:12px;max-width:760px}
-#team .tp{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
-#team h3{margin:0 0 6px;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#team .tp>p{margin:4px 0 0;font-size:14.5px}#team .todo{color:#eab308}
+body:not([data-t=team]) #team,body:not([data-t=sig]) #cho{display:none!important}
+#team{display:grid;gap:12px;max-width:760px}#cho{display:grid;gap:14px;margin:14px 0}#cho:empty{display:none}#cho .cho2{display:grid;gap:14px}@media(min-width:900px){#cho .cho2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(#team,#cho) .tp{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+:is(#team,#cho) h3{margin:0 0 6px;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}:is(#team,#cho) .tp>p{margin:4px 0 0;font-size:14.5px}:is(#team,#cho) .todo{color:#eab308}
 #team h4{margin:14px 0 8px;font-size:14.5px;display:flex;gap:8px;align-items:center}#team h4:first-child{margin-top:0}
-#team .vg{padding:9px 0;border-top:1px solid var(--line);font-size:14px}#team .vg>span{font-weight:600}#team .vg.ok>span{color:var(--up)}#team .vg.late>span{color:#eab308}#team .vg.bad>span{color:var(--mut)}
-#team .vg>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#team .cs{font:inherit;font-weight:700;font-size:14px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;min-height:36px;cursor:pointer}#team .vg.bad .cs{color:var(--mut)}#team .cs[aria-pressed=true]{border-color:#7aa2ff;color:#7aa2ff}
-#team .anw{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.6}#team .anw a{color:#7aa2ff}
-#team .tr{display:grid;grid-template-columns:44px 48px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:inherit;text-decoration:none}
+:is(#team,#cho) .vg{padding:9px 0;border-top:1px solid var(--line);font-size:14px}:is(#team,#cho) .vg>span{font-weight:600}:is(#team,#cho) .vg.ok>span{color:var(--up)}:is(#team,#cho) .vg.late>span{color:#eab308}:is(#team,#cho) .vg.bad>span{color:var(--mut)}
+:is(#team,#cho) .vg>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}:is(#team,#cho) .cs{font:inherit;font-weight:700;font-size:14px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;min-height:36px;cursor:pointer}:is(#team,#cho) .vg.bad .cs{color:var(--mut)}:is(#team,#cho) .cs[aria-pressed=true]{border-color:#7aa2ff;color:#7aa2ff}
+:is(#team,#cho) .anw{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.6}:is(#team,#cho) .anw a{color:#7aa2ff}
+:is(#team,#cho) .tr{display:grid;grid-template-columns:44px 48px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:inherit;text-decoration:none}
 #team .mbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}#team .mb{background:var(--bg);border:1px solid var(--line);border-radius:10px;min-width:0}#team .mb.bad,#team .mb.late{border-color:#a16207}#team .mb[open]{grid-column:1/-1}
 #team .mb summary{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px;list-style:none;cursor:pointer;font-size:14px}#team .mb summary::-webkit-details-marker{display:none}
 #team .mb>div{padding:0 12px 10px;font-size:14px;line-height:1.5}#team .mb>div p{margin:2px 0}
@@ -118,7 +118,7 @@ body:not([data-t=team]) #team{display:none!important}
 #jr .pill.ok,#team .pill.ok{background:#12351f;color:var(--up)}#jr .pill.late,#team .pill.late{background:#3a2e0a;color:#eab308}#jr .pill.bad,#team .pill.bad{background:#3a1518;color:var(--dn)}#team .pill.off{background:var(--line);color:var(--mut)}
 
 
-#today{display:grid;gap:14px}.soon,.hhs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px;line-height:1.45}.obs{flex-basis:100%;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:4px}.ob{border:1px solid var(--line);border-left:4px solid var(--ref);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.45}.ob.upo{border-left-color:var(--up)}.ob.dno{border-left-color:var(--dn)}.o1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.o1>b{font-size:17px}.ok{display:block;font-size:16px;margin-top:4px}.soon{flex-basis:100%;grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.hhs{margin:6px 0}
+#today{display:grid;gap:14px}.soon,.hhs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px;line-height:1.45}.obs{flex-basis:100%;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:4px}.ob{color:inherit;text-decoration:none;border:1px solid var(--line);border-left:4px solid var(--ref);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.45}.ob.upo{border-left-color:var(--up)}.ob.dno{border-left-color:var(--dn)}.o1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.o1>b{font-size:17px}.ok{display:block;font-size:16px;margin-top:4px}.soon{flex-basis:100%;grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.hhs{margin:6px 0}
 #today .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 #today .k{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
 #today .k b{display:block;font-size:26px;font-variant-numeric:tabular-nums;margin-top:2px}#today .k span{color:var(--mut);font-size:13px}
@@ -201,6 +201,7 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=jr]) 
 <main>
   <div id="note" hidden></div>
   <section id="today" aria-label="Hôm nay"></section>
+  <section id="cho" aria-label="Canh mua và danh sách chờ"></section>
   <div id="two">
   <section id="tin" aria-label="Tín hiệu cổ tức" hidden></section>
   <section id="pp2" aria-label="Phương pháp 2" hidden></section>
@@ -769,7 +770,7 @@ const TEAM = [
 let TM = null;
 let SCT = null;
 let AN = null, ANS = '';
-async function loadTeam() { try { TM = await getJSON('team.json'); } catch {} try { SCT = await getJSON('scout.json'); } catch {} try { AN = await getJSON('analyst.json'); } catch {} drawTeam(); }
+async function loadTeam() { try { TM = await getJSON('team.json'); } catch {} try { SCT = await getJSON('scout.json'); } catch {} try { AN = await getJSON('analyst.json'); } catch {} drawTeam(); drawWait(); }
 const tmAgo = (m) => m < 60 ? Math.round(m) + ' phút' : m < 2880 ? Math.round(m / 60) + ' giờ' : Math.round(m / 1440) + ' ngày';
 const tmAt = (at) => { const t = new Date(Date.parse(at) + 7 * 36e5).toISOString(); return (t.slice(0, 10) === vnToday() ? '' : t.slice(8, 10) + '/' + t.slice(5, 7) + ' ') + t.slice(11, 16); };
 function teamSt(kind, x) {   // Giám đốc (scripts/team.py) đã chấm trễ/lỗi ngay sau lượt chạy; ở đây chỉ thêm Nghỉ ngoài giờ
@@ -782,6 +783,24 @@ function teamSt(kind, x) {   // Giám đốc (scripts/team.py) đã chấm trễ
   return ok;
 }
 const tmBot = (ic, boss) => `<div class="bot"><svg viewBox="0 0 64 70" aria-hidden="true"><line x1="32" y1="5" x2="32" y2="13" stroke="#94a3b8" stroke-width="2.5"/><circle cx="32" cy="5" r="3.5" fill="#ef4444"/><rect x="11" y="13" width="42" height="30" rx="10" fill="#e5e9f0"/><rect x="16" y="19" width="32" height="18" rx="7" fill="#1e2a3a"/><circle cx="25" cy="27" r="2.8" fill="#5eead4"/><circle cx="39" cy="27" r="2.8" fill="#5eead4"/><path d="M27 32q5 3.5 10 0" stroke="#5eead4" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="15" y="45" width="34" height="23" rx="8" fill="#2f55d4"/>${boss ? '<path d="M32 46l-4 5 4 13 4-13z" fill="#ef4444"/>' : '<circle cx="32" cy="56" r="3.5" fill="#fbbf24"/>'}</svg><span class="ic">${ic}</span></div>`;
+// Tab Tín hiệu, dưới Việc hôm nay: Canh mua (data/scout.json → canh, chỉ báo, không phải lệnh), Danh sách chờ, Tin đáng chú ý
+function drawWait() {
+  const el = $('#cho'); if (!el) return;
+  const C_ = ((SCT && SCT.canh) || []).filter((x) => !(x.exd && x.exd <= vnToday()));
+  const cb = C_.map((x) => { const p = TIN.px[x.s] || x.px, a = x.cash * 100; return `<a class="ob upo" href="${esc(x.u)}" target="_blank" rel="noopener"><div class="o1"><b>${esc(x.s)}</b><span>${fmtP(p)}</span></div><b class="ok up">CANH MUA</b><div>chia <b>${Math.round(a).toLocaleString('vi-VN')}đ</b> (${fmtN(a / p * 100, 0)}% giá)</div><div class="sub">Mua tối đa ~${trTy(x.cap || 0)}</div><div class="sub">${x.exd ? `Bán trước ${dmy(x.exd).slice(0, 5)}` : esc(x.cho || 'Chưa có ngày chia')}</div></a>`; }).join('');
+  // Mã đang chấm (data/analyst.json): gom theo kết luận, bấm vào mã mới hiện lý do
+  const AI = (AN && AN.items) || [], VG = [['Đáng mua', 'Đáng mua', 'ok'], ['Đạt, chờ VNI khoẻ', 'Đạt, chờ VN-Index khoẻ', 'ok'], ['Đã chạy xa', 'Đạt nhưng giá đã tăng xa', 'late'], ['Chờ thêm', 'Còn thiếu 1 điều', 'late'], ['Khó mua bán', 'Đạt nhưng khó mua bán', 'late']];
+  const vg = VG.map(([v, t, c]) => [t, c, AI.filter((z) => z.v === v).slice(0, 12)]).filter((g) => g[2].length);
+  const an = vg.map(([t, c, L]) => `<div class="vg ${c}"><span>${t}</span><div>${L.map((z) => `<button type="button" class="cs" data-an="${esc(z.s)}" aria-pressed="${ANS === z.s}">${esc(z.s)}</button>`).join('')}</div>${L.filter((z) => z.s === ANS).map((z) => { const w = (z.why || []).find((w) => w[2]); return `<ul class="anw">${(z.ly || []).map((l) => `<li>${esc(l)}</li>`).join('')}${w ? `<li><a href="${esc(w[2])}" target="_blank" rel="noopener">Xem tài liệu</a></li>` : ''}</ul>`; }).join('')}</div>`).join('');
+  // Tin đáng chú ý: cổ tức/thưởng lớn của mã mua được, và 5 giao dịch cổ đông lớn nhiều cổ phiếu nhất 10 ngày
+  const dm5 = (d) => dmy(d).slice(0, 5), g_ = {};
+  for (const x of ((SCT && SCT.items) || []).filter((x) => !x.ex && !(x.lq != null && x.lq < 1))) { const o = g_[x.s] || (g_[x.s] = {s: x.s, d0: x.d, u: x.u, cash: 0, dy: 0, bon: 0, pri: 0}); if (x.d < o.d0) o.d0 = x.d; o.pri = Math.max(o.pri, x.pri || 0); o.cash = Math.max(o.cash, x.cash); o.dy = Math.max(o.dy, x.dy); o.bon = Math.max(o.bon, x.bon); }
+  const row = (d, s, u, t, c) => `<a class="tr" href="${esc(u)}" target="_blank" rel="noopener"><span class="sub">${dm5(d)}</span><b>${esc(s)}</b><span class="${c}">${esc(t)}</span></a>`;
+  const n1 = Object.values(g_).sort((a, b) => (b.pri - a.pri) || b.d0.localeCompare(a.d0)).slice(0, 5).map((o) => row(o.d0, o.s, o.u, [o.dy >= 15 ? `cổ tức tiền ${fmtN(o.cash, 0)}%` : '', o.bon >= 50 ? `thưởng cổ phiếu ${fmtN(o.bon, 0)}%` : ''].filter(Boolean).join(', ') || 'cổ tức lớn', ''));
+  const cdq = ((AN && AN.cd) || []).map((c) => { const m = c[3].match(/(đăng ký mua|đã mua|đăng ký bán|đã bán)[^\d]*([\d.]+)/i); return m && {c, v: m[1].toLowerCase(), q: +m[2].replace(/\./g, '')}; }).filter((x) => x && x.q >= 1e6);
+  const seen = new Set(), n2 = cdq.sort((a, b) => b.q - a.q).filter((x) => !seen.has(x.c[1]) && seen.add(x.c[1])).slice(0, 5).map((x) => row(x.c[0], x.c[1], x.c[4], `${x.v}${/quỹ/.test(x.c[3]) ? ' cổ phiếu quỹ' : ''} ${(x.q / 1e6).toLocaleString('vi-VN', {maximumFractionDigits: 1})} triệu cp`, /bán/.test(x.v) ? 'dn' : 'up'));
+  el.innerHTML = `${cb ? `<div class="tp"><h3>Canh mua</h3><div class="obs">${cb}</div></div>` : ''}${an || n1.length || n2.length ? `<div class="cho2">${an ? `<div class="tp"><h3>Danh sách chờ</h3>${an}</div>` : ''}${n1.length || n2.length ? `<div class="tp"><h3>Tin đáng chú ý</h3>${n1.join('')}${n2.join('')}</div>` : ''}</div>` : ''}`;
+}
 function drawTeam() {
   const el = $('#team'); if (!el || document.body.dataset.t !== 'team') return;
   const S = (TM && TM.s) || {}, now = vnNow(), m = now.getUTCHours() * 60 + now.getUTCMinutes();
@@ -799,25 +818,12 @@ function drawTeam() {
     S.bao && S.bao.err ? '<p class="todo">Thêm khóa NTFY_TOPIC để nhận lệnh trên điện thoại</p>' : ''].join('');
   const mem = (r, z, x) => `<details class="mb ${z[0]}"><summary>${tmBot(r[3])}<b>${r[1]}</b><i class="dot ${z[0]}" title="${esc(z[1])}"></i></summary><div>${x.n ? `<p>${esc(x.n)}</p>` : ''}<p class="sub">${esc(r[4])}</p><p class="sub">${esc(z[1])}${x.at ? ' · ' + tmAt(x.at) : ''}${SC_[r[0]] && SC_[r[0]][1] ? ` · đạt ${SC_[r[0]][0]}/${SC_[r[0]][1]} ngày` : ''}</p></div></details>`;
   const grp = (t, k) => { const L = st.filter(([r]) => (r[9] === 'tin') === k), bad = L.filter(([, z]) => z[0] === 'late' || z[0] === 'bad').length; return `<h4>${t} <span class="pill ${bad ? 'late' : 'ok'}">${bad ? bad + ' bạn lỗi' : L.length + ' bạn ổn'}</span></h4><div class="mbs">${L.map(([r, z, x]) => mem(r, z, x)).join('')}</div>`; };
-  // Mã đang chấm (data/analyst.json): gom theo kết luận, bấm vào mã mới hiện lý do
-  const AI = (AN && AN.items) || [], VG = [['Đáng mua', 'Đáng mua', 'ok'], ['Đạt, chờ VNI khoẻ', 'Đạt, chờ VN-Index khoẻ', 'ok'], ['Đã chạy xa', 'Đạt nhưng giá đã tăng xa', 'late'], ['Chờ thêm', 'Còn thiếu 1 điều', 'late'], ['Khó mua bán', 'Đạt nhưng khó mua bán', 'late'], ['Bỏ', 'Bỏ', 'bad']];
-  const vg = VG.map(([v, t, c]) => [t, c, AI.filter((z) => z.v === v).slice(0, 12)]).filter((g) => g[2].length);
-  const an = vg.map(([t, c, L]) => `<div class="vg ${c}"><span>${t}</span><div>${L.map((z) => `<button type="button" class="cs" data-an="${esc(z.s)}" aria-pressed="${ANS === z.s}">${esc(z.s)}</button>`).join('')}</div>${L.filter((z) => z.s === ANS).map((z) => { const w = (z.why || []).find((w) => w[2]); return `<ul class="anw">${(z.ly || []).map((l) => `<li>${esc(l)}</li>`).join('')}${w ? `<li><a href="${esc(w[2])}" target="_blank" rel="noopener">Xem tài liệu</a></li>` : ''}</ul>`; }).join('')}</div>`).join('');
-  // Tin đáng chú ý: cổ tức/thưởng lớn của mã mua được, và 5 giao dịch cổ đông lớn nhiều cổ phiếu nhất 10 ngày
-  const dm5 = (d) => dmy(d).slice(0, 5), g_ = {};
-  for (const x of ((SCT && SCT.items) || []).filter((x) => !x.ex && !(x.lq != null && x.lq < 1))) { const o = g_[x.s] || (g_[x.s] = {s: x.s, d0: x.d, u: x.u, cash: 0, dy: 0, bon: 0, pri: 0}); if (x.d < o.d0) o.d0 = x.d; o.pri = Math.max(o.pri, x.pri || 0); o.cash = Math.max(o.cash, x.cash); o.dy = Math.max(o.dy, x.dy); o.bon = Math.max(o.bon, x.bon); }
-  const row = (d, s, u, t, c) => `<a class="tr" href="${esc(u)}" target="_blank" rel="noopener"><span class="sub">${dm5(d)}</span><b>${esc(s)}</b><span class="${c}">${esc(t)}</span></a>`;
-  const n1 = Object.values(g_).sort((a, b) => (b.pri - a.pri) || b.d0.localeCompare(a.d0)).slice(0, 5).map((o) => row(o.d0, o.s, o.u, [o.dy >= 15 ? `cổ tức tiền ${fmtN(o.cash, 0)}%` : '', o.bon >= 50 ? `thưởng cổ phiếu ${fmtN(o.bon, 0)}%` : ''].filter(Boolean).join(', ') || 'cổ tức lớn', ''));
-  const cdq = ((AN && AN.cd) || []).map((c) => { const m = c[3].match(/(đăng ký mua|đã mua|đăng ký bán|đã bán)[^\d]*([\d.]+)/i); return m && {c, v: m[1].toLowerCase(), q: +m[2].replace(/\./g, '')}; }).filter((x) => x && x.q >= 1e6);
-  const seen = new Set(), n2 = cdq.sort((a, b) => b.q - a.q).filter((x) => !seen.has(x.c[1]) && seen.add(x.c[1])).slice(0, 5).map((x) => row(x.c[0], x.c[1], x.c[4], `${x.v}${/quỹ/.test(x.c[3]) ? ' cổ phiếu quỹ' : ''} ${(x.q / 1e6).toLocaleString('vi-VN', {maximumFractionDigits: 1})} triệu cp`, /bán/.test(x.v) ? 'dn' : 'up'));
   const op = new Set([...el.querySelectorAll('details.mb[open] b')].map((x) => x.textContent));   // vẽ lại vẫn giữ ô đang mở
   el.innerHTML = `<div class="tp"><h3>Giám đốc <span class="pill ${boss[0]}">${boss[1]}</span></h3><p><b>Hôm nay:</b> ${job}</p>${todo}</div>
-    ${an ? `<div class="tp"><h3>Mã đang chấm</h3>${an}</div>` : ''}
-    ${n1.length || n2.length ? `<div class="tp"><h3>Tin đáng chú ý</h3>${n1.join('')}${n2.join('')}</div>` : ''}
     <div class="tp">${grp('Phòng Tin & Phân tích', true)}${grp('Phòng Lệnh & Dữ liệu', false)}</div>`;
   el.querySelectorAll('details.mb').forEach((d) => { if (op.has(d.querySelector('b').textContent)) d.open = true; });
 }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-an]'); if (b) { ANS = ANS === b.dataset.an ? '' : b.dataset.an; drawTeam(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-an]'); if (b) { ANS = ANS === b.dataset.an ? '' : b.dataset.an; drawWait(); } });
 // ---------- Tab Hôm nay: gom việc cần làm từ mọi phương pháp ----------
 function drawToday() {
   const el = $('#today'); if (!el) return;
@@ -922,7 +928,7 @@ function setTab(k) {
   document.body.dataset.t = k;
   for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-selected', b.dataset.t === k);
   try { localStorage.setItem('tab', k); } catch {}
-  if (k === 'team') loadTeam();
+  if (k === 'team' || k === 'sig') loadTeam();
   if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
 }
 addEventListener('hashchange', () => { const k = location.hash.slice(1); if (['sig', 'board', 'jr', 'team'].includes(k)) { setTab(k); scrollTo(0, 0); } });
@@ -1130,7 +1136,7 @@ async function vps() {
 const _status = status;
 status = function () { if (Date.now() - liveAt > 30000) _status(); };
 load().then(vps); loadBT(); loadRS(); loadSC(); loadTin(); setInterval(() => { if (!document.hidden) loadTin(); }, 60000); setInterval(() => { if (!document.hidden && inSession()) tinPx(); }, 5000); setInterval(() => { if (!document.hidden) { loadBT(); loadRS(); loadSC(); } }, 600000);
-setInterval(() => { if (!document.hidden) load(); if (!document.hidden && document.body.dataset.t === 'team') loadTeam(); }, 60000);
+setInterval(() => { if (!document.hidden) load(); if (!document.hidden && ['team', 'sig'].includes(document.body.dataset.t)) loadTeam(); }, 60000);
 setInterval(() => { if (!document.hidden && inSession()) vps(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) vps(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
