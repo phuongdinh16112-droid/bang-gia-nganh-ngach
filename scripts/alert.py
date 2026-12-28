@@ -360,19 +360,25 @@ PRE = lambda key: "Cổ tức · " if key.split(":")[0] in ("buy", "pre-buy", "d
 def save_():   # lưu ngay sau từng tin: bị cắt giữa chừng không mất dấu tin đã gửi
     json.dump(st, open(st_f, "w"), ensure_ascii=False, indent=0); json.dump(SW, open("data/sent.json", "w"), ensure_ascii=False, indent=0); json.dump(AV, open("data/surfv.json", "w"), ensure_ascii=False, indent=0)
 HOLDK = BUYK if gate and gate != gate2 else WKB if gate2 else ()
+# Lệnh chờ mua thêm báo từ sáng mà nay có lệnh mới cần đúng số tiền đó: lệnh mới được ưu tiên, báo huỷ lệnh chờ trước (sửa lỗi 28/12/2026: hai bên cùng khớp thì vượt vốn)
+CHO, HUY = {k: a_ for k, a_ in AV.items() if k.endswith(":" + today) and a_[0] and not a_[1]}, {}
+if CHO and not HOLDK and ROOM + 0.001 < sum(a_[0] for a_ in CHO.values()):
+    for k in CHO:
+        s_ = k.split(":")[1]; HUY[f"surf-huy:{s_}:{today}"] = k
+    msgs[:0] = [(k8, f"HUỶ đặt mua thêm {k8.split(':')[1]}", "Tiền để dành cho lệnh mua mới. Lệnh chờ mua thêm nào chưa khớp thì huỷ. Đã khớp rồi thì giữ, và mua lệnh mới ít đi đúng phần tiền đã khớp") for k8 in HUY]
 for key, title, body in msgs:
     if key in st: continue
     if key.split(":")[0] in HOLDK: continue   # Giám đốc giữ lại lệnh mua
     if not key.startswith("halt:") and key.count(":") >= 2 and hl({"s": key.split(":")[1], "sx": SXH.get(key.split(":")[1])}, today): continue   # mã ngừng giao dịch hôm nay: không báo mua/bán
     print(title, "|", body)
     if not topic:
-        if ghnote.send(PRE(key) + title, body): st[key] = today; SW.update({k_: [round(w_, 4), today] for k_, w_ in ORD.get(key) or []}); AV.update(ORDV.get(key) or {}); save_()
+        if ghnote.send(PRE(key) + title, body): st[key] = today; SW.update({k_: [round(w_, 4), today] for k_, w_ in ORD.get(key) or []}); AV.update(ORDV.get(key) or {}); AV.pop(HUY.get(key), None); save_()
         continue
     try:
         payload = {"topic": topic, "title": PRE(key) + title, "message": body, "priority": 4,
                    "tags": ["moneybag" if title.startswith("MUA") else "bell"], "click": "https://phuongdinh16112-droid.github.io/bang-gia-nganh-ngach/#sig"}
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps(payload).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
-        st[key] = today; SW.update({k_: [round(w_, 4), today] for k_, w_ in ORD.get(key) or []}); AV.update(ORDV.get(key) or {}); save_()
+        st[key] = today; SW.update({k_: [round(w_, 4), today] for k_, w_ in ORD.get(key) or []}); AV.update(ORDV.get(key) or {}); AV.pop(HUY.get(key), None); save_()
     except Exception as e: print("ntfy lỗi", e)
 save_()
 keep = add(today, -60); nb = {(b_[0], b_[1]): b_ for b_ in BK["buys"] if (b_[0], b_[1]) not in CANCEL + WKC or f"cancel:{b_[0]}:{b_[1]}" not in st}   # tin huỷ chưa gửi được thì lượt sau gửi lại
