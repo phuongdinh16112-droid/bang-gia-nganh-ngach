@@ -1,8 +1,8 @@
 {
-"at": "2026-12-28T06:22:04Z",
+"at": "2026-12-28T06:33:30Z",
 "s": {
 "gia": {
-"at": "2026-12-28T06:19:59Z",
+"at": "2026-12-28T06:33:06Z",
 "n": "94 mã"
 },
 "nen": {
@@ -18,19 +18,19 @@
 "n": "4 mã có cổ tức trong tài liệu"
 },
 "san": {
-"at": "2026-12-28T06:08:08Z",
-"n": "1699 mã · 92 văn bản ĐHCĐ/HĐQT 10 ngày · 5 mã có cổ tức/thưởng lớn bất thường"
+"at": "2026-12-28T06:27:25Z",
+"n": "1699 mã · 157 văn bản ĐHCĐ/HĐQT 10 ngày · 5 mã có cổ tức/thưởng lớn bất thường · 5 tài liệu cần đọc tay: TVD, HEC, BHN, SFC, MKP"
 },
 "pt": {
-"at": "2026-12-28T06:08:23Z",
-"n": "mổ xẻ 169 báo cáo · 7 mã đạt 6/6: VCP, NT2, HPG, MSN, MWG, BWE, FRT"
+"at": "2026-12-28T06:27:40Z",
+"n": "mổ xẻ 169 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
 "cd": {
-"at": "2026-12-28T06:08:08Z",
+"at": "2026-12-28T06:27:25Z",
 "n": "30 giao dịch tổ chức/nội bộ 10 ngày · 443 tin xúc tác 30 ngày"
 },
 "tp": {
-"at": "2026-12-28T06:22:04Z",
+"at": "2026-12-28T06:33:30Z",
 "n": "Phòng 5 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -50,13 +50,13 @@
 "n": "Brent 88.46 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-28T06:22:04Z",
+"at": "2026-12-28T06:33:30Z",
 "n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-28T06:22:04Z",
+"at": "2026-12-28T06:33:30Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
@@ -68,7 +68,13 @@
 "ev": [
 "Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
 ],
-"sot": [],
+"sot": [
+"https://cafef.vn/du-lieu/TVD-3049791/tvd-nghi-quyet-dai-hoi-dong-co-dong-bat-thuong-nam-2026-lan-3.chn",
+"https://cafef.vn/du-lieu/HEC-3050042/hec-tai-lieu-hop-dai-hoi-dong-co-dong.chn",
+"https://cafef.vn/du-lieu/BHN-3049423/bhn-bien-ban-kiem-phieu-va-nghi-quyet-dhdcd-ve-viec-lay-y-kien-co-dong-bang-van-ban.chn",
+"https://cafef.vn/du-lieu/SFC-3048781/sfc-bien-ban-hop-va-nghi-quyet-dhdcd-thuong-nien-nam-2026.chn",
+"https://cafef.vn/du-lieu/MKP-3044842/mkp-nghi-quyet-hdqt-trien-khai-phuong-an-phat-hanh-co-phieu-theo-chuong-trinh-lua-chon-cho-nguoi-lao-dong-nam-2026.chn"
+],
 "hist": {
 "2026-12-25": {
 "gs": "b",
