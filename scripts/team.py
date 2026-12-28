@@ -67,8 +67,9 @@ S["tp"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": "Phòng 3 bạn " + ("
 sc = load("screen.json"); fl = (sc or {}).get("flags") or {}
 put("loc", sc, f"{len(fl)} mã đã soát, {sum(1 for v in fl.values() if v)} mã có cờ", bool(fl), "Lọc cờ trống")
 
-r = load("research.json"); bt = load("backtest.json")
-put("ng", r, f"{(r or {}).get('n', 0):,} đợt cổ tức từ {str((r or {}).get('from', ''))[:4]}".replace(",", "."), bool(r and bt), "Backtest lỗi")
+cal = load("cal.json")   # lịch chia năm ngoái (lich.py), thuộc Dữ liệu
+if not S["nen"].get("err") and not (cal or {}).get("cal"): S["nen"]["err"] = "Lịch chia cổ tức trống"; bad.append(S["nen"]["err"])
+
 
 g = load("signals.json"); ev = (g or {}).get("ev") or []
 bk = (load("book.json") or {}).get("buys") or []; lvt = (load("live.json") or {}).get("t") or {}   # chỉ tính "đang giữ" khi giá đã chạm mức đặt (live.py đối chiếu)
@@ -109,22 +110,22 @@ if is_s(VN.date()) and 570 <= MIN <= 870:   # 9:30–14:30: sàn có ≥ 5 mã t
                     json.dump(HJ, open(os.path.join(os.path.dirname(OUT) or ".", "halt.json"), "w"), ensure_ascii=False)
     except Exception as e_: print("giám sát: không kiểm được giao dịch", e_)
 act = {b_[0] for b_ in bk} | {v_[0] for v_ in lvt.values() if len(v_) > 7 and v_[7] is None and v_[8] in ("chờ", "khớp")} | {e_["s"] for e_ in (g or {}).get("ev") or []}   # mã đang có lệnh
-KW = r"ngừng giao dịch|tạm ngừng|chuyển sàn|chuyển niêm yết|nghỉ giao dịch|lịch nghỉ|hủy niêm yết|đình chỉ|hệ thống giao dịch|kiểm soát đặc biệt"
+KW = r"ngừng giao dịch|tạm ngừng|chuyển sàn|chuyển niêm yết|nghỉ giao dịch|lịch nghỉ|(?:hủy|huỷ) niêm yết|đình chỉ|hạn chế giao dịch|hệ thống giao dịch|kiểm soát đặc biệt"
 try:   # nguồn gốc: "Tin từ HOSE" trên trang Sở GDCK TP.HCM, 3 ngày gần nhất
     q_ = f"https://api.hsx.vn/n/api/v1/1/news/newstype/-1/1?pageIndex=1&pageSize=100&startDate={(VN - dt.timedelta(days=3)):%Y-%m-%d}&endDate={VN:%Y-%m-%d}"
     for x_ in (json.load(urllib.request.urlopen(urllib.request.Request(q_, headers=UA), timeout=40)).get("data") or {}).get("list") or []:
         t_ = " ".join(html.unescape(x_.get("title") or "").split())
-        if (re.search(KW, t_, re.I) or ("ký quỹ" in t_ and set(re.findall(r"\b[A-Z0-9]{3}\b", t_)) & act)) and t_ not in gev: gev.append(t_)
+        if (re.search(KW, t_, re.I) or (re.search("ký quỹ|diện kiểm soát|diện cảnh báo", t_, re.I) and set(re.findall(r"\b[A-Z0-9]{3}\b", t_)) & act)) and t_ not in gev: gev.append(t_)
 except Exception as e_: print("giám sát: không đọc được tin từ HOSE", e_)
 # tin của chính mã đang có lệnh (công bố thông tin từ Sở): ngừng giao dịch, đình chỉ, hủy niêm yết
-gev += [f"{x['s']}: {x['t']}" for x in it if x.get("s") in act and ts(x.get("p", "")) >= d24 - 2 * 86400 and re.search(r"ngừng giao dịch|đình chỉ|hủy niêm yết|hạn chế giao dịch", x.get("t") or "", re.I)][:5]
+gev += [f"{x['s']}: {x['t']}" for x in it if x.get("s") in act and ts(x.get("p", "")) >= d24 - 2 * 86400 and re.search(r"ngừng giao dịch|đình chỉ|(?:hủy|huỷ) niêm yết|hạn chế giao dịch|diện kiểm soát|diện cảnh báo", x.get("t") or "", re.I)][:5]
 gev = [w_ for w_ in gw if w_ not in gev] + gev   # sàn ngừng giao dịch là tin thị trường (Giám sát làm đúng việc), không phải lỗi của Giám sát
 S["gs"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": (f"{len(gev)} tin thị trường cần xem" if gev else "Không có tin ngừng giao dịch, chuyển sàn") + (f" · ngày ngừng giao dịch đã ghi: {', '.join(d_[8:10] + '/' + d_[5:7] for d_ in sorted(HJ['d']) if d_ >= TODAY)}" if any(d_ >= TODAY for d_ in HJ["d"]) else ""), "ev": gev[:6]}
 
 # ---- Soát giờ: cùng luật với trang (teamSt trong page.html) ----
-OWN = {"gs": "Soi lệnh", "gia": "Nhanh tay", "nen": "Cẩn thận", "tin": "Hóng chuyện", "san": "Soi chữ", "loc": "Đa nghi", "ng": "Kỹ tính", "sig": "Canh lệnh", "vm": "Nhìn xa", "bao": "Nhắc việc", "pt": "Suy luận"}
-NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "san": "Săn tin", "loc": "Lọc cờ", "ng": "Nghiên cứu", "sig": "Tín hiệu", "vm": "Vĩ mô", "pt": "Mổ xẻ mã"}
-KIND = {"gs": "ses", "gia": "ses", "nen": "day", "tin": "news", "san": "day", "loc": "day", "ng": "day", "sig": "news", "vm": "news", "pt": "day"}
+OWN = {"gs": "Soi lệnh", "gia": "Nhanh tay", "nen": "Cẩn thận", "tin": "Hóng chuyện", "san": "Soi chữ", "loc": "Đa nghi", "sig": "Canh lệnh", "vm": "Nhìn xa", "bao": "Nhắc việc", "pt": "Suy luận"}
+NAME = {"gs": "Giám sát", "gia": "Báo giá", "nen": "Dữ liệu", "tin": "Tin tức", "san": "Săn tin", "loc": "Lọc cờ", "sig": "Tín hiệu", "vm": "Vĩ mô", "pt": "Mổ xẻ mã"}
+KIND = {"gs": "ses", "gia": "ses", "nen": "day", "tin": "news", "san": "day", "loc": "day", "sig": "news", "vm": "news", "pt": "day"}
 ago = lambda m: f"{m:.0f} phút" if m < 60 else f"{m / 60:.0f} giờ"
 def late(kind, at):
     if not at: return "chưa chạy lần nào"

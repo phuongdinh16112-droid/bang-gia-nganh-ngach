@@ -2,7 +2,7 @@
 # parse(chữ) -> (cổ tức tiền % mệnh giá, thưởng cổ phiếu %, đoạn trích); chac(chữ, số) -> (số cách ghi độc lập khớp nhau, câu đáng nghi).
 # Số chỉ được dùng khi khớp từ 2 cách ghi và không có câu đáng nghi; còn lại phải đọc tay. Sửa file này phải chạy: python3 scripts/thu_tien.py và thu_doc.py
 import re
-VER = 7   # số bản bộ đọc: sửa cách đọc thì tăng, sổ đã đọc bằng bản cũ sẽ được đọc lại
+VER = 8   # số bản bộ đọc: sửa cách đọc thì tăng, sổ đã đọc bằng bản cũ sẽ được đọc lại
 def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
     x = x.strip()
     if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x): return float(x.replace(".", "").replace(",", "."))

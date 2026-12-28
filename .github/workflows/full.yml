@@ -45,8 +45,7 @@ jobs:
           python3 scripts/base.py data/base.json || { echo "::error::Dữ liệu giá lỗi"; exit 1; }
           pip install -q anthropic >/dev/null
           # việc không cần nhau thì chạy cùng lúc; lọc cờ xong mới tới tín hiệu và lãi đột biến, lãi đột biến xong mới tới vĩ mô
-          b backtest python3 scripts/backtest.py data/backtest.json &
-          b research python3 scripts/research.py data/research.json &
+          b lich python3 scripts/lich.py data/cal.json &
           b qend python3 scripts/qend.py data/qend.json &
           b loc-co python3 scripts/screen.py data/screen.json
           b tin-hieu env SIG_FULL=1 python3 scripts/signals.py data/signals.json &
