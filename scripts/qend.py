@@ -45,7 +45,7 @@ picks, watch = [], []
 from risk import risk
 for s, h in H.items():
     w = [(b / a - 1) if a and b else None for a, b in ((last(h, q - K), last(h, q)) for q in QD)]
-    if None in w[-2:]: continue
+    if None in w[-2:] or w[0] is None: continue   # đủ 6 quý giá như kiểm định: mã mới lên sàn không mua (kiểm định 28/12/2026: thêm mã mới lên sàn thì 33,5 → 31,9%/năm, sụt −13,5 → −17,7%)
     lq = sum(h.get(d, (0, 0))[1] for d in ref) / 20 / 1e9
     if lq < LQ: continue
     z = [x or 0 for x in w]; ok = min(z[-2:]) >= X; b = h.get(buy.isoformat()); cu = h[max(h)][0]
