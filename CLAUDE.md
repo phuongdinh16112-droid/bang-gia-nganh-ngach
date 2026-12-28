@@ -12,7 +12,7 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 6. Luật trong `alert.py`, `page.html`, nhật ký và lời mô tả phải giống nhau. Mở trang trên màn hình điện thoại, đọc từng số như người dùng.
 7. Gặp loại lỗi mới thì thêm vào `soat.py`. Mục nào chưa kiểm thì nói rõ. Không để chủ trang là người phát hiện lỗi.
 8. Rà soát cả phần đọc tin, văn bản, bộ lọc, tin báo và trang, không chỉ lệnh. Phần nào chưa thử bằng dữ liệu thật thì coi như chưa rà.
-   - Sửa `early_docs.py` hoặc `scout.py`: chạy `python3 scripts/thu_doc.py` phải ra "đọc văn bản: ổn". Mỗi ca sót mới thì thêm vào đó.
+   - Sửa `doctien.py` hoặc `scout.py`: chạy `python3 scripts/thu_tien.py` phải ra "đọc số tiền: ổn" và `python3 scripts/thu_doc.py` phải ra "đọc văn bản: ổn". Mỗi ca sót mới thì thêm vào đó.
    - Sửa `alert.py` hoặc tab Tín hiệu: giả lập đủ ngày mua, đang cầm (mua thêm, bán phần mua thêm, giữ), ngày bán.
    - Một nguồn dữ liệu lỗi không được làm mất cả bảng trên trang.
 9. Mỗi mã đang cầm có một ô riêng, hiện đúng một việc: MUA THÊM, BÁN PHẦN MUA THÊM, hoặc GIỮ; tin điện thoại cũng tách từng mã (chủ trang yêu cầu 28/12/2026).
@@ -27,6 +27,8 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 18. **Không còn chức Giám đốc: "Não" (phiên Claude đang làm) chịu trách nhiệm cao nhất** (chủ trang quyết 28/12/2026). `team.py` chỉ dò và báo lỗi, không được tự ghi "ổn"; máy chạy đúng giờ chưa phải là làm đúng việc, phải kiểm nội dung (văn bản nói trả cổ tức tiền mà không thấy số, tệp hỏng, văn bản còn đọc bằng bản cũ → `scout.json` mục `sot`, `cu`). Sửa cách đọc trong `scout.py` thì tăng số bản `v` và kiểm sổ đã đọc có được đọc lại thật không (TMB 09/11/2026 từng kẹt ở 0 đồng vì 6 máy tìm sổ sai thư mục). Luật mua bán vẫn do chủ trang quyết.
 19. **Chưa chạy xong thì không đưa số cho chủ trang** (chủ trang dặn 28/12/2026: "mắc gì vội"). Phải đọc, chạy hết mẫu (từ 98%), đủ 30 lần mua, soát xong lỗ hổng rồi mới gửi: danh sách từng lệnh lãi lỗ và một câu chốt nên dùng hay bỏ. Bài chấm phải tự từ chối in kết quả khi mẫu chưa đủ. `duyet.py` chặn theo `doc_du`, `soat_lo`, `so_lenh`.
 20. **Sửa `scout.py` xong phải chạy cả dây chuyền tại chỗ trước khi đưa lên**: máy đọc (`ONLY=TMB,KSV SHARD=0/1 python3 scripts/scout.py /tmp/p/part_0.json`), gộp (`MERGE=/tmp/p`), rồi `team.py`. Chỉ thử từng hàm là chưa đủ (28/12/2026: gọi `num` trước khi khai báo, cả 6 máy hỏng và số TMB, CLM về 0). Đưa lên xong phải xem lượt chạy thật có xanh không.
+21. **Sửa trang hoặc nhật ký xong phải soi mọi tab trước khi đưa lên**: `for w in 360 390 1280; do node scripts/soi_trang.js $w & done; wait`, cả ba phải ra "sach", rồi tự nhìn ảnh chụp như người đọc lần đầu. Không đợi chủ trang chỉ ra (28/12/2026: lệnh VIC mua 24/03/2025 bán 29/01/2026 hiện "24/03 → 29/01", nhìn như bán trước khi mua). Văn bản đã đọc tay thì ghi vào `data/doctay.json` để thôi nhắc.
+22. **Số tiền cổ tức chỉ có một bộ đọc: `scripts/doctien.py`, và phải khớp hai cách ghi mới được dùng** (28/12/2026: DGW đọc nhầm phiếu bầu 100% thành cổ tức 10.000đ; phòng Đọc tài liệu lệch 84/185 văn bản nên đã bỏ). Số chưa chắc (tối đa, tiền hoặc cổ phiếu, đã trả một phần, chỉ một cách ghi) thì tự chuyển sang "Cần đọc tay"; đọc xong ghi vào `data/doctay.json` ({đường dẫn: {s, cash % mệnh giá, n}}). Gặp ca sai mới: thêm văn bản vào `data/de_thu.json.gz` trước, rồi mới sửa máy đọc, tăng `VER`. Giá trị khớp luôn tính bằng giá chưa điều chỉnh × khối lượng khớp.
 
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
 

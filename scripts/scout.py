@@ -6,6 +6,8 @@ from concurrent.futures import ThreadPoolExecutor
 from groups import UA
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ghnote   # chưa có khóa ntfy thì báo qua app GitHub
+from doctien import *   # bộ đọc số tiền dùng chung, có soát chéo
+from doctien import N_
 import catalyst   # phân loại tin gốc thành chất xúc tác (Phòng Tin & Phân tích)
 # Chia việc: SHARD=i/N -> máy thứ i chỉ đọc mã thứ i, i+N, ... rồi ghi phần việc ra OUT; MERGE=thư mục -> gộp các phần, phân tích, báo điện thoại
 SHARD, MERGE = os.environ.get("SHARD"), os.environ.get("MERGE")
@@ -18,7 +20,7 @@ except Exception: pass
 CF = "data/scout_cache.json" if SHARD else os.path.join(os.path.dirname(OUT) or ".", "scout_cache.json")   # máy đọc ghi phần việc ra /tmp nhưng sổ đã đọc nằm ở data/ (28/12/2026: tìm nhầm trong /tmp nên TMB không bao giờ được đọc lại)
 try: cache = json.load(open(CF))   # url văn bản -> kết quả đã đọc (không đọc lại)
 except Exception: cache = {}
-AGAIN = {u: v for u, v in cache.items() if v.get("v") != 5}; cache = {u: v for u, v in cache.items() if u not in AGAIN}   # văn bản đọc bằng bản cũ ra 0 đồng thì đọc lại một lần (28/12/2026: bản quét có chữ ký điện tử từng bị bỏ qua)
+AGAIN = {u: v for u, v in cache.items() if v.get("v") != VER}; cache = {u: v for u, v in cache.items() if u not in AGAIN}   # văn bản đọc bằng bản cũ ra 0 đồng thì đọc lại một lần (28/12/2026: bản quét có chữ ký điện tử từng bị bỏ qua)
 since = (today - datetime.timedelta(days=int(os.environ.get("DAYS", "10")))).isoformat()
 since_c = (today - datetime.timedelta(days=30)).isoformat(); CAT = {}; GD = {}   # GD: GDKHQ cổ tức tiền sắp tới theo CafeF, nguồn thứ hai cho signals.py; CAT: tin xúc tác 30 ngày: mã -> [[ngày, loại, điểm, mô tả, tiêu đề, link]]
 def get(u, raw=True, t=40):
@@ -28,11 +30,6 @@ def get(u, raw=True, t=40):
             return b if raw == "b" else b.decode("utf-8", "replace") if raw else json.loads(b)
         except Exception: time.sleep(1 + 2 * i)
     return None
-def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
-    x = x.strip()
-    if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x): return float(x.replace(".", "").replace(",", "."))
-    if re.fullmatch(r"\d{1,2}(,\d{3})+(\.\d+)?", x): return float(x.replace(",", ""))   # kiểu Anh: 1,000 đồng / 24,141.88
-    return float(x.replace(",", "."))
 try:   # toàn thị trường: mọi cổ phiếu HOSE, HNX, UPCoM
     U = [] if MERGE else sorted(x["stock_code"] for x in get("https://bgapidatafeed.vps.com.vn/getlistallstock", raw=False) if x.get("type") == "S" and re.fullmatch(r"[A-Z0-9]{3}", x.get("stock_code") or ""))
 except Exception: U = []
@@ -75,60 +72,18 @@ def ocr_pdf(b):
             run = lambda im: subprocess.run(["tesseract", im, "-", "-l", "vie"], capture_output=True, timeout=120, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout.decode("utf-8", "replace")
             with ThreadPoolExecutor(2) as ex: return "\n".join(ex.map(run, ims))
         except Exception: return t
-N_ = r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,4})?|\d{1,5}(?:[.,]\d{1,4})?)"
-BAD = re.compile(r"biểu quyết|tán thành|đồng ý|không ý kiến|sở hữu|tham dự|có mặt|phiếu hợp lệ|vốn điều lệ|room|nước ngoài|chiếm")
-BADA = re.compile(r"^.{0,25}?(tán thành|đồng ý|biểu quyết|tổng số (?:cổ phần|phiếu|cổ đông)|số cổ phần có quyền|số phiếu|cổ đông tham dự)")   # tỷ lệ phiếu đứng trước chữ tán thành
-PAR = re.compile(r"(mệnh giá|giá|vốn điều lệ)\s*(?:(?:một|mỗi|01|1|của)?\s*c[ổỗôốồ]\s*(?:phi[ếêềé]u|ph[ầâấ]n)(?:\s*phổ thông)?)?\s*(là|:|=|bằng)?\s*$")   # số ngay sau chữ "mệnh giá"/"giá" là mệnh giá hay giá, không phải cổ tức ("52% mệnh giá (500 đồng/cp)" vẫn lấy)
-PCV = re.compile(r"(?:bằng ti[ềêé]n)\s*:?\s*(\d{1,3})[.,]\.?(\d{1,4})\s*%[^%]{0,40}(?:v[ốôó]n đi[ềêé]u l[ệêe]|m[ệêe]nh giá)")
-PVL = re.compile(r"cổ tức[^.;%]{0,60}?(\d{1,3}(?:[.,]\d{1,4})?)\s*%\s*/?\s*(?:trên\s*)?(?:v[ốôó]n đi[ềêé]u l[ệêe]|vđl|m[ệêe]nh giá)\s*,?\s*bằng tiền")
-ENG = re.compile(r"vnd\s*(\d{1,2}(?:,\d{3})+(?:\.\d+)?|\d{3})\s*(?:per|/)\s*share|dividend per share[^\d]{0,25}(\d{1,2}(?:,\d{3})+(?:\.\d+)?|\d{3})(?![\d,]*\d)")
-def parse(t):
-    t = " ".join(t.split()); tl = re.sub(r"b[ằăâ]ng ti[êềễếé]n\b", "bằng tiền", re.sub(r"c[ỗốồổôỏ] phi[ếêềểễé]u", "cổ phiếu", re.sub(r"c[ỗốồổôỏó] t[ứửừựưữ]c", "cổ tức", t.lower())))   # bản quét hay mất dấu: "cô tức", "băng tiên"; thay chữ cùng độ dài
-    cash, bon, snip = [], [], ""
-    for m in re.finditer(r"cổ tức", tl):
-        w = tl[max(0, m.start() - 150):m.end() + 260]
-        if not re.search(r"tiền", w) or re.search(r"cổ tức bằng cổ phiếu|ưu đãi|giá chào bán", w[:260]): continue
-        ok = lambda a: not BAD.search(w[max(0, a.start() - 45):a.start(1)]) and not BADA.search(w[a.end():a.end() + 40])   # bỏ tỷ lệ biểu quyết, tán thành, sở hữu
-        v = [num(a.group(1)) for a in re.finditer(r"(?:tỷ lệ|tiền mặt|bằng tiền)[^%\d]{0,50}?" + N_ + r"\s*%", w) if ok(a)]
-        if re.search(r"c[ổỗôốồ] (?:phi[ếêềé]u|t[ứửừự]c b[ằăâ]ng c[ổỗôốồ])", w) and re.search(r"trong đó|b[ằăâ]ng c[ổỗôốồỏ] phi[ếêềé]u", w):   # chia cả tiền lẫn cổ phiếu ("25% (trong đó: 10% bằng tiền và 15% bằng cổ phiếu)"): chỉ lấy số đứng sát chữ tiền
-            v = [num(a.group(1)) for a in re.finditer(N_ + r"\s*%\s*(?:mệnh giá\s*)?(?:bằng\s+)?ti[ềêé]n", w) if ok(a)] + [num(a.group(1)) for a in re.finditer(r"ti[ềêé]n(?: mặt)?\s*[:(]?\s*(?:là|tỷ lệ|với tỷ lệ)?\s*" + N_ + r"\s*%", w) if ok(a)]
-        am = [num(a.group(1)) / 100 for a in re.finditer(N_ + r"\s*(?:đồng|đ)\s*/\s*(?:c[ổỗôốồ]\s*phi[ếêềé]u|cp|c[ổỗôốồ]\s*ph[ầâầ]n)", w) if ok(a) and not PAR.search(w[max(0, a.start() - 30):a.start()])]
-        am += [num(a.group(1)) / 100 for a in re.finditer(r"(?:được\s*)?nhận\s*(?:được\s*)?" + N_ + r"\s*(?:đ[ồôổ]ng|đ\b)", w)]   # "01 cổ phiếu được nhận 650 đồng"
-        am = [x for x in am if 1 <= x <= 300]
-        if am: v = am   # có số tiền đ/cp thì tin số tiền (bản scan hay đọc nhầm "5%" thành "52%")
-        else: v += am   # bỏ mệnh giá, giá mua
-        v = [x for x in v if 1 <= x <= 300]   # cổ tức tiền tối đa 300% mệnh giá (30.000đ/cp); số lớn hơn là giá hay số khác
-        if v:
-            cash += v
-            if not snip: snip = t[max(0, m.start() - 80):m.end() + 200]
-    if re.search(r"cổ tức|dividend", tl):   # "trả bằng tiền: 254,0932% trên vốn điều lệ"; bản tiếng Anh: "VND 300 per share", "dividend per share VND 24,141.88"
-        x_ = [(float(f"{a}.{b}"), m_) for m_ in PCV.finditer(tl) for a, b in [m_.groups()]]
-        x_ += [(num(m_[1]), m_) for m_ in PVL.finditer(tl) if not re.search(r"tối thiểu|tôi thiêu|tối thiêu|kế hoạch|dự kiến", tl[max(0, m_.start() - 40):m_.end()])]   # "Cổ tức năm 2026 (18%/VĐL bằng tiền)" (SFC 12/2026)
-        x_ += [(num((m_[1] or m_[2]).rstrip(".,")) / 100, m_) for m_ in ENG.finditer(tl) if re.search(r"dividend", tl[max(0, m_.start() - 60):m_.end()]) and not re.search(r"par value|price|face value|bvps|eps\b|book value|earnings", tl[max(0, m_.start() - 60):m_.start()])]   # phải có chữ dividend ngay cạnh; MVB 12/2026: 17.074 là giá trị sổ sách, MKP: 15.000 là giá phát hành
-        for a, m_ in x_:
-            if 1 <= a <= 300 and a != 100:
-                cash.append(a); snip = snip or t[max(0, m_.start() - 80):m_.end() + 200]
-    for m in re.finditer(r"tỷ lệ (?:phát hành|thực hiện quyền|thưởng)", tl):
-        w = tl[max(0, m.start() - 400):m.end() + 120]
-        if re.search(r"giá chào bán|chào bán cho cổ đông hiện hữu|esop|người lao động", w) or not re.search(r"vốn chủ sở hữu|thưởng|cổ tức bằng cổ phiếu|tăng vốn", w): continue
-        a = re.search(r"(?:phát hành|thực hiện quyền|thưởng)[^%\d]{0,30}?" + N_ + r"\s*%", tl[m.start():m.end() + 60])
-        r = re.search(r"(\d{1,7})\s*:\s*(\d{1,7})", tl[m.start():m.end() + 60])
-        if a and 5 <= num(a.group(1)) <= 1000: bon.append(num(a.group(1)))
-        elif r and int(r.group(1)) > 0: bon.append(int(r.group(2)) / int(r.group(1)) * 100)
-    return (max(cash) if cash else 0), (max(b for b in bon if b <= 1000) if bon else 0), snip[:300]
-HOI = re.compile(r"(?:thông qua|phương án|tờ trình|quyết định|mức|nghị quyết|tạm ứng)[^.;]{0,60}(?:ch[iỉ]\s*tr[ảaà]|trả|chia|tạm ứng)[^.;]{0,20}c[ổỗôốồỏ]\s*t[ứửừựưu]c[^.;]{0,40}b[ằăâ]ng ti[ềêéế]n", re.I)   # không bắt các câu quy định chung trong điều lệ
 def read(u):
     p = get(u) or ""
-    cash = bon = 0; snip = ""; hoi = 0; hong = 0 if p else 1
+    cash = bon = 0; snip = ""; ch = 0; ng = ""; hoi = 0; hong = 0 if p else 1
     for f in list(dict.fromkeys("https://" + x for x in re.findall(r"(?:https?:)?//((?:cafefnew|cafef1)\.mediacdn\.vn/download/[^\"'\s<>?]+?\.(?:pdf|PDF))", p)))[:6]:
         b = get(f, raw="b", t=90)
         if not b or len(b) > 45e6: print("chưa đọc được tệp", f[-60:]); hong += 1; continue
         t_ = ocr_pdf(b); c, bo, sn = parse(t_)
         if len(t_.split()) < 30: hong += 1
         elif HOI.search(t_): hoi = 1
-        if c > cash: cash, snip = c, sn
+        if c > cash: cash, snip = c, sn; ch, ng = chac(t_, c)
         bon = max(bon, bo)
-    return {"cash": round(cash, 2), "bon": round(bon, 1), "snip": snip, "hoi": int(hoi and not cash), "hong": hong, "v": 5}   # hoi: có nói trả cổ tức bằng tiền mà không thấy số tiền; hong: số tệp chưa đọc được
+    return {"cash": round(cash, 2), "bon": round(bon, 1), "snip": snip, "hoi": int(hoi and not cash), "hong": hong, "ch": ch, "ng": ng, "v": VER}   # hoi: có nói trả cổ tức bằng tiền mà không thấy số tiền; hong: số tệp chưa đọc được
 # đọc trước tài liệu/nghị quyết ĐHCĐ, tờ trình, lấy ý kiến cổ đông; trong cùng loại đọc văn bản mới nhất trước, còn lại để lượt sau
 rk = lambda x: (0 if re.search(r"đại hội|đhđcđ|đhcđ|lấy ý kiến|tờ trình", x[2], re.I) else 1, "" if not x[1] else "".join(chr(255 - ord(c)) for c in x[1]))
 new = sorted((x for x in D if x[3] not in cache), key=rk)[:MAXDOC]
@@ -151,6 +106,10 @@ if MERGE:   # gộp phần việc của các máy đọc
     if not nm:   # không máy nào nộp bài: giữ nguyên số cũ, chỉ ghi lại để Não báo lỗi (28/12/2026: từng xoá hết số của TMB, CLM về 0)
         old["m"] = 0; json.dump(old, open(OUT, "w"), ensure_ascii=False, separators=(",", ":")); sys.exit(1)
 px, lq = {}, {}
+try: DT_ = json.load(open("data/doctay.json"))   # văn bản Não đã đọc tay: {đường dẫn: {s, cash (% mệnh giá), n}}, số này thay số máy đọc
+except Exception: DT_ = {}
+for u, x in DT_.items():
+    if u in cache: cache[u].update(cash=x["cash"], ch=9, ng="", hoi=0, hong=0)
 try: TAY = json.load(open("data/canh_tay.json"))   # văn bản chỉ có trên trang công ty (CafeF đăng thiếu số tiền), đã đọc tay: [{s,d,cash (% mệnh giá),t,u,cho}]
 except Exception: TAY = []
 TAY = [x for x in TAY if x["d"] >= (today - datetime.timedelta(days=60)).isoformat()]
@@ -179,8 +138,13 @@ def analyse(x):   # phân tích: giá đã chạy bao nhiêu từ ngày văn b�
     x["an"] = " · ".join(w)
     x["pri"] = 1 if x["dy"] >= DYMIN and not x["ex"] and (x["run"] is None or x["run"] < 20) and (x.get("lq") or 0) >= 0.3 else 0
     return x
+def tin(v):   # số tiền được phép dùng: đọc tay, hoặc khớp 2 cách ghi (hay 1 cách và đúng bằng thông báo chính thức) mà không có câu nghi
+    if not v.get("cash") or v.get("ch", 0) >= 9: return True
+    dg = any(abs(a[1] - v["cash"] * 100) <= max(1, v["cash"] * .1) for k_, L_ in {**(old.get("gd") or {}), **GD}.items() if k_.split(":")[0] == v["s"] for a in L_)
+    return v.get("ch", 0) + dg >= 2 and (not v.get("ng") or dg)
 keep = (today - datetime.timedelta(days=60)).isoformat()
 cache = {u: v for u, v in cache.items() if v.get("d", "") >= keep}
+full, cache = cache, {u: (v if tin(v) else {**v, "cash": 0, "chua": v["cash"]}) for u, v in cache.items()}   # số chưa chắc: không đưa vào tin, canh mua; chuyển sang đọc tay
 items = []
 for u, v in cache.items():
     p = px.get(v["s"]); dy = round(v["cash"] * 100 / p * 100, 1) if p and v.get("cash") else 0
@@ -215,10 +179,11 @@ _gd = {k.split(":")[0]: max(a[1] for a in v) for k, v in {**(old.get("gd") or {}
 sot = []
 for u, v in cache.items():
     if v["d"] < since or v.get("cash") or near(v["s"], v["d"]): continue
-    w = "có cổ tức tiền, không thấy số" if v.get("hoi") else "tệp chưa đọc được" if v.get("hong") else f"đã báo cổ tức {_gd[v['s']]:.0f}đ mà đọc ra 0" if _gd.get(v["s"], 0) >= 1000 and re.search(r"tài liệu|tờ trình|nghị quyết (?:đại hội|đhđcđ|đhcđ)", v["t"], re.I) else ""
+    if v.get("chua") and px.get(v["s"]) and v["chua"] * 100 / px[v["s"]] < 0.05: continue   # nhỏ hơn 5% giá: không ảnh hưởng quyết định
+    w = f"đọc ra {v['chua'] * 100:,.0f}đ, chưa chắc".replace(",", ".") + (f" ({v['ng']})" if v.get("ng") else "") if v.get("chua") else "có cổ tức tiền, không thấy số" if v.get("hoi") else "tệp chưa đọc được" if v.get("hong") else f"đã báo cổ tức {_gd[v['s']]:.0f}đ mà đọc ra 0" if _gd.get(v["s"], 0) >= 1000 and re.search(r"tài liệu|tờ trình|nghị quyết (?:đại hội|đhđcđ|đhcđ)", v["t"], re.I) else ""
     if w: sot.append({"s": v["s"], "d": v["d"], "t": v["t"], "u": u, "w": w})
 sot.sort(key=lambda x: x["d"], reverse=True)
-cu = sum(1 for v in cache.values() if v.get("v") != 5)   # còn bao nhiêu văn bản đọc bằng bản cũ
+cu = sum(1 for v in cache.values() if v.get("v") != VER)   # còn bao nhiêu văn bản đọc bằng bản cũ
 canh = sorted(canh.values(), key=lambda x: -x["dy"])[:8]
 if MERGE and nm < 6: GD = {**{k: v for k, v in (old.get("gd") or {}).items() if k.split(":")[1] >= today.isoformat()}, **GD}   # thiếu phần của máy nào thì giữ lịch GDKHQ lần trước
 topic = os.environ.get("NTFY_TOPIC")
@@ -247,7 +212,7 @@ for x in items:
     except Exception as e: print("ntfy lỗi", e)
 json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "docs": ndocs, "read": nread, "left": left, "m": int(SHARD.split("/")[1]) if SHARD else (nm if MERGE else 1), "items": items, "canh": canh, "sot": sot[:40], "cu": cu, "sent": sorted(sent)[-200:], "gd": dict(sorted(GD.items()))},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
-json.dump(cache, open(CF, "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump(full, open(CF, "w"), ensure_ascii=False, separators=(",", ":"))
 if CAT or not MERGE or scan: json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "c": {k: sorted(v, reverse=True) for k, v in sorted(CAT.items())}},
                                        open(os.path.join(os.path.dirname(OUT) or ".", "tin_cat.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"{scan} mã, {ndocs} văn bản trong hạn, đọc mới {nread}, còn {left}, tin bất thường {len(items)}:", [(x["s"], x["cash"], x["dy"], x["bon"], x["d"]) for x in items[:10]])

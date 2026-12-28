@@ -76,7 +76,7 @@ th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white
 th{color:var(--mut);font-weight:500;font-size:13px;cursor:pointer;user-select:none}
 th:first-child,td:first-child,th[data-k=st],th[data-k=tip],td.l{text-align:left}
 td:first-child{font-weight:700}
-#tb td.l{white-space:normal;min-width:12em}
+#tb td.l{white-space:normal;min-width:6.5em}
 .tag{font-size:11px;background:#2a2410;color:var(--ref);border-radius:4px;padding:0 5px;margin-left:5px;font-weight:600}
 .flash{animation:f 1s}
 @keyframes f{from{background:#f2c23040}to{background:transparent}}
@@ -269,7 +269,7 @@ const tien = (pct, val) => {   // "50% vốn · 250 tr" ; vượt sức chứa t
   return `${p}% vốn · ${trTy(a)}${cut ? ' (tối đa theo thanh khoản)' : ''}`; };
 const URL_Q = 'https://www.fireant.vn/api/Data/Markets/Quotes?symbols=' + syms.join(',');
 const fmtP = (v) => v == null ? '—' : (v / 1000).toLocaleString('vi-VN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-const fmtN = (v, d = 1) => v == null || isNaN(v) ? '—' : v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const fmtN = (v, d = 1) => v == null || isNaN(v) ? '—' : (Math.abs(v) < 0.5 / 10 ** d ? 0 : v).toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d});
 const sgn = (v) => v == null ? '—' : (v > 0 ? '+' : '') + fmtN(v, 2) + '%';
 let store = {};
 try { store = JSON.parse(localStorage.getItem('nganh-live') || '{}'); } catch {}
@@ -363,7 +363,7 @@ const COLS = [
   {k: 'val', h: 'GTGD (tỷ)', v: 'gia', o: 1, f: (r) => ['', fmtN(r.val, 2)]},
   {k: 'ratio', h: '× TB20', v: 'gia', f: (r, x) => [x.ratio >= 1.5 ? 'ref' : '', x.ratio == null ? '—' : fmtN(x.ratio, 2) + '×']},
   {k: 'ab', h: 'Mua CĐ', v: 'gia', f: (r) => [r.ab == null ? '' : r.ab >= 55 ? 'up' : r.ab <= 45 ? 'dn' : '', r.ab == null ? '—' : fmtN(r.ab, 0) + '%']},
-  {k: 'nn', h: 'NN ròng (tỷ)', v: 'gia', o: 1, f: (r) => [r.nn > 0 ? 'up' : r.nn < 0 ? 'dn' : '', r.nn == null ? '—' : fmtN(r.nn, 2)]},
+  {k: 'nn', h: 'NN ròng (tỷ)', v: 'gia', o: 1, f: (r) => [r.nn >= .005 ? 'up' : r.nn <= -.005 ? 'dn' : '', r.nn == null ? '—' : fmtN(r.nn, 2)]},
   {k: 'buy', h: 'Điểm mua', v: 'gia kh', f: (r) => ['', fmtP(lv(r, 3))]},
   {k: 'sl', h: 'Cắt lỗ', v: 'gia kh', f: (r) => ['dn', fmtP(lv(r, 4))]},
   {k: 'tp1', h: 'TP1', v: 'kh', f: (r) => ['up', fmtP(lv(r, 5))]},
@@ -568,7 +568,7 @@ function drawTin() {
   const have = new Set(d.ev.map((e) => e.s));
   // Chạy lại quy tắc từng phiên (tối đa 4 mã × 12,5% vốn, ưu tiên cổ tức cao nhất) để biết mã nào thật sự được mua.
   const C = [];
-  for (const e of d.ev) {   // chỉ mua khi đã có thông báo chính thức, như backtest; văn bản đọc sớm (early.json) chỉ để theo dõi (kiểm định 25/12/2026: mua từ nghị quyết không lãi hơn, sụt sâu hơn)
+  for (const e of d.ev) {   // chỉ mua khi đã có thông báo chính thức, như backtest; mua từ văn bản sớm không dùng (kiểm định 25/12/2026: mua từ nghị quyết không lãi hơn, sụt sâu hơn)
     const px = TIN.px[e.s] || e.px, dy = e.d / px * 100;
     if (e.rk || dy < r.dy || e.val < r.val || (e.fl && e.fl.length > r.flags)) continue;
     const n = sessions(today, e.ex); if (n < 1) continue;
@@ -676,13 +676,6 @@ function drawTin() {
   const ord = {sell: 0, buy: 1, hold: 2, wait: 3};
   L.sort((a, b) => ord[a.st[0]] - ord[b.st[0]] || (a.ex || a.sd).localeCompare(b.ex || b.sd));
   const cut = addSess(today, -25), upc = [], inL = new Set(L.map((l) => l.s));
-  for (const x of TIN.e || []) {
-    if (have.has(x.s) || inL.has(x.s) || (!x.ex && x.last < cut)) continue;
-    const q = x.docs.filter((z) => z.src === 'PDF').pop() || x.docs[x.docs.length - 1], px = TIN.px[x.s] || x.px;
-    const tip = esc([q.t, q.snip, q.when].filter(Boolean).join(' — '));
-    upc.push({s: x.s, d: x.amt, px, dy: x.amt / px * 100, k: x.ex || '9', ex: x.ex, sure: true, when: x.ex ? '~' + dmy(x.ex) : '<span class="sub">chưa có ngày</span>',
-      src: `<a href="${esc(q.u || '#')}" target="_blank" rel="noopener" title="${tip}">${q.src === 'PDF' ? 'NQ' : esc(q.src)} ${dmy(q.d)}</a>`});
-  }
   for (const f of d.fc || []) {
     if (have.has(f.s) || f.rk || upc.some((u) => u.s === f.s) || (d.void || []).some((v) => v.s === f.s)) continue;
     const px = TIN.px[f.s] || f.px;
@@ -756,7 +749,6 @@ const TEAM = [
   ['gia', 'Báo giá', 'Nhanh tay', '📈', 'Giá cả bảng, khối lượng, khối ngoại', '5 phút/lần trong phiên', 'ses', 'Cấp giá cho cả phòng; giá lỗi thì Não giữ lệnh MUA', '≥80% mã có giá, trong phiên không trễ quá 30 phút'],
   ['nen', 'Dữ liệu', 'Cẩn thận', '🗂️', 'Giá lịch sử điều chỉnh, sàn niêm yết, bước giá', '8:30 mỗi sáng', 'day', 'Chốt giá điều chỉnh, sàn, bước giá dùng chung', 'Đủ mã mỗi sáng, không tụt quá nửa'],
   ['tin', 'Tin tức', 'Hóng chuyện', '📰', 'Công bố thông tin từ Sở GDCK (HOSE), CafeF bù mã UPCoM; gắn nhãn hợp đồng, thoái vốn, sáp nhập', '30 phút/lần, tối mỗi giờ tới 22h', 'news', 'Gắn nhãn tin cho mọi mã', 'Lấy tin ít nhất 90 phút/lần trong ngày giao dịch', 'tin'],
-  ['doc', 'Đọc tài liệu', 'Ham đọc', '🔍', 'Mở PDF nghị quyết ĐHCĐ, HĐQT (cả bản scan) tìm cổ tức trước khi công bố', '8:30 mỗi sáng', 'day', 'Đưa mã có cổ tức trong tài liệu vào danh sách theo dõi', 'Có bản mới trước 10:30 mỗi ngày giao dịch', 'tin'],
   ['san', 'Săn tin', 'Soi chữ', '🕵️', '6 máy đọc song song ~240 văn bản/lượt: tài liệu, nghị quyết ĐHCĐ, HĐQT toàn thị trường ~1.700 mã (cả bản scan). Cổ tức tiền ≥15% giá, thưởng cổ phiếu ≥50% là báo ngay, kèm phân tích giá đã chạy bao nhiêu và mua tối đa bao nhiêu', '7:40, 12:10, 17:10, 20:10, 23:10', 'day', 'Báo thẳng điện thoại, không cần qua duyệt', 'Không tồn văn bản chưa đọc; tài liệu có cổ tức mà không thấy số tiền thì báo ra', 'tin'],
   ['loc', 'Lọc cờ', 'Đa nghi', '🚩', 'Soát báo cáo tài chính: lãi ảo, phải thu, tồn kho, pha loãng', '8:30 mỗi sáng', 'day', 'Loại mã nhiều cờ đỏ khỏi lệnh', 'Soát đủ mã mỗi sáng'],
   ['ng', 'Nghiên cứu', 'Kỹ tính', '🧪', 'Backtest lại PP1, tiền nhàn rỗi trên dữ liệu từ 2014', '8:30 mỗi sáng', 'day', 'Đề xuất đổi luật, chỉ áp dụng khi lãi tài khoản tăng cả 2 giai đoạn, sụt không sâu hơn', 'Chạy lại backtest mỗi sáng'],
@@ -765,7 +757,6 @@ const TEAM = [
   ['gs', 'Giám sát', 'Soi lệnh', '🛡️', 'Soát mã có lệnh còn giao dịch được không (ngừng GD, chuyển sàn); đọc Tin từ HOSE trên trang Sở, có biến báo ngay', '5 phút/lần', 'ses', 'Chặn lệnh mã ngừng giao dịch, dời ngày bán', 'Soát 5 phút/lần trong phiên'],
   ['bao', 'Báo điện thoại', 'Nhắc việc', '🔔', 'Đẩy lệnh mua/bán về điện thoại (ntfy; chưa có khóa thì qua app GitHub), mỗi lệnh 1 lần', '8:30–14:30', 'ses', 'Gửi lệnh về máy, mỗi lệnh 1 lần', 'Không sót lệnh qua ntfy hoặc app GitHub'],
   ['pt', 'Mổ xẻ mã', 'Suy luận', '🧠', 'Đọc báo cáo tài chính của mọi mã có tin hoặc lãi quý tăng mạnh, trả lời 6 câu rồi kết luận đáng mua, chờ hay bỏ', 'Sau mỗi lượt Săn tin', 'day', 'Báo mã "đáng mua" về điện thoại (tối đa 3 mã/lượt)', 'Mỗi kết luận có lý do bằng số; là nhận định, không phải lệnh', 'tin'],
-  ['cd', 'Cổ đông lớn', 'Soi két', '🏦', 'Theo dõi quỹ, tổ chức, cổ đông lớn, nội bộ đăng ký/đã mua bán (tin gốc 30 ngày)', 'Sau mỗi lượt Săn tin', 'day', 'Cộng/trừ điểm cho Phân tích', 'Không bỏ sót giao dịch đã công bố', 'tin'],
 ];
 let TM = null;
 let SCT = null;
@@ -927,7 +918,6 @@ if (['#news', '#today', '#div', '#good'].includes(location.hash)) location.hash 
 setTab(['sig', 'board', 'jr', 'team'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (['board', 'jr', 'team'].includes(localStorage.getItem('tab')) ? localStorage.getItem('tab') : 'sig'));
 if (['#sig', '#board', '#jr', '#team'].includes(location.hash)) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; addEventListener('load', () => setTimeout(() => scrollTo(0, 0), 0)); }   // link #jr, #team mở tab từ đầu trang, không nhảy xuống giữa
 async function loadTin() {
-  try { const e = await getJSON('early.json'); if (e && e.items) TIN.e = e.items; } catch {}
   try { const k = await getJSON('book.json'); if (k && k.buys) TIN.book = k; } catch {}
   try { TIN.live = await getJSON('live.json'); } catch {}
   try { TIN.halt = await getJSON('halt.json'); } catch {}
@@ -1004,7 +994,7 @@ function flashPx(old) {
 // Giá trực tiếp cho các mã ở bảng tín hiệu / doanh nghiệp tốt / ăn theo (chưa khớp lệnh thì dùng giá tham chiếu)
 async function tinPx(force) {
   if (TIN.d && (force || inSession())) {
-    const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(TIN.d.big || []).map((c) => c.s), ...(TIN.d.fc || []).map((f) => f.s), ...(TIN.e || []).map((f) => f.s), ...((TIN.qe && TIN.qe.picks) || []).map((x) => x.s), ...((TIN.z && TIN.z.picks) || []).map((x) => x.s), ...sxP().map((x) => x.s), ...(ldP() ? [ldP().s] : []), ...(SC.d ? [...SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)), ...(SC.d.best || []).map((x) => x.s)] : [, ...LVX().filter(([, v]) => v[7] == null).map(([, v]) => v[0])])])];
+    const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(TIN.d.big || []).map((c) => c.s), ...(TIN.d.fc || []).map((f) => f.s), ...((TIN.qe && TIN.qe.picks) || []).map((x) => x.s), ...((TIN.z && TIN.z.picks) || []).map((x) => x.s), ...sxP().map((x) => x.s), ...(ldP() ? [ldP().s] : []), ...(SC.d ? [...SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)), ...(SC.d.best || []).map((x) => x.s)] : [, ...LVX().filter(([, v]) => v[7] == null).map(([, v]) => v[0])])])];
     if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); let ch = !!force; TIN.mc = TIN.mc || {}; for (const q of a) { TIN.mc[q.sym] = q.mc === '10' ? 'HOSE' : q.mc === '02' ? 'HNX' : 'UPCOM'; if (q.r > 0) TIN.rf[q.sym] = [Math.round(q.r * 1000), Math.round(q.c * 1000), Math.round(q.f * 1000)]; const v = q.lastPrice > 0 ? q.lastPrice : q.r; if (v > 0 && TIN.px[q.sym] !== v * 1000) { TIN.px[q.sym] = v * 1000; ch = true; } } if (!ch) return; const old = {...TIN.shown}; drawTin(); drawSC(); drawBig(); flashPx(old); } catch {}
   }
 }

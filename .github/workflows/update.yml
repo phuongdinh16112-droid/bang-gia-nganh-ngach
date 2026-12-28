@@ -1,9 +1,8 @@
 name: Cập nhật giá và tin
 
 on:
-  schedule:
-    - cron: "*/5 2-7 * * 1-5"   # 9:00–14:55 giờ VN, mỗi 5 phút
-    - cron: "17,47 1-7 * * 1-5"  # thêm lượt ở phút lẻ: GitHub hay bỏ lượt */5 giờ cao điểm (24/12 chỉ chạy ~1 lượt/giờ)
+  schedule:                      # trong phiên: phien.yml giữ nhịp 5 phút; ở đây chỉ còn lượt dự phòng và lượt ngoài giờ
+    - cron: "17,47 1-7 * * 1-5"
     - cron: "0,30 8 * * 1-5"     # 15:00 và 15:30 giờ VN (sau đóng cửa)
     - cron: "30 1 * * 1-5"       # 8:30 giờ VN: mức tham khảo + tin buổi sáng
     - cron: "0 9-15 * * 1-5"     # 16:00–22:00 giờ VN mỗi giờ: tin doanh nghiệp công bố sau giờ giao dịch
@@ -11,6 +10,9 @@ on:
     branches: [main]
     paths: ["index.html", "scripts/page.html"]
   workflow_dispatch:   # tính lại toàn bộ: chạy tay workflow "Tính lại toàn bộ"
+  workflow_call:       # phien.yml gọi nối tiếp trong phiên
+    inputs:
+      nhip: {type: number, default: 0}   # số giây giữa hai lượt; 0 = chạy ngay
 
 permissions:
   contents: write
@@ -18,12 +20,26 @@ permissions:
   id-token: write
   issues: write
 
-concurrency:
-  group: update
-  cancel-in-progress: false
-
 jobs:
+  cho:   # chờ tới nhịp kế tiếp; đứng ngoài hàng đợi "update" nên không chặn lượt sửa trang
+    if: inputs.nhip > 0
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      nghi: ${{ steps.n.outputs.nghi }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: scripts
+      - id: n
+        run: python3 scripts/nhip.py ${{ inputs.nhip }} >> "$GITHUB_OUTPUT"
   update:
+    needs: cho
+    if: ${{ !cancelled() && needs.cho.outputs.nghi != '1' }}
+    concurrency:
+      group: update
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30   # đủ cho mọi bước chậm nhất cộng lại (từng bước có giới hạn riêng); bị cắt giữa chừng thì mất sổ lệnh đã báo. Lượt cập nhật giá/báo lệnh không được treo, tránh chặn các lượt sau
     environment:
@@ -41,8 +57,7 @@ jobs:
         timeout-minutes: 5   # nguồn tin chậm thì bỏ lượt này, không giữ bước báo lệnh
         continue-on-error: true
         run: |
-          M=$(date -u +%M)
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ github.event.schedule }}" != "*/5 2-7 * * 1-5" ] || python3 -c "import json,sys,datetime as t;a=json.load(open('data/news.json'))['at'].rstrip('Z');sys.exit(0 if (t.datetime.now(t.timezone.utc).replace(tzinfo=None)-t.datetime.fromisoformat(a)).total_seconds()>1500 else 1)"; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || python3 -c "import json,sys,datetime as t;a=json.load(open('data/news.json'))['at'].rstrip('Z');sys.exit(0 if (t.datetime.now(t.timezone.utc).replace(tzinfo=None)-t.datetime.fromisoformat(a)).total_seconds()>1500 else 1)"; then
             python3 scripts/news.py data/news.json || echo "::warning::Không lấy được tin"; python3 scripts/signals.py data/signals.json || echo "::warning::Không lấy được tín hiệu"; python3 scripts/macro.py data/macro.json || echo "::warning::Vĩ mô lỗi"
           fi
 

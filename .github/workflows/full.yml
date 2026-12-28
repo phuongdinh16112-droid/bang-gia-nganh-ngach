@@ -1,12 +1,12 @@
 name: Tính lại toàn bộ
 
-# Mức tham khảo, backtest, lọc cổ phiếu, quét cổ tức, văn bản sớm (OCR), lãi đột biến, vĩ mô: chạy riêng trước giờ mở cửa,
+# Mức tham khảo, backtest, lọc cổ phiếu, quét cổ tức, lãi đột biến, vĩ mô: chạy riêng trước giờ mở cửa,
 # hàng đợi riêng để không chặn lượt cập nhật giá và báo lệnh trong phiên.
 on:
   schedule:
-    - cron: "30 0 * * 1-5"   # 7:30 giờ VN
-    - cron: "0 1 * * 1-5"    # 8:00: chạy bù nếu GitHub bỏ lượt 7:30
-    - cron: "40 1 * * 1-5"   # 8:40: chạy bù lần nữa
+    - cron: "17,47 23 * * 0-4"   # 6:17, 6:47 giờ VN (GitHub hay trễ 60–75 phút, cần xong trước 8:30)
+    - cron: "17,47 0 * * 1-5"    # 7:17, 7:47: chạy bù nếu GitHub bỏ lượt trước
+    - cron: "17,47 1 * * 1-5"    # 8:17, 8:47: chạy bù lần nữa
   workflow_dispatch:
 
 permissions:
@@ -41,14 +41,19 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           TZ=Asia/Ho_Chi_Minh date +%F > data/full_day.txt
-          sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-vie >/dev/null || echo "::warning::Không cài được OCR"
-          python3 scripts/base.py data/base.json && (python3 scripts/backtest.py data/backtest.json || echo "::warning::Backtest lỗi") && (python3 scripts/research.py data/research.json || echo "::warning::Backtest 12 năm lỗi") && (python3 scripts/screen.py data/screen.json || echo "::warning::Lọc cờ cảnh báo lỗi") && (SIG_FULL=1 python3 scripts/signals.py data/signals.json || echo "::warning::Quét cổ tức toàn thị trường lỗi") && (python3 scripts/early_docs.py data/early.json || echo "::warning::Văn bản sớm lỗi") && (python3 scripts/earn.py data/earn.json || echo "::warning::Lãi đột biến lỗi") && (MACRO_FULL=1 python3 scripts/macro.py data/macro.json || echo "::warning::Vĩ mô lỗi") && (pip install -q anthropic >/dev/null && python3 scripts/macro_ai.py data/macro.json || echo "::warning::Chuyên gia AI lỗi") && python3 scripts/build_page.py || echo "::warning::Không tính được mức tham khảo"
-
-
-      - name: Cuối quý (quét toàn thị trường trong 12 ngày trước kỳ mua)
-        if: steps.chk.outputs.go == '1'
-        timeout-minutes: 15
-        run: python3 scripts/qend.py data/qend.json || echo "::warning::Cuối quý lỗi"
+          b() { local t=$SECONDS n=$1; shift; "$@" > /tmp/$n.log 2>&1 || echo "::warning::$n lỗi"; echo "== $n: $((SECONDS - t)) giây"; tail -n 25 /tmp/$n.log | cut -c1-600; }
+          python3 scripts/base.py data/base.json || { echo "::error::Dữ liệu giá lỗi"; exit 1; }
+          pip install -q anthropic >/dev/null
+          # việc không cần nhau thì chạy cùng lúc; lọc cờ xong mới tới tín hiệu và lãi đột biến, lãi đột biến xong mới tới vĩ mô
+          b backtest python3 scripts/backtest.py data/backtest.json &
+          b research python3 scripts/research.py data/research.json &
+          b qend python3 scripts/qend.py data/qend.json &
+          b loc-co python3 scripts/screen.py data/screen.json
+          b tin-hieu env SIG_FULL=1 python3 scripts/signals.py data/signals.json &
+          b lai-dot-bien python3 scripts/earn.py data/earn.json
+          b vi-mo env MACRO_FULL=1 python3 scripts/macro.py data/macro.json; b chuyen-gia python3 scripts/macro_ai.py data/macro.json
+          wait
+          python3 scripts/build_page.py
 
       - name: Lưu dữ liệu
         if: steps.chk.outputs.go == '1'

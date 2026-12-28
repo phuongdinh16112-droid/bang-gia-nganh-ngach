@@ -23,7 +23,7 @@ try:
         for x in L:
             t = " ".join(html.unescape(x.get("title") or "").split()); m = re.match(r"([A-Z0-9]{3}):", t)
             if not m or m.group(1) not in SS: continue
-            dt = datetime.datetime.fromtimestamp(int(x["postedDate"]), now.tzinfo)
+            dt = datetime.datetime.fromtimestamp(int(x["postedDate"]), datetime.timezone.utc).replace(tzinfo=now.tzinfo)   # Sở ghi sẵn giờ Việt Nam vào số giây: không cộng 7 tiếng lần nữa (28/12/2026: tin HAH 10:32 hiện 17:32)
             rows.append({"s": m.group(1), "p": dt.isoformat(timespec="minutes"), "t": t, "u": f"https://www.hsx.vn/tin-tuc/{slug(t)}/{x['id']}", "src": "HOSE"}); nh += 1
         if len(L) < 200: break
 except Exception as e: print("tin Sở GDCK lỗi", e)
