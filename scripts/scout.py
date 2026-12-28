@@ -45,7 +45,7 @@ def docs(s):
         g = re.search(r"(\d{1,2})[./](\d{1,2})[./](\d{4}),? ngày GDKHQ", t); c = re.search(r"(?:tiền mặt|bằng tiền)[^()]*\(\s*([\d.,]+)\s*đ", t)
         if g and c:   # "PAT:30.12.2026, ngày GDKHQ trả cổ tức bằng tiền mặt (6.000đ/cp)", mã HOSE: "GEE: 29.12.2026, ngày GDKHQ tạm ứng cổ tức năm 2026 (đợt 3) bằng tiền (500 đ/cp)"; ngày sai kiểu 29.2.2026 thì bỏ
             try:
-                v_ = float(c[1].replace(".", "").replace(",", ".")); x_ = datetime.date(int(g[3]), int(g[2]), int(g[1])).isoformat()
+                v_ = num(c[1].rstrip(".,")); x_ = datetime.date(int(g[3]), int(g[2]), int(g[1])).isoformat()
                 if x_ >= (today - datetime.timedelta(days=3)).isoformat() and [d, v_] not in GD.setdefault(s + ":" + x_, []): GD[s + ":" + x_].append([d, v_])
             except ValueError: pass
         if d >= since_c:
