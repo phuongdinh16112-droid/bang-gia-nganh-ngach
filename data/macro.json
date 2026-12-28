@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-28",
- "at": "2026-12-28T08:26:58Z",
+ "at": "2026-12-28T08:45:32Z",
  "brent": {
   "d": "2026-12-28",
-  "px": 88.45,
+  "px": 88.43,
   "c20": -10.8,
   "ma50": false
  },
@@ -353,6 +353,10 @@
    "u": "https://cafef.vn/tu-du-an-fdi-2-trieu-usd-dau-tien-toi-diem-den-cua-dong-von-toan-cau-188261226090647326.chn"
   },
   {
+   "t": "Ông Putin nhận thấy ‘sự ăn ý nhất định’ trong mối quan hệ với ông Trump",
+   "u": "https://cafef.vn/ong-putin-nhan-thay-su-an-y-nhat-dinh-trong-moi-quan-he-voi-ong-trump-188261228111227497.chn"
+  },
+  {
    "t": "Nga lại sắp đón tin vui",
    "u": "https://cafef.vn/nga-lai-sap-don-tin-vui-188261228135910052.chn"
   },
@@ -467,17 +471,13 @@
   {
    "t": "EU cảnh báo Serbia không thể gia nhập nếu giữ quan hệ gần gũi với Nga",
    "u": "https://cafef.vn/eu-canh-bao-serbia-khong-the-gia-nhap-neu-giu-quan-he-gan-gui-voi-nga-188261227191938061.chn"
-  },
-  {
-   "t": "Chủ tịch Cuba khẳng định quyết tâm đương đầu thách thức",
-   "u": "https://cafef.vn/chu-tich-cuba-khang-dinh-quyet-tam-duong-dau-thach-thuc-188261227191726751.chn"
   }
  ],
  "hh": {
-  "brent": -10.7,
-  "brent_px": 88.5,
-  "gas": -6.3,
-  "gas_px": 2.904,
+  "brent": -10.8,
+  "brent_px": 88.41,
+  "gas": -6.1,
+  "gas_px": 2.911,
   "act": [
    "Nhựa"
   ],
@@ -561,6 +561,14 @@
    ],
    "minus": [],
    "ch": "cước tăng → doanh thu chủ tàu tăng ngay, cảng hưởng lợi theo sản lượng; nhà xuất khẩu chịu chi phí cao hơn"
+  },
+  {
+   "th": "Khối ngoại mua ròng",
+   "n": 1,
+   "ex": "Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh một cổ phiếu bluechip",
+   "u": "https://cafef.vn/khoi-ngoai-bat-ngo-mua-rong-phien-vn-index-giam-16-diem-gom-manh-mot-co-phieu-bluechip-188261228152852265.chn",
+   "plus": [],
+   "minus": []
   },
   {
    "th": "Khối ngoại bán ròng",
