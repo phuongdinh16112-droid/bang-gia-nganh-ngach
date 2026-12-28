@@ -40,6 +40,83 @@
    "ly": "Rẻ nhất từ 2020, bán hàng vẫn tăng 27%",
    "st": "canh",
    "last": "2026-12-29"
+  },
+  {
+   "s": "NNC",
+   "d": "2026-12-29",
+   "lo": 37,
+   "hi": 38.5,
+   "tp": 46,
+   "sl": 35,
+   "han": "2027-01-31",
+   "ok": true,
+   "ly": "Bán đá lãi kỷ lục, vừa trúng mỏ mới",
+   "st": "canh",
+   "last": "2026-12-29"
+  }
+ ],
+ "doc": [
+  {
+   "s": "NT2",
+   "q": "Q3/2026",
+   "v": "Xét lại quanh 20",
+   "ly": [
+    "Rẻ nhưng lãi tăng một phần nhờ hết khấu hao",
+    "Tiền nhiều mà chia ít"
+   ]
+  },
+  {
+   "s": "HPG",
+   "q": "Q3/2026",
+   "v": "Xét lại quanh 16",
+   "ly": [
+    "Bán thép kỷ lục, tiền về đủ",
+    "Giá than kéo biên lãi quý 4 xuống",
+    "Thép là ngành theo chu kỳ, giá gấp ít lần lãi chưa chắc rẻ"
+   ]
+  },
+  {
+   "s": "MSR",
+   "q": "Q3/2026",
+   "v": "Xét lại quanh 40",
+   "ly": [
+    "Lãi nhờ giá vonfram gấp 6 lần",
+    "Chia tiền nhiều hơn tiền làm ra, phải vay thêm"
+   ]
+  },
+  {
+   "s": "BWE",
+   "q": "Q3/2026",
+   "v": "Xét lại quanh 37",
+   "ly": [
+    "Công ty chắc, giá không rẻ",
+    "Lãi quý 3 tăng chủ yếu từ công ty liên kết"
+   ]
+  },
+  {
+   "s": "AMS",
+   "q": "Q3/2026",
+   "v": "Đợi tiền bán hàng về",
+   "ly": [
+    "Lãi tăng nhưng 9 tháng tiền kinh doanh âm 736 tỷ"
+   ]
+  },
+  {
+   "s": "MSN",
+   "q": "Q3/2026",
+   "v": "Chưa mua",
+   "ly": [
+    "Gần 9 phần 10 lãi quý 3 đến từ vonfram và ngân hàng"
+   ]
+  },
+  {
+   "s": "FRT",
+   "q": "Q3/2026",
+   "v": "Chưa mua",
+   "ly": [
+    "Giá gấp 19 lần lãi",
+    "Tiền kinh doanh 4 quý âm 1.153 tỷ"
+   ]
   }
  ]
 }
