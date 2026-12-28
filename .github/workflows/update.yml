@@ -68,6 +68,7 @@ jobs:
         run: |
           H=$(TZ=Asia/Ho_Chi_Minh date +%H%M)
           if [ "$H" \> 1519 ] || [ "$H" \< 0900 ]; then python3 scripts/crash.py || echo "::warning::Mua lúc sập lỗi"; fi
+          if [ "$H" \> 1519 ] || [ "$H" \< 0900 ]; then python3 scripts/nao.py || echo "::warning::Não tự chọn lỗi"; fi
 
       - name: Mã dẫn chỉ số (mỗi phiên tính 1 lần sau giờ đóng cửa, sáng sớm chạy bù)
         timeout-minutes: 6

@@ -761,7 +761,7 @@ const TEAM = [
 let TM = null;
 let SCT = null;
 let AN = null, ANS = '';
-async function loadTeam() { try { TM = await getJSON('team.json'); } catch {} try { SCT = await getJSON('scout.json'); } catch {} try { AN = await getJSON('analyst.json'); } catch {} drawTeam(); drawWait(); }
+async function loadTeam() { try { TM = await getJSON('team.json'); } catch {} try { SCT = await getJSON('scout.json'); } catch {} try { AN = await getJSON('analyst.json'); } catch {} try { TIN.nao = (await getJSON('nao.json')).t; } catch {} drawTeam(); drawWait(); }
 const tmAgo = (m) => m < 60 ? Math.round(m) + ' phút' : m < 2880 ? Math.round(m / 60) + ' giờ' : Math.round(m / 1440) + ' ngày';
 const tmAt = (at) => { const t = new Date(Date.parse(at) + 7 * 36e5).toISOString(); return (t.slice(0, 10) === vnToday() ? '' : t.slice(8, 10) + '/' + t.slice(5, 7) + ' ') + t.slice(11, 16); };
 function teamSt(kind, x) {   // Não (scripts/team.py) đã chấm trễ/lỗi ngay sau lượt chạy; ở đây chỉ thêm Nghỉ ngoài giờ
@@ -779,10 +779,12 @@ function drawWait() {
   const el = $('#cho'); if (!el) return;
   const C_ = ((SCT && SCT.canh) || []).filter((x) => !(x.exd && x.exd <= vnToday())), ran = (z) => z.r60 >= 25;   // đã chạy ≥25% trong 60 phiên: không phải chỗ canh mua
   const cb = C_.filter((x) => x.r60 != null && !ran(x)).map((x) => { const p = TIN.px[x.s] || x.px, a = x.cash * 100; return `<a class="ob upo" href="${esc(x.u)}" target="_blank" rel="noopener"><div class="o1"><b>${esc(x.s)}</b><span>${fmtP(p)}</span></div><b class="ok up">CANH MUA</b><div>chia <b>${Math.round(a).toLocaleString('vi-VN')}đ</b> (${fmtN(a / p * 100, 0)}% giá)</div><div class="sub">Mua tối đa ~${trTy(x.cap || 0)}</div><div class="sub">${x.exd ? `Bán trước ${dmy(x.exd).slice(0, 5)}` : esc(x.cho || 'Chưa có ngày chia')}</div></a>`; }).join('');
+  const nb = (TIN.nao || []).filter((x) => x.ok && (x.st === 'canh' || x.st === 'giữ')).map((x) => { const p = TIN.px[x.s] || 0, g = x.st === 'giữ', v = !g && p && p / 1000 <= x.hi; return `<div class="ob upo"><div class="o1"><b>${esc(x.s)}</b><span>${p ? fmtP(p) : ''}</span></div><b class="ok up">${g ? 'GIỮ' : v ? 'VÀO VÙNG MUA' : 'ĐỢI GIÁ VỀ'}</b><div>${g ? `mua <b>${fmtN(x.p, 2)}</b>` : `<b>${fmtN(x.lo, 1)}–${fmtN(x.hi, 1)}</b>`}</div><div class="sub">${esc(x.ly)}</div><div class="sub">Chốt ${fmtN(x.tp, 1)} · cắt ${fmtN(x.sl, 1)}</div></div>`; }).join('');
   // Mã đang chấm (data/analyst.json): gom theo kết luận, bấm vào mã mới hiện lý do
   const OK_ = ['Đáng mua', 'Đạt, chờ VNI khoẻ', 'Đã chạy xa', 'Chờ thêm'], up_ = (z) => `giá đã tăng ${fmtN(z.r60, 0)}% trong 60 phiên`;
-  const AI = ((AN && AN.items) || []).map((z) => OK_.includes(z.v) && ran(z) ? {...z, v: 'Đã chạy xa', ly: [up_(z), ...(z.ly || [])]} : z);
-  for (const x of C_.filter(ran)) if (!AI.some((z) => z.s === x.s && OK_.includes(z.v))) AI.push({s: x.s, v: 'Đã chạy xa', why: [['', '', x.u]], ly: [up_(x), `chia ${Math.round(x.cash * 100).toLocaleString('vi-VN')}đ`, ...(x.cho ? [x.cho] : [])]});
+  const NS = (TIN.nao || []).filter((x) => x.ok && (x.st === 'canh' || x.st === 'giữ')).map((x) => x.s);   // đã có ô riêng ở Canh mua thì không hiện lại ở Danh sách chờ
+  const AI = ((AN && AN.items) || []).filter((z) => !NS.includes(z.s)).map((z) => OK_.includes(z.v) && ran(z) ? {...z, v: 'Đã chạy xa', ly: [up_(z), ...(z.ly || [])]} : z);
+  for (const x of C_.filter(ran)) if (!NS.includes(x.s) && !AI.some((z) => z.s === x.s && OK_.includes(z.v))) AI.push({s: x.s, v: 'Đã chạy xa', why: [['', '', x.u]], ly: [up_(x), `chia ${Math.round(x.cash * 100).toLocaleString('vi-VN')}đ`, ...(x.cho ? [x.cho] : [])]});
   const VG = [['Đáng mua', 'Đáng mua', 'ok'], ['Đạt, chờ VNI khoẻ', 'Đạt, chờ VN-Index khoẻ', 'ok'], ['Đã chạy xa', 'Giá đã tăng xa, không đuổi', 'late'], ['Chờ thêm', 'Còn thiếu 1 điều', 'late'], ['Khó mua bán', 'Đạt nhưng khó mua bán', 'late']];
   const vg = VG.map(([v, t, c]) => [t, c, AI.filter((z) => z.v === v).slice(0, 12)]).filter((g) => g[2].length);
   const an = vg.map(([t, c, L]) => `<div class="vg ${c}"><span>${t}</span><div>${L.map((z) => `<button type="button" class="cs" data-an="${esc(z.s)}" aria-pressed="${ANS === z.s}">${esc(z.s)}</button>`).join('')}</div>${L.filter((z) => z.s === ANS).map((z) => { const w = (z.why || []).find((w) => w[2]); return `<ul class="anw">${(z.ly || []).map((l) => `<li>${esc(l)}</li>`).join('')}${w ? `<li><a href="${esc(w[2])}" target="_blank" rel="noopener">Xem tài liệu</a></li>` : ''}</ul>`; }).join('')}</div>`).join('');
@@ -793,7 +795,7 @@ function drawWait() {
   const n1 = Object.values(g_).sort((a, b) => (b.pri - a.pri) || b.d0.localeCompare(a.d0)).slice(0, 5).map((o) => row(o.d0, o.s, o.u, [o.dy >= 15 ? `cổ tức tiền ${fmtN(o.cash, 0)}%` : '', o.bon >= 50 ? `thưởng cổ phiếu ${fmtN(o.bon, 0)}%` : ''].filter(Boolean).join(', ') || 'cổ tức lớn', ''));
   const cdq = ((AN && AN.cd) || []).map((c) => { const m = c[3].match(/(đăng ký mua|đã mua|đăng ký bán|đã bán)[^\d]*([\d.]+)/i); return m && {c, v: m[1].toLowerCase(), q: +m[2].replace(/\./g, '')}; }).filter((x) => x && x.q >= 1e6);
   const seen = new Set(), n2 = cdq.sort((a, b) => b.q - a.q).filter((x) => !seen.has(x.c[1]) && seen.add(x.c[1])).slice(0, 5).map((x) => row(x.c[0], x.c[1], x.c[4], `${x.v}${/quỹ/.test(x.c[3]) ? ' cổ phiếu quỹ' : ''} ${(x.q / 1e6).toLocaleString('vi-VN', {maximumFractionDigits: 1})} triệu cp`, /bán/.test(x.v) ? 'dn' : 'up'));
-  el.innerHTML = `${SCT ? `<div class="tp"><h3>Canh mua</h3>${cb ? `<div class="obs">${cb}</div>` : '<p class="sub">Chưa có mã nào còn sớm</p>'}</div>` : ''}${an || n1.length || n2.length ? `<div class="cho2">${an ? `<div class="tp"><h3>Danh sách chờ</h3>${an}</div>` : ''}${n1.length || n2.length ? `<div class="tp"><h3>Tin đáng chú ý</h3>${n1.join('')}${n2.join('')}</div>` : ''}</div>` : ''}`;
+  el.innerHTML = `${SCT ? `<div class="tp"><h3>Canh mua</h3>${nb + cb ? `<div class="obs">${nb + cb}</div>` : '<p class="sub">Chưa có mã nào còn sớm</p>'}</div>` : ''}${an || n1.length || n2.length ? `<div class="cho2">${an ? `<div class="tp"><h3>Danh sách chờ</h3>${an}</div>` : ''}${n1.length || n2.length ? `<div class="tp"><h3>Tin đáng chú ý</h3>${n1.join('')}${n2.join('')}</div>` : ''}</div>` : ''}`;
 }
 function drawTeam() {
   const el = $('#team'); if (!el || document.body.dataset.t !== 'team') return;
@@ -1166,6 +1168,15 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
       el.querySelector('.fdl').insertAdjacentHTML('afterbegin', `<div class="fy"><b>Lệnh thật</b><span>máy lập từ ${dmy(lv.from).slice(0, 5)} · ${done.length} lệnh đã bán${done.length ? ` · cộng dồn ${pc((g - 1) * 100)}` : ''}</span></div>` +
         R.map((x) => { const nf = x[8] === 'không khớp' || x[8] === 'huỷ', wt = x[8] === 'chờ', op = nf || wt || !x[7] || x[2] > today, r = op ? null : (x[7] / bp(x) * 0.996 - 1) * 100;
           return `<div class="fr"><span class="sub">${dn2(x[1], x[2] > '9' ? '' : x[2])}</span><b>${esc(x[0])}</b><span class="w">${x[11] === 'CQ' ? 'Cuối quý' : x[11] === 'SAP' ? 'Lúc sập' : x[11] === 'S6' ? 'Mã 6/6' : x[11] === 'DD' ? 'Dẫn chỉ số' : x[11] === 'LN' ? `Lãi đột biến${x[12] ? `<i class="dt"> · lãi quý +${x[12]}%</i>` : ''}` : 'Cổ tức'}${x[3] ? '<i class="dt"> · GDKHQ ' + dmy(x[3]).slice(0, 5) + '</i>' : ''}${x[6] && x[8] !== 'huỷ' ? ` · <b>${pcV(x[8] === 'khớp' || x.length > 11 ? x[6] : Math.min(x[6], CAPM(x[4])))}% vốn</b>` : ''}</span><span class="sub p">${fmtN(bp(x) / 1000, 2)} → ${op ? '…' : fmtN(x[7] / 1000, 2)}</span><span>${op ? `<span class="sub">${nf ? (x[8] === 'huỷ' ? 'đã huỷ' : 'không khớp') : wt ? 'chờ khớp' : 'đang giữ'}</span>` : pc(r)}</span></div>`; }).join(''));
+    }
+  } catch (e) {}
+  try {   // Não tự chọn (data/nao.json, scripts/nao.py): mã đã mổ báo cáo gốc, ghi trước khi biết kết quả, tính riêng khỏi sổ máy
+    const N_ = (await getJSON('nao.json')).t || [];
+    if (N_.length) {
+      const dn = N_.filter((x) => x.st === 'bán'), tb = dn.length ? dn.reduce((a, x) => a + (x.x / x.p * 0.996 - 1) * 100, 0) / dn.length : 0;
+      el.querySelector('.fdl').insertAdjacentHTML('afterbegin', `<div class="fy"><b>Não tự chọn</b><span>tính riêng · ${dn.length} lệnh đã bán${dn.length ? ` · trung bình ${pc(tb)}` : ''}</span></div>` + [...N_].reverse().map((x) => {
+        const cv = x.st === 'canh' || x.st === 'bỏ', n = TIN.px && TIN.px[x.s];
+        return `<div class="fr"><span class="sub">${cv ? dmy(x.d).slice(0, 5) : dn2(x.b, x.e || '')}</span><b>${esc(x.s)}</b><span class="w">${esc(x.ly)}</span><span class="sub p">${cv ? `mua ${fmtN(x.lo, 1)}–${fmtN(x.hi, 1)}` : `${fmtN(x.p, 2)} → ${x.st === 'bán' ? fmtN(x.x, 2) : n ? fmtN(n / 1000, 2) : '…'}`}</span><span>${x.st === 'bán' ? pc((x.x / x.p * 0.996 - 1) * 100) : x.st === 'giữ' && n ? pc((n / 1000 / x.p * 0.996 - 1) * 100) : `<span class="sub">${x.st === 'bỏ' ? 'không mua' : x.st === 'giữ' ? 'đang giữ' : x.ok ? `canh ${fmtN(x.lo, 0)}–${fmtN(x.hi, 0)}` : esc(x.cho)}</span>`}</span></div>`; }).join(''));
     }
   } catch (e) {}
   try {   // lệnh chủ trang tự mua (data/own.json): chỉ để xem, không tính vào sổ máy, trần vốn hay số lệnh chấm máy
