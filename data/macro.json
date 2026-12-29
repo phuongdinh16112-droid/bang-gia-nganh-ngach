@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T08:24:33Z",
+ "at": "2026-12-29T08:32:45Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.51,
-  "c20": -9.9,
+  "px": 88.48,
+  "c20": -10.0,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời mời tới hãng hàng không của Sun Group",
+   "u": "https://cafef.vn/thu-tu-du-lich-hon-36000-ty-dong-mot-tinh-co-hai-san-bay-vua-gui-loi-moi-toi-hang-hang-khong-cua-sun-group-188261229141631455.chn"
+  },
   {
    "t": "Thay đổi bất ngờ tại dự án giao thông hơn 6.400 tỷ đồng",
    "u": "https://cafef.vn/thay-doi-bat-ngo-tai-du-an-giao-thong-hon-6400-ty-dong-188261229135701509.chn"
@@ -350,10 +354,6 @@
    "u": "https://cafef.vn/nguoi-bi-mao-danh-lap-cong-ty-can-den-co-quan-cong-an-trinh-bao-188261227072419991.chn"
   },
   {
-   "t": "Hơn 22 tỷ USD vốn FDI 'rót' vào TPHCM, vượt mọi kịch bản",
-   "u": "https://cafef.vn/hon-22-ty-usd-von-fdi-rot-vao-tphcm-vuot-moi-kich-ban-188261227071111121.chn"
-  },
-  {
    "t": "Một khách hàng châu Á muốn xây đường ống dẫn dầu nối thẳng với Nga, công suất 20 triệu tấn, chi phí ước tính 5 tỷ USD",
    "u": "https://cafef.vn/mot-khach-hang-chau-a-muon-xay-duong-ong-dan-dau-noi-thang-voi-nga-cong-suat-20-trieu-tan-chi-phi-uoc-tinh-5-ty-usd-188261229135634059.chn"
   },
@@ -475,10 +475,10 @@
   }
  ],
  "hh": {
-  "brent": -9.9,
-  "brent_px": 88.51,
-  "gas": -12.2,
-  "gas_px": 2.758,
+  "brent": -10.0,
+  "brent_px": 88.48,
+  "gas": -12.1,
+  "gas_px": 2.761,
   "act": [
    "Nhựa"
   ],
@@ -491,20 +491,20 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (9 bài, vd: “Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (10 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Nghị sĩ Mỹ kêu gọi luận tội Tổng thống Trump sau cuộc tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Tin fdi / khu công nghiệp (2 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin fdi / khu công nghiệp (1 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -9,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 9,
-   "ex": "Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở hữu di sản kép được được UNESCO ghi danh, hướng tới 2 triệu khách/năm vào 2030",
-   "u": "https://cafef.vn/viet-nam-sap-co-san-bay-quoc-te-tai-tinh-giap-ha-noi-noi-duy-nhat-so-huu-di-san-kep-duoc-duoc-unesco-ghi-danh-huong-toi-2-trieu-khach-nam-vao-2030-188261229054540859.chn",
+   "n": 10,
+   "ex": "Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời mời tới hãng hàng không của Sun Group",
+   "u": "https://cafef.vn/thu-tu-du-lich-hon-36000-ty-dong-mot-tinh-co-hai-san-bay-vua-gui-loi-moi-toi-hang-hang-khong-cua-sun-group-188261229141631455.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
@@ -529,7 +529,7 @@
   },
   {
    "th": "FDI / khu công nghiệp",
-   "n": 2,
+   "n": 1,
    "ex": "Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026",
    "u": "https://cafef.vn/hai-phong-thu-hut-gan-446-ty-usd-von-fdi-nam-2026-188261227072330687.chn",
    "plus": [
