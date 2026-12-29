@@ -134,7 +134,7 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 30. **Quy trình rà soát bốn bước, tự chạy, không đợi hỏi** (chủ trang dặn 29/12/2026: "ghi nhớ vào não quy trình: rà soát --> phát hiện --> não sửa và phân tích --> rà soát k còn lỗ hổng gì"; "thấy ngay chỗ lạ sao k tự phát hiện mà cứ để tôi phải hỏi"):
     1. **Rà soát**: đọc chính con số đang hiện trên trang bằng mắt, từng bảng, không chỉ chạy `soat.py`/`check.py`. Mỗi con số hỏi: có vô lý với cột bên cạnh không, lấy từ đâu, giấy tờ gốc mới nhất nói gì.
     2. **Phát hiện**: ghi ra chỗ sai, và tìm mọi chỗ khác cùng kiểu sai, không chỉ mã vừa thấy.
-    3. **Não sửa và phân tích**: tìm gốc lỗi (vì sao máy ra số đó), sửa ở gốc, thêm một phép kiểm vào `check.py`/`soat.py` để máy tự báo lần sau. Sửa lỗi thì làm luôn; đổi luật mua bán thì vẫn phải hỏi vì đang khoá.
+    3. **Não sửa và phân tích**: tìm gốc lỗi (vì sao máy ra số đó), sửa ở gốc, thêm một phép kiểm vào `check.py`/`soat.py` để máy tự báo lần sau. Sửa lỗi thì làm luôn; đổi luật mua bán thì phải kiểm định đạt và chủ trang đồng ý.
     4. **Rà soát lại từ đầu** tới khi không còn lỗ hổng, rồi mới báo: sai gì, đã sửa gì, còn gì chưa kiểm được.
     - **Lịch cố định** (thứ 2 tới thứ 6): 8:23, 9:23, 10:23, 13:23, 14:23, 20:23 máy độc lập soi giá, giờ chạy, luật; **16:17 lượt rà soát bốn bước**: thứ 2 bảng cổ tức và lịch, thứ 3 canh mua và danh sách chờ, thứ 4 nhật ký và số kiểm định, thứ 5 phần đọc báo cáo, đọc văn bản, thứ 6 toàn bộ bốn tab trên điện thoại và máy tính; 21:12 não mổ doanh nghiệp.
     - Ca mẫu 29/12/2026: bảng "Cổ tức sắp tới" ghi CAP đợt này 13,0% mà cả năm 9,7%, DRC 8,3% và 6,4%. Mọi máy kiểm đều báo sạch vì không máy nào so hai cột với nhau.
@@ -144,7 +144,9 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 - Viết luật thử đúng như máy chạy thật trước khi đo, nhất là phiên nào được dùng để xét. Đã từng sai: 27/12/2026 xét VN-Index sớm một phiên, khuyên đổi luật mã dẫn rồi phải rút lại.
 - Chủ trang không phải nhắc "backtest". Nếu họ phải nhắc thì bước này đã bị bỏ qua.
 
-## Luật máy đang khoá (chủ trang chốt 28/12/2026)
+## Luật máy ĐÃ MỞ KHOÁ từ 29/12/2026 (chủ trang nói thẳng: "luật mua bán mở khóa")
+
+- **Mở khoá không có nghĩa là sửa tuỳ ý**: được đề xuất và sửa luật mua bán, nhưng mỗi luật mới phải ghi giả thuyết trước, kiểm định, qua `scripts/duyet.py` ra "ĐẠT", đưa số cho chủ trang và chủ trang đồng ý rồi mới vào máy. Ngày mở khoá đã có 70 kiểu thử, chưa kiểu nào đạt, nên luật đang chạy giữ nguyên. Các dòng dưới là quy định lúc còn khoá, giữ làm sử và dùng lại nếu chủ trang khoá lần nữa.
 
 - Không đổi luật mua bán, tỷ trọng, cắt lỗ. Chỉ được sửa lỗi. Danh sách và tiến độ: `python3 scripts/khoa.py`.
 - Mở khoá khi đủ 30 lệnh thật đã đóng (mọi nhóm) và 2 đợt lãi đột biến thật đã đóng, và phải do chủ trang quyết. Chủ trang đòi đổi luật sớm hơn thì nhắc đang khoá, hỏi có mở khoá không rồi mới làm.

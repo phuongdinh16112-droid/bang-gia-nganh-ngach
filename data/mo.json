@@ -52,6 +52,25 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "CAP": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "biên gộp tụt từ 22,6 xuống 16,3%"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "CAT": {
+  "co": {
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "tien": "tiền kinh doanh chỉ bằng -108% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "CIA": {
   "co": {
    "doi_soat": "Q4/2025 lãi trước thuế ở hai bảng: 7,4 so với 8,5 tỷ",
@@ -65,6 +84,15 @@
  "CST": {
   "co": {
    "khop": "mỗi phiên khớp chưa tới 2 tỷ"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "DDV": {
+  "co": {
+   "lai": "biên gộp tụt từ 11,1 xuống 3,7%; tài chính, liên kết, khoản khác bằng 203% lãi quý: tách từng nguồn",
+   "tien": "tiền kinh doanh chỉ bằng 8% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
@@ -90,6 +118,16 @@
    "khop": "mỗi phiên khớp chưa tới 2 tỷ",
    "loang": "đang hoặc sắp bán thêm cổ phiếu: DP1: Nghị quyết HĐQT thực hiện quyền mua cổ phiểu phát hành thêm của Công ty cổ phần Dược phẩm Trung ương Vidi",
    "tien": "từ đầu năm khấu hao bớt 2 tỷ, bằng 28% phần lãi tăng: chỉ được một nấc"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "DRC": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "huy": "pháp lý, kiểm toán: Ông Lê Hoàng Khánh Nhựt bị khởi tố, hé lộ khoản thu nhập trong nửa đầu năm (đọc xem có đúng công ty này không)",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
@@ -146,6 +184,18 @@
   "co": {
    "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
    "tien": "tiền kinh doanh chỉ bằng -1.070% lãi"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "LIX": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 71% lãi quý: tách từng nguồn",
+   "tien": "tiền kinh doanh chỉ bằng 13% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư",
+   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-11-30 LIX: Nghị quyết HĐQT số 39.26 ngày 27/11/2026 · 2026-09-21 LIX: Nghị quyết HĐQT số 28.26 và Quyết định số 09.26 ngày 21/09/2026"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
@@ -349,6 +399,19 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "VCS": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "huy": "chưa lấy được tin pháp lý",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": [
+   "tin",
+   "loang"
+  ]
+ },
  "VIN": {
   "co": {
    "doi_soat": "kiểm toán có ý kiến, hợp nhất quý 2 năm 2026 (đã soát xét): …, chúng tôi không đưa ra ý kiến kiểm toán. È 3 Cơ sở đưa ra kết luận ngoại trừ $ I Báo cáo tài chính của các công ty liên kết gồm: Công ty TNHH Vận tải Việt Nhật, Công ty TNHH Nissin Logistics (Việt…",
@@ -390,6 +453,17 @@
    "loang": "đang hoặc sắp bán thêm cổ phiếu: VPL: Báo cáo tiến độ sử dụng số tiền thu được từ đợt chào bán",
    "tien": "tiền kinh doanh chỉ bằng -116% lãi",
    "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-12-28 VPL: CBTT nội dung các Nghị quyết HĐQT số 15, 16, 17 ngày 28/12/2026"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "VTO": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "biên gộp tụt từ 36,2 xuống 22,2%; tài chính, liên kết, khoản khác bằng 55% lãi quý: tách từng nguồn",
+   "tien": "từ đầu năm khấu hao bớt 45 tỷ, bằng 74% phần lãi tăng: chỉ được một nấc"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
