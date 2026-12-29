@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T04:11:50Z",
+ "at": "2026-12-29T04:38:06Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 89.09,
+  "px": 89.05,
   "c20": -9.4,
   "ma50": false
  },
@@ -152,6 +152,14 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Lần đầu tiên vượt cả Mỹ, Trung Quốc và toàn bộ châu Âu, Việt Nam thành công vào top 3 dẫn đầu thế giới trong một lĩnh vực đặc biệt",
+   "u": "https://cafef.vn/lan-dau-tien-vuot-ca-my-trung-quoc-va-toan-bo-chau-au-viet-nam-thanh-cong-vao-top-3-dan-dau-the-gioi-trong-mot-linh-vuc-dac-biet-188261229111612952.chn"
+  },
+  {
+   "t": "Chủ động giữ vững mạch nguồn năng lượng quốc gia",
+   "u": "https://cafef.vn/chu-dong-giu-vung-mach-nguon-nang-luong-quoc-gia-188261229110417108.chn"
+  },
   {
    "t": "Phát triển thành phố Cần Thơ theo 6 phân vùng",
    "u": "https://cafef.vn/phat-trien-thanh-pho-can-tho-theo-6-phan-vung-18826122909304681.chn"
@@ -345,12 +353,8 @@
    "u": "https://cafef.vn/chi-dao-moi-cua-thu-tuong-ve-sieu-san-bay-16-ty-usd-cua-viet-nam-nghien-cuu-lai-cach-trien-khai-giai-doan-2-khong-nhat-thiet-acv-lam-chu-dau-tu-188261226170921653.chn"
   },
   {
-   "t": "Quy định mới nhất về thực hiện CHÍNH SÁCH TIỀN LƯƠNG 2027",
-   "u": "https://cafef.vn/quy-dinh-moi-nhat-ve-thuc-hien-chinh-sach-tien-luong-2027-188261226144359526.chn"
-  },
-  {
-   "t": "Chính thức khởi công nhà máy chế biến rau quả xuất khẩu 500 tỷ đồng, quy mô gần 9,3ha tại tỉnh miền Trung, dự kiến tạo việc làm cho 500-700 lao động",
-   "u": "https://cafef.vn/chinh-thuc-khoi-cong-nha-may-che-bien-rau-qua-xuat-khau-500-ty-dong-quy-mo-gan-93ha-tai-tinh-mien-trung-du-kien-tao-viec-lam-cho-500-700-lao-dong-188261226163248198.chn"
+   "t": "Ở Đức, xe hết xăng trên cao tốc liên bang sẽ bị phạt nặng, tại sao?",
+   "u": "https://cafef.vn/o-duc-xe-het-xang-tren-cao-toc-lien-bang-se-bi-phat-nang-tai-sao-188261229102624954.chn"
   },
   {
    "t": "Pháp, Đức cho rằng Mỹ vi phạm luật pháp quốc tế khi tấn công Cuba",
@@ -369,8 +373,8 @@
    "u": "https://cafef.vn/tong-thong-vladimir-putin-xac-nhan-su-co-ten-lua-nga-bay-vao-phan-lan-188261229082556656.chn"
   },
   {
-   "t": "Kỷ lục suốt 12 năm của Nga sắp bị Trung Quốc \"xô đổ\", trở thành công trình dài nhất thế giới thuộc hạng mục này",
-   "u": "https://cafef.vn/ky-luc-suot-12-nam-cua-nga-sap-bi-trung-quoc-xo-do-tro-thanh-cong-trinh-dai-nhat-the-gioi-thuoc-hang-muc-nay-188261229094120151.chn"
+   "t": "Trung Quốc sắp \"xô đổ\" kỷ lục thế giới của Nga",
+   "u": "https://cafef.vn/trung-quoc-sap-xo-do-ky-luc-the-gioi-cua-nga-188261229094120151.chn"
   },
   {
    "t": "Điều gì khiến Tổng thống Mỹ Trump liên tiếp động binh?",
@@ -467,17 +471,13 @@
   {
    "t": "Lịch nghỉ Tết 2027 của sinh viên châu Á",
    "u": "https://cafef.vn/lich-nghi-tet-2027-cua-sinh-vien-chau-a-188261228112516765.chn"
-  },
-  {
-   "t": "Khoan thăm dò 79.000 m, phát hiện mỏ vàng gần 30 tấn, trị giá tới 3,2 tỷ USD",
-   "u": "https://cafef.vn/khoan-tham-do-79000-m-phat-hien-mo-vang-gan-30-tan-tri-gia-toi-32-ty-usd-188261228112403952.chn"
   }
  ],
  "hh": {
   "brent": -9.4,
   "brent_px": 89.08,
-  "gas": -13.1,
-  "gas_px": 2.729,
+  "gas": -12.8,
+  "gas_px": 2.737,
   "act": [
    "Nhựa"
   ],
@@ -490,7 +490,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (10 bài, vd: “Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (11 bài, vd: “Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Pháp, Đức cho rằng Mỹ vi phạm luật pháp quốc tế khi tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
@@ -501,7 +501,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 10,
+   "n": 11,
    "ex": "Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở hữu di sản kép được được UNESCO ghi danh, hướng tới 2 triệu khách/năm vào 2030",
    "u": "https://cafef.vn/viet-nam-sap-co-san-bay-quoc-te-tai-tinh-giap-ha-noi-noi-duy-nhat-so-huu-di-san-kep-duoc-duoc-unesco-ghi-danh-huong-toi-2-trieu-khach-nam-vao-2030-188261229054540859.chn",
    "plus": [
