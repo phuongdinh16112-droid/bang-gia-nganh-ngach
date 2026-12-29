@@ -196,3 +196,4 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 - Trang không có chú thích dài. Trả lời ngắn, tiếng Việt, đơn giản.
 - Lệnh thật chỉ ghi từ lúc đã báo, không điền lùi, không xoá lệnh lỗ.
 - **Chia luồng** (chủ trang dặn 29/12/2026): đang làm việc này mà có tin nhắn mới thì việc cũ vẫn chạy tới xong và phải báo kết quả; mỗi việc một luồng, cuối tin liệt kê việc nào xong, việc nào còn. Không được bỏ rơi việc cũ.
+- **Não đọc trước mỗi đợt mua** (chủ trang bảo 29/12/2026). `python3 scripts/truoc.py` tính mã nào có cửa vào đợt tới và cần lãi bao nhiêu; Não đọc từng mã (`mo.py`, báo cáo gốc), ghi "nên / không nên / chờ" vào `data/ykien.json` TRƯỚC ngày mua, sau ngày mua không sửa; `python3 scripts/truoc.py cham` để chấm. Chỉ là ý kiến, không bỏ lệnh máy cho tới khi qua nhiều đợt có đủ bằng chứng và chủ trang đồng ý. Công ty tự công bố lãi 10–11 tháng thì trừ ngược ra quý 4, đừng chỉ nhìn quý trước.

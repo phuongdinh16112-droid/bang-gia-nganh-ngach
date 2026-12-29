@@ -1,0 +1,126 @@
+{
+ "q": [
+  2026,
+  4
+ ],
+ "mua": "2027-02-01",
+ "ban": "2027-03-29",
+ "chu": "Ý kiến Não ghi trước đợt mua, chỉ để chấm, không đổi lệnh máy. p: % đạt lãi cần; lo: % lỗ từ 10% nếu mua đợt này",
+ "m": [
+  {
+   "s": "HDA",
+   "d": "2026-12-29",
+   "gia": 9.8,
+   "can": 7.5,
+   "p": 45,
+   "y": "không nên",
+   "lo": 30,
+   "ly": [
+    "Tiền kinh doanh 9 tháng âm 124 tỷ, phải thu khác từ 43 lên 99 tỷ",
+    "Kiểm toán từng cắt lãi năm 2025 từ 35 còn 25 tỷ"
+   ]
+  },
+  {
+   "s": "TVN",
+   "d": "2026-12-29",
+   "gia": 8.3,
+   "can": 24.3,
+   "p": 60,
+   "y": "không nên",
+   "lo": 25,
+   "ly": [
+    "Lãi quý 3 là tiền bán vốn liên doanh 1.165 tỷ, chỉ một lần",
+    "Đang bị cảnh báo, một cổ đông giữ 93,9%, máy sẽ tự bỏ"
+   ]
+  },
+  {
+   "s": "MSR",
+   "d": "2026-12-29",
+   "gia": 47.5,
+   "can": 2794,
+   "p": 30,
+   "y": "chờ",
+   "lo": 30,
+   "ly": [
+    "11 tháng lãi khoảng 230 triệu USD, cả năm phải khoảng 275 triệu USD mới đủ",
+    "Biên gộp từ 25,3 xuống 18,9%, phụ thuộc giá vonfram"
+   ]
+  },
+  {
+   "s": "MSN",
+   "d": "2026-12-29",
+   "gia": 61.9,
+   "can": 4460,
+   "p": 10,
+   "y": "chờ",
+   "lo": 20,
+   "ly": [
+    "10 tháng lãi công ty mẹ 9.000 tỷ, quý 4 khó tới 4.460 tỷ"
+   ]
+  },
+  {
+   "s": "IDC",
+   "d": "2026-12-29",
+   "gia": 34,
+   "can": 674,
+   "p": 15,
+   "y": "chờ",
+   "lo": 20,
+   "ly": [
+    "Đang bán vốn ở VTA Global Port, phải tách khoản này ra khỏi lãi quý 4",
+    "Tồn kho tăng 6.800 tỷ trong năm"
+   ]
+  },
+  {
+   "s": "NT2",
+   "d": "2026-12-29",
+   "gia": 22.2,
+   "can": 633,
+   "p": 5,
+   "y": "chờ",
+   "lo": 12,
+   "ly": [
+    "Nền quý 4/2025 cao",
+    "Từ đầu năm phần lớn lãi tăng thêm nhờ hết khấu hao"
+   ]
+  },
+  {
+   "s": "MSH",
+   "d": "2026-12-29",
+   "gia": 28.35,
+   "can": 304.5,
+   "p": 5,
+   "y": "chờ",
+   "lo": 12,
+   "ly": [
+    "Quý 3 công ty mẹ lãi giảm 18,5% vì chi phí đầu vào"
+   ]
+  },
+  {
+   "s": "KBC",
+   "d": "2026-12-29",
+   "gia": 25.7,
+   "can": 977,
+   "p": 20,
+   "y": "không nên",
+   "lo": 25,
+   "ly": [
+    "Tiền kinh doanh 4 quý âm 10.100 tỷ, nợ vay 33.800 tỷ",
+    "Giá phải trên 26,5 máy mới giữ lại"
+   ]
+  },
+  {
+   "s": "TNG",
+   "d": "2026-12-29",
+   "gia": 15.3,
+   "can": 167.4,
+   "p": 7,
+   "y": "không nên",
+   "lo": 25,
+   "ly": [
+    "Nợ ròng gấp 1,7 lần vốn, tiền kinh doanh 4 quý âm 611 tỷ",
+    "Giá phải trên 16,8 máy mới giữ lại"
+   ]
+  }
+ ]
+}
