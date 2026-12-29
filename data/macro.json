@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T11:06:40Z",
+ "at": "2026-12-29T11:42:23Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.46,
-  "c20": -10.0,
+  "px": 88.13,
+  "c20": -10.3,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/nha-may-nhiet-dien-na-duong-ii-hoa-luoi-dien-quoc-gia-188261227133858553.chn"
   },
   {
+   "t": "Hàn Quốc, Trung Quốc, Mỹ, Pháp cùng ngỏ ý xây nhà máy điện hạt nhân 1.200 MW, một nước muốn gia nhập EU đặc biệt quan tâm đề xuất của Nga",
+   "u": "https://cafef.vn/han-quoc-trung-quoc-my-phap-cung-ngo-y-xay-nha-may-dien-hat-nhan-1200-mw-mot-nuoc-muon-gia-nhap-eu-dac-biet-quan-tam-de-xuat-cua-nga-188261229143243917.chn"
+  },
+  {
    "t": "Hội đồng An ninh Nga họp khẩn với ông Putin lúc 17h31, toàn bộ tư lệnh tề tựu: Điều gì diễn ra sau cánh cửa đóng kín?",
    "u": "https://cafef.vn/hoi-dong-an-ninh-nga-hop-khan-voi-ong-putin-luc-17h31-toan-bo-tu-lenh-te-tuu-dieu-gi-dien-ra-sau-canh-cua-dong-kin-188261229144700819.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Trung Quốc sắp \"xô đổ\" kỷ lục thế giới của Nga",
    "u": "https://cafef.vn/trung-quoc-sap-xo-do-ky-luc-the-gioi-cua-nga-188261229094120151.chn"
-  },
-  {
-   "t": "Điều gì khiến Tổng thống Mỹ Trump liên tiếp động binh?",
-   "u": "https://cafef.vn/dieu-gi-khien-tong-thong-my-trump-lien-tiep-dong-binh-188261229073444069.chn"
   }
  ],
  "hh": {
-  "brent": -9.9,
-  "brent_px": 88.51,
-  "gas": -12.2,
-  "gas_px": 2.758,
+  "brent": -10.3,
+  "brent_px": 88.14,
+  "gas": -12.4,
+  "gas_px": 2.75,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -10,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
