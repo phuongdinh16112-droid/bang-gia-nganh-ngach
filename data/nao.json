@@ -12,7 +12,13 @@
    "ly": "Mảng rác, phế liệu lãi mạnh",
    "st": "canh",
    "last": "2026-12-28",
-   "sua": "28/12 tối, trước khi khớp: hạ vùng mua vì khấu hao trong báo cáo quý 3 ghi hai số lệch nhau 62 tỷ"
+   "sua": "28/12 tối, trước khi khớp: hạ vùng mua vì khấu hao trong báo cáo quý 3 ghi hai số lệch nhau 62 tỷ",
+   "p0": 37.8,
+   "w": 5,
+   "xs": [
+    40,
+    24
+   ]
   },
   {
    "s": "CST",
@@ -26,7 +32,13 @@
    "cho": "chờ họp 29/12",
    "ly": "Chia tiền 3.802đ",
    "st": "canh",
-   "last": "2026-12-28"
+   "last": "2026-12-28",
+   "p0": 15.3,
+   "w": 5,
+   "xs": [
+    50,
+    36
+   ]
   },
   {
    "s": "MWG",
@@ -39,7 +51,13 @@
    "ok": true,
    "ly": "Rẻ nhất từ 2020, bán hàng vẫn tăng 27%",
    "st": "canh",
-   "last": "2026-12-29"
+   "last": "2026-12-29",
+   "p0": 64,
+   "w": 5,
+   "xs": [
+    66,
+    30
+   ]
   },
   {
    "s": "NNC",
@@ -52,7 +70,13 @@
    "ok": true,
    "ly": "Bán đá lãi kỷ lục, vừa trúng mỏ mới",
    "st": "canh",
-   "last": "2026-12-29"
+   "last": "2026-12-29",
+   "p0": 41,
+   "w": 5,
+   "xs": [
+    50,
+    24
+   ]
   }
  ],
  "doc": [
@@ -63,7 +87,9 @@
    "ly": [
     "Rẻ nhưng lãi tăng một phần nhờ hết khấu hao",
     "Tiền nhiều mà chia ít"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 22.75
   },
   {
    "s": "HPG",
@@ -73,7 +99,9 @@
     "Bán thép kỷ lục, tiền về đủ",
     "Giá than kéo biên lãi quý 4 xuống",
     "Thép là ngành theo chu kỳ, giá gấp ít lần lãi chưa chắc rẻ"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 17.8
   },
   {
    "s": "MSR",
@@ -82,7 +110,9 @@
    "ly": [
     "Lãi nhờ giá vonfram gấp 6 lần",
     "Chia tiền nhiều hơn tiền làm ra, phải vay thêm"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 47.8
   },
   {
    "s": "BWE",
@@ -91,7 +121,9 @@
    "ly": [
     "Công ty chắc, giá không rẻ",
     "Lãi quý 3 tăng chủ yếu từ công ty liên kết"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 41
   },
   {
    "s": "AMS",
@@ -100,7 +132,9 @@
    "ly": [
     "Kiểm toán ngoại trừ khoản góp 155 tỷ ở Myanmar, chưa trích lỗ",
     "Tiền kinh doanh 9 tháng âm 736 tỷ"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 8.8
   },
   {
    "s": "MSN",
@@ -108,7 +142,9 @@
    "v": "Chưa mua",
    "ly": [
     "Gần 9 phần 10 lãi quý 3 đến từ vonfram và ngân hàng"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 61
   },
   {
    "s": "FRT",
@@ -117,7 +153,9 @@
    "ly": [
     "Giá gấp 19 lần lãi",
     "Tiền kinh doanh 4 quý âm 1.153 tỷ"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 143
   },
   {
    "s": "DGW",
@@ -127,7 +165,9 @@
     "Giá gấp 8 lần lãi, còn chia 2.000đ nửa đầu 2027",
     "Biên lãi gộp quý 3 tụt từ 13% xuống 8,4%",
     "9 tháng tiền kinh doanh âm 1.104 tỷ, vay thêm 967 tỷ"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 33.1
   },
   {
    "s": "MZG",
@@ -137,7 +177,9 @@
     "Lãi quý 3 gấp đôi",
     "Sắp bán riêng thêm 60 triệu cổ giá 10.350đ, số cổ tăng 38%",
     "Nợ vay gấp 2,5 lần vốn"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 9.1
   },
   {
    "s": "DXP",
@@ -147,7 +189,9 @@
     "Giá gấp 3 lần lãi, thấp nhất 10 năm",
     "Mỗi phiên khớp chưa tới 2 tỷ",
     "Góp 400 tỷ vào một công ty thương mại, 9 tháng chưa thấy lãi về"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 10.6
   },
   {
    "s": "OIL",
@@ -156,7 +200,9 @@
    "ly": [
     "Kiểm toán có ý kiến ngoại trừ",
     "Tiền kinh doanh quý 3 âm 3.855 tỷ"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 9.6
   },
   {
    "s": "KBC",
@@ -165,7 +211,9 @@
    "ly": [
     "Tiền kinh doanh 4 quý âm 10.100 tỷ",
     "Nợ vay 33.800 tỷ, vẫn đang tăng"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 25.8
   },
   {
    "s": "KHG",
@@ -174,7 +222,9 @@
    "ly": [
     "Tiền kinh doanh âm 7 quý liền",
     "Phải thu 2.034 tỷ, lãi 4 quý chỉ 85 tỷ"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 4.21
   },
   {
    "s": "PHP",
@@ -184,7 +234,9 @@
     "Cảng làm ăn tốt, tiền về đủ",
     "Công ty mẹ nắm 92,56%, chưa đủ điều kiện công ty đại chúng",
     "Xét lại khi công ty mẹ bán bớt vốn"
-   ]
+   ],
+   "d": "2026-12-28",
+   "p": 38.4
   }
  ]
 }

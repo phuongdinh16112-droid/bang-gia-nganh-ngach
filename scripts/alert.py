@@ -357,7 +357,7 @@ if not gate and 915 <= hm:   # chỉ báo để anh tự quyết, không phải 
         q_ = QQ.get(x_["s"]) or []; p_ = (q_[3] or 0) / 1000 if len(q_) > 4 and q_[4] > 0 else 0   # chưa khớp lệnh hôm nay thì chưa báo
         if not p_: continue
         if x_["st"] == "canh" and x_.get("ok") and x_["d"] < today <= x_["han"] and not (x_.get("ex") and today >= x_["ex"]) and x_["sl"] < p_ <= x_["hi"]:
-            msgs.append((f"nao-vung:{x_['s']}:{x_['d']}", f"CANH MUA {x_['s']}: giá đã về vùng", f"Giá {k_(p_)} · vùng {k_(x_['lo'])}–{k_(x_['hi'])} · chốt {k_(x_['tp'])} · cắt {k_(x_['sl'])} · {x_['ly']}. Nhận định riêng, không phải lệnh máy"))
+            msgs.append((f"nao-vung:{x_['s']}:{x_['d']}", f"CANH MUA {x_['s']}: giá đã về vùng", f"Giá {k_(p_)} · vùng {k_(x_['lo'])}–{k_(x_['hi'])} · tối đa {x_.get('w', 5)}% vốn · chốt {k_(x_['tp'])} · cắt {k_(x_['sl'])} · {x_['ly']}. Nhận định riêng, không phải lệnh máy"))
         elif x_["st"] == "giữ" and sess(x_["b"], today) >= 3 and (p_ >= x_["tp"] or p_ <= x_["sl"]):
             t_ = "CHỐT" if p_ >= x_["tp"] else "CẮT"
             msgs.append((f"nao-ban:{x_['s']}:{x_['b']}", f"{t_} {x_['s']}", f"Giá {k_(p_)} chạm mức {'chốt ' + k_(x_['tp']) if t_ == 'CHỐT' else 'cắt ' + k_(x_['sl'])} · mua {k_(x_['p'])}. Nếu anh có mua theo thì bán"))

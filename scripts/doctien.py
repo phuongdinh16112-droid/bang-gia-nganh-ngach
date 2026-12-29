@@ -2,7 +2,7 @@
 # parse(chữ) -> (cổ tức tiền % mệnh giá, thưởng cổ phiếu %, đoạn trích); chac(chữ, số) -> (số cách ghi độc lập khớp nhau, câu đáng nghi).
 # Số chỉ được dùng khi khớp từ 2 cách ghi và không có câu đáng nghi; còn lại phải đọc tay. Sửa file này phải chạy: python3 scripts/thu_tien.py và thu_doc.py
 import re
-VER = 10   # số bản bộ đọc: sửa cách đọc thì tăng, sổ đã đọc bằng bản cũ sẽ được đọc lại
+VER = 11   # số bản bộ đọc: sửa cách đọc thì tăng, sổ đã đọc bằng bản cũ sẽ được đọc lại
 def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
     x = x.strip()
     if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x): return float(x.replace(".", "").replace(",", "."))
@@ -16,8 +16,9 @@ PCV = re.compile(r"(?:bằng ti[ềêé]n)\s*:?\s*(\d{1,3})[.,]\.?(\d{1,4})\s*%[
 PVL = re.compile(r"cổ tức[^.;%]{0,60}?(\d{1,3}(?:[.,]\d{1,4})?)\s*%\s*/?\s*(?:trên\s*)?(?:v[ốôó]n đi[ềêé]u l[ệêe]|vđl|m[ệêe]nh giá)\s*,?\s*bằng tiền")
 ENG = re.compile(r"vnd\s*(\d{1,2}(?:,\d{3})+(?:\.\d+)?|\d{3})\s*(?:per|/)\s*share|dividend per share[^\d]{0,25}(\d{1,2}(?:,\d{3})+(?:\.\d+)?|\d{3})(?![\d,]*\d)")
 PHI = re.compile(r"^100[.,]0+\s*%|^\d{1,3}[.,]\d+\s*%\s*\|?\s*\d{1,3}[.,]\d+\s*%")   # "100,00% 0,00% 0,00%" là hàng kiểm phiếu, không phải cổ tức (DGW 08/2024)
+DOI = re.compile(r"(?:chuyển|thay) đổi[^.;]{0,90}cổ tức[^.;]{0,60}từ[^.;]{0,40}bằng tiền(?: mặt)?\s*sang[^.;]{0,40}bằng c[ổỗôốồỏ] ph", re.I)   # đổi từ trả tiền sang trả cổ phiếu: không còn tiền (ITD 11/2021)
 def parse(t):
-    t = " ".join(t.split()); tl = re.sub(r"b[ằăâ]ng ti[êềễếé]n\b", "bằng tiền", re.sub(r"c[ỗốồổôỏ] phi[ếêềểễé]u", "cổ phiếu", re.sub(r"c[ỗốồổôỏó] t[ứửừựưữ]c", "cổ tức", t.lower())))   # bản quét hay mất dấu: "cô tức", "băng tiên"; thay chữ cùng độ dài
+    t = DOI.sub(" ", " ".join(t.split())); tl = re.sub(r"b[ằăâ]ng ti[êềễếé]n\b", "bằng tiền", re.sub(r"c[ỗốồổôỏ] phi[ếêềểễé]u", "cổ phiếu", re.sub(r"c[ỗốồổôỏó] t[ứửừựưữ]c", "cổ tức", t.lower())))   # bản quét hay mất dấu: "cô tức", "băng tiên"; thay chữ cùng độ dài
     cash, bon, snip = [], [], ""
     for m in re.finditer(r"cổ tức", tl):
         w = tl[max(0, m.start() - 150):m.end() + 260]
@@ -72,7 +73,10 @@ def chac(t, c):   # soát lại số vừa đọc: đếm số cách ghi độc 
     return len(k), ng
 HOI = re.compile(r"(?:thông qua|phương án|tờ trình|quyết định|mức|nghị quyết|tạm ứng)[^.;]{0,60}(?:ch[iỉ]\s*tr[ảaà]|trả|chia|tạm ứng)[^.;]{0,20}c[ổỗôốồỏ]\s*t[ứửừựưu]c[^.;]{0,40}b[ằăâ]ng ti[ềêéế]n", re.I)   # không bắt các câu quy định chung trong điều lệ
 HOI2 = re.compile(r"c[ổỗôốồỏ]\s*t[ứửừựưu]c[^;]{0,140}?\d{1,3}(?:[.,]\d{1,2})?\s*%[^;.%]{0,30}?b[ằăâ]ng\s*ti[ềêéế]n", re.I)   # "chi cổ tức 90%/VĐL (trong đó 47%/VĐL bằng tiền mặt)": không đọc ra số thì phải nhắc đọc tay (DSN 2016, KBC 2022)
-def hoi_(t): t = " ".join(t.split()); return bool(HOI.search(t) or HOI2.search(t))
+HOI3 = re.compile(r"t[ỷỉyý] l[ệêe]\s*(?:ch[iỉ]\s*tr[ảaà]|chia|trả|tạm ứng)?\s*c[ổỗôốồỏ]\s*t[ứửừựưu]c[^.;%]{0,40}?[:=là]\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*%", re.I)   # "Tỷ lệ chia cổ tức : 50%" không ghi tiền hay cổ phiếu (BAX 11/2021): máy từng bỏ qua im lặng, nay bắt đọc tay
+def hoi_(t):
+    t = " ".join(t.split())
+    return bool(HOI.search(t) or HOI2.search(t) or any(num(m[1]) >= 10 and not re.search(r"c[ổỗôốồỏ] phi", m[0].lower()) and not re.search(r"cổ phi|cổ phần|bằng c[ổỗôốồỏ]", t[m.end():m.end() + 60].lower()) for m in HOI3.finditer(t)))
 # Ai buộc chia: câu ghi rõ công ty mẹ, thanh tra, kiểm toán nhà nước chỉ đạo chia lãi còn lại. CST ghi câu này ngày 6/11/2026 (công văn 7788 của TKV), trước khi TMB, CLM ra số tiền (29/12/2026)
 EP_A = re.compile(r"k[ếêề]t lu[ậâạ]n[^.;]{0,25}thanh tra|k[ếêề]t lu[ậâạ]n[^.;]{0,25}ki[ểêề]m to[áa]n nhà n[ưu][ớơo]c|ki[ếêề]n nghị c[ủu]a (?:thanh tra|ki[ểêề]m to[áa]n nhà)|\d+/kl-ttcp|(?:theo|thực hiện|căn cứ)[^.;]{0,40}(?:chỉ đạo|yêu cầu)[^.;]{0,25}(?:tập đoàn|tổng công ty|tkv|scic|công ty mẹ|chủ sở hữu)")
 EP_B = re.compile(r"phân ph[ốôồ]i l[ợơ]i nhu[ậâạ]n|l[ợơ]i nhu[ậâạ]n[^.;]{0,30}(?:còn lại|chưa phân ph[ốôồ]i|chưa chia)|chi? tr[ảaà] c[ổỗôốồỏ] ?t[ứửừựưu]c|chia c[ổỗôốồỏ] ?t[ứửừựưu]c")

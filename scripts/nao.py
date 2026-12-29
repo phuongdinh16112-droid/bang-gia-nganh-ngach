@@ -1,6 +1,7 @@
 # data/nao.json: mã Não đã mổ báo cáo gốc và kết luận đáng canh, chủ trang bảo cho vào nhật ký 28/12/2026.
 # Ghi TRƯỚC khi biết kết quả, lãi lỗ đều giữ, không xoá. Tính riêng, không vào sổ máy (live.json), không đặt lệnh, không dùng vốn của máy.
 # Mỗi mã: vùng mua lo–hi, giá chốt tp, giá cắt sl, hạn canh han (nghìn đồng); ok=false là còn chờ điều kiện (cho), ex = ngày GDKHQ thì bán phiên liền trước.
+# w: tối đa % vốn (vào nhỏ trước, thêm khi báo cáo quý sau xác nhận); xs: [% khả năng giá về vùng tới hạn, % chạm giá chốt trước giá cắt], ghi trước để chấm sau; p0: giá đóng cửa ngày kết luận. Chấm: scripts/cham_nao.py
 import json, os, datetime, urllib.request
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "nao.json"); VN = datetime.timezone(datetime.timedelta(hours=7))
 def nen(s, tu):   # [(ngày, mở, cao, thấp, đóng)] sau ngày tu, bỏ phiên không khớp
