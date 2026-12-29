@@ -42,6 +42,11 @@ nk = lambda r: (r["s"], r["p"][:10], re.sub(r"\W", "", r["t"].lower())[:60])
 for r in sorted(rows, key=lambda r: (r["p"][:10], r.get("src") == "HOSE", r["p"]), reverse=True):   # cùng ngày: bản của Sở đứng trước
     if (r["s"], r["u"]) in seen or nk(r) in seen: continue
     seen.add((r["s"], r["u"])); seen.add(nk(r)); items.append(r)
+# Tin đã mở văn bản gốc đọc: {đường dẫn: [loại, nội dung]}, thay cho tiêu đề không nói gì
+try: TAY = json.load(open("data/tin_tay.json"))
+except Exception: TAY = {}
+for r in items:
+    if r["u"] in TAY: r["k"], r["t"] = TAY[r["u"]][0], f'{r["s"]}: {TAY[r["u"]][1]}'
 TAGR = [("thoái vốn", r"^(?!.*nhận chuyển nhượng).*(?:thoái (toàn bộ )?vốn|chuyển nhượng (toàn bộ )?(vốn|cổ phần|phần vốn)|bán (toàn bộ )?(cổ phần|phần vốn))"),
         ("hợp đồng", r"^(?!.*(kiểm toán|vay|tín dụng|ngân hàng|thuê|truyền thông|bảo lãnh|liên quan|lao động|tư vấn)).*(trúng thầu|thắng thầu|ký (kết )?hợp đồng|hợp đồng (thi công|cung cấp|mua bán|xây|EPC))"),
         ("sáp nhập", r"sáp nhập"), ("mua CP quỹ", r"mua (lại )?cổ phiếu quỹ|mua lại cổ phiếu"), ("chào mua", r"chào mua công khai"),

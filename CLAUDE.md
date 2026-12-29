@@ -201,3 +201,8 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 - Lệnh thật chỉ ghi từ lúc đã báo, không điền lùi, không xoá lệnh lỗ.
 - **Chia luồng** (chủ trang dặn 29/12/2026): đang làm việc này mà có tin nhắn mới thì việc cũ vẫn chạy tới xong và phải báo kết quả; mỗi việc một luồng, cuối tin liệt kê việc nào xong, việc nào còn. Không được bỏ rơi việc cũ.
 - **Não đọc trước mỗi đợt mua** (chủ trang bảo 29/12/2026). `python3 scripts/truoc.py` tính mã nào có cửa vào đợt tới và cần lãi bao nhiêu; Não đọc từng mã (`mo.py`, báo cáo gốc), ghi "nên / không nên / chờ" vào `data/ykien.json` TRƯỚC ngày mua, sau ngày mua không sửa; `python3 scripts/truoc.py cham` để chấm. Chỉ là ý kiến, không bỏ lệnh máy cho tới khi qua nhiều đợt có đủ bằng chứng và chủ trang đồng ý. Công ty tự công bố lãi 10–11 tháng thì trừ ngược ra quý 4, đừng chỉ nhìn quý trước.
+
+- **Bảng giá và tin (29/12/2026, chủ trang bảo lọc):**
+  - Bảng giá mặc định chỉ hiện mã "đang chạy": khớp từ 1 tỷ, không bị cảnh báo, và tăng/giảm từ 2% hoặc tiền từ 1,5 lần trung bình 20 phiên. Nút "Tất cả" luôn còn để soi mã bị ẩn.
+  - Danh sách ngành ở `scripts/groups.py`, nay 111 mã. Mỗi quý quét lại toàn sàn: mã cùng ngành khớp từ 1 tỷ mỗi phiên mà chưa có thì thêm, đang bị cảnh báo thì không. Mã Não đang canh mà thiếu trên bảng là lỗi (NNC từng thiếu).
+  - Tin bỏ phải ghi lý do ở mục "Đã bỏ". Tin "tiêu đề không nói gì" thì buổi tối mở văn bản đọc rồi ghi vào `data/tin_tay.json` (loại, nội dung), không có gì thì ghi loại "bỏ".

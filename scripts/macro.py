@@ -117,7 +117,7 @@ try:
     if _o: out["ai"] = _o
 except Exception: pass
 # Mùa vụ: cặp nhóm–tháng mạnh 2016–2021 và vẫn vượt VN-Index 2022–2026 (backtest scripts/season_bt.py)
-SEA = {2: [("Đường mía", "+2,4%")], 3: [("Phân bón & hóa chất", "+2,5%"), ("Chăn nuôi", "+1,7%")], 6: [("Thủy sản", "+3,5%"), ("Dịch vụ hàng không", "+3,0%")], 9: [("Dầu khí thượng nguồn", "+3,5%")]}
+SEA = {2: [("Đường mía", "+2,4%")], 3: [("Phân bón & hóa chất", "+2,5%"), ("Chăn nuôi", "+1,7%")], 6: [("Thủy sản", "+3,5%"), ("Dịch vụ hàng không", "+3,0%")], 9: [("Dầu khí", "+3,5%")]}
 out["season"] = SEA.get(today.month, [])
 
 # ---------- Chuyên gia tự tổng hợp: tin vĩ mô/thế giới (CafeF RSS) + giá nhóm → nhận định ----------
@@ -136,8 +136,8 @@ for f in ["vi-mo-dau-tu", "tai-chinh-quoc-te", "thi-truong-chung-khoan"]:
     except Exception as e: print("rss lỗi", f, e)
 # Chủ đề → nhóm hưởng lợi (+) / bị ảnh hưởng (−)
 TH = [
- ("Xung đột Trung Đông / chiến tranh → rủi ro giá dầu", r"iran|israel|trung đông|houthi|biển đỏ|eo biển hormuz|opec|chiến tranh|xung đột vũ trang|tấn công", ["Dầu khí thượng nguồn", "Vận tải biển", "Phân bón & hóa chất"], ["Dịch vụ hàng không"]),
- ("Giá dầu", r"giá dầu|dầu thô|brent|wti", ["Dầu khí thượng nguồn", "Vận tải biển"], ["Dịch vụ hàng không"]),
+ ("Xung đột Trung Đông / chiến tranh → rủi ro giá dầu", r"iran|israel|trung đông|houthi|biển đỏ|eo biển hormuz|opec|chiến tranh|xung đột vũ trang|tấn công", ["Dầu khí", "Vận tải biển", "Phân bón & hóa chất"], ["Dịch vụ hàng không"]),
+ ("Giá dầu", r"giá dầu|dầu thô|brent|wti", ["Dầu khí", "Vận tải biển"], ["Dịch vụ hàng không"]),
  ("Fed / lãi suất giảm", r"(fed|ngân hàng trung ương|nhnn|lãi suất).{0,40}(hạ|giảm|cắt)", ["Khu công nghiệp", "Đá & VLXD"], []),
  ("Fed / lãi suất tăng", r"(fed|ngân hàng trung ương|nhnn|lãi suất).{0,40}(tăng|nâng)", [], ["Khu công nghiệp"]),
  ("Đầu tư công / hạ tầng", r"cao tốc|vành đai|đầu tư công|sân bay|đường sắt|giải ngân", ["Đá & VLXD", "Dịch vụ hàng không"], []),

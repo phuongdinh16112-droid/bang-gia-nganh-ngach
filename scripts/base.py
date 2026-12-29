@@ -126,6 +126,14 @@ for s, d in dfn.items():
 
 _vc = [vni[d] for d in sorted(vni)]
 VNI = {"up": _vc[-1] > sum(_vc[-50:]) / 50} if len(_vc) >= 50 else None
-json.dump({"asof": today, "groups": G, "base": base, "dfn": dfn,
+# Mã Sở cảnh báo, hạn chế hoặc lỗ 2 năm liền: bảng giá không nêu tên khi đang lọc. Nguồn lỗi thì giữ danh sách cũ
+try:
+    from risk import risk
+    RK = {s: v[1] for s, v in risk(SYMS).items()}
+except Exception as e:
+    print("nguy cơ lỗi", e)
+    try: RK = json.load(open(sys.argv[1])).get("rk") or {}
+    except Exception: RK = {}
+json.dump({"asof": today, "groups": G, "rk": RK, "base": base, "dfn": dfn,
            "vni": {"close": round(vni[dates[-1]], 2), "up": VNI["up"] if VNI else None, "rs_note": "VNI 3 tháng %.1f%%" % ((vni[dates[-1]] / vni[dates[-64]] - 1) * 100)}}, open(sys.argv[1], "w"), ensure_ascii=False, separators=(",", ":"))
 print("base", len(base))
