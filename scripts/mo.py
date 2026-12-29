@@ -94,7 +94,8 @@ def mo(s):
             if v_ > 0 and ck >= .1 * v_: t["tien"] += f" · một năm mua thêm {vn(ck)} tỷ chứng khoán, trái phiếu"; w.append(f"mua thêm {vn(ck)} tỷ chứng khoán, trái phiếu bằng {vn(ck / v_ * 100)}% vốn chủ: mở thuyết minh xem của công ty nào, và cộng lại trước khi chê tiền kinh doanh")
             c["tien"] = "; ".join(w) or None
         no, von, tien_ = no_vay(B, P) / 1e9, (b("302").get(P) or 0) / 1e9, ((b("10101").get(P) or 0) + (b("10102").get(P) or 0)) / 1e9
-        t["no"] = f"nợ vay {vn(no)} tỷ, tiền và tiền gửi {vn(tien_)} tỷ, vốn chủ {vn(von)} tỷ · phải thu {J(b('10103'))} · tồn kho {J(b('10104'))}"
+        ckd = ((b("1010201").get(P) or 0) + (b("1010202").get(P) or 0)) / 1e9; tien_ -= ckd   # chứng khoán kinh doanh không phải tiền (DHA quý 3/2026: "352 tỷ tiền" thật ra 151 tỷ tiền và 201 tỷ cổ phiếu VLB)
+        t["no"] = f"nợ vay {vn(no)} tỷ, tiền và tiền gửi {vn(tien_)} tỷ{f", thêm {vn(ckd)} tỷ chứng khoán nắm để bán" if ckd >= 1 else ""}, vốn chủ {vn(von)} tỷ · phải thu {J(b('10103'))} · tồn kho {J(b('10104'))}"
         c["no"] = f"nợ vay trừ tiền gấp {vn((no - tien_) / von, 1)} lần vốn" if von > 0 and no - tien_ > von else "vốn chủ âm" if von <= 0 else None
         cp = b("3020101"); u, v = cp.get(P), cp.get(prev(P, 4))
         if R["tin"] is not None:
