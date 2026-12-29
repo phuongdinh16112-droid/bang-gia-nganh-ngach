@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T09:00:52Z",
+ "at": "2026-12-29T09:16:59Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.71,
-  "c20": -9.7,
+  "px": 88.99,
+  "c20": -9.5,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Tin vui mới nhất về nút giao 3.000 tỷ đồng 'đẳng cấp' quốc tế, do Vingroup xây dựng đầu tiên ở Việt Nam",
+   "u": "https://cafef.vn/tin-vui-moi-nhat-ve-nut-giao-3000-ty-dong-dang-cap-quoc-te-do-vingroup-xay-dung-dau-tien-o-viet-nam-188261229143159792.chn"
+  },
   {
    "t": "Tin vui: Từ 1/1/2027, một thành phố trực thuộc Trung ương sẽ hỗ trợ bằng tiền lên đến 3 triệu đồng/người/tháng cho những người lao động thuộc trường hợp sau",
    "u": "https://cafef.vn/tin-vui-tu-1-1-2027-mot-thanh-pho-truc-thuoc-trung-uong-se-ho-tro-bang-tien-len-den-3-trieu-dong-nguoi-thang-cho-nhung-nguoi-lao-dong-thuoc-truong-hop-sau-188261229154455995.chn"
@@ -350,10 +354,6 @@
    "u": "https://cafef.vn/gan-200000-truong-hop-da-duoc-go-tam-hoan-xuat-canh-188261227071814701.chn"
   },
   {
-   "t": "Tin cực vui cho toàn bộ người hưởng lương hưu, trợ cấp BHXH trên cả nước trước Tết Nguyên đán 2027",
-   "u": "https://cafef.vn/tin-cuc-vui-cho-toan-bo-nguoi-huong-luong-huu-tro-cap-bhxh-tren-ca-nuoc-truoc-tet-nguyen-dan-2027-188261227101157994.chn"
-  },
-  {
    "t": "Tỷ phú tìm nữ ân nhân từng giúp nộp hồ sơ vào Đại học Harvard gần 50 năm trước",
    "u": "https://cafef.vn/ty-phu-tim-nu-an-nhan-tung-giup-nop-ho-so-vao-dai-hoc-harvard-gan-50-nam-truoc-188261229141447083.chn"
   },
@@ -475,10 +475,10 @@
   }
  ],
  "hh": {
-  "brent": -9.7,
-  "brent_px": 88.71,
-  "gas": -12.1,
-  "gas_px": 2.761,
+  "brent": -9.5,
+  "brent_px": 88.99,
+  "gas": -12.3,
+  "gas_px": 2.754,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (1 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -9,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -9,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
