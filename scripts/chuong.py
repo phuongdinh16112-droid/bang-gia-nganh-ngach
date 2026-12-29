@@ -1,5 +1,6 @@
 # Canh thời điểm cho mã đang cầm: QUAY / GIỮ / HẾT NHỊP / BÁN DẦN. Dùng: python3 scripts/chuong.py MÃ MÃ ... (chỉ in ra màn hình, không ghi tên mã vào kho)
 # Chủ trang bảo 30/12/2026: chủ trang tự quay, máy đo thời điểm. Số đo ở CLAUDE.md, dòng "Chuông thời điểm". Chuông GIỮ KHÔNG phải tín hiệu mua: mua đuổi theo chuông lỗ từ 2022.
+# HẾT NHỊP không dùng để bán sớm mã máy đã chọn: chồng lên nhật ký 2018–2026 mất 5–6 điểm mỗi năm; mã máy giữ luật riêng của máy.
 import json, sys, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 BAT, ROI, NEN, HAN = .04, .07, .15, 10   # phiên bật, rơi từ đỉnh, biên nằm im 20 phiên, số phiên chờ sau chuông
@@ -13,10 +14,13 @@ def xet(A, V, D, p, con):
     cu = [i for i in range(8, n - 1) if D[i][5:7] in ("03", "06", "09", "12") and D[i][:7] != D[i + 1][:7]][-4:]; vot = [i for i in cu if A[i] / A[i - 8] - 1 >= .15]
     im = lambda i: max(A[i - 19:i + 1]) / min(A[i - 19:i + 1]) - 1 <= NEN
     if len(vot) >= 2 and con <= 1: return "BÁN DẦN", f"còn {con} phiên hết quý, mã này có nết vọt cuối quý rồi rơi: ra hết trước khi hết quý"
-    ch = next((j for j in range(max(20, n - 40), n) if im(j - 1) and A[j] / A[j - 1] - 1 >= BAT and (n - 1 - j <= HAN or max(A[j:]) >= 1.2 * A[j - 1]) and all(A[x] > (1 - ROI) * max(A[j:x + 1]) for x in range(j, n - 1))), None)
+    gia_ = lambda j: any(j + k < n and A[j + k] < (A[j] + A[j - 1]) / 2 for k in (2, 3))   # vọt giả: phiên 2 hoặc 3 sau chuông đóng cửa dưới nửa mức tăng; đo 30/12/2026, chỉ 1–4% còn vọt thật
+    ch = next((j for j in range(max(20, n - 40), n) if not gia_(j) and im(j - 1) and A[j] / A[j - 1] - 1 >= BAT and (n - 1 - j <= HAN or max(A[j:]) >= 1.2 * A[j - 1]) and all(A[x] > (1 - ROI) * max(A[j:x + 1]) for x in range(j, n - 1))), None)
     if ch is not None:
         top = max(A[ch:]); k = f"chuông {D[ch][8:10]}/{D[ch][5:7]} (+{vn((A[ch] / A[ch - 1] - 1) * 100, 1)}%), so với nền {(A[-1] / A[ch - 1] - 1) * 100:+.0f}%"
-        if A[-1] <= (1 - ROI) * top: return "HẾT NHỊP", f"{k}; đã rơi {vn((1 - A[-1] / top) * 100)}% từ đỉnh {gia(top)}: thôi giữ, chỉ khoảng 1 trong 4 lần lên lại đỉnh trong 10 phiên"
+        if A[-1] <= (1 - ROI) * top: return "HẾT NHỊP", f"{k}; đã rơi {vn((1 - A[-1] / top) * 100)}% từ đỉnh {gia(top)}: thôi giữ, chỉ khoảng 1 trong 4 lần lên lại đỉnh trong 10 phiên (mã máy đang cầm thì vẫn theo luật máy)"
+        r, m, u = A[ch] / A[ch - 1] - 1, V[ch] / max(sorted(V[ch - 60:ch])[30], 1e-9) if ch >= 60 else 0, n - 1 - ch
+        tran = .066 <= r < .075 or .095 <= r < .105 or r >= .14; k += " · " + ("đã qua 3 phiên và cao hơn giá chuông từ 3%: khả năng vọt thật khoảng một nửa" if u >= 3 and max(A[ch + 3:]) >= 1.03 * A[ch] else ("chuông mạnh (đóng trần, tiền trên 6 lần)" if tran and m > 6 else "chuông yếu (tiền chưa tới 1,5 lần)" if m < 1.5 and not tran else "chuông thường") + (f", là GIẢ nếu hai hoặc ba phiên sau đóng cửa dưới {gia((A[ch] + A[ch - 1]) / 2)}" if u < 3 else ""))
         return "GIỮ", f"{k}: ngừng quay, ôm hàng; hết nhịp nếu đóng cửa dưới {gia(top * (1 - ROI))}"
     if len(vot) >= 2 and con <= 10: return "GIỮ", f"còn {con} phiên hết quý, mã này {len(vot)}/{len(cu)} cuối quý gần nhất vọt từ 15%"
     if not im(n - 1): return "KHÔNG QUAY", "giá chưa nằm im: 20 phiên dao động trên 15%"
