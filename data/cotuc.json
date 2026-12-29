@@ -561,5 +561,21 @@
    "val": 18.5
   },
   "ng": "Đại hội 2026 duyệt chia 15% cho năm 2026, đã tạm ứng 5% trong đợt 29/10/2026, còn 10%. Lãi trước thuế 4 quý 938 tỷ, tiền kinh doanh 407 tỷ"
+ },
+ "VLB": {
+  "d": 3000,
+  "k": "Dự kiến",
+  "lo": "2027-07-01",
+  "hi": "2027-07-20",
+  "mid": "2027-07-16",
+  "xem": "2026-12-29",
+  "nb": "Chờ lãi quý 4 và tờ trình đại hội",
+  "them": {
+   "last": "2026-11-19",
+   "lastd": 2500,
+   "ttm": 4400,
+   "val": 0.8
+  },
+  "ng": "Đại hội 16/06/2026: cổ tức 2026 tối thiểu 3.500đ, đã ứng 2.500đ (chốt 19/11/2026). Ba năm liền mức tối thiểu là 1.500, 2.000, 3.500đ còn thực chia 2024 và 2025 là 3.500 và 4.900đ, chia gần hết lãi sau khi trích 25% quỹ. Lãi 9 tháng 566 tỷ có khoảng 274 tỷ là quyết toán tiền cấp quyền mỏ, chỉ được bù trừ vào các kỳ nộp sau chứ không nhận tiền. Bỏ khoản đó ra, còn chia thêm được khoảng 3.800đ; công ty nói cần tiền thay máy và đấu giá mỏ nên lấy 3.000đ. Thấp nhất 1.000đ. Không vay, 813 tỷ tiền. Khớp 0,8 tỷ mỗi phiên"
  }
 }
