@@ -3,7 +3,7 @@
 # Lấy lịch GDKHQ cổ tức tiền toàn thị trường (VNDirect) + giá, thanh khoản 20 phiên (FireAnt) -> data/signals.json
 import json, os, sys, time, datetime, urllib.request, statistics
 from concurrent.futures import ThreadPoolExecutor
-from groups import SYMS, UA, add_sess
+from groups import SYMS, UA, add_sess, gia_that
 today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date()
 def get(u):
     for i in range(3):
@@ -139,7 +139,7 @@ if FULL:
     for i in range(0, len(codes), 80):
         try:
             for q in json.load(urllib.request.urlopen(urllib.request.Request("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(codes[i:i + 80]), headers=UA), timeout=40)):
-                v = q.get("lastPrice") or q.get("r")
+                v = gia_that(q)
                 if v: Q[q["sym"]] = v * 1000
         except Exception: pass
     fc = [f for f in fc if f["s"] in Q and f["d"] / Q[f["s"]] * 100 >= 4]
@@ -161,7 +161,7 @@ if FULL:
         if not miss: continue
         try:
             for q in json.load(urllib.request.urlopen(urllib.request.Request("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(miss), headers=UA), timeout=40)):
-                v = q.get("lastPrice") or q.get("r")
+                v = gia_that(q)
                 if v: Q[q["sym"]] = v * 1000
         except Exception: pass
     y0 = today.year - 1; yrs = [y0 - 2, y0 - 1, y0]

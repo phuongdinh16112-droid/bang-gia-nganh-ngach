@@ -3,6 +3,7 @@
 # Mỗi lệnh báo một lần (lưu ở data/alert_state.json). Chỉ gửi trong phiên 8:30–14:30 giờ VN.
 import json, os, sys, datetime, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from groups import gia_that
 import ghnote   # chưa có khóa ntfy thì báo qua app GitHub
 VN = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)
 HOL = {'2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20', '2026-04-27', '2026-04-30', '2026-05-01', '2026-09-01', '2026-09-02', '2026-11-24',
@@ -54,7 +55,7 @@ OTH += sum(a[0] for a in AV.values() if a[1] and (today <= a[3] if a[3] else Tru
 try:
     syms = ",".join(sorted({e["s"] for e in d["ev"] + (d.get("pre") or [])} | {v[0] for v in LVT.values() if len(v) > 11 or v[8] == "chờ"}))
     for q in json.load(urllib.request.urlopen(urllib.request.Request("https://bgapidatafeed.vps.com.vn/getliststockdata/" + syms, headers={"User-Agent": "Mozilla/5.0"}), timeout=20)):
-        p = q.get("lastPrice") or q.get("r")
+        p = gia_that(q)
         if p: px[q["sym"]] = p * 1000
         if q.get("r"): LOW[q["sym"]] = (float(q.get("lowPrice") or 0), float(q["r"]))   # đáy phiên hôm nay, tham chiếu
         MC[q["sym"]] = {"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q.get("mc"))

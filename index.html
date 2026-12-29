@@ -1011,7 +1011,7 @@ function flashPx(old) {
 async function tinPx(force) {
   if (TIN.d && (force || inSession())) {
     const cs = [...new Set([...TIN.d.ev.filter((e) => e.dy >= 3).map((e) => e.s), ...(TIN.d.big || []).map((c) => c.s), ...(TIN.d.fc || []).map((f) => f.s), ...((TIN.qe && TIN.qe.picks) || []).map((x) => x.s), ...((TIN.z && TIN.z.picks) || []).map((x) => x.s), ...sxP().map((x) => x.s), ...(ldP() ? [ldP().s] : []), ...(SC.d ? [...SC.d.hot.flatMap((h) => h.m.filter((x) => x.lag).map((x) => x.s)), ...(SC.d.best || []).map((x) => x.s)] : []), ...LVX().filter(([, v]) => v[7] == null).map(([, v]) => v[0]), ...(TIN.nao || []).filter((x) => x.st === 'canh' || x.st === 'giữ').map((x) => x.s), ...(TIN.own || []).filter((x) => !x.x).map((x) => x.s)])];
-    if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); let ch = !!force; TIN.mc = TIN.mc || {}; for (const q of a) { TIN.mc[q.sym] = q.mc === '10' ? 'HOSE' : q.mc === '02' ? 'HNX' : 'UPCOM'; if (q.r > 0) TIN.rf[q.sym] = [Math.round(q.r * 1000), Math.round(q.c * 1000), Math.round(q.f * 1000)]; const v = q.lastPrice > 0 ? q.lastPrice : q.r; if (v > 0 && TIN.px[q.sym] !== v * 1000) { TIN.px[q.sym] = v * 1000; ch = true; } } if (!ch) return; const old = {...TIN.shown}; drawTin(); drawSC(); drawBig(); drawWait(); flashPx(old); } catch {}
+    if (cs.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + cs.join(','), {cache: 'no-store'})).json(); let ch = !!force; TIN.mc = TIN.mc || {}; for (const q of a) { TIN.mc[q.sym] = q.mc === '10' ? 'HOSE' : q.mc === '02' ? 'HNX' : 'UPCOM'; if (q.r > 0) TIN.rf[q.sym] = [Math.round(q.r * 1000), Math.round(q.c * 1000), Math.round(q.f * 1000)]; const v = giaThat(q); if (v > 0 && TIN.px[q.sym] !== v * 1000) { TIN.px[q.sym] = v * 1000; ch = true; } } if (!ch) return; const old = {...TIN.shown}; drawTin(); drawSC(); drawBig(); drawWait(); flashPx(old); } catch {}
   }
 }
 // ---------- Lọc theo trường phái + soi sổ sách + ngành hưởng lợi (data/screen.json) ----------
@@ -1060,6 +1060,8 @@ const pc2 = (v) => `<td class="${cl(v)}">${v == null ? '—' : pc1(v)}</td>`;
 // ---------- Giá trực tiếp từ bảng giá VPS (gọi thẳng từ trình duyệt) ----------
 const VPS = 'https://bgapidatafeed.vps.com.vn/getliststockdata/' + syms.join(',');
 let liveAt = 0, vBusy = false;
+function giaThat(q) { const r = Number(q.r) || 0, p = Number(q.lastPrice) || 0, b = parseFloat(q.g1) || 0, a = parseFloat(q.g4) || 0;   // như gia_that trong groups.py: khớp lẻ dưới 1.000 cổ, giá nằm ngoài mua/bán đang chờ quá 2% thì không tin
+  return p > 0 && r > 0 && b > 0 && b < a && (Number(q.lot) || 0) * 10 < 1000 && (p > a * 1.02 || p < b * .98) ? Math.min(Math.max(r, b), a) : p || r; }
 async function vps() {
   if (vBusy) return; vBusy = true;
   try {
@@ -1074,7 +1076,7 @@ async function vps() {
     if (!Array.isArray(L) || L.length < 50) throw new Error('VPS');
     const n = (x) => Number(x) || 0;
     apply(L.map((x) => ({Symbol: x.sym, PriceBasic: n(x.r) * 1000, PriceCeiling: n(x.c) * 1000, PriceFloor: n(x.f) * 1000,
-      PriceCurrent: Math.round(n(x.lastPrice) * 1000), TotalVolume: n(x.lot) * 10, TotalValue: n(x.lot) * 10 * n(x.avePrice) * 1000,
+      PriceCurrent: Math.round((n(x.lastPrice) > 0 ? giaThat(x) : 0) * 1000), TotalVolume: n(x.lot) * 10, TotalValue: n(x.lot) * 10 * n(x.avePrice) * 1000,
       BuyForeignValue: n(x.fBValue) * 1000, SellForeignValue: n(x.fSValue) * 1000})));
     draw();
     for (const tr of document.querySelectorAll('#tb tbody tr')) if (flashSet.has(tr.dataset.sym)) tr.classList.add('flash');
@@ -1102,7 +1104,7 @@ async function drawMacro() {
   const sg = (v) => `<b class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${fmtN(v, 1)}%</b>`;
   const P = m.pp2 || {}, today = vnToday(), all = [...(P.hold || []), ...(P.drop || [])];
   const RF = {};
-  if (all.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + all.map((x) => x.s).join(','), {cache: 'no-store'})).json(); for (const q of a) RF[q.sym] = {r: Math.round(q.r * 1000), c: Math.round(q.c * 1000), f: Math.round(q.f * 1000), px: Math.round((q.lastPrice > 0 ? q.lastPrice : q.r) * 1000), sx: q.mc === '10' ? 'HOSE' : q.mc === '02' ? 'HNX' : 'UPCOM'}; } catch {}
+  if (all.length) try { const a = await (await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/' + all.map((x) => x.s).join(','), {cache: 'no-store'})).json(); for (const q of a) RF[q.sym] = {r: Math.round(q.r * 1000), c: Math.round(q.c * 1000), f: Math.round(q.f * 1000), px: Math.round(giaThat(q) * 1000), sx: q.mc === '10' ? 'HOSE' : q.mc === '02' ? 'HNX' : 'UPCOM'}; } catch {}
   const nx = P.reb ? addSess(today, P.act ? 5 : P.next_in || 5) : null;
   const row = (x, st) => { const q = RF[x.s], px = q ? q.px : x.px;
     return `<tr class="r-${st[0]}"><td><b>${esc(x.s)}</b></td><td class="l"><span class="b ${st[0]}">${st[1]}</span></td><td>${fmtP(px)}</td><td class="l">${st[2]}</td><td class="l">${esc(x.g)}</td><td>${sg(x.r20)}</td></tr>`; };

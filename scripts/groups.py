@@ -14,3 +14,12 @@ def add_sess(a, k):
         d += datetime.timedelta(days=s)
         if d.weekday() < 5 and d.isoformat() not in HOL: n += s
     return d.isoformat()
+
+# Giá dùng được từ bảng VPS (nghìn đồng). VGR 29/12/2026: đầu phiên một lệnh 100 cổ khớp 180,4 (trần), trong khi mua cao nhất 145,1 và bán thấp nhất 173,9.
+# Khớp dưới 1.000 cổ mà giá nằm ngoài giá mua/bán đang chờ quá 2% thì không tin: lấy tham chiếu, kẹp trong khoảng mua/bán.
+def gia_that(q):
+    r, p = float(q.get("r") or 0), float(q.get("lastPrice") or 0)
+    try: b, a = float(str(q.get("g1")).split("|")[0]), float(str(q.get("g4")).split("|")[0])
+    except ValueError: b = a = 0   # đang ATO/ATC
+    if p > 0 and r > 0 and 0 < b < a and float(q.get("lot") or 0) * 10 < 1000 and (p > a * 1.02 or p < b * .98): return min(max(r, b), a)
+    return p or r
