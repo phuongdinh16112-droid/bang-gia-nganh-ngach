@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T14:19:54Z",
+ "at": "2026-12-29T14:48:26Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.0,
-  "c20": -10.5,
+  "px": 88.33,
+  "c20": -10.1,
   "ma50": false
  },
  "vni": {
@@ -21,6 +21,11 @@
    "n": 2
   },
   {
+   "g": "Nhựa",
+   "r10": 0.7,
+   "n": 6
+  },
+  {
    "g": "Đường mía",
    "r10": -0.7,
    "n": 2
@@ -28,7 +33,7 @@
   {
    "g": "Vận tải biển",
    "r10": -2.2,
-   "n": 3
+   "n": 4
   },
   {
    "g": "Điện tái tạo & thủy điện",
@@ -36,24 +41,24 @@
    "n": 5
   },
   {
-   "g": "Nhựa",
-   "r10": -3.9,
-   "n": 3
-  },
-  {
-   "g": "Đá & VLXD",
-   "r10": -4.3,
-   "n": 3
-  },
-  {
    "g": "Cảng biển",
-   "r10": -4.6,
-   "n": 4
+   "r10": -4.5,
+   "n": 6
   },
   {
    "g": "Chăn nuôi",
-   "r10": -5.8,
-   "n": 3
+   "r10": -5.1,
+   "n": 4
+  },
+  {
+   "g": "Đá & VLXD",
+   "r10": -6.3,
+   "n": 6
+  },
+  {
+   "g": "Khu công nghiệp",
+   "r10": -6.7,
+   "n": 6
   },
   {
    "g": "Dịch vụ hàng không",
@@ -61,19 +66,14 @@
    "n": 2
   },
   {
-   "g": "Khu công nghiệp",
-   "r10": -7.9,
-   "n": 5
-  },
-  {
    "g": "Phân bón & hóa chất",
-   "r10": -8.5,
-   "n": 6
+   "r10": -8.2,
+   "n": 8
   },
   {
-   "g": "Dệt may & sợi",
-   "r10": -10.0,
-   "n": 3
+   "g": "Dầu khí",
+   "r10": -9.8,
+   "n": 6
   },
   {
    "g": "Thủy sản",
@@ -81,14 +81,14 @@
    "n": 3
   },
   {
+   "g": "Dệt may & sợi",
+   "r10": -10.1,
+   "n": 4
+  },
+  {
    "g": "Cao su tự nhiên",
    "r10": -10.2,
    "n": 6
-  },
-  {
-   "g": "Dầu khí thượng nguồn",
-   "r10": -10.5,
-   "n": 4
   }
  ],
  "top": [
@@ -117,20 +117,20 @@
    "px": 179000.0
   },
   {
+   "s": "VTZ",
+   "g": "Nhựa",
+   "r20": 9.3,
+   "liq": 10.8,
+   "ma20": true,
+   "px": 20200.0
+  },
+  {
    "s": "HAH",
    "g": "Vận tải biển",
    "r20": 7.7,
    "liq": 13.6,
    "ma20": true,
    "px": 48000.0
-  },
-  {
-   "s": "NTP",
-   "g": "Nhựa",
-   "r20": 3.1,
-   "liq": 7.1,
-   "ma20": true,
-   "px": 49600.0
   }
  ],
  "pp2": {
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/nha-may-nhiet-dien-na-duong-ii-hoa-luoi-dien-quoc-gia-188261227133858553.chn"
   },
   {
+   "t": "Tại sao một số sân bay bắt bạn lấy laptop ra khỏi túi khi qua cửa an ninh, một số thì không?",
+   "u": "https://cafef.vn/tai-sao-mot-so-san-bay-bat-ban-lay-laptop-ra-khoi-tui-khi-qua-cua-an-ninh-mot-so-thi-khong-188261229195308095.chn"
+  },
+  {
    "t": "Trung Quốc thử nghiệm cánh tay robot 'bắt' tên lửa nặng 100 tấn",
    "u": "https://cafef.vn/trung-quoc-thu-nghiem-canh-tay-robot-bat-ten-lua-nang-100-tan-188261229190643627.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Năm 2026 đầy biến động của châu lục lớn nhất thế giới: Kinh tế phân hóa, 3 quốc gia Đông Nam Á ghi dấu ấn",
    "u": "https://cafef.vn/nam-2026-day-bien-dong-cua-chau-luc-lon-nhat-the-gioi-kinh-te-phan-hoa-3-quoc-gia-dong-nam-a-ghi-dau-an-188261229104306454.chn"
-  },
-  {
-   "t": "Ở Đức, xe hết xăng trên cao tốc liên bang sẽ bị phạt nặng, tại sao?",
-   "u": "https://cafef.vn/o-duc-xe-het-xang-tren-cao-toc-lien-bang-se-bi-phat-nang-tai-sao-188261229102624954.chn"
   }
  ],
  "hh": {
-  "brent": -10.5,
-  "brent_px": 88.0,
-  "gas": -11.9,
-  "gas_px": 2.766,
+  "brent": -10.0,
+  "brent_px": 88.43,
+  "gas": -11.5,
+  "gas_px": 2.779,
   "act": [
    "Nhựa"
   ],
@@ -491,18 +491,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (10 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nếu xung đột với NATO, đòn tấn công trả đũa đầu tiên của Nga sẽ nhằm v”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin đầu tư công / hạ tầng (11 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nếu xung đột với NATO, đòn tấn công trả đũa đầu tiên của Nga sẽ nhằm v”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 10,
+   "n": 11,
    "ex": "Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời mời tới hãng hàng không của Sun Group",
    "u": "https://cafef.vn/thu-tu-du-lich-hon-36000-ty-dong-mot-tinh-co-hai-san-bay-vua-gui-loi-moi-toi-hang-hang-khong-cua-sun-group-188261229141631455.chn",
    "plus": [
@@ -518,7 +518,7 @@
    "ex": "Nếu xung đột với NATO, đòn tấn công trả đũa đầu tiên của Nga sẽ nhằm vào Ba Lan và Romania",
    "u": "https://cafef.vn/neu-xung-dot-voi-nato-don-tan-cong-tra-dua-dau-tien-cua-nga-se-nham-vao-ba-lan-va-romania-188261229190537915.chn",
    "plus": [
-    "Dầu khí thượng nguồn",
+    "Dầu khí",
     "Vận tải biển",
     "Phân bón & hóa chất"
    ],
