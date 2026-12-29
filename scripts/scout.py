@@ -36,7 +36,7 @@ except Exception: U = []
 if len(U) < 1000 and not MERGE: U = sorted(set(U) | set(json.load(open("data/qend_uni.json"))) | set((json.load(open("data/base.json")).get("base") or {})))
 if os.environ.get("ONLY"): U = os.environ["ONLY"].split(",")
 if SHARD: _i, _n = map(int, SHARD.split("/")); U = U[_i::_n]
-DOCT = re.compile(r"(tài liệu|nghị quyết|tờ trình|biên bản|thông báo mời họp).{0,50}(đại hội|đhđcđ|đhcđ)|lấy ý kiến cổ đông|nghị quyết (hđqt|hội đồng quản trị).{0,80}(cổ tức|phát hành|tăng vốn)|phương án.{0,40}(cổ tức|phát hành cổ phiếu)", re.I)
+DOCT = re.compile(r"(tài liệu|nghị quyết|tờ trình|biên bản|thông báo mời họp).{0,50}(đại hội|đhđcđ|đhcđ)|lấy ý kiến cổ đông|(nghị quyết|quyết định|quyết nghị)( của)? (hđqt|hội đồng quản trị).{0,80}(cổ tức|phân phối lợi nhuận|chia lợi nhuận|lợi nhuận còn lại|phát hành|tăng vốn)|phương án.{0,40}(cổ tức|phát hành cổ phiếu)", re.I)
 def docs(s):
     p = get(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=40&Type=1") or ""
     out = []
