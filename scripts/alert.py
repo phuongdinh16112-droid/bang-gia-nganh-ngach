@@ -224,7 +224,7 @@ except Exception as e: print("mua lúc sập lỗi", e)
 try:   # mã dẫn chỉ số (data/lead.json, scripts/lead.py): cầm tới khi thủng trung bình 50 phiên, không lướt
     if LD and LD["buy"] == today and not done_(f"DD:{LD['s']}:{today}") and ROOM >= MINW and fit([LD]):
         wd = take(min(0.05, ROOM)); ORD[f"lead-buy:{LD['s']}:{today}"] = [(f"DD:{LD['s']}:{today}", wd)]
-        msgs.append((f"lead-buy:{LD['s']}:{today}", f"MUA mã dẫn chỉ số {LD['s']} · {pcs(round(wd, 3))}% vốn", f"Mua ATC hôm nay (giá ~{f(LD['p'])}); mở cửa tăng từ 6% hoặc trần thì bỏ. Mạnh hơn VN-Index {LD.get('xs')} điểm % trong 120 phiên. Chưa có ngày bán: đóng cửa dưới trung bình 50 phiên (~{f(LD['ma'])}) thì máy báo bán. Không lướt"))
+        msgs.append((f"lead-buy:{LD['s']}:{today}", f"MUA mã dẫn chỉ số {LD['s']} · {pcs(round(wd, 3))}% vốn", f"Mua ATC 14:30–14:45 hôm nay, giá quanh {f(LD['p'])}; mở cửa tăng từ 6% hoặc trần thì bỏ. Bán khi đóng cửa dưới {f(LD['ma'])} (trung bình 50 phiên), cắt lỗ {f(LD['p'] * 0.85)}: máy báo, bán ATC phiên sau. Không lướt"))
 except Exception as e: print("mã dẫn chỉ số lỗi", e)
 try:   # lãi đột biến: chia đều tiền còn trống, mỗi mã tối đa 15% (từ 26/12/2026)
     nw = [x for x in E.get("picks") or [] if (x.get("d") or E.get("buy") or "9") <= today <= add(x.get("d") or E["buy"], 3) and today < E["sell"] and not done_(f"LN:{x['s']}:{E['q']}") and not done_(f"S6:{x['s']}:{E['q']}")]
