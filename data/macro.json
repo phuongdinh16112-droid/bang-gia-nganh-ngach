@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-29",
- "at": "2026-12-29T15:44:06Z",
+ "asof": "2026-12-30",
+ "at": "2026-12-29T21:04:50Z",
  "brent": {
-  "d": "2026-12-29",
-  "px": 88.33,
-  "c20": -10.1,
+  "d": "2026-12-30",
+  "px": 86.92,
+  "c20": -14.6,
   "ma50": false
  },
  "vni": {
@@ -134,15 +134,14 @@
   }
  ],
  "pp2": {
-  "reb": "2026-12-23",
+  "reb": "2026-12-24",
   "act": false,
   "ok": false,
   "next_in": 2,
   "hold": [],
   "drop": [],
   "new": [],
-  "since": {},
-  "full": 1
+  "since": {}
  },
  "season": [],
  "long": [
@@ -153,6 +152,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Việt Nam ghi nhận một chỉ tiêu kinh tế lập kỷ lục chưa từng có trong lịch sử, lần đầu vượt mốc 3 triệu tỷ đồng",
+   "u": "https://cafef.vn/viet-nam-ghi-nhan-mot-chi-tieu-kinh-te-lap-ky-luc-chua-tung-co-trong-lich-su-lan-dau-vuot-moc-3-trieu-ty-dong-188261229224141528.chn"
+  },
   {
    "t": "Phát triển thành phố Cần Thơ theo 2 cực, 6 phân vùng",
    "u": "https://cafef.vn/phat-trien-thanh-pho-can-tho-theo-2-cuc-6-phan-vung-188261229160126911.chn"
@@ -350,8 +353,12 @@
    "u": "https://cafef.vn/ha-noi-tinh-xay-ham-chong-ngap-o-do-sau-den-40m-188261227133648421.chn"
   },
   {
-   "t": "Nhà máy Nhiệt điện Na Dương II hòa lưới điện quốc gia",
-   "u": "https://cafef.vn/nha-may-nhiet-dien-na-duong-ii-hoa-luoi-dien-quoc-gia-188261227133858553.chn"
+   "t": "2,5 tấn dưới bụng tiêm kích Su-30MKI: Đội kỹ sư Ấn Độ bắt tay làm một việc chưa từng",
+   "u": "https://cafef.vn/25-tan-duoi-bung-tiem-kich-su-30mki-doi-ky-su-an-do-bat-tay-lam-mot-viec-chua-tung-188261229202331363.chn"
+  },
+  {
+   "t": "Hàng loạt ngân hàng toàn cầu gặp biến cố, lộ diện rủi ro thời số hóa",
+   "u": "https://cafef.vn/hang-loat-ngan-hang-toan-cau-gap-bien-co-lo-dien-rui-ro-thoi-so-hoa-188261229202538027.chn"
   },
   {
    "t": "Tỷ phú Elon Musk đưa ra dự đoán đầy táo bạo về năm 2027, nhưng một tài sản vẫn khiến ông đặt niềm tin",
@@ -464,21 +471,13 @@
   {
    "t": "Quốc gia có tiềm lực quân sự mạnh thứ 3 thế giới chế tạo thành công chiến hạm hơn 40.000 tấn, sắp chính thức gia nhập hải quân",
    "u": "https://cafef.vn/quoc-gia-co-tiem-luc-quan-su-manh-thu-3-the-gioi-che-tao-thanh-cong-chien-ham-hon-40000-tan-sap-chinh-thuc-gia-nhap-hai-quan-188261229112525329.chn"
-  },
-  {
-   "t": "Cặp đôi tử vong trong ô tô khi đi cắm trại qua đêm, bên cạnh là thứ rất phổ biến trong mùa đông",
-   "u": "https://cafef.vn/cap-doi-tu-vong-trong-o-to-khi-di-cam-trai-qua-dem-ben-canh-la-thu-rat-pho-bien-trong-mua-dong-188261229104547763.chn"
-  },
-  {
-   "t": "Từng đóng gói 2.000 que kem/ngày, chàng trai 30 tuổi gây dựng công ty triệu đô",
-   "u": "https://cafef.vn/tung-dong-goi-2000-que-kem-ngay-chang-trai-30-tuoi-gay-dung-cong-ty-trieu-do-188261229110153694.chn"
   }
  ],
  "hh": {
-  "brent": -10.1,
-  "brent_px": 88.33,
-  "gas": -11.5,
-  "gas_px": 2.779,
+  "brent": -14.6,
+  "brent_px": 86.92,
+  "gas": -10.1,
+  "gas_px": 2.786,
   "act": [
    "Nhựa"
   ],
@@ -491,18 +490,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (11 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (12 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nếu xung đột với NATO, đòn tấn công trả đũa đầu tiên của Nga sẽ nhằm v”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -10,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -14,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 11,
+   "n": 12,
    "ex": "Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời mời tới hãng hàng không của Sun Group",
    "u": "https://cafef.vn/thu-tu-du-lich-hon-36000-ty-dong-mot-tinh-co-hai-san-bay-vua-gui-loi-moi-toi-hang-hang-khong-cua-sun-group-188261229141631455.chn",
    "plus": [

@@ -1,5 +1,5 @@
 {
-"at": "2026-12-29T15:45:32Z",
+"at": "2026-12-29T21:06:21Z",
 "s": {
 "gia": {
 "at": "2026-12-29T14:45:45Z",
@@ -10,19 +10,19 @@
 "n": "111 mã"
 },
 "tin": {
-"at": "2026-12-29T15:43:16Z",
-"n": "22 tin 24 giờ · 31 mã có tin đáng chú ý"
+"at": "2026-12-29T21:03:44Z",
+"n": "22 tin 24 giờ · 30 mã có tin đáng chú ý"
 },
 "san": {
-"at": "2026-12-29T14:06:06Z",
+"at": "2026-12-29T16:58:20Z",
 "n": "1699 mã · 118 văn bản ĐHCĐ/HĐQT 10 ngày · 8 mã có cổ tức/thưởng lớn bất thường · 30 giao dịch tổ chức/nội bộ"
 },
 "pt": {
-"at": "2026-12-29T14:06:18Z",
-"n": "mổ xẻ 167 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
+"at": "2026-12-29T16:58:33Z",
+"n": "mổ xẻ 166 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-29T15:45:32Z",
+"at": "2026-12-29T21:06:21Z",
 "n": "Phòng Tin, 2 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -30,21 +30,21 @@
 "n": "588 mã đã soát, 416 mã có cờ"
 },
 "sig": {
-"at": "2026-12-29T15:44:06Z",
+"at": "2026-12-29T21:04:50Z",
 "n": "29 mã sắp GDKHQ đang theo dõi"
 },
 "vm": {
-"at": "2026-12-29T15:44:06Z",
-"n": "Brent 88.33 USD · VN-Index dưới MA50"
+"at": "2026-12-29T21:04:50Z",
+"n": "Brent 86.92 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-29T15:45:32Z",
-"n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
+"at": "2026-12-29T21:06:21Z",
+"n": "0 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-29T15:45:32Z",
+"at": "2026-12-29T21:06:21Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
@@ -107,48 +107,60 @@
 "vm": "o",
 "pt": "o",
 "bao": "o"
+},
+"2026-12-30": {
+"gs": "o",
+"gia": "o",
+"nen": "o",
+"tin": "o",
+"san": "o",
+"loc": "o",
+"sig": "o",
+"vm": "o",
+"pt": "o",
+"bao": "o"
 }
 },
 "score": {
 "gs": [
-2,
-3
+3,
+4
 ],
 "gia": [
-3,
-3
+4,
+4
 ],
 "nen": [
-3,
-3
+4,
+4
 ],
 "tin": [
-3,
-3
+4,
+4
 ],
 "san": [
-2,
-3
+3,
+4
 ],
 "loc": [
-3,
-3
+4,
+4
 ],
 "sig": [
-3,
-3
+4,
+4
 ],
 "vm": [
-3,
-3
+4,
+4
 ],
 "pt": [
-3,
-3
+4,
+4
 ],
 "bao": [
-2,
-3
+3,
+4
 ]
 },
 "nmax": {
