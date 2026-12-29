@@ -5,7 +5,7 @@ const R=path.join(__dirname,'..');const S=http.createServer((q,r)=>{let u=decode
 let bad=0;(async()=>{const b=await chromium.launch();for(const w of[+process.argv[2]]){const p=await b.newPage({viewport:{width:w,height:900}});const e=[];p.on('pageerror',x=>e.push(x.message));await p.goto('http://localhost:'+(8125+(+process.argv[2])%100)+'/',{waitUntil:'load'});await p.waitForTimeout(3000);
 const tabs=await p.evaluate(()=>[...document.querySelectorAll('nav [data-t],nav button,nav a,.tabs button')].map(x=>x.dataset.t||x.textContent.trim()));
 for(let k=0;k<tabs.length;k++){await p.evaluate(k=>{[...document.querySelectorAll('nav [data-t],nav button,nav a,.tabs button')][k].click()},k);await p.waitForTimeout(700);
-const o=await p.evaluate(()=>{for(let i=0;i<8;i++){const m=document.querySelector('#fd .more');if(m&&m.offsetParent)m.click()}
+const o=await p.evaluate(()=>{for(let i=0;i<8;i++){const m=document.querySelector('#fd .more,#jr2 .more');if(m&&m.offsetParent)m.click()}
 const out=[],vis=(n)=>n.checkVisibility()&&n.getClientRects().length;const tx=document.body.innerText;for(const w of['undefined','NaN','null','Infinity','[object'])if(tx.includes(w))out.push('chu la: '+w);
 // chu de len nhau trong cung mot hang
 for(const r of document.querySelectorAll('div,a,li,tr,summary,button')){if(!vis(r)||r.children.length<2||r.children.length>14)continue;const c=[...r.children].filter(x=>vis(x)&&x.textContent.trim()&&getComputedStyle(x).position!=='absolute'&&!/^(inline|contents)$/.test(getComputedStyle(x).display)||x.matches('.fr>*'));
