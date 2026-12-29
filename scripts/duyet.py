@@ -13,7 +13,10 @@ def mau(d):
     if d.get("van_ban") is not True: return ["chưa ghi van_ban: ý này có dựa vào văn bản, tin, sự kiện không (true/false)"]
     m = d.get("mau") or {}
     t = [f"mẫu thiếu: {n}" for k, n in MAU.items() if (not isinstance(m.get(k), str) if k == "moc" else isinstance(m.get(k), bool) or not isinstance(m.get(k), (int, float)))]
+    dn = m.get("doi_nhe")
+    if not (isinstance(dn, list) and len(dn) >= 3 and all(isinstance(z, (int, float)) and not isinstance(z, bool) for z in dn)): t.append("mẫu thiếu: doi_nhe, phần hơn VN-Index khi mua muộn 5 phiên, giữ ngắn hơn, giữ dài hơn (từ 3 số)")
     if t: return t
+    if min(dn) <= 0: t.append(f"mẫu: đổi nhẹ ngày mua hoặc số phiên giữ là hết lãi ({min(dn)}), kết quả chưa chắc")
     if m["da_lay"] != m["can_lay"]: t.append(f"mẫu: lấy {m['da_lay']} văn bản, đã hẹn {m['can_lay']}. Không lấy thêm hay bớt sau khi thấy số")
     if m["chua_xem"] < 30: t.append(f"mẫu: nhóm chưa từng xem giá mới có {m['chua_xem']} lần, dưới 30: CHƯA KẾT LUẬN, chấm tiếp bằng văn bản mới")
     if m["hon_ro"] <= 0: t.append("mẫu: nhóm chưa từng xem không hơn VN-Index")
