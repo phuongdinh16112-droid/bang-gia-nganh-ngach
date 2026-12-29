@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T13:38:03Z",
+ "at": "2026-12-29T14:19:54Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 87.93,
+  "px": 88.0,
   "c20": -10.5,
   "ma50": false
  },
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/nha-may-nhiet-dien-na-duong-ii-hoa-luoi-dien-quoc-gia-188261227133858553.chn"
   },
   {
+   "t": "Trung Quốc thử nghiệm cánh tay robot 'bắt' tên lửa nặng 100 tấn",
+   "u": "https://cafef.vn/trung-quoc-thu-nghiem-canh-tay-robot-bat-ten-lua-nang-100-tan-188261229190643627.chn"
+  },
+  {
    "t": "Nếu xung đột với NATO, đòn tấn công trả đũa đầu tiên của Nga sẽ nhằm vào Ba Lan và Romania",
    "u": "https://cafef.vn/neu-xung-dot-voi-nato-don-tan-cong-tra-dua-dau-tien-cua-nga-se-nham-vao-ba-lan-va-romania-188261229190537915.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Ở Đức, xe hết xăng trên cao tốc liên bang sẽ bị phạt nặng, tại sao?",
    "u": "https://cafef.vn/o-duc-xe-het-xang-tren-cao-toc-lien-bang-se-bi-phat-nang-tai-sao-188261229102624954.chn"
-  },
-  {
-   "t": "Pháp, Đức cho rằng Mỹ vi phạm luật pháp quốc tế khi tấn công Cuba",
-   "u": "https://cafef.vn/phap-duc-cho-rang-my-vi-pham-luat-phap-quoc-te-khi-tan-cong-cuba-188261229103958469.chn"
   }
  ],
  "hh": {
   "brent": -10.5,
-  "brent_px": 87.93,
-  "gas": -12.5,
-  "gas_px": 2.747,
+  "brent_px": 88.0,
+  "gas": -11.9,
+  "gas_px": 2.766,
   "act": [
    "Nhựa"
   ],
@@ -492,7 +492,7 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (10 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Nếu xung đột với NATO, đòn tấn công trả đũa đầu tiên của Nga sẽ nhằm v”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nếu xung đột với NATO, đòn tấn công trả đũa đầu tiên của Nga sẽ nhằm v”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
@@ -514,7 +514,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 5,
+   "n": 4,
    "ex": "Nếu xung đột với NATO, đòn tấn công trả đũa đầu tiên của Nga sẽ nhằm vào Ba Lan và Romania",
    "u": "https://cafef.vn/neu-xung-dot-voi-nato-don-tan-cong-tra-dua-dau-tien-cua-nga-se-nham-vao-ba-lan-va-romania-188261229190537915.chn",
    "plus": [
