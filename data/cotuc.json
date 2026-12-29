@@ -149,5 +149,195 @@
   "xem": "2026-12-29",
   "nb": "Khớp ít, chờ đại hội tháng 4",
   "ng": "Đại hội 23/04/2026: cổ tức năm 2026 tối thiểu 70% = 7.000đ, lợi nhuận trước thuế kế hoạch 460 tỷ. Năm 2025 đã trả đủ 5.000đ (04/06) và 3.000đ (09/09). 9 tháng lãi trước thuế 306,8 tỷ, tăng 18,3%. 5.000đ là đoán theo đợt 1 năm trước"
+ },
+ "SAS": {
+  "d": 4000,
+  "k": "Dự kiến",
+  "lo": "2027-07-05",
+  "hi": "2027-08-03",
+  "mid": "2027-07-22",
+  "xem": "2026-12-29",
+  "nb": "Khớp ít, chờ đại hội tháng 6",
+  "ng": "Đại hội 30/06/2026: năm 2025 chia 4.624đ (đã trả đủ). Chưa thấy mức cho năm 2026. 9 tháng lãi 539 tỷ, năm trước 328 tỷ"
+ },
+ "NCT": {
+  "d": 10000,
+  "k": "Kế hoạch",
+  "lo": "2027-07-09",
+  "hi": "2027-07-27",
+  "mid": "2027-07-27",
+  "xem": "2026-12-29",
+  "nb": "Khớp ít, chờ đại hội tháng 6",
+  "ng": "Đại hội 29/06/2026: kế hoạch 2026 chia 100% = 10.000đ, được tạm ứng theo lãi 6 tháng nhưng chưa ứng. 9 tháng lãi 317 tỷ, cần 262 tỷ"
+ },
+ "SCS": {
+  "d": 3000,
+  "k": "Kế hoạch",
+  "lo": "2027-07-23",
+  "hi": "2027-08-02",
+  "mid": "2027-08-02",
+  "xem": "2026-12-29",
+  "nb": "Chờ đại hội tháng 4",
+  "ng": "Đại hội 29/04/2026: năm 2026 chia tối thiểu 30% = 3.000đ, đại hội 2027 có thể nâng. Năm 2025 trả 5.000đ"
+ },
+ "MBS": {
+  "d": 1000,
+  "k": "Dự kiến",
+  "lo": "2027-07-24",
+  "hi": "2027-08-19",
+  "mid": "2027-08-17",
+  "xem": "2026-12-29",
+  "nb": "Chờ đại hội 2027",
+  "ng": "Năm 2025 trả 1.000đ ngày 17/08/2026. Chưa đọc được mức cho năm 2026"
+ },
+ "ILB": {
+  "d": 1600,
+  "k": "Kế hoạch",
+  "lo": "2027-08-27",
+  "hi": "2027-09-07",
+  "mid": "2027-08-29",
+  "xem": "2026-12-29",
+  "nb": "Khớp ít, chờ đại hội tháng 5",
+  "ng": "Đại hội 22/05/2026: ban điều hành dự kiến năm 2026 chia trên 16%"
+ },
+ "DVN": {
+  "d": 1000,
+  "k": "Dự kiến",
+  "lo": "2027-08-29",
+  "hi": "2027-09-11",
+  "mid": "2027-09-04",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: đã trả đủ cho năm 2026",
+  "ng": "Kế hoạch 2026 là 10%, đã trả 1.000đ ngày 25/12/2026. Đợt sau thuộc năm 2027, chưa có kế hoạch"
+ },
+ "LAS": {
+  "d": 500,
+  "k": "Dự kiến",
+  "lo": "2027-08-11",
+  "hi": "2027-09-04",
+  "mid": "2027-09-04",
+  "xem": "2026-12-29",
+  "nb": "Khớp ít, lãi giảm nửa",
+  "ng": "Đại hội 24/04/2026 không chốt mức cho năm 2026, giao HĐQT quyết. 9 tháng lãi 66,5 tỷ, năm trước 143 tỷ, nên khó giữ 1.000đ (cần 113 tỷ). 500đ là ước theo tỷ lệ chia 69% của năm 2025"
+ },
+ "PHR": {
+  "d": 1400,
+  "k": "Kế hoạch",
+  "lo": "2027-08-27",
+  "hi": "2027-09-11",
+  "mid": "2027-09-08",
+  "xem": "2026-12-29",
+  "nb": "Chờ báo cáo quý 4",
+  "ng": "Kế hoạch 2026 tối thiểu 340 tỷ, khoảng 1.400đ. Có thể cao hơn nếu lãi công ty mẹ cả năm từ 1.000 tỷ"
+ },
+ "SZC": {
+  "d": 1000,
+  "k": "Kế hoạch",
+  "lo": "2027-09-04",
+  "hi": "2027-09-11",
+  "mid": "2027-09-11",
+  "xem": "2026-12-29",
+  "nb": "Chờ đại hội tháng 4",
+  "ng": "Kế hoạch 2026 chia 10% = 1.000đ, lấy phần lớn từ lãi các năm trước vì kế hoạch lãi 2026 chỉ 38,8 tỷ"
+ },
+ "TDT": {
+  "d": 400,
+  "k": "Dự kiến",
+  "lo": "2027-08-28",
+  "hi": "2027-09-14",
+  "mid": "2027-09-14",
+  "xem": "2026-12-29",
+  "nb": "Khớp ít, chờ đại hội tháng 4",
+  "ng": "Kế hoạch 2026 chia 5 đến 15%. Năm 2025 trả 8% làm hai đợt 400đ"
+ },
+ "SZL": {
+  "d": 2000,
+  "k": "Kế hoạch",
+  "lo": "2027-08-28",
+  "hi": "2027-09-20",
+  "mid": "2027-09-16",
+  "xem": "2026-12-29",
+  "nb": "Khớp ít, chờ đại hội tháng 4",
+  "ng": "Kế hoạch 2026 chia 20% vốn điều lệ = 2.000đ. Vốn đã tăng 70% từ tháng 9/2026, 9 tháng lãi 133 tỷ, cần khoảng 96 tỷ"
+ },
+ "PVP": {
+  "d": 1000,
+  "k": "Kế hoạch",
+  "lo": "2027-08-28",
+  "hi": "2027-09-17",
+  "mid": "2027-09-17",
+  "xem": "2026-12-29",
+  "nb": "Chờ đại hội tháng 6",
+  "ng": "Kế hoạch 2026 chia 10% = 1.000đ, HĐQT xem nhu cầu tiền trước khi trả. Đang mua thêm tàu"
+ },
+ "SSI": {
+  "d": 1000,
+  "k": "Dự kiến",
+  "lo": "2027-09-23",
+  "hi": "2027-09-25",
+  "mid": "2027-09-25",
+  "xem": "2026-12-29",
+  "nb": "Chờ đại hội tháng 4",
+  "ng": "Năm 2025 trả 1.000đ. Chưa thấy mức cho năm 2026"
+ },
+ "D2D": {
+  "d": 2000,
+  "k": "Kế hoạch",
+  "lo": "2027-09-29",
+  "hi": "2027-10-11",
+  "mid": "2027-10-11",
+  "xem": "2026-12-29",
+  "nb": "Khớp ít, lãi giảm mạnh",
+  "ng": "Kế hoạch 2026 chia 20% = 2.000đ (năm 2025 là 5.000đ). 9 tháng lãi 12 tỷ, năm trước 233 tỷ, cần 60,5 tỷ để trả"
+ },
+ "SJD": {
+  "d": 1600,
+  "k": "Dự kiến",
+  "lo": "2027-09-23",
+  "hi": "2027-10-12",
+  "mid": "2027-10-12",
+  "xem": "2026-12-29",
+  "nb": "Khớp ít, chờ đại hội tháng 6",
+  "ng": "Năm 2025 chia 16%. Chưa có mức cho năm 2026. 9 tháng lãi 132 tỷ, cần 110 tỷ"
+ },
+ "VGC": {
+  "d": 1000,
+  "k": "Kế hoạch",
+  "lo": "2027-09-29",
+  "hi": "2027-11-11",
+  "mid": "2027-10-21",
+  "xem": "2026-12-29",
+  "nb": "Chờ đại hội tháng 4",
+  "ng": "Kế hoạch 2026 chia 10% = 1.000đ, phần lãi vượt kế hoạch có thể chia thêm"
+ },
+ "PPC": {
+  "d": 600,
+  "k": "Kế hoạch",
+  "lo": "2027-10-17",
+  "hi": "2027-11-18",
+  "mid": "2027-11-11",
+  "xem": "2026-12-29",
+  "nb": "Khớp ít, chờ đại hội tháng 6",
+  "ng": "Kế hoạch 2026 chia 6% = 600đ"
+ },
+ "VEA": {
+  "d": 5240,
+  "k": "Dự kiến",
+  "lo": "2027-11-12",
+  "hi": "2027-11-19",
+  "mid": "2027-11-18",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: đang bị cảnh báo",
+  "ng": "Năm 2025 trả 5.240đ ngày 12/11/2026. Chưa thấy mức cho năm 2026. 9 tháng lãi 5.849 tỷ, năm trước 5.172 tỷ. Mã đang bị cảnh báo"
+ },
+ "VHC": {
+  "d": 3000,
+  "k": "Dự kiến",
+  "lo": "2027-12-05",
+  "hi": "2027-12-09",
+  "mid": "2027-12-09",
+  "xem": "2026-12-29",
+  "nb": "Chờ đại hội tháng 4",
+  "ng": "Mức 3.000đ của năm 2026 đã trả ngày 09/12/2026. Đợt sau thuộc năm 2027, chưa có kế hoạch, lấy theo năm trước"
  }
 }

@@ -89,7 +89,7 @@ def run(now=None):
         import khuyen; o += khuyen.loi()   # mã canh mua phải đủ tám bước
     except Exception as e: o.append(f"bộ chặn khuyến nghị lỗi {e}")
     try:   # bảng cổ tức sắp tới: một đợt đoán không được lớn hơn cả 12 tháng qua khi chưa đọc giấy tờ (CAP, DRC 29/12/2026)
-        CT, SG = rj("cotuc.json"), rj("signals.json"); T_ = add(today, 130)
+        CT, SG = rj("cotuc.json"), rj("signals.json"); T_ = add(today, 262)
         for c in SG.get("big") or []:
             f = c.get("fc") or {}
             if not f or c["s"] in CT: continue

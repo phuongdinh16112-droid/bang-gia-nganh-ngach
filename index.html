@@ -962,7 +962,7 @@ function drawBig() {
   }
   // mã đã chia xong đợt gần nhất (trong ~4 tháng) và đợt tới chỉ là dự kiến -> nhóm chờ mùa sau
   const cut = addSess(today, -80);
-  for (const x of M.values()) if (x.big && x.big.last && x.big.last >= cut && x.rank >= 2 && (!x.ex || sessions(today, x.ex) > 130)) x.done = true;
+  for (const x of M.values()) if (x.big && x.big.last && x.big.last >= cut && x.rank >= 2 && (!x.ex || sessions(today, x.ex) > 262)) x.done = true;
   for (const e of d.ev) if (e.ex < today && e.d / e.px * 100 >= 5 && (!M.has(e.s) || M.get(e.s).done)) M.set(e.s, {...(M.get(e.s) || {s: e.s, px0: e.px}), done: true, rec: {ex: e.ex, d: e.d}});
   const inL = new Set((TIN.L || []).map((l) => l.s));
   const R = [...M.values()].filter((x) => !inL.has(x.s)).map((x) => {
@@ -984,7 +984,7 @@ function drawBig() {
         else { plan = `<span class="b wait">CHỜ</span> Mua ${a}–${b} · bán ATC ${sd}`; st = 'wait'; } } }
     const q = x.ex ? `Quý ${Math.floor((+x.ex.slice(5, 7) - 1) / 3) + 1}/${x.ex.slice(0, 4)}` : 'Chưa có ngày';
     return {...x, px, dy, yr, plan, st, q, key: x.ex || '9999'};
-  }).filter((x) => !x.done && !/^Bỏ/.test(x.nb || '') && x.ex && x.dy != null && x.dy >= 5 && sessions(today, x.ex) <= 130 && x.st !== 'hold' && !/Sát GDKHQ|Không vào|không lướt/.test(x.plan)).sort((a, b) => a.key.localeCompare(b.key) || a.s.localeCompare(b.s));
+  }).filter((x) => !x.done && !/^Bỏ/.test(x.nb || '') && x.ex && x.dy != null && x.dy >= 5 && sessions(today, x.ex) <= 262 && x.st !== 'hold' && !/Sát GDKHQ|Không vào|không lướt/.test(x.plan)).sort((a, b) => a.key.localeCompare(b.key) || a.s.localeCompare(b.s));
   const D = [...M.values()].filter((x) => x.done).map((x) => { const px = TIN.px[x.s] || x.px0, l = x.rec || {ex: x.big.last, d: x.big.lastd};
     return {...x, px, l, ly: l.d / px * 100, yr: x.big ? x.big.ttm / px * 100 : null}; }).sort((a, b) => b.l.ex.localeCompare(a.l.ex));
   const el = $('#big'); el.hidden = false;

@@ -13,12 +13,12 @@ def tin(s, tu):
             if m and K.search(t) and not BO.search(t) and (d := f"{m[3]}-{m[2]}-{m[1]}") > tu: o[t[17:].strip()[:150]] = d
     return sorted(((d, t) for t, d in o.items()), reverse=True)
 def bo_sot(S, C):
-    """Danh sách độc lập từ CafeF (data/cotuc_uni.json: mã chia tiền từ 3 trên 4 năm): đợt tới trong 190 ngày từ 5% giá, khớp từ 2 tỷ, mà bảng không có thì báo."""
+    """Danh sách độc lập từ CafeF (data/cotuc_uni.json: mã chia tiền từ 3 trên 4 năm): đợt tới trong một năm từ 5% giá, khớp từ 2 tỷ, mà bảng không có thì báo."""
     U = rj("cotuc_uni.json"); T = D.date.today(); co = {c["s"] for k in ("big", "fc", "ev") for c in S.get(k) or []} | set(C); X = {}
     ua = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25))
     if (T - D.date.fromisoformat(U["d"])).days > 100: print("danh sách đối chiếu bỏ sót đã cũ hơn 100 ngày, phải lấy lại từ CafeF")
     for s, L in U["u"].items():
-        z = [v for d, v in L if 0 <= (D.date.fromisoformat(d) + D.timedelta(365) - T).days <= 190]
+        z = [v for d, v in L if 0 <= (D.date.fromisoformat(d) + D.timedelta(365) - T).days <= 365]
         if z and s not in co: X[s] = max(z)
     P = {}; M = sorted(X)
     for i in range(0, len(M), 60):
@@ -29,7 +29,7 @@ def bo_sot(S, C):
         except Exception: return s, None
     return [(s, X[s], X[s] / P[s] / 10, v) for s, v in ThreadPoolExecutor(6).map(lq, M) if v is None or v >= 2], len(M)
 def main():
-    C, S = rj("cotuc.json"), rj("signals.json"); han = (D.date.today() + D.timedelta(days=190)).isoformat(); cu = (D.date.today() - D.timedelta(days=60)).isoformat()
+    C, S = rj("cotuc.json"), rj("signals.json"); han = (D.date.today() + D.timedelta(days=370)).isoformat(); cu = (D.date.today() - D.timedelta(days=60)).isoformat()
     M = sorted({c["s"] for c in S.get("big") or [] if c.get("fc") and c["fc"]["mid"] <= han and c["fc"]["d"] / c["px"] >= .05} | {f["s"] for f in S.get("fc") or [] if f["d"] / f["px"] >= .05} | set(C))
     def w(s):
         try: return s, tin(s, C.get(s, {}).get("xem", cu)), None
