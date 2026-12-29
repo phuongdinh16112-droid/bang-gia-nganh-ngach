@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T05:59:23Z",
+ "at": "2026-12-29T06:30:01Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.94,
-  "c20": -9.5,
+  "px": 88.59,
+  "c20": -9.9,
   "ma50": false
  },
  "vni": {
@@ -149,7 +149,8 @@
   "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
-  "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
+  "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
+  "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
   {
@@ -353,6 +354,14 @@
    "u": "https://cafef.vn/vuot-singapore-thai-lan-viet-nam-thanh-nen-kinh-te-lon-thu-2-asean-theo-suc-mua-188261226183443144.chn"
   },
   {
+   "t": "Cặp đôi tử vong trong ô tô khi đi cắm trại qua đêm, bên cạnh là thứ rất phổ biến trong mùa đông",
+   "u": "https://cafef.vn/cap-doi-tu-vong-trong-o-to-khi-di-cam-trai-qua-dem-ben-canh-la-thu-rat-pho-bien-trong-mua-dong-188261229104547763.chn"
+  },
+  {
+   "t": "Từng đóng gói 2.000 que kem/ngày, chàng trai 30 tuổi gây dựng công ty triệu đô",
+   "u": "https://cafef.vn/tung-dong-goi-2000-que-kem-ngay-chang-trai-30-tuoi-gay-dung-cong-ty-trieu-do-188261229110153694.chn"
+  },
+  {
    "t": "Ô tô Trung Quốc đẩy các hãng xe phương Tây vào cuộc chiến trên 2 mặt trận",
    "u": "https://cafef.vn/o-to-trung-quoc-day-cac-hang-xe-phuong-tay-vao-cuoc-chien-tren-2-mat-tran-188261229124232377.chn"
   },
@@ -463,21 +472,13 @@
   {
    "t": "Tổng thống Mỹ Trump cảnh báo Iran đang đi quá giới hạn",
    "u": "https://cafef.vn/tong-thong-my-trump-canh-bao-iran-dang-di-qua-gioi-han-188261228135047591.chn"
-  },
-  {
-   "t": "Chỉ có thể là Nhật Bản: Shipper vẫn đạp xe giao đồ ăn giữa bão tuyết",
-   "u": "https://cafef.vn/chi-co-the-la-nhat-ban-shipper-van-dap-xe-giao-do-an-giua-bao-tuyet-188261228134216707.chn"
-  },
-  {
-   "t": "Cameroon: Giẫm đạp kinh hoàng tại concert, hơn 50 người thương vong",
-   "u": "https://cafef.vn/cameroon-giam-dap-kinh-hoang-tai-concert-hon-50-nguoi-thuong-vong-188261228134400038.chn"
   }
  ],
  "hh": {
-  "brent": -9.5,
-  "brent_px": 88.93,
-  "gas": -12.5,
-  "gas_px": 2.746,
+  "brent": -9.9,
+  "brent_px": 88.59,
+  "gas": -12.4,
+  "gas_px": 2.75,
   "act": [
    "Nhựa"
   ],
@@ -493,9 +494,9 @@
   "Tin đầu tư công / hạ tầng (10 bài, vd: “Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Pháp, Đức cho rằng Mỹ vi phạm luật pháp quốc tế khi tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Tin dịch bệnh (1 bài, vd: “Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Qu”) Bất lợi cho Dịch vụ hàng không.",
-  "Brent -9,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -9,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
@@ -536,6 +537,17 @@
    ],
    "minus": [],
    "ch": "vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động"
+  },
+  {
+   "th": "Thủy sản / cá tra / tôm",
+   "n": 1,
+   "ex": "Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Việt Nam muốn xuống tiền ngay đầu năm 2027",
+   "u": "https://cafef.vn/nam-trong-tay-tai-san-hon-250-ty-tieu-thu-9x-nha-nu-hoang-ca-tra-viet-nam-muon-xuong-tien-ngay-dau-nam-2027-188261229125235045.chn",
+   "plus": [
+    "Thủy sản"
+   ],
+   "minus": [],
+   "ch": "giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý"
   },
   {
    "th": "Khối ngoại mua ròng",
