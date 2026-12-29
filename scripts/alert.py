@@ -337,6 +337,8 @@ try:   # dấu hiệu đỉnh, đáy và nhóm dẫn (data/wave.json, scripts/wa
     for d_, k_, t_, b_ in rj("wave.json").get("ev") or []:
         if d_ >= add(today, -1): msgs.append((f"wave:{k_}:{d_}", t_, b_))
 except Exception as e: print("đỉnh đáy lỗi", e)
+try: from khuyen import thieu as KH_   # thiếu bước kiểm (scripts/khuyen.py) thì không báo canh mua
+except Exception as e: print("khuyen lỗi", e); KH_ = lambda s: ["lỗi"]
 NAO_ = rj("nao.json").get("t") or []   # mã Não canh/giữ (data/nao.json): báo khi giá tới vùng, dưới đây sau khi biết giá có cũ không
 topic = os.environ.get("NTFY_TOPIC")
 SXH = {e["s"]: e.get("sx") for e in d.get("ev") or []}
@@ -356,7 +358,7 @@ if not gate and 915 <= hm:   # chỉ báo để anh tự quyết, không phải 
     for x_ in NAO_:
         q_ = QQ.get(x_["s"]) or []; p_ = (q_[3] or 0) / 1000 if len(q_) > 4 and q_[4] > 0 else 0   # chưa khớp lệnh hôm nay thì chưa báo
         if not p_: continue
-        if x_["st"] == "canh" and x_.get("ok") and x_["d"] < today <= x_["han"] and not (x_.get("ex") and today >= x_["ex"]) and x_["sl"] < p_ <= x_["hi"]:
+        if x_["st"] == "canh" and x_.get("ok") and x_["d"] < today <= x_["han"] and not (x_.get("ex") and today >= x_["ex"]) and x_["sl"] < p_ <= x_["hi"] and not KH_(x_["s"]):
             msgs.append((f"nao-vung:{x_['s']}:{x_['d']}", f"CANH MUA {x_['s']}: giá đã về vùng", f"Giá {k_(p_)} · vùng {k_(x_['lo'])}–{k_(x_['hi'])} · tối đa {x_.get('w', 5)}% vốn · chốt {k_(x_['tp'])} · cắt {k_(x_['sl'])} · {x_['ly']}. Nhận định riêng, không phải lệnh máy"))
         elif x_["st"] == "giữ" and sess(x_["b"], today) >= 3 and (p_ >= x_["tp"] or p_ <= x_["sl"]):
             t_ = "CHỐT" if p_ >= x_["tp"] else "CẮT"

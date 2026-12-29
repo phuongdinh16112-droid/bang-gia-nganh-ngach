@@ -1,0 +1,20 @@
+# Chặn khuyến nghị làm ẩu (chủ trang dặn 29/12/2026, CLAUDE.md luật 29): mã Não canh mua phải có đủ tám bước trong data/khuyen.json, mỗi bước ghi BẰNG CHỨNG, không ghi "đã làm".
+# Thiếu bước, quá 45 ngày, hoặc chưa tự tìm chỗ sai (sai) thì máy không gửi tin "CANH MUA" và check.py báo lỗi. Chạy: python3 scripts/khuyen.py [MÃ]
+import json, os, sys, datetime
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+B = {"doc": "đọc tin gốc", "trao": "trao đổi với chủ trang", "tich": "phân tích báo cáo", "luan": "suy luận vì sao", "sau": "đào sâu lý do ngược lại", "kiem": "kiểm định nguồn thứ hai", "bt": "backtest", "tk": "thống kê", "sai": "tự tìm chỗ sai, chỗ chưa kiểm"}
+def rj(f):
+    try: return json.load(open(os.path.join(D, f)))
+    except Exception: return {}
+def thieu(s, hom=None):   # danh sách bước còn thiếu của một mã; rỗng là đủ
+    x = rj("khuyen.json").get(s)
+    if not x: return ["chưa có hồ sơ"]
+    o = [t for k, t in B.items() if len(str(x.get(k) or "").strip()) < 15]
+    hom = hom or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).date()
+    if (hom - datetime.date.fromisoformat(x["d"])).days > 45: o.append("hồ sơ quá 45 ngày, phải đọc lại")
+    return o
+def loi(): return [f"{x['s']} canh mua mà thiếu bước: {', '.join(t)}" for x in rj("nao.json").get("t") or [] if x.get("ok") and x["st"] == "canh" for t in [thieu(x["s"])] if t]
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        for s in sys.argv[1:]: print(s, "đủ tám bước" if not thieu(s) else "CHƯA ĐƯỢC KHUYÊN, thiếu: " + ", ".join(thieu(s)))
+    else: print(loi() or "ổn")

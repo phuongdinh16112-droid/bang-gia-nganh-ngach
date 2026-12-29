@@ -86,6 +86,9 @@ def run(now=None):
         import mo; o += mo.thieu()   # mã trong Canh mua của Não phải qua đủ đối soát
     except Exception as e: o.append(f"bộ soát hồ sơ mổ lỗi {e}")
     try:
+        import khuyen; o += khuyen.loi()   # mã canh mua phải đủ tám bước
+    except Exception as e: o.append(f"bộ chặn khuyến nghị lỗi {e}")
+    try:
         import khoa; o += khoa.loi()
     except Exception as e: o.append(f"bộ khoá luật lỗi {e}")
     return list(dict.fromkeys(o))
