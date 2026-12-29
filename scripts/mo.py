@@ -75,6 +75,8 @@ def mo(s):
                 dp, dk = sum(pt[x] for x in nam) - sum(pt[x] for x in cu), sum(kh[x] for x in cu) - sum(kh[x] for x in nam)
                 if dp > 0 and dk >= .25 * dp: w.append(f"từ đầu năm khấu hao bớt {vn(dk / 1e9)} tỷ, bằng {vn(dk / dp * 100)}% phần lãi tăng: chỉ được một nấc" if dk < dp else f"từ đầu năm khấu hao bớt {vn(dk / 1e9)} tỷ, nhiều hơn cả phần lãi tăng {vn(dp / 1e9)} tỷ")
             if S(ct) < 0 and -S(ct) > max(S(cf) + S(ts), 0): w.append("cổ tức trả nhiều hơn tiền dư sau đầu tư")
+            q_, v_ = b("1010201"), (b("302").get(P) or 0) / 1e9; ck = ((q_.get(P) or 0) - (q_.get(prev(P, 4)) or 0)) / 1e9   # mua chứng khoán, trái phiếu để bán bị tính vào tiền kinh doanh (SIP quý 3/2026: âm 462 tỷ vì mua 1.821 tỷ)
+            if v_ > 0 and ck >= .1 * v_: t["tien"] += f" · một năm mua thêm {vn(ck)} tỷ chứng khoán, trái phiếu"; w.append(f"mua thêm {vn(ck)} tỷ chứng khoán, trái phiếu bằng {vn(ck / v_ * 100)}% vốn chủ: mở thuyết minh xem của công ty nào, và cộng lại trước khi chê tiền kinh doanh")
             c["tien"] = "; ".join(w) or None
         no, von, tien_ = no_vay(B, P) / 1e9, (b("302").get(P) or 0) / 1e9, ((b("10101").get(P) or 0) + (b("10102").get(P) or 0)) / 1e9
         t["no"] = f"nợ vay {vn(no)} tỷ, tiền và tiền gửi {vn(tien_)} tỷ, vốn chủ {vn(von)} tỷ · phải thu {J(b('10103'))} · tồn kho {J(b('10104'))}"

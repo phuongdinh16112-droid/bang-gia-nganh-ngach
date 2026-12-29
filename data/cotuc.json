@@ -439,14 +439,20 @@
   "ng": "Năm 2026 chia khoảng 6.600 tỷ, tiền kinh doanh 9 tháng 1.270 tỷ, nợ vay tăng thêm 3.444 tỷ"
  },
  "SIP": {
-  "d": 0,
+  "d": 1500,
   "k": "Dự kiến",
-  "lo": "2027-12-01",
-  "hi": "2027-12-01",
-  "mid": "2027-12-01",
+  "lo": "2027-05-05",
+  "hi": "2027-06-30",
+  "mid": "2027-05-14",
   "xem": "2026-12-29",
-  "nb": "Bỏ: mức lớn chỉ có một lần",
-  "ng": "4.500đ ngày 19/11/2026 cho năm 2026, đại hội duyệt tối thiểu 10%; hai năm trước mỗi đợt chỉ 600-1.000đ. Tiền kinh doanh quý 3 âm 462 tỷ"
+  "nb": "Đợt lớn vừa trả, chờ lãi quý 4",
+  "them": {
+   "last": "2026-11-19",
+   "lastd": 4500,
+   "ttm": 8500,
+   "val": 3.1
+  },
+  "ng": "Trả 4.000đ tháng 5/2026 (năm 2025 cả thảy 5.000đ), ứng 4.500đ ngày 19/11/2026 cho năm 2026. Công ty mẹ cuối tháng 9 còn 1.606 tỷ lãi chưa chia, trừ đợt ứng 1.089 tỷ còn 517 tỷ, cộng lãi quý 4 trừ quỹ thì chia thêm được nhiều nhất khoảng 2.100-2.700đ; lấy 1.500đ. Đại hội 2026 chỉ duyệt tối thiểu 10%. Quý 3 mua 1.792 tỷ trái phiếu, trong đó 1.001 tỷ của Công ty cổ phần Thời đại mới T&T"
  },
  "NDN": {
   "d": 0,
@@ -477,5 +483,15 @@
   "xem": "2026-12-29",
   "nb": "Bỏ: mới lên sàn, chưa có nếp chia",
   "ng": "Lên HOSE 02/11/2026, tạm ứng 2.500đ ngày 11/11/2026; quý 3 lãi 111,6 tỷ; khớp 0,9 tỷ"
+ },
+ "TYA": {
+  "d": 0,
+  "k": "Dự kiến",
+  "lo": "2027-12-01",
+  "hi": "2027-12-01",
+  "mid": "2027-12-01",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: khớp quá ít, tiền âm",
+  "ng": "1.700đ ngày 18/06/2026; khớp giữa 20 phiên 0,1-0,3 tỷ, tiền kinh doanh 4 quý âm 341 tỷ, vay 1.189 tỷ"
  }
 }
