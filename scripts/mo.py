@@ -19,7 +19,7 @@ def so_huu(s):
     if not L: return "chưa có số cổ đông, phải mở báo cáo quản trị", None
     t = f"lớn nhất {L[0][1]} {vn(L[0][0], 1)}%, các cổ đông lớn cộng lại {vn(sum(x[0] for x in L), 1)}% (cập nhật {L[0][2]})"
     if sum(x[0] for x in L) > 100: return t, "số cổ đông vô lý, phải đối chiếu báo cáo quản trị"
-    return t, "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết" if L[0][0] > 90 else None
+    return t, "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết: mở công bố xem có được miễn theo Khoản 7 Điều 59 Luật 68/2025 không, hạn chót ngày nào" if L[0][0] > 90 else None
 def tin(s):
     t = web(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=60&Type=1"); lo = (T() - datetime.timedelta(days=150)).isoformat()
     return [(d, x) for d, x in (("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="([^"]*)"', t, re.S)) if d >= lo and (KEY.search(x) or KIN.search(x))]
