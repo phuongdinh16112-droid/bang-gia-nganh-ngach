@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T02:43:26Z",
+ "at": "2026-12-29T03:10:55Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.82,
+  "px": 88.89,
   "c20": -9.6,
   "ma50": false
  },
@@ -152,6 +152,10 @@
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Phát triển thành phố Cần Thơ theo 6 phân vùng",
+   "u": "https://cafef.vn/phat-trien-thanh-pho-can-tho-theo-6-phan-vung-18826122909304681.chn"
+  },
   {
    "t": "Hà Nội thi công mở rộng Quốc lộ 1A xuyên Tết",
    "u": "https://cafef.vn/ha-noi-thi-cong-mo-rong-quoc-lo-1a-xuyen-tet-188261229090355307.chn"
@@ -349,8 +353,8 @@
    "u": "https://cafef.vn/chinh-thuc-khoi-cong-nha-may-che-bien-rau-qua-xuat-khau-500-ty-dong-quy-mo-gan-93ha-tai-tinh-mien-trung-du-kien-tao-viec-lam-cho-500-700-lao-dong-188261226163248198.chn"
   },
   {
-   "t": "Cảnh sát kiểm tra nồng độ cồn giữa trưa, phát hiện nhiều tài xế ‘kịch khung’",
-   "u": "https://cafef.vn/canh-sat-kiem-tra-nong-do-con-giua-trua-phat-hien-nhieu-tai-xe-kich-khung-188261226143638628.chn"
+   "t": "Tổng thống Vladimir Putin xác nhận sự cố tên lửa Nga bay vào Phần Lan",
+   "u": "https://cafef.vn/tong-thong-vladimir-putin-xac-nhan-su-co-ten-lua-nga-bay-vao-phan-lan-188261229082556656.chn"
   },
   {
    "t": "Kỷ lục suốt 12 năm của Nga sắp bị Trung Quốc \"xô đổ\", trở thành công trình dài nhất thế giới thuộc hạng mục này",
@@ -467,17 +471,13 @@
   {
    "t": "Tổng thống Nga Putin tiết lộ kế hoạch đón Giao thừa",
    "u": "https://cafef.vn/tong-thong-nga-putin-tiet-lo-ke-hoach-don-giao-thua-188261228090422485.chn"
-  },
-  {
-   "t": "Nhờ bố mẹ gom gần 4 tỷ để chơi chứng khoán và cái kết ‘vỡ mộng' với giấc mơ tự do tài chính, nghỉ hưu sớm",
-   "u": "https://cafef.vn/nho-bo-me-gom-gan-4-ty-de-choi-chung-khoan-va-cai-ket-vo-mong-voi-giac-mo-tu-do-tai-chinh-nghi-huu-som-188261228104024914.chn"
   }
  ],
  "hh": {
   "brent": -9.6,
-  "brent_px": 88.82,
-  "gas": -12.4,
-  "gas_px": 2.75,
+  "brent_px": 88.89,
+  "gas": -12.5,
+  "gas_px": 2.749,
   "act": [
    "Nhựa"
   ],
