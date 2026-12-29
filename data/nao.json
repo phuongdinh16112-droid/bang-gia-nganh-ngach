@@ -11,7 +11,7 @@
    "ok": false,
    "ly": "Điện lãi mạnh, mảng rác chưa chắc",
    "st": "canh",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "sua": "29/12, trước khi khớp: chuyển sang chờ báo cáo quý 4. Xác suất 28% lấy từ cách đếm có lợi; đếm theo lần chỉ 21%. Nửa đầu năm 70% phần lãi gộp tăng thêm là từ điện, không phải rác",
    "p0": 37.8,
    "w": 5,
@@ -22,8 +22,8 @@
    "xn": 22,
    "xl": "Đếm theo lần 21%, thấp hơn mức nền 23%",
    "lc": [
-    "2026-12-28",
-    37.8
+    "2026-12-29",
+    37.9
    ],
    "cho": "chờ lãi quý 4"
   },
@@ -39,7 +39,7 @@
    "cho": "chờ họp 29/12",
    "ly": "Chia tiền 3.802đ",
    "st": "canh",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "p0": 15.3,
    "w": 5,
    "xs": [
@@ -49,8 +49,8 @@
    "xn": 36,
    "xl": "Bằng mức nền, tính lại khi có nghị quyết",
    "lc": [
-    "2026-12-28",
-    15.3
+    "2026-12-29",
+    15.1
    ]
   },
   {
@@ -76,8 +76,8 @@
    "cho": "chờ lãi quý 4",
    "sua": "29/12, trước khi khớp: phải đúng 40% số lần mới hoà vốn mà chỉ tin 35%, nên chờ báo cáo quý 4",
    "lc": [
-    "2026-12-28",
-    64
+    "2026-12-29",
+    65
    ]
   },
   {
@@ -103,8 +103,8 @@
    "xn": 22,
    "xl": "Dính kiểu rẻ lúc lãi đỉnh",
    "lc": [
-    "2026-12-28",
-    41
+    "2026-12-29",
+    40.5
    ]
   }
  ],
