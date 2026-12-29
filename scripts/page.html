@@ -967,10 +967,10 @@ function drawBig() {
   const inL = new Set((TIN.L || []).map((l) => l.s));
   const R = [...M.values()].filter((x) => !inL.has(x.s)).map((x) => {
     const px = TIN.px[x.s] || x.px0, dy = x.d ? x.d / px * 100 : null, yr = x.big ? x.big.ttm / px * 100 : null;
-    const [hi, lo] = dy >= 8 ? [25, 7] : [20, 5];
+    const [hi, lo] = dy >= 8 ? [25, 7] : [20, 5]; const to = x.rank === 2 && x.nb && x.big && x.big.tay && yr >= 10;   // não ghi tay, 12 tháng chia từ 10% giá: vẫn hiện dù đợt tới dưới 5% (SIP 29/12/2026)
     let plan = '', st = '';
     if (!x.ex) plan = '<span class="sub">Chưa có ngày · chờ công bố</span>';
-    else if (dy != null && dy < 5) plan = `<span class="sub">Đợt này &lt; 5% giá: không lướt</span>`;
+    else if (dy != null && dy < 5 && !to) plan = `<span class="sub">Đợt này &lt; 5% giá: không lướt</span>`;
     else if (x.nb && x.rank === 2) plan = `<span class="sub">${esc(x.nb)}</span>`;
     else if ((x.val ?? liq20(x.s) ?? 9) < (d.rule.val || 2)) plan = '<span class="sub">Thanh khoản thấp: không vào</span>';
     else { const sd = dmy(addSess(x.ex, -3)), a = dmy(addSess(x.ex, -hi)), b = dmy(addSess(x.ex, -lo));
@@ -983,8 +983,8 @@ function drawBig() {
         else if (n <= hi) { plan = `<span class="b buy">MUA</span> <b>Mua đến ${b} · bán ATC ${sd}</b>`; st = 'buy'; }
         else { plan = `<span class="b wait">CHỜ</span> Mua ${a}–${b} · bán ATC ${sd}`; st = 'wait'; } } }
     const q = x.ex ? `Quý ${Math.floor((+x.ex.slice(5, 7) - 1) / 3) + 1}/${x.ex.slice(0, 4)}` : 'Chưa có ngày';
-    return {...x, px, dy, yr, plan, st, q, key: x.ex || '9999'};
-  }).filter((x) => !x.done && !/^Bỏ/.test(x.nb || '') && x.ex && x.dy != null && x.dy >= 5 && sessions(today, x.ex) <= 262 && x.st !== 'hold' && !/Sát GDKHQ|Không vào|không lướt/.test(x.plan)).sort((a, b) => a.key.localeCompare(b.key) || a.s.localeCompare(b.s));
+    return {...x, px, dy, yr, to, plan, st, q, key: x.ex || '9999'};
+  }).filter((x) => !x.done && !/^Bỏ/.test(x.nb || '') && x.ex && x.dy != null && (x.dy >= 5 || x.to) && sessions(today, x.ex) <= 262 && x.st !== 'hold' && !/Sát GDKHQ|Không vào|không lướt/.test(x.plan)).sort((a, b) => a.key.localeCompare(b.key) || a.s.localeCompare(b.s));
   const D = [...M.values()].filter((x) => x.done).map((x) => { const px = TIN.px[x.s] || x.px0, l = x.rec || {ex: x.big.last, d: x.big.lastd};
     return {...x, px, l, ly: l.d / px * 100, yr: x.big ? x.big.ttm / px * 100 : null}; }).sort((a, b) => b.l.ex.localeCompare(a.l.ex));
   const el = $('#big'); el.hidden = false;

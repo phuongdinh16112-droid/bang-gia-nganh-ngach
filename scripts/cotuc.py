@@ -47,6 +47,12 @@ def main():
     if "kh" not in S: print("chưa có danh sách mã chia từ 10% bị loại, phải chạy Tính lại toàn bộ"); n += 1
     for x in S.get("kh") or []:   # mã chia lớn mà bộ lọc loại: Não đọc giấy tờ rồi ghi vào sổ (có "them" thì lên bảng, "Bỏ: ..." thì thôi nhắc)
         if x["s"] not in C: print(f"BỊ LOẠI {x['s']}: 12 tháng chia {x['ttm']:.0f}đ = {x['dy']}% giá, {x['ly']}, chưa đọc"); n += 1
+    B = {b["s"]: b for b in S.get("big") or []}   # mã não đã cho lên bảng mà trang không hiện (29/12/2026: LCG thiếu ngày, SIP đợt tới dưới 5% giá)
+    for s, v in C.items():
+        b = B.get(s) or {}; f = b.get("fc") or b.get("nx") or {}
+        if (v.get("nb") or "").startswith("Bỏ") or not v.get("d") or s not in B: continue
+        if not (f.get("mid") or f.get("ex")): print(f"{s}: có trong sổ mà không có ngày nên bảng không hiện"); n += 1
+        elif f["d"] / b["px"] < .05 and b["ttm"] / b["px"] >= .1 and not b.get("tay"): print(f"{s}: đợt tới {f['d'] / b['px'] * 100:.1f}% giá, dưới 5% nên bảng không hiện"); n += 1
     A = rj("scout.json")   # bộ đọc văn bản ghi "chưa chắc" thì não phải mở bản gốc trong ngày (PMC 28/12/2026 nằm đó một ngày không ai đọc)
     for x in (A.get("sot") or []) + (A.get("ep") or []):
         if x["d"] > (D.date.today() - D.timedelta(days=5)).isoformat() and C.get(x["s"], {}).get("xem", "") < x["d"]: print(f"{x['s']}: máy đọc chưa chắc, phải mở bản gốc: {x['d']} {x['t'][:110]}"); n += 1
