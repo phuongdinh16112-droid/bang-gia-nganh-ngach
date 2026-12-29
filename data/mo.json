@@ -182,7 +182,8 @@
  },
  "KBC": {
   "co": {
-   "tien": "tiền kinh doanh chỉ bằng -387% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+   "tien": "tiền kinh doanh chỉ bằng -387% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư",
+   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-09-29 KBC: Giấy chứng nhận đăng ký doanh nghiệp thay đổi lần thứ 24, Nghị quyết HĐQT số 2909/202"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
@@ -221,9 +222,8 @@
  },
  "MSN": {
   "co": {
-   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
    "lai": "tài chính, liên kết, khoản khác bằng 39% lãi quý: tách từng nguồn",
-   "tien": "tiền kinh doanh chỉ bằng 9% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+   "tien": "tiền kinh doanh chỉ bằng 9% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư; mua thêm 6.090 tỷ chứng khoán, trái phiếu bằng 11% vốn chủ: mở thuyết minh xem của công ty nào, và cộng lại trước khi chê tiền kinh doanh"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
@@ -241,7 +241,6 @@
  },
  "MWG": {
   "co": {
-   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
    "tien": "tiền kinh doanh chỉ bằng 17% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư",
    "tin": "bảo lãnh cho công ty con, xem đang nắm bao nhiêu phần trăm: 2026-12-18 MWG: Nghị quyết HĐQT thông qua việc bảo lãnh khoản vay đối với các công ty con"
   },
@@ -393,7 +392,6 @@
  "TNG": {
   "co": {
    "doi_soat": "Q2/2026 tiền cuối kỳ = tiền trên cân đối: 188,3 so với 185,7 tỷ",
-   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
    "no": "nợ vay trừ tiền gấp 1,7 lần vốn",
    "tien": "tiền kinh doanh chỉ bằng -105% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
   },
@@ -714,5 +712,63 @@
   "d": "2026-12-29",
   "q": "Q3/2026",
   "thieu": []
+ },
+ "TVN": {
+  "co": {
+   "doi_soat": "kiểm toán có ý kiến, hợp nhất quý 2 năm 2026 (đã soát xét): …đó, chúng tôi không đưa ra ý kiến kiểm toán. ñ Cơ sở đưa ra kết luận ngoại trừ 1. Như Tổng Công ty trình bày tại thuyết minh số 43, \"Dự án mở rộng Gang thép giai đoạn 2 - Công ty Gang thép Thái Nguy…",
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "huy": "Giải trình báo cáo tình hình khắc phục tình trạng cổ phiếu bị cảnh báo",
+   "lai": "biên gộp tụt từ 5,7 xuống 3,8%; tài chính, liên kết, khoản khác bằng 104% lãi quý: tách từng nguồn",
+   "so_huu": "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết: mở công bố xem có được miễn theo Khoản 7 Điều 59 Luật 68/2025 không, hạn chót ngày nào",
+   "tien": "tiền kinh doanh chỉ bằng -39% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": [],
+  "tay": {
+   "lai": "29/12 đã xem: 1.165 tỷ doanh thu tài chính quý 3 là bán hết 46,85% vốn liên doanh khoáng sản, một lần"
+  }
+ },
+ "HDA": {
+  "co": {
+   "doi_soat": "Q3/2025 lãi trước thuế ở hai bảng: 3,6 so với 14,8 tỷ",
+   "tien": "tiền kinh doanh chỉ bằng -10% lãi"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "IDC": {
+  "co": {
+   "tien": "tiền kinh doanh chỉ bằng 46% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "DTK": {
+  "co": {
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "biên gộp tụt từ 11,4 xuống -3,6%",
+   "so_huu": "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết: mở công bố xem có được miễn theo Khoản 7 Điều 59 Luật 68/2025 không, hạn chót ngày nào",
+   "tien": "cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "XDH": {
+  "co": {
+   "doi_soat": "Q3/2025 tiền cuối kỳ = tiền trên cân đối: -8,4 so với 13,1 tỷ; không thấy trong bản gốc: tiền kinh doanh từ đầu năm -6,7 tỷ",
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "so_huu": "số cổ đông vô lý, phải đối chiếu báo cáo quản trị"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": [],
+  "tay": {
+   "tin": "29/12 đã xem: kháng nghị giám đốc thẩm bản án 160/2025 (tranh chấp góp vốn nhà E4 Yên Hoà với công ty Cầu Đường); nghị quyết cổ đông 28/4/2026 điều 4, 5: 220,9 tỷ lãi treo đưa vào vốn làm dự án B1 Yên Hoà, không chia tiền"
+  }
  }
 }

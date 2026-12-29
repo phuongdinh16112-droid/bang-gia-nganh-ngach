@@ -194,7 +194,8 @@
    "ly": [
     "Giá gấp 8 lần lãi, còn chia 2.000đ nửa đầu 2027",
     "Biên lãi gộp quý 3 tụt từ 13% xuống 8,4%",
-    "9 tháng tiền kinh doanh âm 1.104 tỷ, vay thêm 967 tỷ"
+    "9 tháng tiền kinh doanh âm 1.104 tỷ, vay thêm 967 tỷ",
+    "Bán hàng tháng 10 và 11 giảm khoảng 5% so với cùng kỳ"
    ],
    "d": "2026-12-28",
    "p": 33.1
@@ -303,6 +304,17 @@
    ],
    "d": "2026-12-29",
    "p": 24.4
+  },
+  {
+   "s": "XDH",
+   "q": "Q3/2026",
+   "v": "Bỏ",
+   "ly": [
+    "Lãi treo 221 tỷ đưa vào vốn làm dự án, không chia tiền",
+    "Gần như không khớp lệnh"
+   ],
+   "d": "2026-12-29",
+   "p": 16.2
   }
  ]
 }
