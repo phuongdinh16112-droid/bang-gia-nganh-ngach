@@ -98,6 +98,10 @@ def run(now=None):
             for c in SG.get("big") or []:
                 if c["s"] == s_ and c.get("fc") and c["last"] <= z["xem"] and c["fc"]["d"] != z["d"]: o.append(f"{s_}: trang ghi cổ tức {c['fc']['d']:.0f}đ, giấy tờ ghi {z['d']}đ")
     except Exception as e: o.append(f"bộ soát bảng cổ tức lỗi {e}")
+    try:   # tiêu đề tin bị cắt ở dấu ngoặc kép (30/12/2026: 84 trên 6.660 tin mất phần sau)
+        H_ = os.path.dirname(os.path.abspath(__file__)); xau = 'title="([^' + '"]*)"'
+        o += [f"{f} đọc tiêu đề kiểu cũ, sẽ bị cắt ở dấu ngoặc kép" for f in sorted(os.listdir(H_)) if f.endswith(".py") and xau in open(os.path.join(H_, f)).read()]
+    except Exception as e: o.append(f"bộ soát cách đọc tiêu đề lỗi {e}")
     try:
         import khoa; o += khoa.loi()
     except Exception as e: o.append(f"bộ khoá luật lỗi {e}")

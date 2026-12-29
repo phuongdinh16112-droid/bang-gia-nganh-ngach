@@ -180,6 +180,18 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
     - Ca mẫu 29/12/2026, VTO: đọc hết tờ trình mua tàu → tiền trừ nợ 954 tỷ nhưng phần tự bỏ ra khoảng 920 tỷ → hiểu: tiền nhiều hơn vốn hoá chưa phải là rẻ, phải hỏi tiền đó sắp tiêu vào đâu → kết luận bỏ VTO, và từ nay hỏi câu này với mọi mã nhiều tiền mặt.
     - Áp câu "tiền sắp tiêu vào đâu" cho mã khác ngay trong ngày: NNC tiền trừ nợ 273 tỷ nhưng mỏ mới cần 710 tỷ, vay tối đa 500, tự bỏ ít nhất 210, nên không được trừ tiền mặt ra để nói "chỉ gấp 3 lần lãi"; VCP cho vay 823 tỷ, có khoản tín chấp; MWG tiền kinh doanh chỉ 17% lãi vì hàng tồn 22.808 → 35.054 tỷ. Tiền cuối quý còn phải xem mùa vụ (CAP).
     - Cùng ngày tìm ra kiểu lỗi thứ hai của bảng cổ tức: đã tạm ứng thì phần còn lại = kế hoạch cả năm trừ đi đã trả, không lấy đợt cùng kỳ năm trước. DHG kế hoạch 2026 7.000đ, đã trả 6.000đ ngày 24/12, còn 1.000đ mà máy đoán 4.500đ.
+32. **Sổ lỗi: mọi lỗi đã mắc, đọc lại trước khi báo "xong"** (chủ trang dặn 30/12/2026: "Tất cả các lỗi ghi vào não"). Lỗi mới thì thêm vào đây cùng ngày, kèm cách chặn; chặn được bằng máy thì viết vào `check.py` hoặc `soat.py`.
+    - **Đọc hiểu.** Đọc tiêu đề thay vì văn bản, nên lỡ nhà than dù kết luận thanh tra có từ 17/7/2026 → mở bản gốc, hỏi "tiền này sắp tiêu vào đâu". Khuyên né nhóm trên 90% khi chưa đọc tin → đủ tám bước mới được khuyên. Tin tựa báo: MSR "đáp ứng điều kiện" khi bên ngoài mới 7,11% → tự tính lại.
+    - **Đọc số.** Đọc nhầm tiền cổ tức (DGW) → hai cách ghi phải khớp. Đọc ảnh nhầm 7 thành 1 (NTP) → nhìn lại trang PDF. Công ty sửa số quý cũ → so luỹ kế từ đầu năm.
+    - **Đọc tin.** Tiêu đề cụt ở dấu ngoặc kép (84 trên 6.660 tin) → lấy tới `">`; `check.py` nay báo nếu có chương trình đọc kiểu cũ. Chỉ đọc tin 150 ngày nên sót công bố thiếu điều kiện đại chúng → đọc lùi tới đầu 2025. Lọc nhầm tin quan trọng (PCB, VIP, VSC) → soi cả danh sách đã bỏ.
+    - **Nguồn sai.** CafeF giữ cổ đông đã bán hết (MSR, IMP), chia nhầm số cổ phiếu (TMB 190,9%), tự ghi thiếu tiêu đề (SLS) → số ở Sở và báo cáo công ty đứng trước. Chưa đối chiếu được thì phải ghi "chưa đối chiếu".
+    - **Bộ lọc.** Chỉ soi một cổ đông trên 90% mà không cộng các cổ đông từ 5%, nên sót DHG, CDN, SGP, MML. Bảng ngành thiếu 17 mã, thiếu cả NNC đang canh. → Soi hai chiều: mã hiện ra có đáng không, mã bị bỏ có oan không; mã bị bỏ phải có tên và lý do.
+    - **Bảng cổ tức.** Đợt dự kiến lớn hơn cả năm (CAP, DRC); quên trừ phần đã tạm ứng (DHG 4.500đ thay vì 1.000đ) → hai cột cạnh nhau phải khớp nghĩa, có nghị quyết thì theo nghị quyết.
+    - **Kiểm định.** Dùng thanh khoản theo giá đã điều chỉnh; chỉ lấy ca thắng; đưa số khi chưa chạy hết mẫu; khuyên trước rồi mới kiểm → giá gốc × khối lượng, lấy cả lần hụt, đủ mẫu mới đưa số.
+    - **Lệnh và báo.** Báo mua mà thiếu giá và thời điểm; lệnh lỗ quá mức cắt vẫn nằm trong nhật ký; phần vốn quá nhỏ; chữ trên trang khác tin điện thoại → chạy `soat.py`, rồi thử cả ngày mai và ngày phải bán, không chỉ hôm nay.
+    - **Thao tác.** Sửa thẳng index.html nên bị dựng đè; mở `nao.json` để ghi trước khi đọc nên trắng tệp (đã khôi phục); lấy VN-Index lúc chưa chốt giá → sửa ở `page.html`, đọc xong mới mở ghi, chờ giá chốt.
+    - **Làm việc.** Hỏi tới đâu mới sửa tới đó; quên điều đã dặn; đẩy lỗi cho lý do; báo "sạch" khi máy kiểm chưa hề soi chỗ đó → tự rà cả bảng, máy báo sạch vẫn phải nhìn trang thật, chỗ nào chưa kiểm thì nói rõ.
+
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
 
 - Ghi kết quả luật cũ và luật mới vào một tệp JSON rồi chạy `python3 scripts/duyet.py <tệp>`. Chưa ra "ĐẠT" thì không khuyên, không hỏi chủ trang có đổi không; chỉ được nói "đang thử, chưa kết luận".
