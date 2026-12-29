@@ -98,8 +98,16 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
     - Cùng một khoản (khấu hao, nợ vay, tồn kho) phải so ở hai nơi trong báo cáo: bảng lưu chuyển tiền và thuyết minh. Lệch nhau thì trừ phần lệch rồi mới định giá.
     - Số chụp ảnh đọc bằng máy phải nhìn lại ảnh gốc khi dùng để kết luận (VCP: 36,6 bị đọc thành 86,6).
     - Danh sách của Sở HOSE nay 711 mã sau khi nhận mã HNX: gọi pageSize 600 thì mất 111 mã vần T–Y (VIC, VHM, VPB, VGC, TVD). Đã sửa ở scout.py và doclap.py ngày 28/12/2026; gọi danh sách nào cũng phải so với totalCount.
-
-
+29. **Quy trình bắt buộc trước MỌI khuyến nghị** (chủ trang dặn 29/12/2026: "nhớ ghim vào não này"; "phải kiểm định lại trước khi đưa cho tôi khuyến nghị"). Đủ và đúng thứ tự tám bước, thiếu bước nào thì chưa được khuyên, chỉ được nói "đang làm tới bước nào":
+    1. **Đọc tin**: bản gốc của công ty, Sở, cơ quan nhà nước; ngày giờ ra tin đặt cạnh ngày giá chạy.
+    2. **Trao đổi**: hỏi chủ trang biết gì về mã, và người trao đổi chuyên môn.
+    3. **Phân tích**: báo cáo tài chính, cổ đông lớn, dòng tiền.
+    4. **Suy luận**: vì sao giá chạy, ai cần gì, việc gì sẽ xảy ra tiếp và hạn chót.
+    5. **Đào sâu**: tìm lý do ngược lại, tách từng nguyên nhân (ví dụ thoái vốn khác giá dầu).
+    6. **Kiểm định**: nguồn thứ hai, số khớp bản gốc.
+    7. **Backtest**: lấy cả lần hụt, mua sau khi tin đã ra, đếm theo từng đợt.
+    8. **Thống kê**: số lần, trung vị, lần tệ nhất, lãi cả tài khoản; mẫu nhỏ thì nói là nhỏ.
+    Lỗi làm mẫu 29/12/2026: khuyên né nhóm có cổ đông trên 90% vì "nguy cơ huỷ niêm yết" khi mới nhìn lãi lỗ của máy, chưa đọc tin. Đúng tin "không đủ điều kiện công ty đại chúng" lại là lúc thị trường mua mạnh vì kỳ vọng thoái vốn (GAS công bố 5/1/2026, giá đóng cửa 75 lên 125 ngày 4/3/2026). **Một tin xấu về luật có thể là lý do tăng giá: luôn hỏi "ai buộc phải làm gì, trước ngày nào".**
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
 
 - Ghi kết quả luật cũ và luật mới vào một tệp JSON rồi chạy `python3 scripts/duyet.py <tệp>`. Chưa ra "ĐẠT" thì không khuyên, không hỏi chủ trang có đổi không; chỉ được nói "đang thử, chưa kết luận".
