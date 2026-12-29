@@ -244,6 +244,9 @@ else:
 # Đã đọc nghị quyết, kế hoạch cổ tức bản gốc thì dùng số đó thay cho số đoán (data/cotuc.json, bỏ khi đợt đó đã chốt xong)
 try:
     CT_ = json.load(open("data/cotuc.json"))
+    for c_ in big:   # lịch cũ chưa đủ hai năm nhưng sổ đã đọc có ngày thì vẫn hiện (VIB 29/12/2026)
+        z = CT_.get(c_["s"])
+        if z and not c_.get("fc") and z.get("mid") and c_["last"] <= z["xem"]: c_["fc"] = {"lo": z["lo"], "hi": z["hi"], "mid": z["mid"], "ny": 1, "d": z["d"]}
     for L_ in (plan, [{"s": c_["s"], "_": c_["fc"]} for c_ in big if c_.get("fc")]):
         for x in L_:
             z, f_ = CT_.get(x["s"]), x.get("_", x)
