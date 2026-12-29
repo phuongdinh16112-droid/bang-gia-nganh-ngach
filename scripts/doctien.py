@@ -2,7 +2,7 @@
 # parse(chữ) -> (cổ tức tiền % mệnh giá, thưởng cổ phiếu %, đoạn trích); chac(chữ, số) -> (số cách ghi độc lập khớp nhau, câu đáng nghi).
 # Số chỉ được dùng khi khớp từ 2 cách ghi và không có câu đáng nghi; còn lại phải đọc tay. Sửa file này phải chạy: python3 scripts/thu_tien.py và thu_doc.py
 import re
-VER = 9   # số bản bộ đọc: sửa cách đọc thì tăng, sổ đã đọc bằng bản cũ sẽ được đọc lại
+VER = 10   # số bản bộ đọc: sửa cách đọc thì tăng, sổ đã đọc bằng bản cũ sẽ được đọc lại
 def num(x):   # số kiểu Việt: 24.141,88 / 241,4188 / 1.500
     x = x.strip()
     if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x): return float(x.replace(".", "").replace(",", "."))
@@ -73,3 +73,12 @@ def chac(t, c):   # soát lại số vừa đọc: đếm số cách ghi độc 
 HOI = re.compile(r"(?:thông qua|phương án|tờ trình|quyết định|mức|nghị quyết|tạm ứng)[^.;]{0,60}(?:ch[iỉ]\s*tr[ảaà]|trả|chia|tạm ứng)[^.;]{0,20}c[ổỗôốồỏ]\s*t[ứửừựưu]c[^.;]{0,40}b[ằăâ]ng ti[ềêéế]n", re.I)   # không bắt các câu quy định chung trong điều lệ
 HOI2 = re.compile(r"c[ổỗôốồỏ]\s*t[ứửừựưu]c[^;]{0,140}?\d{1,3}(?:[.,]\d{1,2})?\s*%[^;.%]{0,30}?b[ằăâ]ng\s*ti[ềêéế]n", re.I)   # "chi cổ tức 90%/VĐL (trong đó 47%/VĐL bằng tiền mặt)": không đọc ra số thì phải nhắc đọc tay (DSN 2016, KBC 2022)
 def hoi_(t): t = " ".join(t.split()); return bool(HOI.search(t) or HOI2.search(t))
+# Ai buộc chia: câu ghi rõ công ty mẹ, thanh tra, kiểm toán nhà nước chỉ đạo chia lãi còn lại. CST ghi câu này ngày 6/11/2026 (công văn 7788 của TKV), trước khi TMB, CLM ra số tiền (29/12/2026)
+EP_A = re.compile(r"k[ếêề]t lu[ậâạ]n[^.;]{0,25}thanh tra|k[ếêề]t lu[ậâạ]n[^.;]{0,25}ki[ểêề]m to[áa]n nhà n[ưu][ớơo]c|ki[ếêề]n nghị c[ủu]a (?:thanh tra|ki[ểêề]m to[áa]n nhà)|\d+/kl-ttcp|(?:theo|thực hiện|căn cứ)[^.;]{0,40}(?:chỉ đạo|yêu cầu)[^.;]{0,25}(?:tập đoàn|tổng công ty|tkv|scic|công ty mẹ|chủ sở hữu)")
+EP_B = re.compile(r"phân ph[ốôồ]i l[ợơ]i nhu[ậâạ]n|l[ợơ]i nhu[ậâạ]n[^.;]{0,30}(?:còn lại|chưa phân ph[ốôồ]i|chưa chia)|chi? tr[ảaà] c[ổỗôốồỏ] ?t[ứửừựưu]c|chia c[ổỗôốồỏ] ?t[ứửừựưu]c")
+def ep_(t):   # trả về đoạn trích, hoặc rỗng
+    t = " ".join(t.split()); tl = t.lower()
+    for m in EP_A.finditer(tl):
+        a, b = max(0, m.start() - 170), m.end() + 170
+        if EP_B.search(tl[a:b]) and not re.search(r"nợ xấu|xử lý rủi ro|ngoại bảng", tl[a:b]): return t[a:b]   # EIB 2025: thanh tra về nợ, không phải chia lãi
+    return ""

@@ -91,16 +91,16 @@ def read(u, s=None, d=None, t=""):
         if r2 and not r2["hong"]: r2["ngu"] = "HOSE"; return r2
     return r
 def tep(FS_, hong):
-    cash = bon = 0; snip = ""; ch = 0; ng = ""; hoi = 0
+    cash = bon = 0; snip = ep = ""; ch = 0; ng = ""; hoi = 0
     for f in list(dict.fromkeys("https://" + x for x in FS_))[:6]:
         b = get(f, raw="b", t=90)
         if not b or len(b) > 45e6: print("chưa đọc được tệp", f[-60:]); hong += 1; continue
-        t_ = ocr_pdf(b); c, bo, sn = parse(t_)
+        t_ = ocr_pdf(b); c, bo, sn = parse(t_); ep = ep or ep_(t_)
         if len(t_.split()) < 30: hong += 1
         elif hoi_(t_): hoi = 1
         if c > cash: cash, snip = c, sn; ch, ng = chac(t_, c)
         bon = max(bon, bo)
-    return {"cash": round(cash, 2), "bon": round(bon, 1), "snip": snip, "hoi": int(hoi and not cash), "hong": hong, "ch": ch, "ng": ng, "v": VER}   # hoi: có nói trả cổ tức bằng tiền mà không thấy số tiền; hong: số tệp chưa đọc được
+    return {"cash": round(cash, 2), "bon": round(bon, 1), "snip": snip, "hoi": int(hoi and not cash), "hong": hong, "ch": ch, "ng": ng, "v": VER, **({"ep": ep} if ep else {})}   # hoi: có nói trả cổ tức bằng tiền mà không thấy số tiền; hong: số tệp chưa đọc được
 # đọc trước tài liệu/nghị quyết ĐHCĐ, tờ trình, lấy ý kiến cổ đông; trong cùng loại đọc văn bản mới nhất trước, còn lại để lượt sau
 rk = lambda x: (0 if re.search(r"đại hội|đhđcđ|đhcđ|lấy ý kiến|tờ trình", x[2], re.I) else 1, "" if not x[1] else "".join(chr(255 - ord(c)) for c in x[1]))
 new = sorted((x for x in D if x[3] not in cache), key=rk)[:MAXDOC]
@@ -171,6 +171,7 @@ items.sort(key=lambda x: x["d"], reverse=True); items.sort(key=lambda x: -x["pri
 sent = set(old.get("sent") or [])
 # Canh mua (chủ trang yêu cầu 28/12/2026): mã thanh khoản thấp cũng báo, KHÔNG phải lệnh, không ghi sổ. Văn bản ghi cổ tức tiền ≥10% giá, còn mua bán được, chưa qua ngày chốt, giá chưa chạy 20%.
 # Kiểm định 2016–2026 (trừ 1,5% phí và trượt giá): mua sau văn bản gần nhất, bán trước GDKHQ: 2016–21 +2,3% (158 lần), từ 2022 +5,8% (109 lần); mua sau thông báo chính thức thì khoảng 0.
+# Đo lại 28/12/2026 với đủ 3.625 văn bản, cả lần hụt: tiền từ 10% giá 28 lần, lệnh ở giữa -1,1%; từ 20% giá 6 lần, ở giữa +1,8%, trung bình -0,1%. Vì vậy chỉ là canh, không phải lệnh.
 def sess(ex): return sum(1 for k in range(1, max(0, (datetime.date.fromisoformat(ex) - today).days)) if (today + datetime.timedelta(days=k)).weekday() < 5)
 EXD = {}
 for k in {**(old.get("gd") or {}), **GD}:
@@ -209,6 +210,14 @@ def day_(ti, bo, u, pr=4):
     try:
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": ti, "message": bo, "priority": pr, "tags": ["eyes"], "click": u}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20); return True
     except Exception as e: print("ntfy lỗi", e)
+# Ai buộc chia: văn bản ghi công ty mẹ, thanh tra, kiểm toán chỉ đạo chia lãi còn lại thì mở cả nhà ra xem, mã nhiều lãi chưa chia nhất đứng đầu. Là tin để đọc, không phải lệnh.
+try: _nh = json.load(open("data/nha.json")); _me = _nh["me"]; _tr = {x["s"]: x["treo"] / x["cap"] for x in (_nh.get("nn") or {}).get("ma") or [] if x.get("cap")}
+except Exception: _me, _tr = {}, {}
+ep = sorted(({"s": v["s"], "d": v["d"], "t": v["t"], "u": u, "w": v["ep"], "nha": sorted((k for k, m_ in _me.items() if k != v["s"] and m_[0] == _me.get(v["s"], [None])[0]), key=lambda k: -_tr.get(k, 0))} for u, v in cache.items() if v.get("ep")), key=lambda x: x["d"], reverse=True)
+for x in ep:
+    k = f"ep:{x['s']}:{x['d']}"
+    if k in sent or x["d"] < since or not (topic or ghnote.on()): continue
+    if day_(f"ĐỌC GẤP {x['s']}: bị buộc chia lãi", f"{x['t']} ({x['d']}). Mã cùng công ty mẹ, nhiều lãi chưa chia đứng trước: {', '.join(k_ + (f' {_tr[k_] * 100:.0f}% vốn hoá' if k_ in _tr else '') for k_ in x['nha'][:8]) or 'chưa rõ'}. Tin để đọc, chưa phải lệnh.", x["u"]): sent.add(k)
 for x in canh:   # mỗi mã một tin, một lần; đã chạy ≥25% trong 60 phiên thì không báo (kiểm định 2016–2026: bỏ 3 lần tốt nhất còn −3 tới −4% ở nhóm 25–40%)
     if x.get("r60") is None or x["r60"] >= 25: continue
     k = f"canh:{x['s']}:{x['cash']:.0f}"
@@ -228,7 +237,7 @@ for x in items:
         urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, "title": f"Săn tin: {x['s']} {w}", "message": f"{x['t']} ({x['d']}). {x['an']}. Tin để anh xem, chưa phải lệnh.", "priority": 4, "tags": ["mag"], "click": x["u"]}).encode(), method="POST", headers={"Content-Type": "application/json"}), timeout=20)
         sent.add(k)
     except Exception as e: print("ntfy lỗi", e)
-json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "docs": ndocs, "read": nread, "left": left, "m": int(SHARD.split("/")[1]) if SHARD else (nm if MERGE else 1), "items": items, "canh": canh, "sot": sot[:40], "cu": cu, "sent": sorted(sent)[-200:], "gd": dict(sorted(GD.items()))},
+json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "docs": ndocs, "read": nread, "left": left, "m": int(SHARD.split("/")[1]) if SHARD else (nm if MERGE else 1), "items": items, "canh": canh, "sot": sot[:40], "ep": ep[:20], "cu": cu, "sent": sorted(sent)[-200:], "gd": dict(sorted(GD.items()))},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(full, open(CF, "w"), ensure_ascii=False, separators=(",", ":"))
 if CAT or not MERGE or scan: json.dump({"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "scan": scan, "c": {k: sorted(v, reverse=True) for k, v in sorted(CAT.items())}},
