@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T02:16:12Z",
+ "at": "2026-12-29T02:43:26Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.52,
-  "c20": -9.9,
+  "px": 88.82,
+  "c20": -9.6,
   "ma50": false
  },
  "vni": {
@@ -353,6 +353,14 @@
    "u": "https://cafef.vn/canh-sat-kiem-tra-nong-do-con-giua-trua-phat-hien-nhieu-tai-xe-kich-khung-188261226143638628.chn"
   },
   {
+   "t": "Kỷ lục suốt 12 năm của Nga sắp bị Trung Quốc \"xô đổ\", trở thành công trình dài nhất thế giới thuộc hạng mục này",
+   "u": "https://cafef.vn/ky-luc-suot-12-nam-cua-nga-sap-bi-trung-quoc-xo-do-tro-thanh-cong-trinh-dai-nhat-the-gioi-thuoc-hang-muc-nay-188261229094120151.chn"
+  },
+  {
+   "t": "Điều gì khiến Tổng thống Mỹ Trump liên tiếp động binh?",
+   "u": "https://cafef.vn/dieu-gi-khien-tong-thong-my-trump-lien-tiep-dong-binh-188261229073444069.chn"
+  },
+  {
    "t": "Hàng tấn rác thải từ nước ngoài liên tiếp trôi dạt vào bờ biển Australia",
    "u": "https://cafef.vn/hang-tan-rac-thai-tu-nuoc-ngoai-lien-tiep-troi-dat-vao-bo-bien-australia-188261229070917377.chn"
   },
@@ -463,21 +471,13 @@
   {
    "t": "Nhờ bố mẹ gom gần 4 tỷ để chơi chứng khoán và cái kết ‘vỡ mộng' với giấc mơ tự do tài chính, nghỉ hưu sớm",
    "u": "https://cafef.vn/nho-bo-me-gom-gan-4-ty-de-choi-chung-khoan-va-cai-ket-vo-mong-voi-giac-mo-tu-do-tai-chinh-nghi-huu-som-188261228104024914.chn"
-  },
-  {
-   "t": "Đang đào đất, 3 nữ công nhân phát hiện 500 kg vàng, chính quyền lập tức phong toả cánh đồng và tịch thu 10 kg vàng",
-   "u": "https://cafef.vn/dang-dao-dat-3-nu-cong-nhan-phat-hien-500-kg-vang-chinh-quyen-lap-tuc-phong-toa-canh-dong-va-tich-thu-10-kg-vang-188261227232701177.chn"
-  },
-  {
-   "t": "Cộng đồng Caribe đề nghị làm trung gian hòa giải giữa Mỹ và Cuba",
-   "u": "https://cafef.vn/cong-dong-caribe-de-nghi-lam-trung-gian-hoa-giai-giua-my-va-cuba-188261228094346659.chn"
   }
  ],
  "hh": {
-  "brent": -9.9,
-  "brent_px": 88.52,
-  "gas": -12.5,
-  "gas_px": 2.748,
+  "brent": -9.6,
+  "brent_px": 88.82,
+  "gas": -12.4,
+  "gas_px": 2.75,
   "act": [
    "Nhựa"
   ],
@@ -491,11 +491,11 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (10 bài, vd: “Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Thế giới sa vào hỗn loạn, Iran tăng tốc làm giàu uranium”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Thế giới sa vào hỗn loạn, Iran tăng tốc làm giàu uranium”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
   "Tin dịch bệnh (1 bài, vd: “Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Qu”) Bất lợi cho Dịch vụ hàng không.",
-  "Brent -9,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -9,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
@@ -513,7 +513,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 4,
+   "n": 3,
    "ex": "Thế giới sa vào hỗn loạn, Iran tăng tốc làm giàu uranium",
    "u": "https://cafef.vn/the-gioi-sa-vao-hon-loan-iran-tang-toc-lam-giau-uranium-188261229070802865.chn",
    "plus": [
