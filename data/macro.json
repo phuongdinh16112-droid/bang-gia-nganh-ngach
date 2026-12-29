@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T14:48:26Z",
+ "at": "2026-12-29T14:52:32Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.33,
-  "c20": -10.1,
+  "px": 88.55,
+  "c20": -9.9,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/nha-may-nhiet-dien-na-duong-ii-hoa-luoi-dien-quoc-gia-188261227133858553.chn"
   },
   {
+   "t": "Cặp song sinh hai đầu kỳ lạ nhất hành tinh: hai bộ não điều khiển cùng một thân thể như thế nào?",
+   "u": "https://cafef.vn/cap-song-sinh-hai-dau-ky-la-nhat-hanh-tinh-hai-bo-nao-dieu-khien-cung-mot-than-the-nhu-the-nao-18826122919550406.chn"
+  },
+  {
    "t": "Tại sao một số sân bay bắt bạn lấy laptop ra khỏi túi khi qua cửa an ninh, một số thì không?",
    "u": "https://cafef.vn/tai-sao-mot-so-san-bay-bat-ban-lay-laptop-ra-khoi-tui-khi-qua-cua-an-ninh-mot-so-thi-khong-188261229195308095.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Mẹ bỉm trang điểm kỹ bế con đi chơi, con khóc thét tìm bà mẹ luộm thuộm mọi khi",
    "u": "https://cafef.vn/me-bim-trang-diem-ky-be-con-di-choi-con-khoc-thet-tim-ba-me-luom-thuom-moi-khi-188261229105104289.chn"
-  },
-  {
-   "t": "Năm 2026 đầy biến động của châu lục lớn nhất thế giới: Kinh tế phân hóa, 3 quốc gia Đông Nam Á ghi dấu ấn",
-   "u": "https://cafef.vn/nam-2026-day-bien-dong-cua-chau-luc-lon-nhat-the-gioi-kinh-te-phan-hoa-3-quoc-gia-dong-nam-a-ghi-dau-an-188261229104306454.chn"
   }
  ],
  "hh": {
   "brent": -10.0,
-  "brent_px": 88.43,
-  "gas": -11.5,
-  "gas_px": 2.779,
+  "brent_px": 88.46,
+  "gas": -11.7,
+  "gas_px": 2.774,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -10,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -9,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
