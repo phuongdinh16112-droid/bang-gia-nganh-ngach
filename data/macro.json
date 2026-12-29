@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T08:32:45Z",
+ "at": "2026-12-29T08:48:47Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.48,
-  "c20": -10.0,
+  "px": 88.81,
+  "c20": -9.6,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Tin vui: Từ 1/1/2027, một thành phố trực thuộc Trung ương sẽ hỗ trợ bằng tiền lên đến 3 triệu đồng/người/tháng cho những người lao động thuộc trường hợp sau",
+   "u": "https://cafef.vn/tin-vui-tu-1-1-2027-mot-thanh-pho-truc-thuoc-trung-uong-se-ho-tro-bang-tien-len-den-3-trieu-dong-nguoi-thang-cho-nhung-nguoi-lao-dong-thuoc-truong-hop-sau-188261229154455995.chn"
+  },
   {
    "t": "Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời mời tới hãng hàng không của Sun Group",
    "u": "https://cafef.vn/thu-tu-du-lich-hon-36000-ty-dong-mot-tinh-co-hai-san-bay-vua-gui-loi-moi-toi-hang-hang-khong-cua-sun-group-188261229141631455.chn"
@@ -350,8 +354,12 @@
    "u": "https://cafef.vn/tin-cuc-vui-cho-toan-bo-nguoi-huong-luong-huu-tro-cap-bhxh-tren-ca-nuoc-truoc-tet-nguyen-dan-2027-188261227101157994.chn"
   },
   {
-   "t": "Người bị mạo danh lập công ty cần đến cơ quan công an trình báo",
-   "u": "https://cafef.vn/nguoi-bi-mao-danh-lap-cong-ty-can-den-co-quan-cong-an-trinh-bao-188261227072419991.chn"
+   "t": "Tỷ phú tìm nữ ân nhân từng giúp nộp hồ sơ vào Đại học Harvard gần 50 năm trước",
+   "u": "https://cafef.vn/ty-phu-tim-nu-an-nhan-tung-giup-nop-ho-so-vao-dai-hoc-harvard-gan-50-nam-truoc-188261229141447083.chn"
+  },
+  {
+   "t": "Nhờ Nga hậu thuẫn, giấc mơ 70 năm của người Thổ Nhĩ Kỳ thành hiện thực",
+   "u": "https://cafef.vn/nho-nga-hau-thuan-giac-mo-70-nam-cua-nguoi-tho-nhi-ky-thanh-hien-thuc-18826122913594289.chn"
   },
   {
    "t": "Một khách hàng châu Á muốn xây đường ống dẫn dầu nối thẳng với Nga, công suất 20 triệu tấn, chi phí ước tính 5 tỷ USD",
@@ -464,21 +472,13 @@
   {
    "t": "Trung Quốc lại tạo ra kỳ tích ở ngoài Trái đất, thế giới chưa có quốc gia thứ hai làm được điều này",
    "u": "https://cafef.vn/trung-quoc-lai-tao-ra-ky-tich-o-ngoai-trai-dat-the-gioi-chua-co-quoc-gia-thu-hai-lam-duoc-dieu-nay-188261229060947346.chn"
-  },
-  {
-   "t": "Nga có ưu thế không thể tranh cãi",
-   "u": "https://cafef.vn/nga-co-uu-the-khong-the-tranh-cai-188261228210753088.chn"
-  },
-  {
-   "t": "300 tàu được cho là hư hại! Nga tập kích Ukraine lúc 0h14 bằng \"tên lửa bí mật\" – Bộ trưởng Belousov ký lệnh quan trọng",
-   "u": "https://cafef.vn/300-tau-duoc-cho-la-hu-hai-nga-tap-kich-ukraine-luc-0h14-bang-ten-lua-bi-mat-bo-truong-belousov-ky-lenh-quan-trong-188261228210410754.chn"
   }
  ],
  "hh": {
-  "brent": -10.0,
-  "brent_px": 88.48,
-  "gas": -12.1,
-  "gas_px": 2.761,
+  "brent": -9.6,
+  "brent_px": 88.8,
+  "gas": -12.3,
+  "gas_px": 2.755,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (1 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -10,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -9,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
