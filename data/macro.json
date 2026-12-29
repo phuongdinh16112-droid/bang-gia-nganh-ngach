@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T05:03:38Z",
+ "at": "2026-12-29T05:31:00Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.98,
-  "c20": -9.5,
+  "px": 89.1,
+  "c20": -9.3,
   "ma50": false
  },
  "vni": {
@@ -153,12 +153,16 @@
  ],
  "news": [
   {
-   "t": "Tin vui từ từ 1/1/2027, thêm hai trường hợp sẽ được hỗ trợ tối thiểu 2.000.000 đồng/người: Điều kiện là gì?",
-   "u": "https://cafef.vn/tin-vui-tu-tu-1-1-2027-them-hai-truong-hop-se-duoc-ho-tro-toi-thieu-2000000-dong-nguoi-dieu-kien-la-gi-188261229104429205.chn"
-  },
-  {
    "t": "Lần đầu tiên vượt cả Mỹ, Trung Quốc và toàn bộ châu Âu, Việt Nam thành công vào top 3 dẫn đầu thế giới trong một lĩnh vực đặc biệt",
    "u": "https://cafef.vn/lan-dau-tien-vuot-ca-my-trung-quoc-va-toan-bo-chau-au-viet-nam-thanh-cong-vao-top-3-dan-dau-the-gioi-trong-mot-linh-vuc-dac-biet-188261229111612952.chn"
+  },
+  {
+   "t": "Đúng 31/12, TP trực thuộc Trung ương thứ 8 của VN sẽ chứng kiến 1 sự kiện đặc biệt, thu hút 30.000 người",
+   "u": "https://cafef.vn/dung-31-12-tp-truc-thuoc-trung-uong-thu-8-cua-vn-se-chung-kien-1-su-kien-dac-biet-thu-hut-30000-nguoi-188261229105415246.chn"
+  },
+  {
+   "t": "Tin vui từ từ 1/1/2027, thêm hai trường hợp sẽ được hỗ trợ tối thiểu 2.000.000 đồng/người: Điều kiện là gì?",
+   "u": "https://cafef.vn/tin-vui-tu-tu-1-1-2027-them-hai-truong-hop-se-duoc-ho-tro-toi-thieu-2000000-dong-nguoi-dieu-kien-la-gi-188261229104429205.chn"
   },
   {
    "t": "Chủ động giữ vững mạch nguồn năng lượng quốc gia",
@@ -349,8 +353,8 @@
    "u": "https://cafef.vn/vuot-singapore-thai-lan-viet-nam-thanh-nen-kinh-te-lon-thu-2-asean-theo-suc-mua-188261226183443144.chn"
   },
   {
-   "t": "TOÀN VĂN: Nghị quyết 51/2026/NQ-CP về chính sách đặc thù trong thực hiện pháp luật quản lý thuế để tháo gỡ khó khăn cho người nộp thuế",
-   "u": "https://cafef.vn/toan-van-nghi-quyet-51-2026-nq-cp-ve-chinh-sach-dac-thu-trong-thuc-hien-phap-luat-quan-ly-thue-de-thao-go-kho-khan-cho-nguoi-nop-thue-188261226154142708.chn"
+   "t": "Mẹ bỉm trang điểm kỹ bế con đi chơi, con khóc thét tìm bà mẹ luộm thuộm mọi khi",
+   "u": "https://cafef.vn/me-bim-trang-diem-ky-be-con-di-choi-con-khoc-thet-tim-ba-me-luom-thuom-moi-khi-188261229105104289.chn"
   },
   {
    "t": "Năm 2026 đầy biến động của châu lục lớn nhất thế giới: Kinh tế phân hóa, 3 quốc gia Đông Nam Á ghi dấu ấn",
@@ -467,17 +471,13 @@
   {
    "t": "Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Quốc",
    "u": "https://cafef.vn/tat-ca-nhung-dieu-can-biet-ve-3-ca-nhiem-mers-cov-moi-bi-an-o-trung-quoc-188261228135646167.chn"
-  },
-  {
-   "t": "Chủ tịch FED: Nỗi đau \"nhân đôi\" của tổng thống Trump?",
-   "u": "https://cafef.vn/chu-tich-fed-noi-dau-nhan-doi-cua-tong-thong-trump-188261228134753911.chn"
   }
  ],
  "hh": {
-  "brent": -9.5,
-  "brent_px": 88.98,
+  "brent": -9.3,
+  "brent_px": 89.1,
   "gas": -12.5,
-  "gas_px": 2.746,
+  "gas_px": 2.747,
   "act": [
    "Nhựa"
   ],
@@ -495,7 +495,7 @@
   "Tin fdi / khu công nghiệp (2 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
   "Tin dịch bệnh (1 bài, vd: “Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Qu”) Bất lợi cho Dịch vụ hàng không.",
-  "Brent -9,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -9,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
