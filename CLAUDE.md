@@ -136,6 +136,7 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 ## Luật chung
 
 - Thước đo duy nhất là lãi của cả tài khoản và mức sụt sâu nhất. Không khuyên gì khi chưa có số kiểm định.
+- **Chấm việc làm, không đặt đích lãi tháng** (chủ trang chốt 29/12/2026, bỏ đích 5% mỗi tháng). `python3 scripts/cham.py`: lệnh ghi đủ trước 100%; lệch giá khớp thật TB ≤ 0,5%; vượt trần vốn 0; lệnh không khớp phải có giá 5 phiên sau; đổi luật khi khoá 0. Mỗi tối báo chủ trang một dòng, mục nào hỏng thì nêu trước. Chủ trang báo giá khớp thì chỉ ghi % lệch vào `data/khop.json`, không ghi mã hay số lượng.
 - Trang không hiện giao ban, KPI và bảng hiệu quả backtest (chủ trang bỏ 28/12/2026). `daily.py` vẫn ghi sổ ngầm mỗi phiên.
 - Trang không có chú thích dài. Trả lời ngắn, tiếng Việt, đơn giản.
 - Lệnh thật chỉ ghi từ lúc đã báo, không điền lùi, không xoá lệnh lỗ.

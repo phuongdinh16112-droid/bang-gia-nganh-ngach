@@ -158,15 +158,26 @@ try: NAME = ast.literal_eval(re.search(r"^NAME = (\{.*\})", src("team.py"), re.M
 except Exception: NAME = {}
 bad = [NAME.get(k, {"bao": "Báo điện thoại"}.get(k, k)) for k, v in ((load("data/team.json", {}).get("hist") or {}).get(last) or {}).items() if v == "b"]
 if bad: EVL.append("Máy lỗi trong ngày: " + ", ".join(bad))
-# ---------- KPI: mỗi nhóm một tiêu chí, đo bằng số; đích chung 5% mỗi tháng ----------
-GOAL = 5; mo, yr = last[:7], last[:4]; nx = step(last, 1); endm = nx[:7] != mo
+# ---------- Bảng chấm: chấm việc làm (cham.py), không đặt đích lãi tháng (chủ trang chốt 29/12/2026) ----------
+import cham
+mo, yr = last[:7], last[:4]; nx = step(last, 1)
 def comp(pre):
     t = 1
     for d, r in AC.items():
         if d[:len(pre)] == pre: t *= 1 + r
     return round((t - 1) * 100, 2)
 m_ = comp(mo); JY = load("data/journal.json", {}).get("y") or {}; y0 = JY.get(str(int(yr) - 1)); y1 = JY.get(yr) if yr <= START[:4] else comp(yr)
-KP = [[f"Lãi tháng {int(mo[5:])}", f"đích +{GOAL}%", sg(m_), "ok" if m_ >= GOAL else "bad" if endm else "run"]]
+MI = dict(P.get("miss") or {}); TRE = []   # lệnh không khớp: giá 5 phiên sau so với giá đặt, để biết bỏ lỡ hay tránh được
+for k, v in cham.truot().items():
+    e5 = step(v[1], 5)
+    if k in MI or e5 > last: continue
+    b_ = bars(v[0], v[1]); e_ = max((d for d in b_ if v[1] < d <= e5), default=None)
+    if e_ and v[1] in b_ and v[5]: MI[k] = round(b_[v[1]][4] / v[5] * (b_[e_][5] or b_[e_][4]) / (b_[v[1]][5] or b_[v[1]][4]) * 100 - 100, 1)
+    else: TRE.append(k)
+DOI = (P.get("doi") or 0)
+try: KP = cham.cham(MI, TRE, DOI)
+except Exception as e: KP = [["Bảng chấm", "chạy được", f"lỗi {e!r}"[:80], "bad"]]   # bảng chấm hỏng thì vẫn phải ghi sổ lệnh
+if KP[-1][0].startswith("Đổi luật") and KP[-1][3] == "bad": DOI = max(DOI, 1)   # đã đổi luật một lần thì vết còn lại, sửa về cũng không xoá
 if y0 is not None and y1 is not None: KP.append([f"Lãi năm {yr}", f"năm trước {sg(y0)}", sg(y1), "ok" if y1 > y0 else "bad" if nx[:4] != yr else "run"])
 PK = P.get("pk") or []; open_ = {x["s"] for x in PK if "x" not in x}   # Phòng Tin: mã đạt 6/6 phải hơn VN-Index sau 20 phiên
 for z in load("data/analyst.json", {}).get("items") or []:
@@ -177,8 +188,6 @@ for x in PK:
     if e_ and x["d"] in b_ and x["d"] in V_ and e_ in V_: x["x"] = round(((b_[e_][5] or b_[e_][4]) / (b_[x["d"]][5] or b_[x["d"]][4]) - V_[e_] / V_[x["d"]]) * 100, 1)
 dn_ = [x["x"] for x in PK if "x" in x]
 KP.append(["Mã 6/6", "so VN-Index sau 20 phiên", sg(sum(dn_) / len(dn_)) if dn_ else f"chờ {len(PK)} mã", ("ok" if sum(dn_) > 0 else "bad") if dn_ else "run"])
-NG = [x for x in load("data/kpi_ng.json", []) if x["m"] == mo]   # Nghiên cứu: mỗi tháng tìm được 1 cách làm tăng lãi cả tài khoản, đã kiểm định đủ
-KP.append(["Luật mới", "lãi mỗi năm", f"{vn(NG[0]['a'])} → {vn(load('data/perf.json', {})['k']['c16'])}%" if NG else "chưa có", "ok" if NG else "bad" if endm else "run"])
 sc_ = list((load("data/team.json", {}).get("score") or {}).values()); g_, n_ = sum(v[0] for v in sc_), sum(v[1] for v in sc_)
 if n_: KP.append(["Máy chạy đúng", "đích 95%", f"{round(100 * g_ / n_)}%", "ok" if g_ >= .95 * n_ else "bad"])
 TD = []   # việc phiên tới
@@ -203,10 +212,10 @@ WV = load("data/wave.json", {})   # nhóm ngành mạnh nhất 20 phiên và b�
 if WV.get("day") == last and WV.get("top"):
     rec["wv"] = {"b": WV.get("b"), "top": WV["top"], "wide": WV.get("wide")}
     EVL.append("Nhóm khoẻ nhất 20 phiên: " + ", ".join(f"{x[0]} {sg(x[1])}" for x in WV["top"]) + (f"; {vn(WV['b'], 0)}% số mã trên trung bình 50 phiên" if WV.get("b") is not None else ""))
-json.dump({"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "v0": v0, "snap": SN, "kpi": KP, "pk": PK[-60:], "d": (R + [rec])[-250:]}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "v0": v0, "snap": SN, "kpi": KP, "miss": MI, "tre": TRE, "doi": DOI, "pk": PK[-60:], "d": (R + [rec])[-250:]}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 dm = lambda d: f"{d[8:]}/{d[5:7]}"
 evs = "; ".join(e["a"] + " " + e["s"] + (f" {gia(e['p'])}" if e.get("p") else "") + (f" ({sg(e['r'])})" if e.get("r") is not None else "") for e in ev) or "không có lệnh"
-body = "\n".join([f"KPI tháng: {sg(m_)} / đích {GOAL}%", f"Sổ lệnh: {evs}", "Đánh giá: " + ". ".join(EVL)] + ([("Mã chạy mạnh: " + ", ".join(f"{x['s']} {sg(x['c'])}" + (" lãi thật" if x["t"] else "") for x in RUN[:6]))] if RUN else []) + ([f"Phiên {dm(nx)}: " + "; ".join(TD)] if TD else []))
+body = "\n".join(["Bảng chấm: " + ("; ".join(f"{x[0]} {x[2]}" for x in KP[:5] if x[3] == "bad") or "không mục nào hỏng"), f"Sổ lệnh: {evs}", "Đánh giá: " + ". ".join(EVL)] + ([("Mã chạy mạnh: " + ", ".join(f"{x['s']} {sg(x['c'])}" + (" lãi thật" if x["t"] else "") for x in RUN[:6]))] if RUN else []) + ([f"Phiên {dm(nx)}: " + "; ".join(TD)] if TD else []))
 print(f"Giao ban {dm(last)}\n{body}")
 # chỉ ghi sổ, không gửi điện thoại (chủ trang bỏ giao ban 28/12/2026)
 sys.stdout.flush(); os._exit(0)   # không đợi luồng tải chậm còn sót
