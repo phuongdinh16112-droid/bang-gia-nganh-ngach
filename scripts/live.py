@@ -151,3 +151,12 @@ if NEW:
     json.dump(BK, open("data/book.json", "w"), ensure_ascii=False, indent=0)
 json.dump({"at": today, "from": min((v[1] for v in T.values()), default=today), "t": dict(sorted(T.items(), key=lambda z: z[1][1]))}, open("data/live.json", "w"), ensure_ascii=False, indent=0)
 print("sổ lệnh thật:", [(v[0], v[1], v[8], v[9], v[10], v[7]) for v in T.values()])
+# Đóng dấu bản luật lúc lệnh được báo (29/12/2026): đổi luật thì đếm lại 30 lệnh cho phần bị đổi, không lẫn hai bộ luật. Ghi một lần, không sửa lại.
+try:
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) if "os" in globals() else "scripts")
+    import cham
+    try: VT = json.load(open("data/vet.json"))
+    except Exception: VT = {}
+    for k in T: VT.setdefault(k, {"v": cham.vet(), "d": today})
+    json.dump(VT, open("data/vet.json", "w"), ensure_ascii=False, indent=0)
+except Exception as e: print("đóng dấu bản luật lỗi", e)
