@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T07:46:39Z",
+ "at": "2026-12-29T07:49:47Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.24,
+  "px": 88.23,
   "c20": -10.2,
   "ma50": false
  },
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/dien-mao-cau-hieu-liem-bac-qua-song-dong-nai-truoc-ngay-ve-dich-18826122707292173.chn"
   },
   {
+   "t": "Hạ giá 11 bất động sản của bà Trương Mỹ Lan xuống 155 tỷ đồng, vẫn lo vắng người mua",
+   "u": "https://cafef.vn/ha-gia-11-bat-dong-san-cua-ba-truong-my-lan-xuong-155-ty-dong-van-lo-vang-nguoi-mua-188261229142041228.chn"
+  },
+  {
    "t": "Nhà sáng lập công ty AI đầu tư thua lỗ hơn 330 tỷ, rơi từ tầng 11 khách sạn, tử vong thương tâm",
    "u": "https://cafef.vn/nha-sang-lap-cong-ty-ai-dau-tu-thua-lo-hon-330-ty-roi-tu-tang-11-khach-san-tu-vong-thuong-tam-188261229125044794.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Một quốc gia Đông Nam Á vừa nhận hệ thống tên lửa S-400 có tầm đánh chặn 400 km của Nga?",
    "u": "https://cafef.vn/mot-quoc-gia-dong-nam-a-vua-nhan-he-thong-ten-lua-s-400-co-tam-danh-chan-400-km-cua-nga-188261228164352761.chn"
-  },
-  {
-   "t": "Truy tố hình sự công ty liên quan Alice Huang - người tình thị phi của Jensen Huang",
-   "u": "https://cafef.vn/truy-to-hinh-su-cong-ty-lien-quan-alice-huang-nguoi-tinh-thi-phi-cua-jensen-huang-188261228152724315.chn"
   }
  ],
  "hh": {
   "brent": -10.2,
-  "brent_px": 88.24,
-  "gas": -11.9,
-  "gas_px": 2.766,
+  "brent_px": 88.23,
+  "gas": -12.0,
+  "gas_px": 2.763,
   "act": [
    "Nhựa"
   ],
