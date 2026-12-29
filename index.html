@@ -952,7 +952,8 @@ function drawBig() {
   const ys = B.length ? Object.keys(B[0].yrs) : [];
   const put = (s, o) => { const x = M.get(s); if (!x || (o.rank < x.rank)) M.set(s, {...(x || {}), ...o, big: (x && x.big) || o.big}); else if (o.big) x.big = o.big; };
   for (const e of d.ev) if (e.ex >= today && !e.rk && !(e.fl && e.fl.length > 1) && e.val >= (d.rule.val || 0.5)) put(e.s, {s: e.s, ex: e.ex, d: e.d, px0: e.px, rank: 0, kind: 'Đã có lịch', board: e.board, val: e.val});
-  for (const u of TIN.upc || []) put(u.s, {s: u.s, ex: u.ex || null, lo: u.ex ? null : null, d: u.d, px0: u.px, rank: u.sure ? 1 : 2, kind: u.sure ? 'Nghị quyết' : u.kd || 'Dự kiến', nb: u.nb, src: u.src, when: u.when, board: u.board});
+  const BF = new Set(B.filter((c) => c.fc).map((c) => c.s));   // hai số đoán cho một mã thì lấy số của bảng cổ tức (DVP 29/12/2026: số đoán cũ 3.000đ đè lên làm mất mã)
+  for (const u of TIN.upc || []) if (u.sure || !BF.has(u.s)) put(u.s, {s: u.s, ex: u.ex || null, lo: u.ex ? null : null, d: u.d, px0: u.px, rank: u.sure ? 1 : 2, kind: u.sure ? 'Nghị quyết' : u.kd || 'Dự kiến', nb: u.nb, src: u.src, when: u.when, board: u.board});
   const vd = new Set((d.void || []).map((v) => v.s));
   for (const c of B) {
     const o = c.nx ? {s: c.s, ex: c.nx.ex, d: c.nx.d, rank: 0, kind: 'Đã có lịch'} : c.fc && !vd.has(c.s) ? {s: c.s, ex: c.fc.mid, d: c.fc.d, rank: 2, kind: c.fc.k || 'Dự kiến', nb: c.fc.nb,
