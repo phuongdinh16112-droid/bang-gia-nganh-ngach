@@ -7,7 +7,9 @@ from doi_soat import doi_soat, bang, no_vay, LC
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "mo.json")
 BUOC = ["doi_soat", "so_huu", "huy", "tin", "lai", "tien", "no", "loang", "gia", "khop"]
 CHAN = ("doi_soat", "huy", "so_huu")   # cờ ở ba bước này là chặn: không được đưa vào Canh mua. Khớp lệnh thấp chỉ cảnh báo (chủ trang cho mã thanh khoản thấp vào Canh mua)
-KEY = re.compile(r"(?i)đại chúng|chào bán|riêng lẻ|phát hành|tăng vốn|thoái vốn|xử phạt|truy thu|vi phạm|khởi tố|thanh tra|kiểm toán|cổ tức|bất thường|đăng ký (mua|bán)|đã (mua|bán)|trúng|dự án|giấy phép|từ nhiệm|miễn nhiệm|chậm|đính chính")
+KEY = re.compile(r"(?i)đại chúng|chào bán|riêng lẻ|phát hành|tăng vốn|thoái vốn|xử phạt|truy thu|vi phạm|khởi tố|thanh tra|kiểm toán|cổ tức|bất thường|đăng ký (mua|bán)|đã (mua|bán)|trúng|dự án|giấy phép|từ nhiệm|miễn nhiệm|chậm|đính chính|bảo đảm|thế chấp|bảo lãnh|cho vay|bên liên quan|người có liên quan|nội dung.{0,12}nghị quyết")
+KIN = re.compile(r"(?i)nội dung.{0,12}nghị quyết|nghị quyết (hđqt|hội đồng quản trị)( số [\w/.,\- ]+)?( ngày [\d./ ]+)?\s*$")   # tiêu đề không nói bên trong có gì (VPL 28/12/2026: ba nghị quyết là đem tài sản bảo đảm 5.595 tỷ trái phiếu của Vinhomes)
+GIUP = re.compile(r"(?i)(bảo đảm|thế chấp|bảo lãnh|cho vay).{0,80}(trái phiếu|nghĩa vụ|khoản vay|công ty)")
 AN = re.compile(r"(?i)khởi tố|tạm giam|bị bắt|từ chối (kiểm toán|đưa ra ý kiến)|không đưa ra ý kiến")   # lãnh đạo vướng vòng lao lý hay kiểm toán từ chối trong một năm: chặn (TV1 29/12/2026: chủ tịch bị bắt, Big4 từ chối kiểm toán mà máy mổ báo "không có tin xấu")
 T = lambda: (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date()
 def web(u): return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read().decode("utf-8", "replace")
@@ -20,7 +22,7 @@ def so_huu(s):
     return t, "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết" if L[0][0] > 90 else None
 def tin(s):
     t = web(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=60&Type=1"); lo = (T() - datetime.timedelta(days=150)).isoformat()
-    return [(d, x) for d, x in (("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="([^"]*)"', t, re.S)) if d >= lo and KEY.search(x)]
+    return [(d, x) for d, x in (("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="([^"]*)"', t, re.S)) if d >= lo and (KEY.search(x) or KIN.search(x))]
 def an(s):
     lo, L = (T() - datetime.timedelta(days=365)).isoformat(), []
     for p in (1, 2, 3):
@@ -50,6 +52,9 @@ def mo(s):
         t["tin"] = f"{len(R['tin'])} tin phải mở bản gốc:" + "".join(f"\n      {d} {x[:150]}" for d, x in R["tin"][:25])
         x = [y for _, y in R["tin"] if re.search(r"(?i)đại chúng", y) and re.search(r"(?i)không|chưa|điều kiện", y)]
         if x: c["huy"] = c.get("huy") or x[0][:140]
+        g_, k_ = [f"{d} {y[:90]}" for d, y in R["tin"] if GIUP.search(y)], [f"{d} {y[:90]}" for d, y in R["tin"] if KIN.search(y)]
+        if g_: c["tin"] = ("bảo lãnh cho công ty con, xem đang nắm bao nhiêu phần trăm: " if "công ty con" in g_[0].lower() else "đem tài sản hoặc tiền giúp công ty khác: ") + g_[0]
+        elif k_: c["tin"] = "tiêu đề không nói nội dung, phải mở đọc: " + " · ".join(k_[:3])
     B, I, C, ty = bang(s, k, 8)
     if I and B and (I[0].get("15") or {}):
         i, b, l = (lambda x: I[0].get(x) or {}), (lambda x: B[0].get(x) or {}), (lambda x: ((C[0].get(LC[ty][x]) if C and x in LC[ty] else None) or {}))
