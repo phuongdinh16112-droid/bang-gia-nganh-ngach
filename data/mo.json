@@ -175,6 +175,21 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "TMB": {
+  "co": {
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 73% lãi quý: tách từng nguồn",
+   "loang": "đang hoặc sắp bán thêm cổ phiếu: TMB: Phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu và ngày đăng ký cuối cùng để thực hiện quy",
+   "no": "nợ vay trừ tiền gấp 2,8 lần vốn",
+   "so_huu": "số cổ đông vô lý, phải đối chiếu báo cáo quản trị"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": [],
+  "tay": {
+   "so_huu": "29/12/2026: TKV giữ 28.628.279 trên 42.450.000 cổ phiếu sau khi chia thưởng 100:183 = 67,4%; CafeF chia nhầm cho 15 triệu cổ phiếu cũ nên ra 190,9%"
+  }
+ },
  "VCP": {
   "co": {},
   "d": "2026-12-29",
