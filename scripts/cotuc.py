@@ -44,6 +44,9 @@ def main():
         for s, v, y, l in Z: print(f"BỎ SÓT {s}: đợt cùng kỳ {v:.0f}đ = {y:.1f}% giá, khớp {'chưa rõ' if l is None else f'{l:.1f} tỷ'}, bảng không có"); n += 1
         print(f"đối chiếu ngoài: {m} mã chia từ 5% không có trong bảng, {len(Z)} mã khớp từ 2 tỷ")
     except Exception as e: print("chưa đối chiếu được phần bỏ sót:", type(e).__name__, e); n += 1
+    if "kh" not in S: print("chưa có danh sách mã chia từ 10% bị loại, phải chạy Tính lại toàn bộ"); n += 1
+    for x in S.get("kh") or []:   # mã chia lớn mà bộ lọc loại: Não đọc giấy tờ rồi ghi vào sổ (có "them" thì lên bảng, "Bỏ: ..." thì thôi nhắc)
+        if x["s"] not in C: print(f"BỊ LOẠI {x['s']}: 12 tháng chia {x['ttm']:.0f}đ = {x['dy']}% giá, {x['ly']}, chưa đọc"); n += 1
     A = rj("scout.json")   # bộ đọc văn bản ghi "chưa chắc" thì não phải mở bản gốc trong ngày (PMC 28/12/2026 nằm đó một ngày không ai đọc)
     for x in (A.get("sot") or []) + (A.get("ep") or []):
         if x["d"] > (D.date.today() - D.timedelta(days=5)).isoformat() and C.get(x["s"], {}).get("xem", "") < x["d"]: print(f"{x['s']}: máy đọc chưa chắc, phải mở bản gốc: {x['d']} {x['t'][:110]}"); n += 1

@@ -207,6 +207,20 @@ if FULL:
                        "d": max(grp, key=lambda w: (w[1], w[0]))[2]}   # số tiền lấy lần trả gần nhất, không lấy mức giữa các năm (29/12/2026: 2.629 đợt, khi cổ tức giảm dần mức giữa đoán cao hơn thật 58% số lần, lần gần nhất 21%)
         big.append({**c, "val": h["val"], "fl": flags.get(c["s"]), "nx": nx.get(c["s"]), "fc": fcx, "board": c["s"] in SYMS})
     big.sort(key=lambda c: -min(c["dyT"], c["dy3"] * 1.5))
+    # Chia từ 10% giá trong 12 tháng mà không vào bảng: ghi kèm lý do để Não mở giấy tờ (29/12/2026: TRC, HPA, MSH bị loại im lặng). Chỉ để đọc, không hiện trang.
+    ro = {}
+    for s, evs in by.items():
+        t_ = sum(v for d, v in evs.items() if d > c12)
+        if Q.get(s) and t_ / Q[s] * 100 >= 10 and s not in {c["s"] for c in big}: ro[s] = t_
+    with ThreadPoolExecutor(8) as ex: H5 = dict(ex.map(hist, sorted(set(ro) - set(H3))))
+    H5.update(H3); kh = []; cs_ = {c["s"] for c in cand}
+    for s, t_ in ro.items():
+        h = H5.get(s)
+        if not h: print("chia lớn mà không đủ phiên khớp:", s); continue
+        if h["val"] < 0.3: continue
+        ly = "chưa đủ 3 trên 4 năm chia" if s not in cs_ else "nhiều hơn một cờ xấu: " + ", ".join(flags.get(s) or []) if len(flags.get(s) or []) > 1 else "khớp ít"
+        kh.append({"s": s, "ttm": t_, "dy": round(t_ / Q[s] * 100, 1), "val": h["val"], "ly": ly})
+    kh.sort(key=lambda c: -c["dy"])
     # ---- PP1: điểm mua theo lịch công bố các năm trước (backtest 2016–2026, ngày công bố thật HOSE/CafeF) ----
     # Mã trả cổ tức tiền >= 5% giá cùng mùa 2 năm liền: mua từ 10 phiên trước ngày dự kiến công bố (= ngày công bố năm trước + 1 năm),
     # có tin thì giữ như PP1 thường; quá 5 phiên chưa có tin thì bán. Chỉ dùng chỗ trống, tối đa 1 mã chưa công bố (trang + alert.py).
@@ -240,6 +254,7 @@ if FULL:
 
 else:
     plan, big, pre, void = prev.get("fc", []), prev.get("big", []), prev.get("pre", []), prev.get("void", [])
+    kh = prev.get("kh", [])
     print("dùng lại lịch dự kiến + cổ tức khủng từ lần chạy sáng")
 # Đã đọc nghị quyết, kế hoạch cổ tức bản gốc thì dùng số đó thay cho số đoán (data/cotuc.json, bỏ khi đợt đó đã chốt xong)
 try:
@@ -285,7 +300,7 @@ try:
     print("nguy cơ huỷ niêm yết:", RK)
 except Exception as e: print("lọc nguy cơ huỷ lỗi", e)
 json.dump({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-           "rule": {"dy": 5, "val": 2, "flags": 1, "win": 10, "min": 6, "run": 5, "pre": 0}, "ev": out, "fc": plan, "big": big, "bonus": bonus, "pre": pre, "void": void},
+           "rule": {"dy": 5, "val": 2, "flags": 1, "win": 10, "min": 6, "run": 5, "pre": 0}, "ev": out, "fc": plan, "big": big, "bonus": bonus, "pre": pre, "void": void, "kh": kh},
           open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 if FULL: print("cổ tức khủng:", [(c["s"], c["dyT"], c["dy3"], c["spike"]) for c in big])
 ok = [x for x in out if x["dy"] >= 5 and x["val"] >= 0.5]

@@ -397,5 +397,85 @@
   "xem": "2026-12-29",
   "nb": "Bỏ: đã trả đủ cho năm 2026",
   "ng": "Đại hội tháng 5/2026: kế hoạch 2026 chia 7%, đã trả 700đ ngày 05/11/2026. Tháng 1/2027 không có đợt nào"
+ },
+ "DGC": {
+  "d": 0,
+  "k": "Dự kiến",
+  "lo": "2027-12-01",
+  "hi": "2027-12-01",
+  "mid": "2027-12-01",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: đang có vụ án",
+  "ng": "12 tháng chia 8.000đ nhưng lãnh đạo dính vụ án hình sự"
+ },
+ "TMB": {
+  "d": 0,
+  "k": "Dự kiến",
+  "lo": "2027-12-01",
+  "hi": "2027-12-01",
+  "mid": "2027-12-01",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: đã chia xong khoản lãi treo",
+  "ng": "Đợt 24.142đ chốt 22/12/2026 là chia một lần theo kết luận thanh tra"
+ },
+ "VHM": {
+  "d": 0,
+  "k": "Dự kiến",
+  "lo": "2027-12-01",
+  "hi": "2027-12-01",
+  "mid": "2027-12-01",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: chia lớn một lần",
+  "ng": "6.000đ trả 29/06/2026, trước thưởng 1:1; từ 2018 tới nay chỉ chia tiền năm 2019, 2021, 2022, 2026"
+ },
+ "MSR": {
+  "d": 0,
+  "k": "Dự kiến",
+  "lo": "2027-12-01",
+  "hi": "2027-12-01",
+  "mid": "2027-12-01",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: chia bằng tiền vay",
+  "ng": "Năm 2026 chia khoảng 6.600 tỷ, tiền kinh doanh 9 tháng 1.270 tỷ, nợ vay tăng thêm 3.444 tỷ"
+ },
+ "SIP": {
+  "d": 0,
+  "k": "Dự kiến",
+  "lo": "2027-12-01",
+  "hi": "2027-12-01",
+  "mid": "2027-12-01",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: mức lớn chỉ có một lần",
+  "ng": "4.500đ ngày 19/11/2026 cho năm 2026, đại hội duyệt tối thiểu 10%; hai năm trước mỗi đợt chỉ 600-1.000đ. Tiền kinh doanh quý 3 âm 462 tỷ"
+ },
+ "NDN": {
+  "d": 0,
+  "k": "Dự kiến",
+  "lo": "2027-12-01",
+  "hi": "2027-12-01",
+  "mid": "2027-12-01",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: lãi từ đầu tư cổ phiếu, quý 3 lỗ",
+  "ng": "700đ ngày 28/09/2026; tiền và đầu tư ngắn hạn 841 tỷ, không vay, nhưng lãi gộp mỗi quý chỉ 3 tỷ, quý 3 lỗ 10 tỷ; khớp 0,5 tỷ"
+ },
+ "VOS": {
+  "d": 0,
+  "k": "Dự kiến",
+  "lo": "2027-12-01",
+  "hi": "2027-12-01",
+  "mid": "2027-12-01",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: tiền để đóng 2 tàu",
+  "ng": "900đ ngày 01/10/2026; tháng 4/2026 duyệt đóng 2 tàu dầu hơn 100 triệu USD, tiền kinh doanh 4 quý âm 91 tỷ"
+ },
+ "DVV": {
+  "d": 0,
+  "k": "Dự kiến",
+  "lo": "2027-12-01",
+  "hi": "2027-12-01",
+  "mid": "2027-12-01",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: mới lên sàn, chưa có nếp chia",
+  "ng": "Lên HOSE 02/11/2026, tạm ứng 2.500đ ngày 11/11/2026; quý 3 lãi 111,6 tỷ; khớp 0,9 tỷ"
  }
 }
