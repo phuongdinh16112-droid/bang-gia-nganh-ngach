@@ -1,0 +1,61 @@
+{
+ "CAP": {
+  "d": 3200,
+  "k": "Đã duyệt",
+  "lo": "2027-03-18",
+  "hi": "2027-05-14",
+  "mid": "2027-04-15",
+  "xem": "2026-12-29",
+  "nb": "Chờ ngày chốt",
+  "ng": "Nghị quyết đại hội 30/11/2026: 32% bằng tiền, 48,86 tỷ, trả trong 2027"
+ },
+ "CAT": {
+  "d": 1000,
+  "k": "Kế hoạch",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: tiền kinh doanh âm, nợ tăng",
+  "ng": "Nghị quyết đại hội 2026: cả năm 15%, đã tạm ứng 5% ngày 04/06/2026, còn 10%"
+ },
+ "LIX": {
+  "d": 1500,
+  "k": "Kế hoạch",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: tiền về chỉ 13% lãi",
+  "ng": "Nghị quyết đại hội 24/04/2026 điều 6: cổ tức 2026 15%"
+ },
+ "THT": {
+  "d": 600,
+  "k": "Kế hoạch",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: khớp quá ít, nợ nhiều",
+  "ng": "Tờ trình đại hội 2026: kế hoạch cổ tức 2026 6%"
+ },
+ "VTO": {
+  "d": 1000,
+  "k": "Kế hoạch",
+  "xem": "2026-12-29",
+  "nb": "Chờ họp mua tàu 08/01",
+  "ng": "Biên bản đại hội 23/04/2026: kế hoạch cổ tức 2026 nâng từ 9% lên 10%"
+ },
+ "DRC": {
+  "d": 500,
+  "k": "Dự kiến",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: Tổng giám đốc cũ bị khởi tố",
+  "ng": "Đại hội 2026 không ghi mức, lấy lần trả gần nhất 03/06/2026"
+ },
+ "VCS": {
+  "d": 2000,
+  "k": "Dự kiến",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: lãi giảm, tháng 12 không chia",
+  "ng": "Đại hội 2026 giao HĐQT quyết mức tạm ứng, lấy lần trả gần nhất 22/06/2026"
+ },
+ "DDV": {
+  "d": 700,
+  "k": "Dự kiến",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: lãi quý 3 giảm 95%",
+  "ng": "Đại hội 2026 chỉ giao HĐQT quyết. Tự ước: năm 2025 chia 39% lãi, lãi 9 tháng 2026 là 256 tỷ trên 146 triệu cổ"
+ }
+}

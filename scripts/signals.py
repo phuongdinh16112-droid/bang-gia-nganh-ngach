@@ -203,7 +203,7 @@ if FULL:
             ny = len({w[1] for w in grp})
             if ny >= 2:
                 fcx = {"lo": grp[0][0].isoformat(), "hi": grp[-1][0].isoformat(), "mid": grp[len(grp) // 2][0].isoformat(), "ny": ny,
-                       "d": round(statistics.median(w[2] for w in grp))}
+                       "d": max(grp, key=lambda w: (w[1], w[0]))[2]}   # số tiền lấy lần trả gần nhất, không lấy mức giữa các năm (29/12/2026: 2.629 đợt, khi cổ tức giảm dần mức giữa đoán cao hơn thật 58% số lần, lần gần nhất 21%)
         big.append({**c, "val": h["val"], "fl": flags.get(c["s"]), "nx": nx.get(c["s"]), "fc": fcx, "board": c["s"] in SYMS})
     big.sort(key=lambda c: -min(c["dyT"], c["dy3"] * 1.5))
     # ---- PP1: điểm mua theo lịch công bố các năm trước (backtest 2016–2026, ngày công bố thật HOSE/CafeF) ----
@@ -240,6 +240,16 @@ if FULL:
 else:
     plan, big, pre, void = prev.get("fc", []), prev.get("big", []), prev.get("pre", []), prev.get("void", [])
     print("dùng lại lịch dự kiến + cổ tức khủng từ lần chạy sáng")
+# Đã đọc nghị quyết, kế hoạch cổ tức bản gốc thì dùng số đó thay cho số đoán (data/cotuc.json, bỏ khi đợt đó đã chốt xong)
+try:
+    CT_ = json.load(open("data/cotuc.json"))
+    for L_ in (plan, [{"s": c_["s"], "_": c_["fc"]} for c_ in big if c_.get("fc")]):
+        for x in L_:
+            z, f_ = CT_.get(x["s"]), x.get("_", x)
+            if not z or any(c_["s"] == x["s"] and c_["last"] > z["xem"] for c_ in big): continue
+            f_.update({k_: z[k_] for k_ in ("d", "k", "nb", "lo", "hi", "mid") if k_ in z})
+            if "dy" in f_ and f_.get("px"): f_["dy"] = round(f_["d"] / f_["px"] * 100, 2)
+except Exception as e: print("đọc sổ cổ tức lỗi", e)
 # Sàn hiện tại lấy trực tiếp từ bảng giá VPS (mã chuyển sàn, như HNX -> HOSE từ 28/12/2026, cập nhật ngay; VNDirect có thể chậm)
 try:
     sy_ = sorted({x["s"] for L_ in (out, bonus, pre) for x in L_ if isinstance(x, dict) and x.get("s")})

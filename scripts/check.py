@@ -88,6 +88,16 @@ def run(now=None):
     try:
         import khuyen; o += khuyen.loi()   # mã canh mua phải đủ tám bước
     except Exception as e: o.append(f"bộ chặn khuyến nghị lỗi {e}")
+    try:   # bảng cổ tức sắp tới: một đợt đoán không được lớn hơn cả 12 tháng qua khi chưa đọc giấy tờ (CAP, DRC 29/12/2026)
+        CT, SG = rj("cotuc.json"), rj("signals.json"); T_ = add(today, 130)
+        for c in SG.get("big") or []:
+            f = c.get("fc") or {}
+            if not f or c["s"] in CT: continue
+            if f["d"] > c["ttm"] * 1.02 and f["mid"] <= T_: o.append(f"{c['s']}: cổ tức dự kiến {f['d']:.0f}đ lớn hơn cả 12 tháng qua {c['ttm']:.0f}đ, chưa có giấy tờ")
+        for s_, z in CT.items():
+            for c in SG.get("big") or []:
+                if c["s"] == s_ and c.get("fc") and c["last"] <= z["xem"] and c["fc"]["d"] != z["d"]: o.append(f"{s_}: trang ghi cổ tức {c['fc']['d']:.0f}đ, giấy tờ ghi {z['d']}đ")
+    except Exception as e: o.append(f"bộ soát bảng cổ tức lỗi {e}")
     try:
         import khoa; o += khoa.loi()
     except Exception as e: o.append(f"bộ khoá luật lỗi {e}")
