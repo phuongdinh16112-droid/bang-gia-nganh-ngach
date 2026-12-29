@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T14:52:32Z",
+ "at": "2026-12-29T14:59:27Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.55,
-  "c20": -9.9,
+  "px": 88.27,
+  "c20": -10.2,
   "ma50": false
  },
  "vni": {
@@ -476,9 +476,9 @@
  ],
  "hh": {
   "brent": -10.0,
-  "brent_px": 88.46,
-  "gas": -11.7,
-  "gas_px": 2.774,
+  "brent_px": 88.47,
+  "gas": -11.3,
+  "gas_px": 2.786,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -9,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
