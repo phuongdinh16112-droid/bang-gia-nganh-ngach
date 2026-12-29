@@ -116,6 +116,10 @@ def mo(s):
     r = {"d": T().isoformat(), "q": t.get("quy"), "thieu": [b for b in BUOC if b not in t], "co": {b: x for b, x in c.items() if x}}
     print(f"\n===== {s} · {r['q']}")
     for b in BUOC: print(f"  [{'THIẾU' if b not in t else 'CỜ' if c.get(b) else 'ok'}] {b}: {t.get(b, 'không lấy được, phải tự mở báo cáo')}" + (f"\n      >> {c[b]}" if c.get(b) else ""))
+    for h in json.load(open("data/ho.json"))["nha"]:   # cùng nhà với ai: số là mức đi cùng nhau trong ngày sau khi trừ VN-Index, từ 2022 (cặp bất kỳ 0,07)
+        if s in h["ma"]:
+            w = {(a if b == s else b): v for (a, b), v in ((x[0].split("-"), x[1]) for x in h["cap"]) if s in (a, b)}
+            print(f"  Cùng nhà {h['n']}: " + ", ".join(m + (f" {vn(w[m], 2)}{' đi rất sát, coi như một lệnh' if w[m] >= .4 else ''}" if m in w else " chưa đủ số") for m in h["ma"] if m != s))
     print("  Tự trả lời: lãi từ đâu và có lặp lại không · tiền có tới tay cổ đông không · lãi giữ lại là tiền thật không · giấy tờ gốc nói gì khác lời khen · mua giá nào, sai ở đâu")
     return r
 def thieu():   # check.py gọi: mã Não đang canh phải có hồ sơ đủ bước và không dính cờ chặn
