@@ -1,8 +1,8 @@
 {
-"at": "2026-12-29T02:20:12Z",
+"at": "2026-12-29T02:23:49Z",
 "s": {
 "gia": {
-"at": "2026-12-29T02:20:08Z",
+"at": "2026-12-29T02:23:45Z",
 "n": "96 mã"
 },
 "nen": {
@@ -14,15 +14,15 @@
 "n": "25 tin 24 giờ · 23 mã có tin đáng chú ý"
 },
 "san": {
-"at": "2026-12-29T01:53:00Z",
-"n": "1699 mã · 97 văn bản ĐHCĐ/HĐQT 10 ngày · 6 mã có cổ tức/thưởng lớn bất thường · 30 giao dịch tổ chức/nội bộ"
+"at": "2026-12-29T02:17:05Z",
+"n": "1699 mã · 173 văn bản ĐHCĐ/HĐQT 10 ngày · 6 mã có cổ tức/thưởng lớn bất thường · 30 giao dịch tổ chức/nội bộ"
 },
 "pt": {
-"at": "2026-12-29T01:53:14Z",
+"at": "2026-12-29T02:17:20Z",
 "n": "mổ xẻ 167 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-29T02:20:12Z",
+"at": "2026-12-29T02:23:49Z",
 "n": "Phòng Tin, 2 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -38,13 +38,13 @@
 "n": "Brent 88.52 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-29T02:20:12Z",
+"at": "2026-12-29T02:23:49Z",
 "n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-29T02:20:12Z",
+"at": "2026-12-29T02:23:49Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
