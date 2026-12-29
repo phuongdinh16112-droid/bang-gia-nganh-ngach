@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T10:31:22Z",
+ "at": "2026-12-29T11:06:40Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.8,
-  "c20": -9.6,
+  "px": 88.46,
+  "c20": -10.0,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Phát triển thành phố Cần Thơ theo 2 cực, 6 phân vùng",
+   "u": "https://cafef.vn/phat-trien-thanh-pho-can-tho-theo-2-cuc-6-phan-vung-188261229160126911.chn"
+  },
   {
    "t": "Đúng ngày 6/1/2027, siêu dự án năng lượng 57.000 tỷ đồng tại miền Trung Việt Nam sẽ chính thức khởi công",
    "u": "https://cafef.vn/dung-ngay-6-1-2027-sieu-du-an-nang-luong-57000-ty-dong-tai-mien-trung-viet-nam-se-chinh-thuc-khoi-cong-188261229171941513.chn"
@@ -350,8 +354,8 @@
    "u": "https://cafef.vn/nha-may-nhiet-dien-na-duong-ii-hoa-luoi-dien-quoc-gia-188261227133858553.chn"
   },
   {
-   "t": "Làm việc đồng thời tại 2 công ty, đóng BHXH ở đâu?",
-   "u": "https://cafef.vn/lam-viec-dong-thoi-tai-2-cong-ty-dong-bhxh-o-dau-188261227133942644.chn"
+   "t": "Hội đồng An ninh Nga họp khẩn với ông Putin lúc 17h31, toàn bộ tư lệnh tề tựu: Điều gì diễn ra sau cánh cửa đóng kín?",
+   "u": "https://cafef.vn/hoi-dong-an-ninh-nga-hop-khan-voi-ong-putin-luc-17h31-toan-bo-tu-lenh-te-tuu-dieu-gi-dien-ra-sau-canh-cua-dong-kin-188261229144700819.chn"
   },
   {
    "t": "Nhập khẩu LNG của EU đạt mức cao kỷ lục trong tháng 12",
@@ -468,17 +472,13 @@
   {
    "t": "Điều gì khiến Tổng thống Mỹ Trump liên tiếp động binh?",
    "u": "https://cafef.vn/dieu-gi-khien-tong-thong-my-trump-lien-tiep-dong-binh-188261229073444069.chn"
-  },
-  {
-   "t": "Hàng tấn rác thải từ nước ngoài liên tiếp trôi dạt vào bờ biển Australia",
-   "u": "https://cafef.vn/hang-tan-rac-thai-tu-nuoc-ngoai-lien-tiep-troi-dat-vao-bo-bien-australia-188261229070917377.chn"
   }
  ],
  "hh": {
-  "brent": -9.7,
-  "brent_px": 88.79,
-  "gas": -12.0,
-  "gas_px": 2.763,
+  "brent": -9.9,
+  "brent_px": 88.51,
+  "gas": -12.2,
+  "gas_px": 2.758,
   "act": [
    "Nhựa"
   ],
@@ -491,18 +491,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (10 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (9 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Nghị sĩ Mỹ kêu gọi luận tội Tổng thống Trump sau cuộc tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -9,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 10,
+   "n": 9,
    "ex": "Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời mời tới hãng hàng không của Sun Group",
    "u": "https://cafef.vn/thu-tu-du-lich-hon-36000-ty-dong-mot-tinh-co-hai-san-bay-vua-gui-loi-moi-toi-hang-hang-khong-cua-sun-group-188261229141631455.chn",
    "plus": [
@@ -556,19 +556,6 @@
    "u": "https://cafef.vn/khoi-ngoai-bat-ngo-mua-rong-phien-vn-index-giam-16-diem-gom-manh-mot-co-phieu-bluechip-188261228152852265.chn",
    "plus": [],
    "minus": []
-  },
-  {
-   "th": "Dịch bệnh",
-   "n": 1,
-   "ex": "Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Quốc",
-   "u": "https://cafef.vn/tat-ca-nhung-dieu-can-biet-ve-3-ca-nhiem-mers-cov-moi-bi-an-o-trung-quoc-188261228135646167.chn",
-   "plus": [
-    "Dược phẩm"
-   ],
-   "minus": [
-    "Dịch vụ hàng không"
-   ],
-   "ch": "dịch lan rộng → du lịch, hàng không giảm ngay; dược, thiết bị y tế tăng cầu"
   }
  ]
 }
