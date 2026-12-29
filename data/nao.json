@@ -66,8 +66,8 @@
    "hi": 38.5,
    "tp": 46,
    "sl": 35,
-   "han": "2027-01-31",
-   "ok": true,
+   "han": "2027-02-26",
+   "ok": false,
    "ly": "Bán đá lãi kỷ lục, vừa trúng mỏ mới",
    "st": "canh",
    "last": "2026-12-29",
@@ -76,7 +76,9 @@
    "xs": [
     50,
     24
-   ]
+   ],
+   "cho": "chờ lãi quý 4",
+   "sua": "29/12, trước khi khớp: chuyển sang chờ báo cáo quý 4. Lãi 4 quý gấp 1,8 lần năm trước mà giá mất 42% từ đỉnh: 138 lần tương tự chỉ 35% có lãi sau 60 phiên"
   }
  ],
  "doc": [
@@ -237,6 +239,17 @@
    ],
    "d": "2026-12-28",
    "p": 38.4
+  },
+  {
+   "s": "BSR",
+   "q": "Q3/2026",
+   "v": "Chờ lãi quý 4",
+   "ly": [
+    "Giá gấp 3,2 lần lãi, nhưng đang là lãi đỉnh",
+    "Bán vốn trước 11/3/2027"
+   ],
+   "d": "2026-12-29",
+   "p": 17.85
   }
  ]
 }

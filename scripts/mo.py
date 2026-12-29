@@ -86,6 +86,8 @@ def mo(s):
             A = [x["Close"] / (x.get("AdjRatio") or 1) for x in q]; p = q[-1]["Close"]; l4 = S(me); gt = sorted(x["Volume"] * x["Close"] / 1e9 for x in q[-20:]); mc = p * sl / 1e9
             t["gia"] = f"giá {vn(p / 1000, 2)}, vốn hoá {vn(mc)} tỷ, gấp {vn(mc / l4, 1) if l4 > 0 else 'âm'} lần lãi 4 quý · 20 phiên {vn((A[-1] / A[-21] - 1) * 100)}%, 60 phiên {vn((A[-1] / A[-61] - 1) * 100)}% · cách đỉnh năm {vn((A[-1] / max(A) - 1) * 100)}%, trên đáy năm {vn((A[-1] / min(A) - 1) * 100)}%"
             c["gia"] = "đang rơi, chưa thấy đáy: thấp nhất 60 phiên" if A[-1] <= min(A[-60:]) * 1.01 else None
+            kt = [prev(P, j) for j in range(4, 8)]; l0 = sum(me[x] for x in kt) / 1e9 if all(me.get(x) is not None for x in kt) else None   # rẻ lúc lãi đỉnh: đo 29/12/2026, 2015–2026
+            if l0 is not None and l4 > 1.5 * max(l0, 1) and A[-1] <= .6 * max(A): c["gia"] = (c["gia"] + "; " if c["gia"] else "") + f"RẺ LÚC LÃI ĐỈNH: lãi 4 quý {vn(l4)} tỷ so với {vn(l0)} tỷ năm trước mà giá đã mất trên 40%. " + ("166 lần tương tự, sau 60 phiên chỉ 35% có lãi, ở giữa −11%" if l4 >= 2.5 * max(l0, 1) else "138 lần tương tự, sau 60 phiên chỉ 35% có lãi, ở giữa −6%") + ". P/E thấp không phải lý do mua, phải biết lãi quý tới"
             m = (gt[9] + gt[10]) / 2; t["khop"] = f"giữa 20 phiên {vn(m, 1)} tỷ mỗi phiên"; c["khop"] = "mỗi phiên khớp chưa tới 2 tỷ" if m < 2 else None
         t["quy"] = f"Q{P[1]}/{P[0]}"
     r = {"d": T().isoformat(), "q": t.get("quy"), "thieu": [b for b in BUOC if b not in t], "co": {b: x for b, x in c.items() if x}}
