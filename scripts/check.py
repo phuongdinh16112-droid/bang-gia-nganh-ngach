@@ -83,6 +83,9 @@ def run(now=None):
         if so: o.append(f"nhật ký kiểm định có {len(so)} lỗi: {so[0]}")
     except Exception as e: o.append(f"bộ soát nhật ký lỗi {e}")
     try:
+        import mo; o += mo.thieu()   # mã trong Canh mua của Não phải qua đủ đối soát
+    except Exception as e: o.append(f"bộ soát hồ sơ mổ lỗi {e}")
+    try:
         import khoa; o += khoa.loi()
     except Exception as e: o.append(f"bộ khoá luật lỗi {e}")
     return list(dict.fromkeys(o))

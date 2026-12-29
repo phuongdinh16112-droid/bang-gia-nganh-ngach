@@ -96,9 +96,10 @@
   {
    "s": "AMS",
    "q": "Q3/2026",
-   "v": "Đợi tiền bán hàng về",
+   "v": "Bỏ, đang bị Sở cảnh báo",
    "ly": [
-    "Lãi tăng nhưng 9 tháng tiền kinh doanh âm 736 tỷ"
+    "Kiểm toán ngoại trừ khoản góp 155 tỷ ở Myanmar, chưa trích lỗ",
+    "Tiền kinh doanh 9 tháng âm 736 tỷ"
    ]
   },
   {
@@ -151,10 +152,10 @@
   {
    "s": "OIL",
    "q": "Q3/2026",
-   "v": "Đợi thu được tiền",
+   "v": "Bỏ, đang bị Sở cảnh báo",
    "ly": [
-    "Lãi lên xuống theo giá dầu, quý 2 còn lỗ",
-    "Tiền kinh doanh quý 3 âm 3.855 tỷ, khách nợ 30.000 tỷ"
+    "Kiểm toán có ý kiến ngoại trừ",
+    "Tiền kinh doanh quý 3 âm 3.855 tỷ"
    ]
   },
   {

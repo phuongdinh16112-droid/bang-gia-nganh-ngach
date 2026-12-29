@@ -1,0 +1,107 @@
+# Não mổ một mã: gõ mã là chạy đủ mọi bước kiểm bắt buộc, in hồ sơ và cờ đỏ, ghi data/mo.json. Không ra lệnh, không đụng luật máy.
+# python3 scripts/mo.py MÃ [MÃ...] · check.py gọi thieu(): mã trong Canh mua của Não chưa qua đủ bước, hoặc dính cờ chặn, thì báo lỗi.
+import json, re, sys, os, html, datetime, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from review import prev, last, vn, get
+from doi_soat import doi_soat, bang, no_vay, LC
+F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "mo.json")
+BUOC = ["doi_soat", "so_huu", "huy", "tin", "lai", "tien", "no", "loang", "gia", "khop"]
+CHAN = ("doi_soat", "huy", "so_huu")   # cờ ở ba bước này là chặn: không được đưa vào Canh mua. Khớp lệnh thấp chỉ cảnh báo (chủ trang cho mã thanh khoản thấp vào Canh mua)
+KEY = re.compile(r"(?i)đại chúng|chào bán|riêng lẻ|phát hành|tăng vốn|thoái vốn|xử phạt|truy thu|vi phạm|khởi tố|thanh tra|kiểm toán|cổ tức|bất thường|đăng ký (mua|bán)|đã (mua|bán)|trúng|dự án|giấy phép|từ nhiệm|miễn nhiệm|chậm|đính chính")
+T = lambda: (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date()
+def web(u): return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read().decode("utf-8", "replace")
+def so_huu(s):
+    d = (json.loads(web(f"https://cafef.vn/du-lieu/Ajax/PageNew/CoCauSoHuu.ashx?Symbol={s}")).get("Data") or {}).get("CoDongSoHuu") or []
+    L = sorted(((float((x["AssetRate"] or "0").replace(",", ".")), x["Name"], x["UpdatedDate"]) for x in d), reverse=True)
+    if not L: return "chưa có số cổ đông, phải mở báo cáo quản trị", None
+    t = f"lớn nhất {L[0][1]} {vn(L[0][0], 1)}%, các cổ đông lớn cộng lại {vn(sum(x[0] for x in L), 1)}% (cập nhật {L[0][2]})"
+    if sum(x[0] for x in L) > 100: return t, "số cổ đông vô lý, phải đối chiếu báo cáo quản trị"
+    return t, "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết" if L[0][0] > 90 else None
+def tin(s):
+    t = web(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=60&Type=1"); lo = (T() - datetime.timedelta(days=150)).isoformat()
+    return [(d, x) for d, x in (("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="([^"]*)"', t, re.S)) if d >= lo and KEY.search(x)]
+def mo(s):
+    k, t, c = last(T()), {}, {}   # t: chữ từng bước · c: cờ đỏ từng bước
+    with ThreadPoolExecutor(8) as ex:
+        fx = {}; fx["f"] = ex.submit(get, f"https://www.fireant.vn/api/Data/Finance/LastestFinancialInfo?symbol={s}")
+        fx["q"] = ex.submit(get, f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={s}&startDate={(T() - datetime.timedelta(days=366)).isoformat()}&endDate={T().isoformat()}")
+        fx["sh"], fx["tin"] = ex.submit(so_huu, s), ex.submit(tin, s)
+        R = {}
+        for n, r in fx.items():
+            try: R[n] = r.result()
+            except Exception as e: R[n] = None; print("lỗi nguồn", s, n, repr(e)[:80])
+    if R["sh"]: t["so_huu"], c["so_huu"] = R["sh"]
+    try:
+        from risk import risk
+        z = risk([s]).get(s); t["huy"], c["huy"] = (f"{z[0]}: {z[1]}", z[1]) if z else ("không có tin cảnh báo, kiểm soát, đình chỉ trong một năm", None)
+    except Exception as e: print("lỗi risk", repr(e)[:80])
+    if R["tin"] is not None:
+        t["tin"] = f"{len(R['tin'])} tin phải mở bản gốc:" + "".join(f"\n      {d} {x[:150]}" for d, x in R["tin"][:25])
+        x = [y for _, y in R["tin"] if re.search(r"(?i)đại chúng", y) and re.search(r"(?i)không|chưa|điều kiện", y)]
+        if x: c["huy"] = c.get("huy") or x[0][:140]
+    B, I, C, ty = bang(s, k, 8)
+    if I and B and (I[0].get("15") or {}):
+        i, b, l = (lambda x: I[0].get(x) or {}), (lambda x: B[0].get(x) or {}), (lambda x: ((C[0].get(LC[ty][x]) if C and x in LC[ty] else None) or {}))
+        pt = i("15"); P = max(pt); ks = [prev(P, j) for j in range(7)][::-1]; k4 = ks[-4:]
+        J = lambda v: " ".join(vn(v[x] / 1e9) if v.get(x) is not None else "–" for x in ks); S = lambda v: sum(v.get(x) or 0 for x in k4) / 1e9
+        dt, lg, me = i("3"), i("5"), i("21") or i("19"); bg = {x: lg[x] / dt[x] * 100 for x in ks if dt.get(x) and lg.get(x) is not None}
+        t["lai"] = f"7 quý tới Q{P[1]}/{P[0]} (tỷ) · doanh thu {J(dt)} · lãi gộp {J(lg)} · biên gộp " + " ".join(vn(v, 1) for v in bg.values()) + f" · lãi công ty mẹ {J(me)}"
+        w = []; g1, g2 = bg.get(P), bg.get(prev(P))
+        if g1 is not None and g2 and g1 < .8 * g2: w.append(f"biên gộp tụt từ {vn(g2, 1)} xuống {vn(g1, 1)}%")
+        ngoai = sum(i(n).get(P) or 0 for n in ("6", "8", "14"))
+        if pt[P] > 0 and ngoai >= .3 * pt[P]: w.append(f"tài chính, liên kết, khoản khác bằng {vn(ngoai / pt[P] * 100)}% lãi quý: tách từng nguồn")
+        c["lai"] = "; ".join(w) or None
+        if C:
+            cf, ts, kh, ct = l("kd"), l("ts"), l("kh"), l("ct"); t["tien"] = f"tiền kinh doanh {J(cf)}, 4 quý {vn(S(cf))} trên lãi trước thuế {vn(S(pt))} · mua sắm, xây dựng 4 quý {vn(S(ts))}, cả mua công ty và gửi tiền {vn(S(l("dt")))} · khấu hao {J(kh)} · cổ tức trả 4 quý {vn(S(ct))}"
+            w = [f"tiền kinh doanh chỉ bằng {vn(S(cf) / S(pt) * 100)}% lãi"] if S(pt) > 0 and S(cf) < .5 * S(pt) else []
+            nam = [x for x in ks if x[0] == P[0]]; cu = [(x[0] - 1, x[1]) for x in nam]   # khấu hao so luỹ kế từ đầu năm, vì số từng quý hay bị công ty sửa
+            if all(kh.get(x) is not None for x in nam + cu) and all(pt.get(x) is not None for x in cu):
+                dp, dk = sum(pt[x] for x in nam) - sum(pt[x] for x in cu), sum(kh[x] for x in cu) - sum(kh[x] for x in nam)
+                if dp > 0 and dk >= .25 * dp: w.append(f"từ đầu năm khấu hao bớt {vn(dk / 1e9)} tỷ, bằng {vn(dk / dp * 100)}% phần lãi tăng: chỉ được một nấc" if dk < dp else f"từ đầu năm khấu hao bớt {vn(dk / 1e9)} tỷ, nhiều hơn cả phần lãi tăng {vn(dp / 1e9)} tỷ")
+            if S(ct) < 0 and -S(ct) > max(S(cf) + S(ts), 0): w.append("cổ tức trả nhiều hơn tiền dư sau đầu tư")
+            c["tien"] = "; ".join(w) or None
+        no, von, tien_ = no_vay(B, P) / 1e9, (b("302").get(P) or 0) / 1e9, ((b("10101").get(P) or 0) + (b("10102").get(P) or 0)) / 1e9
+        t["no"] = f"nợ vay {vn(no)} tỷ, tiền và tiền gửi {vn(tien_)} tỷ, vốn chủ {vn(von)} tỷ · phải thu {J(b('10103'))} · tồn kho {J(b('10104'))}"
+        c["no"] = f"nợ vay trừ tiền gấp {vn((no - tien_) / von, 1)} lần vốn" if von > 0 and no - tien_ > von else "vốn chủ âm" if von <= 0 else None
+        cp = b("3020101"); u, v = cp.get(P), cp.get(prev(P, 4))
+        if R["tin"] is not None:
+            ph = [y for _, y in R["tin"] if re.search(r"(?i)chào bán|riêng lẻ|phát hành thêm|tăng vốn", y) and not re.search(r"(?i)trái phiếu|esop|người lao động|đang sở hữu|sở hữu ra công chúng", y)]
+            t["loang"] = (f"vốn góp một năm {vn(v / 1e9)} → {vn(u / 1e9)} tỷ" if u and v else "chưa đọc được vốn góp") + (f" · {len(ph)} tin bán thêm cổ phiếu" if ph else "")
+            c["loang"] = f"vốn góp tăng {vn((u / v - 1) * 100)}% trong một năm" if u and v and u / v > 1.2 else f"đang hoặc sắp bán thêm cổ phiếu: {ph[0][:110]}" if ph else None
+        ds = doi_soat(s, k); gg = ds.get("goc") or {}
+        t["doi_soat"] = f"{len(ds['ok'])} phép so khớp · bản PDF công ty nộp khớp {gg.get('thay', 0)}/{gg.get('tong', 0)} số" + "".join(f"\n      phải đọc: {x}" for x in ds["xem"]); c["doi_soat"] = "; ".join(ds["sai"]) or None
+        q = sorted((x for x in R["q"] or [] if x.get("Close")), key=lambda x: x["Date"]); sl = (R["f"] or {}).get("SharesOutstanding")
+        if len(q) > 60 and sl:
+            A = [x["Close"] / (x.get("AdjRatio") or 1) for x in q]; p = q[-1]["Close"]; l4 = S(me); gt = sorted(x["Volume"] * x["Close"] / 1e9 for x in q[-20:]); mc = p * sl / 1e9
+            t["gia"] = f"giá {vn(p / 1000, 2)}, vốn hoá {vn(mc)} tỷ, gấp {vn(mc / l4, 1) if l4 > 0 else 'âm'} lần lãi 4 quý · 20 phiên {vn((A[-1] / A[-21] - 1) * 100)}%, 60 phiên {vn((A[-1] / A[-61] - 1) * 100)}% · cách đỉnh năm {vn((A[-1] / max(A) - 1) * 100)}%, trên đáy năm {vn((A[-1] / min(A) - 1) * 100)}%"
+            c["gia"] = "đang rơi, chưa thấy đáy: thấp nhất 60 phiên" if A[-1] <= min(A[-60:]) * 1.01 else None
+            m = (gt[9] + gt[10]) / 2; t["khop"] = f"giữa 20 phiên {vn(m, 1)} tỷ mỗi phiên"; c["khop"] = "mỗi phiên khớp chưa tới 2 tỷ" if m < 2 else None
+        t["quy"] = f"Q{P[1]}/{P[0]}"
+    r = {"d": T().isoformat(), "q": t.get("quy"), "thieu": [b for b in BUOC if b not in t], "co": {b: x for b, x in c.items() if x}}
+    print(f"\n===== {s} · {r['q']}")
+    for b in BUOC: print(f"  [{'THIẾU' if b not in t else 'CỜ' if c.get(b) else 'ok'}] {b}: {t.get(b, 'không lấy được, phải tự mở báo cáo')}" + (f"\n      >> {c[b]}" if c.get(b) else ""))
+    print("  Tự trả lời: lãi từ đâu và có lặp lại không · tiền có tới tay cổ đông không · lãi giữ lại là tiền thật không · giấy tờ gốc nói gì khác lời khen · mua giá nào, sai ở đâu")
+    return r
+def thieu():   # check.py gọi: mã Não đang canh phải có hồ sơ đủ bước và không dính cờ chặn
+    try: M = json.load(open(F)); N_ = json.load(open(os.path.join(os.path.dirname(F), "nao.json"))); N, D_ = N_["t"], N_.get("doc") or []
+    except Exception as e: return [f"không đọc được hồ sơ mổ: {e!r}"[:100]]
+    o = []
+    for x in N:
+        if x.get("st") != "canh": continue
+        r = M.get(x["s"])
+        if not r: o.append(f"{x['s']} trong Canh mua mà chưa chạy mo.py"); continue
+        o += [f"{x['s']} chưa kiểm bước {b}" for b in r["thieu"] if b not in (r.get("tay") or {})]
+        o += [f"{x['s']} dính cờ chặn {b}: {r['co'][b][:70]}" for b in CHAN if b in r["co"] and b not in (r.get("tay") or {})]
+    for x in D_:   # Danh sách chờ: mã đang bị Sở cảnh báo, mất điều kiện đại chúng hay kiểm toán ngoại trừ thì phải ghi "Bỏ"
+        r = M.get(x["s"])
+        if r and not (x.get("v") or "").startswith("Bỏ"): o += [f"{x['s']} ở Danh sách chờ mà dính {b}: {r['co'][b][:70]}" for b in ("huy", "so_huu") if b in r["co"] and b not in (r.get("tay") or {})] + ([f"{x['s']} ở Danh sách chờ mà kiểm toán có ý kiến"] if "kiểm toán có ý kiến" in r["co"].get("doi_soat", "") and "doi_soat" not in (r.get("tay") or {}) else [])
+    return o
+def ghi(s, r):   # đọc lại ngay trước khi ghi, để hai lượt chạy cùng lúc không xoá hồ sơ của nhau
+    try: M = json.load(open(F))
+    except Exception: M = {}
+    cu = (M.get(s) or {}).get("tay")
+    if cu and (M.get(s) or {}).get("q") == r["q"]: r["tay"] = cu   # bước đã tự mở giấy tờ kiểm tay, sang quý mới thì hết giá trị
+    M[s] = r; json.dump(M, open(F, "w"), ensure_ascii=False, indent=1, sort_keys=True)
+if __name__ == "__main__":
+    for s in sys.argv[1:]: ghi(s, mo(s))
+    print("\nthiếu hồ sơ:", thieu() or "không")
