@@ -156,10 +156,9 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 
 - **Mở khoá không có nghĩa là sửa tuỳ ý**: được đề xuất và sửa luật mua bán, nhưng mỗi luật mới phải ghi giả thuyết trước, kiểm định, qua `scripts/duyet.py` ra "ĐẠT", đưa số cho chủ trang và chủ trang đồng ý rồi mới vào máy. Ngày mở khoá đã có 70 kiểu thử, chưa kiểu nào đạt, nên luật đang chạy giữ nguyên. Các dòng dưới là quy định lúc còn khoá, giữ làm sử và dùng lại nếu chủ trang khoá lần nữa.
 
-- Không đổi luật mua bán, tỷ trọng, cắt lỗ. Chỉ được sửa lỗi. Danh sách và tiến độ: `python3 scripts/khoa.py`.
-- Mở khoá khi đủ 30 lệnh thật đã đóng (mọi nhóm) và 2 đợt lãi đột biến thật đã đóng, và phải do chủ trang quyết. Chủ trang đòi đổi luật sớm hơn thì nhắc đang khoá, hỏi có mở khoá không rồi mới làm.
+- Danh sách luật đang chạy và tiến độ lệnh thật: `python3 scripts/khoa.py`.
 - Khi chấm phải nêu cả số lần mua khác nhau (cùng nhóm, mua cùng ngày tính một lần); nhóm nào ít lần quá thì ghi "chưa đủ để kết luận".
-- Ý mới vẫn được kiểm định, nhưng để riêng, không đưa vào máy. Chủ trang đã mở khoá một lần ngày 28/12/2026 cho hai thay đổi (nhóm cuối quý 3 mã × 10% từ kỳ 31/3/2027; mua lúc sập tổng 30% tiền rảnh, mỗi mã tối đa 6%), rồi khoá lại.
+- Ý mới để riêng tới khi đạt và chủ trang đồng ý. Trước đó chủ trang đã mở khoá một lần ngày 28/12/2026 cho hai thay đổi (nhóm cuối quý 3 mã × 10% từ kỳ 31/3/2027; mua lúc sập tổng 30% tiền rảnh, mỗi mã tối đa 6%).
 
 ## Luật chung
 
