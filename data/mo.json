@@ -87,6 +87,16 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "MDC": {
+  "co": {
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "no": "nợ vay trừ tiền gấp 1,5 lần vốn",
+   "tien": "tiền kinh doanh chỉ bằng -120% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "MSN": {
   "co": {
    "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
@@ -175,6 +185,16 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "THT": {
+  "co": {
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "no": "nợ vay trừ tiền gấp 1 lần vốn",
+   "tien": "từ đầu năm khấu hao bớt 17 tỷ, bằng 41% phần lãi tăng: chỉ được một nấc"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "TMB": {
   "co": {
    "khop": "mỗi phiên khớp chưa tới 2 tỷ",
@@ -185,10 +205,10 @@
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
-  "thieu": [],
   "tay": {
    "so_huu": "29/12/2026: TKV giữ 28.628.279 trên 42.450.000 cổ phiếu sau khi chia thưởng 100:183 = 67,4%; CafeF chia nhầm cho 15 triệu cổ phiếu cũ nên ra 190,9%"
-  }
+  },
+  "thieu": []
  },
  "VCP": {
   "co": {},
