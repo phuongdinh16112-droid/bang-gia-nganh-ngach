@@ -8,8 +8,8 @@ vn = lambda x, n=0: f"{x:,.{n}f}".replace(",", " ").replace(".", ",").replace(" 
 def con_quy(d):   # số ngày làm việc còn lại tới hết quý, chưa trừ ngày lễ
     m = (d.month - 1) // 3 * 3 + 3; e = datetime.date(d.year + (m == 12), m % 12 + 1, 1) - datetime.timedelta(days=1)
     return sum((d + datetime.timedelta(days=j)).weekday() < 5 for j in range(1, (e - d).days + 1))
-def xet(A, V, D, p, con):
-    """A giá đóng cửa đã điều chỉnh, V tiền khớp (tỷ), D ngày, p giá thị trường hiện tại (đồng), con phiên còn lại tới hết quý"""
+def xet(A, V, D, p, con, moc=-1):
+    """A giá đóng cửa đã điều chỉnh, V tiền khớp (tỷ), D ngày, p giá thị trường hiện tại (đồng), con phiên còn lại tới hết quý, moc: giá làm gốc tính vùng quay (−1 giá đóng cửa mới nhất cho phiên sau, −2 giá hôm trước khi đang trong phiên)"""
     n = len(A); gia = lambda x: vn(x / A[-1] * p / 1000, 2); md = sorted(V[-61:-1])[30]
     cu = [i for i in range(8, n - 1) if D[i][5:7] in ("03", "06", "09", "12") and D[i][:7] != D[i + 1][:7]][-4:]; vot = [i for i in cu if A[i] / A[i - 8] - 1 >= .15]
     im = lambda i: max(A[i - 19:i + 1]) / min(A[i - 19:i + 1]) - 1 <= NEN
@@ -25,7 +25,7 @@ def xet(A, V, D, p, con):
     if len(vot) >= 2 and con <= 10: return "GIỮ", f"còn {con} phiên hết quý, mã này {len(vot)}/{len(cu)} cuối quý gần nhất vọt từ 15%"
     if not im(n - 1): return "KHÔNG QUAY", "giá chưa nằm im: 20 phiên dao động trên 15%"
     if md < .2: return "KHÔNG QUAY", f"khớp giữa {vn(md, 2)} tỷ mỗi phiên, quá ít để quay"
-    b = f"vùng mua quanh {gia(A[-1] * .95)} (−5%), bán lại đúng số đó từ hàng cũ quanh {gia(A[-1] * .95 * 1.05)}; đóng cửa từ {gia(A[-1] * (1 + BAT))} thì ngừng quay"
+    b = f"vùng mua quanh {gia(A[moc] * .95)} (−5%), bán lại đúng số đó từ hàng cũ quanh {gia(A[moc] * .95 * 1.05)}; đóng cửa từ {gia(A[moc] * (1 + BAT))} thì ngừng quay"
     return ("QUAY ĐƯỢC" if md < 2 else "QUAY YẾU"), b + ("" if md < 2 else ". Mã khớp từ 2 tỷ mỗi phiên: đo ra quay không chắc có lãi")
 if __name__ == "__main__":
     U = {"User-Agent": "Mozilla/5.0"}; get = lambda u: json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=U), timeout=30).read())
@@ -39,6 +39,9 @@ if __name__ == "__main__":
             song = now.weekday() < 5 and now.hour >= 9 and lp > 0 and lot > 0 and D[-1] < now.date().isoformat()
             if song: A.append(A[-1] * lp / (float(l["r"]) * 1000)); V.append(lot * lp / 1e9); D.append(now.date().isoformat()); p = lp   # so với giá tham chiếu nên ngày chia quyền không báo nhầm
             if len(A) < 100: return f"{s}: chưa đủ 100 phiên"
-            t, ly = xet(A, V, D, p, con_quy(now.date())); return f"{s} {vn(p / 1000, 2)} ({D[-1][8:10]}/{D[-1][5:7]}{' đang khớp' if song else ' đóng cửa'}): {t} · {ly}"
+            c = con_quy(now.date()); t, ly = xet(A, V, D, p, c, -2 if song else -1); t0 = xet(A[:-1], V[:-1], D[:-1], p * A[-2] / A[-1], c + 1)[0]   # trạng thái cuối phiên trước, để biết có vừa đổi không
+            thap = float(l.get("lowPrice") or 0) * 1000 if song else 0; r0 = float(l["r"]) * 1000 if song else 0
+            them = (f" · VỪA ĐỔI, phiên trước là {t0}" if t0 != t else "") + (f" · ĐÃ CHẠM VÙNG MUA {vn(r0 * .95 / 1000, 2)} hôm nay (thấp nhất {vn(thap / 1000, 2)}), bán lại hàng cũ quanh {vn(r0 * .95 * 1.05 / 1000, 2)}" if song and t0 == "QUAY ĐƯỢC" and 0 < thap <= r0 * .95 else "") + (" · đang trong phiên, chuông chỉ chắc khi đóng cửa" if song else "")
+            return f"{s} {vn(p / 1000, 2)} ({D[-1][8:10]}/{D[-1][5:7]}{' đang khớp' if song else ' đóng cửa'}): {t} · {ly}{them}"
         except Exception as e: return f"{s}: KHÔNG LẤY ĐƯỢC SỐ, chưa kết luận ({type(e).__name__})"
     with ThreadPoolExecutor(6) as ex: print("\n".join(ex.map(mot, ds)))
