@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T06:36:26Z",
+ "at": "2026-12-29T07:03:51Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.56,
-  "c20": -9.9,
+  "px": 88.74,
+  "c20": -9.7,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Nhộn nhịp công trường xây dựng nút giao Olympic 4 tầng ở cửa ngõ Hà Nội",
+   "u": "https://cafef.vn/nhon-nhip-cong-truong-xay-dung-nut-giao-olympic-4-tang-o-cua-ngo-ha-noi-188261229132728021.chn"
+  },
   {
    "t": "Bị chậm lương dịp Tết từ 15 ngày, người lao động được trả thêm tiền lãi",
    "u": "https://cafef.vn/bi-cham-luong-dip-tet-tu-15-ngay-nguoi-lao-dong-duoc-tra-them-tien-lai-188261229133205739.chn"
@@ -350,8 +354,8 @@
    "u": "https://cafef.vn/cong-an-yeu-cau-tat-ca-chu-xe-may-o-to-sau-khan-truong-den-nop-phat-nguoi-theo-nghi-dinh-168-188261227080329941.chn"
   },
   {
-   "t": "Tin vui lớn cho hơn 10.000 người lao động ở miền Bắc",
-   "u": "https://cafef.vn/tin-vui-lon-cho-hon-10000-nguoi-lao-dong-o-mien-bac-188261227081454.chn"
+   "t": "Tàu chiến hạt nhân lớn nhất, trang bị vũ khí mạnh nhất thế giới của Nga vừa có động thái mới trên biển",
+   "u": "https://cafef.vn/tau-chien-hat-nhan-lon-nhat-trang-bi-vu-khi-manh-nhat-the-gioi-cua-nga-vua-co-dong-thai-moi-tren-bien-188261229124507327.chn"
   },
   {
    "t": "Quốc gia có tiềm lực quân sự mạnh thứ 3 thế giới chế tạo thành công chiến hạm hơn 40.000 tấn, sắp chính thức gia nhập hải quân",
@@ -468,17 +472,13 @@
   {
    "t": "Ông Putin nhận thấy ‘sự ăn ý nhất định’ trong mối quan hệ với ông Trump",
    "u": "https://cafef.vn/ong-putin-nhan-thay-su-an-y-nhat-dinh-trong-moi-quan-he-voi-ong-trump-188261228111227497.chn"
-  },
-  {
-   "t": "Nga lại sắp đón tin vui",
-   "u": "https://cafef.vn/nga-lai-sap-don-tin-vui-188261228135910052.chn"
   }
  ],
  "hh": {
-  "brent": -9.9,
-  "brent_px": 88.56,
-  "gas": -12.5,
-  "gas_px": 2.748,
+  "brent": -9.7,
+  "brent_px": 88.74,
+  "gas": -12.4,
+  "gas_px": 2.752,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (2 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -9,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -9,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
