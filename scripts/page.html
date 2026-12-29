@@ -788,9 +788,9 @@ function drawWait() {
   NS.push(...DC.map((x) => x.s));
   const AI = ((AN && AN.items) || []).filter((z) => !NS.includes(z.s)).map((z) => OK_.includes(z.v) && ran(z) ? {...z, v: 'Đã chạy xa', ly: [up_(z), ...(z.ly || [])]} : z);
   for (const x of C_.filter(ran)) if (!NS.includes(x.s) && !AI.some((z) => z.s === x.s && OK_.includes(z.v))) AI.push({s: x.s, v: 'Đã chạy xa', why: [['', '', x.u]], ly: [up_(x), `chia ${Math.round(x.cash * 100).toLocaleString('vi-VN')}đ`, ...(x.cho ? [x.cho] : [])]});
-  AI.unshift(...DC);
+  AI.unshift(...DC.filter((x) => !/^Bỏ/.test(x.ly[0])));   // mã Não đã bỏ thì không hiện, cũng không quay lại nhóm máy
   const VG = [['Não', 'Não đã đọc báo cáo, chưa mua', 'ok'], ['Đáng mua', 'Đáng mua', 'ok'], ['Đạt, chờ VNI khoẻ', 'Đạt, chờ VN-Index khoẻ', 'ok'], ['Đã chạy xa', 'Giá đã tăng xa, không đuổi', 'late'], ['Chờ thêm', 'Còn thiếu 1 điều', 'late'], ['Khó mua bán', 'Đạt nhưng khó mua bán', 'late']];
-  const vg = VG.map(([v, t, c]) => [t, c, AI.filter((z) => z.v === v).slice(0, 12)]).filter((g) => g[2].length);
+  const vg = VG.map(([v, t, c]) => [t, c, AI.filter((z) => z.v === v).slice(0, v === 'Não' ? 24 : 12)]).filter((g) => g[2].length);
   const an = vg.map(([t, c, L]) => `<div class="vg ${c}"><span>${t}</span><div>${L.map((z) => `<button type="button" class="cs" data-an="${esc(z.s)}" aria-pressed="${ANS === z.s}">${esc(z.s)}</button>`).join('')}</div>${L.filter((z) => z.s === ANS).map((z) => { const w = (z.why || []).find((w) => w[2]); return `<ul class="anw">${(z.ly || []).map((l) => `<li>${esc(l)}</li>`).join('')}${w ? `<li><a href="${esc(w[2])}" target="_blank" rel="noopener">Xem tài liệu</a></li>` : ''}</ul>`; }).join('')}</div>`).join('');
   // Tin đáng chú ý: cổ tức/thưởng lớn của mã mua được, và 5 giao dịch cổ đông lớn nhiều cổ phiếu nhất 10 ngày
   const dm5 = (d) => dmy(d).slice(0, 5), g_ = {};
