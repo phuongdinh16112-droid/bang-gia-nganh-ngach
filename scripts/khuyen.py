@@ -13,7 +13,8 @@ def thieu(s, hom=None):   # danh sách bước còn thiếu của một mã; r�
     hom = hom or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).date()
     if (hom - datetime.date.fromisoformat(x["d"])).days > 45: o.append("hồ sơ quá 45 ngày, phải đọc lại")
     return o
-def loi(): return [f"{x['s']} canh mua mà thiếu bước: {', '.join(t)}" for x in rj("nao.json").get("t") or [] if x.get("ok") and x["st"] == "canh" for t in [thieu(x["s"])] if t]
+from nao import hv   # mức hoà vốn đã tính phí
+def loi(): return [f"{x['s']} canh mua mà thiếu bước: {', '.join(t)}" for x in rj("nao.json").get("t") or [] if x.get("ok") and x["st"] == "canh" for t in [thieu(x["s"])] if t] + [f"{x['s']} canh mua mà xác suất Não ({x.get('xn')}%) không cao hơn mức hoà vốn {hv(x):.0f}%" for x in rj("nao.json").get("t") or [] if x.get("ok") and x["st"] == "canh" and not (x.get("xn") or 0) > hv(x)]
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         for s in sys.argv[1:]: print(s, "đủ tám bước" if not thieu(s) else "CHƯA ĐƯỢC KHUYÊN, thiếu: " + ", ".join(thieu(s)))

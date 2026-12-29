@@ -7,7 +7,7 @@
   "sau": "Giá đã tăng 68% trong 60 phiên; nợ vay 4.282 tỷ trên vốn chủ 3.270; đầu tư và gửi tiền 4 quý 2.045 tỷ",
   "kiem": "Hai nguồn số và bản PDF khớp; khấu hao quý 3 ghi hai số lệch nhau 62 tỷ, đã hạ vùng mua",
   "bt": "29/12/2026: mã cùng độ dao động, VN-Index dưới MA50, 2016–2026, mua khi giá rơi về vùng; tính cả lần không khớp",
-  "tk": "Chạm chốt trước cắt 24%, ngang mức hoà vốn 24%; về vùng 40%",
+  "tk": "Chạm chốt trước cắt 24%, ngang mức hoà vốn 24%; về vùng 40%. Mã lãi tăng thật giống VCP: theo tháng 29%, theo lần 21%, sát mức hoà vốn 25%",
   "sai": "Chưa rõ vì sao khấu hao lệch 62 tỷ; giá phải giảm khoảng 15% mới về vùng",
   "d": "2026-12-29"
  },
@@ -19,9 +19,10 @@
   "sau": "Tiền kinh doanh chỉ bằng 17% lãi, cổ tức trả nhiều hơn tiền dư; tồn kho 22.808→35.054 tỷ",
   "kiem": "Lợi nhuận giữ lại tăng thêm khoảng 7.500 tỷ ngoài lãi là từ bán vốn công ty con, không phải bán hàng",
   "bt": "29/12/2026: mã cùng độ dao động, VN-Index dưới MA50, 2016–2026, mua khi giá rơi về vùng; tính cả lần không khớp",
-  "tk": "Chạm chốt trước cắt 30%, dưới mức hoà vốn 38%; về vùng 66%",
+  "tk": "Chạm chốt trước cắt 30%, dưới mức hoà vốn 38%; về vùng 66%. Mã lãi tăng thật giống MWG: 546 lần chỉ 33% chạm chốt, không hơn mức nền",
   "sai": "Giá thấp nhất 60 phiên, chưa thấy đáy; sai nếu tăng trưởng tháng dưới 15% hoặc lãi quý 4 dưới 2.700 tỷ",
-  "d": "2026-12-29"
+  "d": "2026-12-29",
+  "kl": "Chưa mua, chờ báo cáo quý 4"
  },
  "NNC": {
   "doc": "Báo cáo quý 3/2026 bản PDF, 14/14 con số chính khớp",

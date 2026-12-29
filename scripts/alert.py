@@ -357,7 +357,7 @@ if not gate and 915 <= hm:   # chỉ báo để anh tự quyết, không phải 
     k_ = lambda v: f"{v:g}".replace(".", ",")
     for x_ in NAO_:
         q_ = QQ.get(x_["s"]) or []; p_ = (q_[3] or 0) / 1000 if len(q_) > 4 and q_[4] > 0 else 0   # chưa khớp lệnh hôm nay thì chưa báo
-        if not p_: continue
+        if not p_ or x_.get("dc"): continue   # dc: giá vừa điều chỉnh, vùng mua cũ không còn đúng
         if x_["st"] == "canh" and x_.get("ok") and x_["d"] < today <= x_["han"] and not (x_.get("ex") and today >= x_["ex"]) and x_["sl"] < p_ <= x_["hi"] and not KH_(x_["s"]):
             msgs.append((f"nao-vung:{x_['s']}:{x_['d']}", f"CANH MUA {x_['s']}: giá đã về vùng", f"Giá {k_(p_)} · vùng {k_(x_['lo'])}–{k_(x_['hi'])} · tối đa {x_.get('w', 5)}% vốn · chốt {k_(x_['tp'])} · cắt {k_(x_['sl'])} · {x_['ly']}. Nhận định riêng, không phải lệnh máy"))
         elif x_["st"] == "giữ" and sess(x_["b"], today) >= 3 and (p_ >= x_["tp"] or p_ <= x_["sl"]):

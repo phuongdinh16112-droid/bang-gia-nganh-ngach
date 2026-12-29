@@ -18,6 +18,12 @@
    "xs": [
     40,
     24
+   ],
+   "xn": 28,
+   "xl": "Các mã cùng độ nảy, lãi tăng 1,5–2,5 lần, thị trường yếu: 29% theo tháng",
+   "lc": [
+    "2026-12-28",
+    37.8
    ]
   },
   {
@@ -38,6 +44,12 @@
    "xs": [
     50,
     36
+   ],
+   "xn": 36,
+   "xl": "Bằng mức nền, tính lại khi có nghị quyết",
+   "lc": [
+    "2026-12-28",
+    15.3
    ]
   },
   {
@@ -47,8 +59,8 @@
    "hi": 62,
    "tp": 70,
    "sl": 57,
-   "han": "2027-01-31",
-   "ok": true,
+   "han": "2027-02-26",
+   "ok": false,
    "ly": "Rẻ nhất từ 2020, bán hàng vẫn tăng 27%",
    "st": "canh",
    "last": "2026-12-29",
@@ -57,6 +69,14 @@
    "xs": [
     66,
     30
+   ],
+   "xn": 35,
+   "xl": "Đọc báo cáo không làm khá hơn mức nền 31–37%",
+   "cho": "chờ lãi quý 4",
+   "sua": "29/12, trước khi khớp: phải đúng 40% số lần mới hoà vốn mà chỉ tin 35%, nên chờ báo cáo quý 4",
+   "lc": [
+    "2026-12-28",
+    64
    ]
   },
   {
@@ -78,7 +98,13 @@
     24
    ],
    "cho": "chờ lãi quý 4",
-   "sua": "29/12, trước khi khớp: chuyển sang chờ báo cáo quý 4. Lãi 4 quý gấp 1,8 lần năm trước mà giá mất 42% từ đỉnh: 138 lần tương tự chỉ 35% có lãi sau 60 phiên"
+   "sua": "29/12, trước khi khớp: chuyển sang chờ báo cáo quý 4. Lãi 4 quý gấp 1,8 lần năm trước mà giá mất 42% từ đỉnh: 138 lần tương tự chỉ 35% có lãi sau 60 phiên",
+   "xn": 22,
+   "xl": "Dính kiểu rẻ lúc lãi đỉnh",
+   "lc": [
+    "2026-12-28",
+    41
+   ]
   }
  ],
  "doc": [
@@ -243,7 +269,7 @@
   {
    "s": "BSR",
    "q": "Q3/2026",
-   "v": "Bỏ, rủi ro huỷ niêm yết",
+   "v": "Bỏ lúc này, chờ giá đấu giá và lãi quý 4",
    "ly": [
     "Giá gấp 3,2 lần lãi, nhưng đang là lãi đỉnh",
     "Công ty mẹ nắm 92,12%, phải bán bớt trước 11/3/2027",
