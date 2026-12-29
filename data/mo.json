@@ -89,6 +89,14 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "DCM": {
+  "co": {
+   "lai": "biên gộp tụt từ 31,3 xuống 19,1%"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "DDV": {
   "co": {
    "lai": "biên gộp tụt từ 11,1 xuống 3,7%; tài chính, liên kết, khoản khác bằng 203% lãi quý: tách từng nguồn",
@@ -307,6 +315,17 @@
   "co": {
    "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
    "so_huu": "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "PHR": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "lai": "biên gộp tụt từ 34,2 xuống 15,3%; tài chính, liên kết, khoản khác bằng 100% lãi quý: tách từng nguồn",
+   "loang": "đang hoặc sắp bán thêm cổ phiếu: PHR: Nhận được công văn của UBCKNN về tài liệu báo cáo kết quả phát hành CP để tăng vốn cổ phần từ nguồn vốn C",
+   "tien": "tiền kinh doanh chỉ bằng 26% lãi"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
