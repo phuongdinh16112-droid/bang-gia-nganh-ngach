@@ -232,7 +232,8 @@
  "MSR": {
   "co": {
    "lai": "biên gộp tụt từ 25,3 xuống 18,9%",
-   "tien": "tiền kinh doanh chỉ bằng 39% lãi"
+   "tien": "tiền kinh doanh chỉ bằng 39% lãi; mua thêm 1.715 tỷ chứng khoán, trái phiếu bằng 11% vốn chủ: mở thuyết minh xem của công ty nào, và cộng lại trước khi chê tiền kinh doanh",
+   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-11-20 MSR: Nghị quyết Hội đồng quản trị Số 98/2026/NQ-HDQT"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
@@ -379,9 +380,8 @@
   "co": {
    "khop": "mỗi phiên khớp chưa tới 2 tỷ",
    "lai": "tài chính, liên kết, khoản khác bằng 73% lãi quý: tách từng nguồn",
-   "loang": "đang hoặc sắp bán thêm cổ phiếu: TMB: Phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu và ngày đăng ký cuối cùng để thực hiện quy",
-   "no": "nợ vay trừ tiền gấp 2,8 lần vốn",
-   "so_huu": "số cổ đông vô lý, phải đối chiếu báo cáo quản trị"
+   "loang": "đang hoặc sắp bán thêm cổ phiếu: TMB: Nghị quyết Hội đồng quản trị Thông qua kết quả phát hành cổ phiếu để tăng vốn cổ phần",
+   "no": "nợ vay trừ tiền gấp 2,8 lần vốn"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
@@ -430,15 +430,11 @@
  "VCS": {
   "co": {
    "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
-   "huy": "chưa lấy được tin pháp lý",
    "khop": "mỗi phiên khớp chưa tới 2 tỷ"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
-  "thieu": [
-   "tin",
-   "loang"
-  ]
+  "thieu": []
  },
  "VIB": {
   "co": {
@@ -559,6 +555,161 @@
    "doi_soat": "Q2/2026 tiền cuối kỳ = tiền trên cân đối: 45,1 so với 37,5 tỷ",
    "tien": "tiền kinh doanh chỉ bằng 43% lãi",
    "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-08-20 ANV: Nhắc nhở chậm CBTT Nghị quyết HĐQT"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "LCG": {
+  "co": {
+   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-12-28 LCG: Nghị quyết HĐQT số 12 ngày 25/12/2026"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "IJC": {
+  "co": {
+   "lai": "tài chính, liên kết, khoản khác bằng 97% lãi quý: tách từng nguồn",
+   "loang": "vốn góp tăng 67% trong một năm",
+   "tien": "tiền kinh doanh chỉ bằng -264% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "PAN": {
+  "co": {
+   "lai": "tài chính, liên kết, khoản khác bằng 34% lãi quý: tách từng nguồn"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "PNJ": {
+  "co": {
+   "doi_soat": "kiểm toán có ý kiến, hợp nhất quý 2 năm 2026 (đã soát xét): …nhát giữa niên độ. Vấn đề cần nhắn mạnh Mặc dù không đưa ra kết luận ngoại trừ, chúng tôi lưu ý người đọc đến Thuyết minh số 39 của báo cáo tài chính hợp nhát giữa niên độ, trong đó mô tả sự cố liên…",
+   "loang": "vốn góp tăng 51% trong một năm",
+   "tien": "tiền kinh doanh chỉ bằng -125% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "TVD": {
+  "co": {
+   "doi_soat": "Q3/2025 lãi trước thuế ở hai bảng: 18 so với 65 tỷ; không thấy trong bản gốc: vốn chủ 635,4 tỷ",
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "no": "nợ vay trừ tiền gấp 1,3 lần vốn",
+   "tien": "cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "DVN": {
+  "co": {
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 83% lãi quý: tách từng nguồn",
+   "tien": "tiền kinh doanh chỉ bằng 29% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "VEA": {
+  "co": {
+   "doi_soat": "kiểm toán có ý kiến, hợp nhất quý 2 năm 2026 (đã soát xét): …húng ÔN tôi không đưa ra ý kiến kiểm toán. 31 & số s23 GT | Cơ sở của kết luận ngoại trừ m H Tại ngày 01 tháng 01 năm 2026 và ngày 30 tháng 06 năm 2026, Nhà máy Ô tô VEAM (đơn vị trực thuộc của — Tổng Công ty…",
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "huy": "Giải trình nguyên nhân và đưa ra phương án khắc phục tình trạng cổ phiếu VEA bị cảnh báo",
+   "lai": "tài chính, liên kết, khoản khác bằng 99% lãi quý: tách từng nguồn",
+   "tien": "tiền kinh doanh chỉ bằng -1% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "QTP": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "huy": "pháp lý, kiểm toán: Sau khi ông Lê Việt Cường bị bắt, công ty báo lãi quý 3 gấp đôi cùng kỳ (đọc xem có đúng công ty này không)",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "biên gộp tụt từ 11,6 xuống 3,3%",
+   "tien": "từ đầu năm khấu hao bớt 84 tỷ, bằng 33% phần lãi tăng: chỉ được một nấc"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "DGC": {
+  "co": {
+   "doi_soat": "kiểm toán có ý kiến, hợp nhất năm 2025 (đã kiểm toán): …tôi đã thu thập được là đầy đủ và thích | hợp làm cơ sở cho ý kiến kiểm toán ngoại trừ của chúng tôi. : | ị | ị | _ | Kiểm toán | Kế toán | Thuế | Tư vấn | Đào tạo 4 | Thành viên độc lập hãng UHY Quốc Tế. ị…",
+   "huy": "pháp lý, kiểm toán: Động thái mới của Hoá chất Đức Giang sau biến cố khởi tố thêm 3 lãnh đạo (đọc xem có đúng công ty này không)",
+   "lai": "tài chính, liên kết, khoản khác bằng 39% lãi quý: tách từng nguồn",
+   "tien": "cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "VHM": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "loang": "vốn góp tăng 100% trong một năm",
+   "tin": "đem tài sản hoặc tiền giúp công ty khác: 2026-10-22 VHM: Nghị quyết HĐQT thông qua việc Công ty dùng tài sản bảo đảm nghĩa vụ cho người có liê"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "NDN": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "tien": "tiền kinh doanh chỉ bằng -404% lãi; mua thêm 176 tỷ chứng khoán, trái phiếu bằng 15% vốn chủ: mở thuyết minh xem của công ty nào, và cộng lại trước khi chê tiền kinh doanh"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "TYA": {
+  "co": {
+   "doi_soat": "Q3/2026 doanh thu bán hàng và ccdv, hai nguồn khác nhau: 860 so với 612,2 tỷ; Q3/2026 lợi nhuận gộp về bh và ccdv, hai nguồn khác nhau: 71,7 so với 48,2 tỷ; Q3/2026 tổng lợi nhuận trước thuế, hai nguồn khác nhau: 31,2 so với 15,5 tỷ; Q3/2026 lợi nhuận sau thuế của công ty mẹ, hai nguồn khác nhau: 25,1 so với 13,2 tỷ; Q3/2026 tổng tài sản, hai nguồn khác nhau: 2.120,3 so với 1.640,6 tỷ; Q3/2026 vốn chủ sở hữu, hai nguồn khác nhau: 671 so với 550,3 tỷ; bản gốc đọc ra 0/13 số: phải mở PDF nhìn bằng mắt",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 49% lãi quý: tách từng nguồn",
+   "tien": "tiền kinh doanh chỉ bằng -220% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "VOS": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên; RẺ LÚC LÃI ĐỈNH: lãi 4 quý 339 tỷ so với 79 tỷ năm trước mà giá đã mất trên 40%. 166 lần tương tự, sau 60 phiên chỉ 35% có lãi, ở giữa −11%. P/E thấp không phải lý do mua, phải biết lãi quý tới",
+   "tien": "tiền kinh doanh chỉ bằng -22% lãi; từ đầu năm khấu hao bớt 58 tỷ, nhiều hơn cả phần lãi tăng 44 tỷ; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "DVV": {
+  "co": {
+   "doi_soat": "bản gốc đọc ra 0/13 số: phải mở PDF nhìn bằng mắt",
+   "tien": "tiền kinh doanh chỉ bằng 31% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": [
+   "gia",
+   "khop"
+  ]
+ },
+ "PMC": {
+  "co": {
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "tien": "tiền kinh doanh chỉ bằng 7% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư",
+   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-10-29 PMC: Công bố thông tin đính chính Nghị quyết Hội đồng quản trị"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
