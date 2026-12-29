@@ -68,6 +68,56 @@
   "d": 8360,
   "k": "Dự kiến",
   "xem": "2026-12-29",
-  "ng": "Đại hội 2026 chỉ hứa chia tối thiểu 50% lãi; lấy đợt cuối gần nhất 19/05/2026"
+  "ng": "Đại hội 2026 chỉ hứa chia tối thiểu 50% lãi; lấy đợt cuối gần nhất 19/05/2026",
+  "nb": "Chờ đại hội tháng 4"
+ },
+ "VIB": {
+  "d": 900,
+  "k": "Dự kiến",
+  "xem": "2026-12-29",
+  "nb": "Chờ đại hội tháng 4",
+  "ng": "Đại hội 2026: năm 2025 chia tiền tối đa 9%, đã trả 900đ ngày 29/04/2026; mức cho năm 2026 do đại hội 2027 quyết"
+ },
+ "LCG": {
+  "d": 700,
+  "k": "Kế hoạch",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: tiền kinh doanh âm, người nhà bán",
+  "ng": "Đại hội 2026: kế hoạch cổ tức 2026 7% bằng tiền. Tiền kinh doanh 9 tháng -79 tỷ, nợ vay 1.400 tỷ; thành viên HĐQT bán 8 triệu cổ ngày 17/12/2026"
+ },
+ "IJC": {
+  "d": 500,
+  "k": "Kế hoạch",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: tiền kinh doanh âm 1.385 tỷ",
+  "ng": "Đại hội 2026: kế hoạch cổ tức 2026 5% vốn, 314,8 tỷ"
+ },
+ "PAN": {
+  "d": 0,
+  "k": "Kế hoạch",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: đã trả hết phần 2026",
+  "ng": "Đại hội 2026: cổ tức 2026 không quá 30%, đã tạm ứng đủ 3.000đ ngày 29/05/2026"
+ },
+ "PNJ": {
+  "d": 1000,
+  "k": "Kế hoạch",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: dính 4 cờ báo cáo",
+  "ng": "Đại hội 2026: phần còn lại của 2025 là 10%, kế hoạch 2026 20%; máy gắn cờ tiền, hàng tồn, lãi quý giảm, lãi đột biến"
+ },
+ "PMC": {
+  "d": 1500,
+  "k": "Đã duyệt",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: gần như không khớp",
+  "ng": "Nghị quyết HĐQT 24/12/2026: chia 9.966đ trong 2027, đợt 1 1.500đ tháng 3; bằng 8,3% giá"
+ },
+ "TVD": {
+  "d": 31,
+  "k": "Đã duyệt",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: chỉ 30,58đ",
+  "ng": "Nghị quyết đại hội bất thường 22/12/2026: 30,58đ mỗi cổ từ quỹ đầu tư phát triển trích vượt"
  }
 }

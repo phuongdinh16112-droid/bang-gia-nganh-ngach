@@ -170,11 +170,11 @@ if FULL:
     for s, evs in by.items():
         px = Q.get(s)
         if not px: continue
-        per = {y: sum(v for d, v in evs.items() if int(d[:4]) == y) for y in [y0 - 3] + yrs}
+        per = {y: sum(v for d, v in evs.items() if int(d[:4]) == y) for y in [y0 - 3] + yrs + [today.year]}
         ttm = sum(v for d, v in evs.items() if d > c12)
-        n4 = sum(1 for v in per.values() if v > 0)
+        n4 = max(sum(1 for y in [y0 - 3] + yrs if per[y] > 0), sum(1 for y in yrs + [today.year] if per[y] > 0))   # 3 trên 4 năm, tính cả năm nay (VIB chia 2024, 2025, 2026)
         avg = sum(per[y] for y in yrs) / 3
-        if n4 < 3 or ttm / px * 100 < 5 or max(ttm, avg) / px * 100 < 10: continue
+        if n4 < 3 or ttm / px * 100 < 5: continue
         prev = sorted(per[y] for y in yrs if per[y] > 0)
         ld = max(evs)
         cand.append({"s": s, "last": ld, "lastd": evs[ld], "px": px, "ttm": ttm, "dyT": round(ttm / px * 100, 1), "dy3": round(avg / px * 100, 1),
@@ -187,7 +187,8 @@ if FULL:
     big = []
     for c in cand:
         h = H3.get(c["s"])
-        if not h or h["val"] < 0.3 or len(flags.get(c["s"]) or []) > 1: continue
+        # chia từ 10% giá mỗi năm: khớp từ 0,3 tỷ; chia 5-10%: phải khớp từ 2 tỷ như PP1 (29/12/2026: ngưỡng 10% bỏ sót đúng nhóm mã máy mua được, VIB, PAN, LCG, IJC)
+        if not h or h["val"] < (0.3 if max(c["dyT"], c["dy3"]) >= 10 else 2) or len(flags.get(c["s"]) or []) > 1: continue
         # đoán đợt GDKHQ tới theo ngày các năm trước (3 năm gần nhất): ngày chiếu sang tương lai có nhiều năm trùng nhất (±25 ngày)
         pj = []
         for d0, v in by[c["s"]].items():
