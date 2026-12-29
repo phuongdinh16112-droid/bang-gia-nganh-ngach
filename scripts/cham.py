@@ -27,3 +27,7 @@ def cham(miss, tre=(), doi=0, qua=None):   # miss {khoá lệnh: % giá sau 5 ph
 if __name__ == "__main__":
     P = rj("daily.json")
     for a, b, c, d in cham(P.get("miss") or {}, P.get("tre") or (), P.get("doi") or 0): print(f"{ {'ok': 'ĐẠT', 'bad': 'CHƯA', 'run': 'chờ'}[d]:5s} {a} (đích {b}): {c}")
+    try:
+        import am10; z = am10.am10()   # chỉ in cho Não đọc mỗi tối, không lên trang
+        print("Lệnh đang lỗ từ 10%: " + ("; ".join(z) or "không có"))
+    except Exception as e: print("Lệnh đang lỗ từ 10%: CHƯA KIỂM ĐƯỢC, phải tự xem", type(e).__name__)
