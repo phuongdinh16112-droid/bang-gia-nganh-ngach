@@ -200,6 +200,9 @@ for u, v in cache.items():
     if v.get("chua") and px.get(v["s"]) and v["chua"] * 100 / px[v["s"]] < 0.05: continue   # nhỏ hơn 5% giá: không ảnh hưởng quyết định
     w = f"đọc ra {v['chua'] * 100:,.0f}đ, chưa chắc".replace(",", ".") + (f" ({v['ng']})" if v.get("ng") else "") if v.get("chua") else "có cổ tức tiền, không thấy số" if v.get("hoi") else "tệp chưa đọc được" if v.get("hong") else f"đã báo cổ tức {_gd[v['s']]:.0f}đ mà đọc ra 0" if _gd.get(v["s"], 0) >= 1000 and re.search(r"tài liệu|tờ trình|nghị quyết (?:đại hội|đhđcđ|đhcđ)", v["t"], re.I) else ""
     if w: sot.append({"s": v["s"], "d": v["d"], "t": v["t"], "u": u, "w": w})
+try: CT_ = json.load(open("data/cotuc.json"))   # mã Não đã đọc và ghi ở sổ cổ tức sau ngày ra văn bản thì không nhắc đọc lại (PMC 29/12/2026)
+except Exception: CT_ = {}
+sot = [x for x in sot if not (x["s"] in CT_ and x["d"] < CT_[x["s"]].get("xem", ""))]
 sot.sort(key=lambda x: x["d"], reverse=True)
 cu = sum(1 for v in cache.values() if v.get("v") != VER)   # còn bao nhiêu văn bản đọc bằng bản cũ
 canh = sorted(canh.values(), key=lambda x: -x["dy"])[:8]
