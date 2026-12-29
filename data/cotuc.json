@@ -493,5 +493,69 @@
   "xem": "2026-12-29",
   "nb": "Bỏ: khớp quá ít, tiền âm",
   "ng": "1.700đ ngày 18/06/2026; khớp giữa 20 phiên 0,1-0,3 tỷ, tiền kinh doanh 4 quý âm 341 tỷ, vay 1.189 tỷ"
+ },
+ "DPR": {
+  "d": 1675,
+  "k": "Kế hoạch",
+  "lo": "2027-08-20",
+  "hi": "2027-11-13",
+  "mid": "2027-10-21",
+  "xem": "2026-12-29",
+  "nb": "Dễ thấp hơn kế hoạch, chờ lãi quý 4",
+  "them": {
+   "last": "2026-11-13",
+   "lastd": 700,
+   "ttm": 700,
+   "val": 3.7
+  },
+  "ng": "Tờ trình số 4 ngày 08/06/2026, đại hội duyệt: lãi công ty mẹ 2026 398,5 tỷ, chia 291,1 tỷ; 173,8 triệu cổ sau thưởng 1:1 nên khoảng 1.675đ. 9 tháng công ty mẹ lãi 323,6 tỷ. Năm 2025 chỉ chia 48% lãi (1.400đ, tính theo số cổ mới là 700đ), nên năm 2026 có thể chỉ khoảng 1.100đ"
+ },
+ "DCM": {
+  "d": 2000,
+  "k": "Dự kiến",
+  "lo": "2027-06-24",
+  "hi": "2027-07-09",
+  "mid": "2027-07-01",
+  "xem": "2026-12-29",
+  "nb": "Lãi đang giảm, chờ báo cáo quý 4",
+  "them": {
+   "last": "2026-07-09",
+   "lastd": 2000,
+   "ttm": 2000,
+   "val": 34.8
+  },
+  "ng": "Ba năm liền trả 2.000đ quanh cuối tháng 6. Đại hội 23/04/2026 chỉ ghi kế hoạch 2026 1.000đ. Lãi quý 3 430 tỷ, quý 2 1.065 tỷ"
+ },
+ "DPM": {
+  "d": 1200,
+  "k": "Kế hoạch",
+  "lo": "2027-07-15",
+  "hi": "2027-08-21",
+  "mid": "2027-08-03",
+  "xem": "2026-12-29",
+  "nb": "Lãi quý 3 còn 40 tỷ, chờ quý 4",
+  "them": {
+   "last": "2026-08-03",
+   "lastd": 1500,
+   "ttm": 1500,
+   "val": 31.8
+  },
+  "ng": "Nghị quyết đại hội 24/04/2026 điều 4.2: năm 2026 chia 12% tiền mặt. Lãi cổ đông quý 2 906 tỷ, quý 3 40 tỷ"
+ },
+ "ANV": {
+  "d": 1000,
+  "k": "Kế hoạch",
+  "lo": "2027-10-11",
+  "hi": "2027-11-05",
+  "mid": "2027-10-28",
+  "xem": "2026-12-29",
+  "nb": "Còn xa, tháng 10/2027",
+  "them": {
+   "last": "2026-10-29",
+   "lastd": 1000,
+   "ttm": 1000,
+   "val": 18.5
+  },
+  "ng": "Đại hội 2026 duyệt chia 15% cho năm 2026, đã tạm ứng 5% trong đợt 29/10/2026, còn 10%. Lãi trước thuế 4 quý 938 tỷ, tiền kinh doanh 407 tỷ"
  }
 }

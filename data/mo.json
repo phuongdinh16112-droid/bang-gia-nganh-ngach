@@ -533,5 +533,35 @@
   "d": "2026-12-29",
   "q": "Q3/2026",
   "thieu": []
+ },
+ "DPR": {
+  "co": {
+   "doi_soat": "Q4/2025 lãi trước thuế ở hai bảng: 93,6 so với 131,4 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 64% lãi quý: tách từng nguồn",
+   "loang": "đang hoặc sắp bán thêm cổ phiếu: DPR: Đã phát hành 86.885.932 cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu",
+   "tien": "tiền kinh doanh chỉ bằng 45% lãi"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "DPM": {
+  "co": {
+   "gia": "RẺ LÚC LÃI ĐỈNH: lãi 4 quý 1.578 tỷ so với 880 tỷ năm trước mà giá đã mất trên 40%. 138 lần tương tự, sau 60 phiên chỉ 35% có lãi, ở giữa −6%. P/E thấp không phải lý do mua, phải biết lãi quý tới",
+   "lai": "biên gộp tụt từ 23,8 xuống 14,1%; tài chính, liên kết, khoản khác bằng 73% lãi quý: tách từng nguồn"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "ANV": {
+  "co": {
+   "doi_soat": "Q2/2026 tiền cuối kỳ = tiền trên cân đối: 45,1 so với 37,5 tỷ",
+   "tien": "tiền kinh doanh chỉ bằng 43% lãi",
+   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-08-20 ANV: Nhắc nhở chậm CBTT Nghị quyết HĐQT"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
  }
 }
