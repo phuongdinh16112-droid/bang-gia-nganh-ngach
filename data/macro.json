@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T06:30:01Z",
+ "at": "2026-12-29T06:36:26Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.59,
+  "px": 88.56,
   "c20": -9.9,
   "ma50": false
  },
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Bị chậm lương dịp Tết từ 15 ngày, người lao động được trả thêm tiền lãi",
+   "u": "https://cafef.vn/bi-cham-luong-dip-tet-tu-15-ngay-nguoi-lao-dong-duoc-tra-them-tien-lai-188261229133205739.chn"
+  },
   {
    "t": "Lần đầu tiên vượt cả Mỹ, Trung Quốc và toàn bộ châu Âu, Việt Nam thành công vào top 3 dẫn đầu thế giới trong một lĩnh vực đặc biệt",
    "u": "https://cafef.vn/lan-dau-tien-vuot-ca-my-trung-quoc-va-toan-bo-chau-au-viet-nam-thanh-cong-vao-top-3-dan-dau-the-gioi-trong-mot-linh-vuc-dac-biet-188261229111612952.chn"
@@ -350,8 +354,8 @@
    "u": "https://cafef.vn/tin-vui-lon-cho-hon-10000-nguoi-lao-dong-o-mien-bac-188261227081454.chn"
   },
   {
-   "t": "Vượt Singapore - Thái Lan, Việt Nam thành nền kinh tế lớn thứ 2 ASEAN theo sức mua",
-   "u": "https://cafef.vn/vuot-singapore-thai-lan-viet-nam-thanh-nen-kinh-te-lon-thu-2-asean-theo-suc-mua-188261226183443144.chn"
+   "t": "Quốc gia có tiềm lực quân sự mạnh thứ 3 thế giới chế tạo thành công chiến hạm hơn 40.000 tấn, sắp chính thức gia nhập hải quân",
+   "u": "https://cafef.vn/quoc-gia-co-tiem-luc-quan-su-manh-thu-3-the-gioi-che-tao-thanh-cong-chien-ham-hon-40000-tan-sap-chinh-thuc-gia-nhap-hai-quan-188261229112525329.chn"
   },
   {
    "t": "Cặp đôi tử vong trong ô tô khi đi cắm trại qua đêm, bên cạnh là thứ rất phổ biến trong mùa đông",
@@ -468,17 +472,13 @@
   {
    "t": "Nga lại sắp đón tin vui",
    "u": "https://cafef.vn/nga-lai-sap-don-tin-vui-188261228135910052.chn"
-  },
-  {
-   "t": "Tổng thống Mỹ Trump cảnh báo Iran đang đi quá giới hạn",
-   "u": "https://cafef.vn/tong-thong-my-trump-canh-bao-iran-dang-di-qua-gioi-han-188261228135047591.chn"
   }
  ],
  "hh": {
   "brent": -9.9,
-  "brent_px": 88.59,
-  "gas": -12.4,
-  "gas_px": 2.75,
+  "brent_px": 88.56,
+  "gas": -12.5,
+  "gas_px": 2.748,
   "act": [
    "Nhựa"
   ],
@@ -491,7 +491,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (10 bài, vd: “Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (9 bài, vd: “Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Pháp, Đức cho rằng Mỹ vi phạm luật pháp quốc tế khi tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -502,7 +502,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 10,
+   "n": 9,
    "ex": "Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở hữu di sản kép được được UNESCO ghi danh, hướng tới 2 triệu khách/năm vào 2030",
    "u": "https://cafef.vn/viet-nam-sap-co-san-bay-quoc-te-tai-tinh-giap-ha-noi-noi-duy-nhat-so-huu-di-san-kep-duoc-duoc-unesco-ghi-danh-huong-toi-2-trieu-khach-nam-vao-2030-188261229054540859.chn",
    "plus": [
