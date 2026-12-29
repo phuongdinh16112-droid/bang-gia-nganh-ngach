@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T11:42:23Z",
+ "at": "2026-12-29T12:50:08Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.13,
-  "c20": -10.3,
+  "px": 87.9,
+  "c20": -10.6,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,14 @@
    "u": "https://cafef.vn/nha-may-nhiet-dien-na-duong-ii-hoa-luoi-dien-quoc-gia-188261227133858553.chn"
   },
   {
+   "t": "Tin chọn nhà thầu Trung Quốc, tuyến đường sắt cao tốc có vốn đầu tư 75.000 tỷ đồng chính thức được vận hành vào đầu tháng 1/2027",
+   "u": "https://cafef.vn/tin-chon-nha-thau-trung-quoc-tuyen-duong-sat-cao-toc-co-von-dau-tu-75000-ty-dong-chinh-thuc-duoc-van-hanh-vao-dau-thang-1-2027-188261229161818951.chn"
+  },
+  {
+   "t": "Phát hiện 3kg vàng, 7kg bạc và 2,2 tỷ đồng tiền mặt trong một căn bếp, cảnh sát vào cuộc",
+   "u": "https://cafef.vn/phat-hien-3kg-vang-7kg-bac-va-22-ty-dong-tien-mat-trong-mot-can-bep-canh-sat-vao-cuoc-188261229151924461.chn"
+  },
+  {
    "t": "Hàn Quốc, Trung Quốc, Mỹ, Pháp cùng ngỏ ý xây nhà máy điện hạt nhân 1.200 MW, một nước muốn gia nhập EU đặc biệt quan tâm đề xuất của Nga",
    "u": "https://cafef.vn/han-quoc-trung-quoc-my-phap-cung-ngo-y-xay-nha-may-dien-hat-nhan-1200-mw-mot-nuoc-muon-gia-nhap-eu-dac-biet-quan-tam-de-xuat-cua-nga-188261229143243917.chn"
   },
@@ -464,21 +472,13 @@
   {
    "t": "Ông Putin: Quân đội đã không kịp bắn hạ Kh-101, chiếc Ruslan bay vào không phận Phần Lan trong 3 phút",
    "u": "https://cafef.vn/ong-putin-quan-doi-da-khong-kip-ban-ha-kh-101-chiec-ruslan-bay-vao-khong-phan-phan-lan-trong-3-phut-188261229095738823.chn"
-  },
-  {
-   "t": "Tổng thống Vladimir Putin xác nhận sự cố tên lửa Nga bay vào Phần Lan",
-   "u": "https://cafef.vn/tong-thong-vladimir-putin-xac-nhan-su-co-ten-lua-nga-bay-vao-phan-lan-188261229082556656.chn"
-  },
-  {
-   "t": "Trung Quốc sắp \"xô đổ\" kỷ lục thế giới của Nga",
-   "u": "https://cafef.vn/trung-quoc-sap-xo-do-ky-luc-the-gioi-cua-nga-188261229094120151.chn"
   }
  ],
  "hh": {
-  "brent": -10.3,
-  "brent_px": 88.14,
-  "gas": -12.4,
-  "gas_px": 2.75,
+  "brent": -10.6,
+  "brent_px": 87.9,
+  "gas": -11.8,
+  "gas_px": 2.768,
   "act": [
    "Nhựa"
   ],
@@ -491,18 +491,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (9 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Nghị sĩ Mỹ kêu gọi luận tội Tổng thống Trump sau cuộc tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin đầu tư công / hạ tầng (10 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nghị sĩ Mỹ kêu gọi luận tội Tổng thống Trump sau cuộc tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -10,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 9,
+   "n": 10,
    "ex": "Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời mời tới hãng hàng không của Sun Group",
    "u": "https://cafef.vn/thu-tu-du-lich-hon-36000-ty-dong-mot-tinh-co-hai-san-bay-vua-gui-loi-moi-toi-hang-hang-khong-cua-sun-group-188261229141631455.chn",
    "plus": [
@@ -514,7 +514,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 5,
+   "n": 4,
    "ex": "Nghị sĩ Mỹ kêu gọi luận tội Tổng thống Trump sau cuộc tấn công Cuba",
    "u": "https://cafef.vn/nghi-si-my-keu-goi-luan-toi-tong-thong-trump-sau-cuoc-tan-cong-cuba-188261229135821343.chn",
    "plus": [
