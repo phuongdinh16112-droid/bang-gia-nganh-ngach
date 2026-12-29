@@ -2,6 +2,7 @@
 # 10 mã vốn hoá lớn nhất (không tính ngân hàng, chứng khoán): mã trên trung bình 50 phiên và hơn VN-Index từ 20 điểm % trong 120 phiên, lấy mã mạnh nhất, GTGD ≥ 20 tỷ
 # → phiên sau mua ATC 5% vốn (mở cửa tăng từ 6% hoặc đóng cửa trần thì bỏ). Chỉ cầm 1 mã, không lướt. Đóng cửa dưới trung bình 50 phiên → phiên sau bán ATC.
 # Cắt lỗ 15% theo giá đóng cửa (từ 27/12/2026): phiên sau bán ATC, chỉ mua mã dẫn mới sau khi mã vừa cắt đã thủng trung bình 50 phiên (đúng như kiểm định).
+# Chỉ mua khi VN-Index đóng cửa trên trung bình 50 phiên (từ 30/12/2026): cả tài khoản 32,8 → 33,1%/năm, từ 2022 35,0 → 35,9%, sụt −18,3 → −17,9%, bớt 31 lệnh.
 # Kiểm định thật 2016–2026 (vốn 1 tỷ, cả tài khoản, mua phiên sau tín hiệu): 26,3 → 27,9%/năm, từ 2022 22,9 → 25,5%, sụt −12,8 → −13,1%. Gần hết phần thêm là nhờ VIC năm 2025: không tăng tỷ trọng.
 import json, sys, os, re, datetime, urllib.request, concurrent.futures as cf
 from concurrent.futures import ThreadPoolExecutor
@@ -91,9 +92,10 @@ elif ban and not ban.get("to"):
     z = st(ban["s"])
     if z["m"] and z["c"] < z["m"]: ban["to"] = nxt(last)
 T = [(s, st(s)) for s in big]; OKS = [(z["xs"], s) for s, z in T if z["xs"] is not None and z["xs"] >= XS and z["up"] and z["lq"] >= LQ]
-if not pos and OKS and not ban:
+KHOE = vc[-1] >= sum(vc[-MA:]) / MA   # VN-Index dưới trung bình 50 phiên thì không tìm mã mới (chủ trang duyệt 30/12/2026); mã đang giữ vẫn bán theo luật cũ
+if not pos and OKS and not ban and KHOE:
     s = max(OKS)[1]; pos = {"s": s, "sig": last, "buy": nxt(last), "xs": round(max(OKS)[0] * 100), "p": round(H[s][last][4] * 1000)}
 if pos: z = st(pos["s"]); h_ = H[pos["s"]].get(last); pos["ma"] = round(z["m"] / z["c"] * h_[4] * 1000) if z["m"] and h_ else pos.get("ma")
-o = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "day": last, "w": W, "pos": pos, "ban": ban, "top": [[s, round((z["xs"] or 0) * 100), int(z["up"])] for s, z in T], "sh": sh, "shd": shd}
+o = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "day": last, "w": W, "khoe": int(KHOE), "pos": pos, "ban": ban, "top": [[s, round((z["xs"] or 0) * 100), int(z["up"])] for s, z in T], "sh": sh, "shd": shd}
 json.dump(o, open(OUT, "w"), ensure_ascii=False, separators=(",", ":")); print(last, "mã dẫn:", pos, note, "| đạt:", sorted(((round(x * 100), s) for x, s in OKS), reverse=True), "| top:", o["top"])
 sys.stdout.flush(); os._exit(0)   # không đợi luồng tải chậm còn sót

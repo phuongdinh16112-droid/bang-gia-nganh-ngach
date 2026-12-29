@@ -10,7 +10,7 @@ LUAT = {
     "six.py": ["now.hour * 100 + now.minute, 4, 0.10"],
     "qend.py": ["K, Q, X, N, LQ, W = 8, 6, 0.15, 3, 0.3, 0.10"],
     "crash.py": ["= 10, -0.12, 0.015, 10, 15, 5, 0.3, 20, -0.03, 5"],
-    "lead.py": ["= 10, 120, 0.2, 50, 20, 0.05, 0.06, 0.15"],
+    "lead.py": ["= 10, 120, 0.2, 50, 20, 0.05, 0.06, 0.15", "if not pos and OKS and not ban and KHOE:"],
     "surf.py": ["DN, UP, MAX = 0.06, 0.08, 10"],
     "live.py": ["CUT, NEW = 0.20, False", "if g not in (\"PP1\", \"S6\")"],
     "market.py": ["sum(c[i - 49:i + 1]) / 50"],
