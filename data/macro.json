@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T14:59:27Z",
+ "at": "2026-12-29T15:44:06Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.27,
-  "c20": -10.2,
+  "px": 88.33,
+  "c20": -10.1,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,14 @@
    "u": "https://cafef.vn/nha-may-nhiet-dien-na-duong-ii-hoa-luoi-dien-quoc-gia-188261227133858553.chn"
   },
   {
+   "t": "Tỷ phú Elon Musk đưa ra dự đoán đầy táo bạo về năm 2027, nhưng một tài sản vẫn khiến ông đặt niềm tin",
+   "u": "https://cafef.vn/ty-phu-elon-musk-dua-ra-du-doan-day-tao-bao-ve-nam-2027-nhung-mot-tai-san-van-khien-ong-dat-niem-tin-188261229202138205.chn"
+  },
+  {
+   "t": "Bố mẹ vay tiền cho con gái học y, bằng thạc sĩ nhưng làm tại bệnh viện lương chưa tới 10 triệu đồng/tháng",
+   "u": "https://cafef.vn/bo-me-vay-tien-cho-con-gai-hoc-y-bang-thac-si-nhung-lam-tai-benh-vien-luong-chua-toi-10-trieu-dong-thang-188261229194339349.chn"
+  },
+  {
    "t": "Cặp song sinh hai đầu kỳ lạ nhất hành tinh: hai bộ não điều khiển cùng một thân thể như thế nào?",
    "u": "https://cafef.vn/cap-song-sinh-hai-dau-ky-la-nhat-hanh-tinh-hai-bo-nao-dieu-khien-cung-mot-than-the-nhu-the-nao-18826122919550406.chn"
   },
@@ -464,21 +472,13 @@
   {
    "t": "Từng đóng gói 2.000 que kem/ngày, chàng trai 30 tuổi gây dựng công ty triệu đô",
    "u": "https://cafef.vn/tung-dong-goi-2000-que-kem-ngay-chang-trai-30-tuoi-gay-dung-cong-ty-trieu-do-188261229110153694.chn"
-  },
-  {
-   "t": "Ô tô Trung Quốc đẩy các hãng xe phương Tây vào cuộc chiến trên 2 mặt trận",
-   "u": "https://cafef.vn/o-to-trung-quoc-day-cac-hang-xe-phuong-tay-vao-cuoc-chien-tren-2-mat-tran-188261229124232377.chn"
-  },
-  {
-   "t": "Mẹ bỉm trang điểm kỹ bế con đi chơi, con khóc thét tìm bà mẹ luộm thuộm mọi khi",
-   "u": "https://cafef.vn/me-bim-trang-diem-ky-be-con-di-choi-con-khoc-thet-tim-ba-me-luom-thuom-moi-khi-188261229105104289.chn"
   }
  ],
  "hh": {
-  "brent": -10.0,
-  "brent_px": 88.47,
-  "gas": -11.3,
-  "gas_px": 2.786,
+  "brent": -10.1,
+  "brent_px": 88.33,
+  "gas": -11.5,
+  "gas_px": 2.779,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -10,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
