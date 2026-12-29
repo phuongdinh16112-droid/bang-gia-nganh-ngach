@@ -30,14 +30,14 @@
   {
    "s": "CST",
    "d": "2026-12-28",
-   "lo": 14,
-   "hi": 14.2,
+   "lo": 13.5,
+   "hi": 13.9,
    "tp": 15.9,
    "sl": 13.1,
    "han": "2027-01-31",
    "ok": false,
-   "cho": "chờ họp 29/12",
-   "ly": "Chia tiền 3.802đ",
+   "cho": "giá về quanh 13,9",
+   "ly": "Đã duyệt chia tiền 3.802đ",
    "st": "canh",
    "last": "2026-12-29",
    "p0": 15.3,
@@ -47,11 +47,12 @@
     36
    ],
    "xn": 36,
-   "xl": "Bằng mức nền, tính lại khi có nghị quyết",
+   "xl": "Đại hội duyệt đúng như trình, không có gì mới, giữ mức nền",
    "lc": [
     "2026-12-29",
     15.1
-   ]
+   ],
+   "sua": "29/12, trước khi khớp: đại hội 29/12 thông qua 3.802,24đ tiền mặt, chưa có ngày chốt. Hạ vùng mua từ 14,0–14,2 xuống 13,5–13,9 vì 14,2 phải đúng 41% mới hoà vốn"
   },
   {
    "s": "MWG",
