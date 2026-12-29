@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T00:45:34Z",
+ "at": "2026-12-29T01:45:53Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.0,
-  "c20": -10.5,
+  "px": 88.6,
+  "c20": -9.8,
   "ma50": false
  },
  "vni": {
@@ -128,9 +128,9 @@
    "s": "NTP",
    "g": "Nhựa",
    "r20": 3.8,
-   "liq": 7.4,
+   "liq": 6.7,
    "ma20": true,
-   "px": 55000.0
+   "px": 49999.99999999999
   }
  ],
  "pp2": {
@@ -149,10 +149,21 @@
   "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
-  "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
-  "Dịch bệnh: dịch lan rộng → du lịch, hàng không giảm ngay; dược, thiết bị y tế tăng cầu."
+  "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động."
  ],
  "news": [
+  {
+   "t": "Nghiên cứu thành lập trung tâm trí tuệ nhân tạo của Quốc hội theo mô hình kiềng 3 chân",
+   "u": "https://cafef.vn/nghien-cuu-thanh-lap-trung-tam-tri-tue-nhan-tao-cua-quoc-hoi-theo-mo-hinh-kieng-3-chan-1882612290559176.chn"
+  },
+  {
+   "t": "Công an kiểm tra 2.100 cán bộ, công nhân, người lao động ngay tại nơi làm việc",
+   "u": "https://cafef.vn/cong-an-kiem-tra-2100-can-bo-cong-nhan-nguoi-lao-dong-ngay-tai-noi-lam-viec-188261228161256359.chn"
+  },
+  {
+   "t": "Hà Nội: Đề án thí điểm “Vùng phát thải thấp” bước đầu đạt hiệu quả tích cực",
+   "u": "https://cafef.vn/ha-noi-de-an-thi-diem-vung-phat-thai-thap-buoc-dau-dat-hieu-qua-tich-cuc-188261229055415069.chn"
+  },
   {
    "t": "Hải Phòng: Thưởng Tết tăng 11%, mức cao nhất hơn 143 triệu đồng",
    "u": "https://cafef.vn/hai-phong-thuong-tet-tang-11-muc-cao-nhat-hon-143-trieu-dong-188261229055459834.chn"
@@ -342,16 +353,16 @@
    "u": "https://cafef.vn/dem-nguoc-ngay-thong-xe-cau-vuot-nut-giao-lang-ha-giang-vo-188261226134614694.chn"
   },
   {
-   "t": "Sở Xây dựng Hà Nội đề xuất gia hạn dự án đường Tây Thăng Long đến năm 2027",
-   "u": "https://cafef.vn/so-xay-dung-ha-noi-de-xuat-gia-han-du-an-duong-tay-thang-long-den-nam-2027-188261226134441266.chn"
+   "t": "Thế giới sa vào hỗn loạn, Iran tăng tốc làm giàu uranium",
+   "u": "https://cafef.vn/the-gioi-sa-vao-hon-loan-iran-tang-toc-lam-giau-uranium-188261229070802865.chn"
   },
   {
-   "t": "Tập đoàn Trung Quốc tin chọn Việt Nam để đặt một nhà máy quan trọng, quy mô lớn nhất từ trước đến nay",
-   "u": "https://cafef.vn/tap-doan-trung-quoc-tin-chon-viet-nam-de-dat-mot-nha-may-quan-trong-quy-mo-lon-nhat-tu-truoc-den-nay-188261226150727942.chn"
+   "t": "Chính thức khởi động nhà máy tích trữ năng lượng trong hang muối, đủ cung cấp điện cho 600.000 hộ dân",
+   "u": "https://cafef.vn/chinh-thuc-khoi-dong-nha-may-tich-tru-nang-luong-trong-hang-muoi-du-cung-cap-dien-cho-600000-ho-dan-18826122823550198.chn"
   },
   {
-   "t": "TPHCM chuẩn bị vận hành chính thức dự án chống ngập do triều cường",
-   "u": "https://cafef.vn/tphcm-chuan-bi-van-hanh-chinh-thuc-du-an-chong-ngap-do-trieu-cuong-188261226134348581.chn"
+   "t": "'72 giờ mất kết nối' - nhiều quốc gia chuẩn bị, chuyện gì đang xảy ra?",
+   "u": "https://cafef.vn/72-gio-mat-ket-noi-nhieu-quoc-gia-chuan-bi-chuyen-gi-dang-xay-ra-188261229061855005.chn"
   },
   {
    "t": "6,2kg khí siêu tinh khiết: \"Hạt vàng\" mới của Nga đủ làm chao đảo chuỗi cung ứng chip?",
@@ -460,25 +471,13 @@
   {
    "t": "Vì sao thành phố New York lại có chữ \"New\" (Mới)? Vậy \"Old York\" (York cũ) nằm ở đâu?",
    "u": "https://cafef.vn/vi-sao-thanh-pho-new-york-lai-co-chu-new-moi-vay-old-york-york-cu-nam-o-dau-188261228094528678.chn"
-  },
-  {
-   "t": "Cựu lãnh đạo quân đội Ukraine cảnh báo năm 2027 là bước ngoặt của châu Âu",
-   "u": "https://cafef.vn/cuu-lanh-dao-quan-doi-ukraine-canh-bao-nam-2027-la-buoc-ngoat-cua-chau-au-188261228092758179.chn"
-  },
-  {
-   "t": "Nhóm nghị sĩ Mỹ lên tiếng về chính sách của Nhà Trắng đối với Cuba",
-   "u": "https://cafef.vn/nhom-nghi-si-my-len-tieng-ve-chinh-sach-cua-nha-trang-doi-voi-cuba-188261228091046869.chn"
-  },
-  {
-   "t": "Tổng thống Trump: FED là kẻ thù nguy hiểm nhất của nước Mỹ",
-   "u": "https://cafef.vn/tong-thong-trump-fed-la-ke-thu-nguy-hiem-nhat-cua-nuoc-my-188261228095910223.chn"
   }
  ],
  "hh": {
-  "brent": -10.5,
-  "brent_px": 88.0,
+  "brent": -9.8,
+  "brent_px": 88.6,
   "gas": -12.3,
-  "gas_px": 2.753,
+  "gas_px": 2.754,
   "act": [
    "Nhựa"
   ],
@@ -492,11 +491,11 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (10 bài, vd: “Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Tổng thống Donald Trump: Quân đội Mỹ đã tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Tin fdi / khu công nghiệp (3 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin dịch bệnh (2 bài, vd: “Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Qu”) Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Thế giới sa vào hỗn loạn, Iran tăng tốc làm giàu uranium”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin fdi / khu công nghiệp (2 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Tin dịch bệnh (1 bài, vd: “Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Qu”) Bất lợi cho Dịch vụ hàng không.",
+  "Brent -9,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
@@ -514,9 +513,9 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 3,
-   "ex": "Tổng thống Donald Trump: Quân đội Mỹ đã tấn công Cuba",
-   "u": "https://cafef.vn/tong-thong-donald-trump-quan-doi-my-da-tan-cong-cuba-188261228151231498.chn",
+   "n": 4,
+   "ex": "Thế giới sa vào hỗn loạn, Iran tăng tốc làm giàu uranium",
+   "u": "https://cafef.vn/the-gioi-sa-vao-hon-loan-iran-tang-toc-lam-giau-uranium-188261229070802865.chn",
    "plus": [
     "Dầu khí thượng nguồn",
     "Vận tải biển",
@@ -529,7 +528,7 @@
   },
   {
    "th": "FDI / khu công nghiệp",
-   "n": 3,
+   "n": 2,
    "ex": "Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026",
    "u": "https://cafef.vn/hai-phong-thu-hut-gan-446-ty-usd-von-fdi-nam-2026-188261227072330687.chn",
    "plus": [
@@ -539,8 +538,16 @@
    "ch": "vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động"
   },
   {
+   "th": "Khối ngoại mua ròng",
+   "n": 1,
+   "ex": "Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh một cổ phiếu bluechip",
+   "u": "https://cafef.vn/khoi-ngoai-bat-ngo-mua-rong-phien-vn-index-giam-16-diem-gom-manh-mot-co-phieu-bluechip-188261228152852265.chn",
+   "plus": [],
+   "minus": []
+  },
+  {
    "th": "Dịch bệnh",
-   "n": 2,
+   "n": 1,
    "ex": "Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Quốc",
    "u": "https://cafef.vn/tat-ca-nhung-dieu-can-biet-ve-3-ca-nhiem-mers-cov-moi-bi-an-o-trung-quoc-188261228135646167.chn",
    "plus": [
@@ -550,14 +557,6 @@
     "Dịch vụ hàng không"
    ],
    "ch": "dịch lan rộng → du lịch, hàng không giảm ngay; dược, thiết bị y tế tăng cầu"
-  },
-  {
-   "th": "Khối ngoại mua ròng",
-   "n": 1,
-   "ex": "Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh một cổ phiếu bluechip",
-   "u": "https://cafef.vn/khoi-ngoai-bat-ngo-mua-rong-phien-vn-index-giam-16-diem-gom-manh-mot-co-phieu-bluechip-188261228152852265.chn",
-   "plus": [],
-   "minus": []
   }
  ]
 }
