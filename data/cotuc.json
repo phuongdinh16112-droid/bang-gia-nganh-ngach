@@ -122,5 +122,22 @@
   "xem": "2026-12-29",
   "nb": "Bỏ: chỉ 30,58đ",
   "ng": "Nghị quyết đại hội bất thường 22/12/2026: 30,58đ mỗi cổ từ quỹ đầu tư phát triển trích vượt"
+ },
+ "SAB": {
+  "d": 2000,
+  "k": "Kế hoạch",
+  "xem": "2026-12-29",
+  "nb": "Chờ ngày chốt",
+  "lo": "2027-06-30",
+  "hi": "2027-07-28",
+  "mid": "2027-07-28",
+  "ng": "Đại hội 24/04/2026: kế hoạch 2026 50% = 5.000đ, đã tạm ứng 3.000đ ngày 28/12/2026. Năm 2025 chia 6.413 tỷ trên lãi 4.424 tỷ, lấy cả lãi cũ"
+ },
+ "MBB": {
+  "d": 1000,
+  "k": "Dự kiến",
+  "xem": "2026-12-29",
+  "nb": "Chờ đại hội tháng 4",
+  "ng": "Đại hội 20/04/2026: năm 2025 chia tiền 10%, cổ phiếu 15%; mức cho năm 2026 do đại hội 2027 quyết. Năm trước chỉ 300đ"
  }
 }
