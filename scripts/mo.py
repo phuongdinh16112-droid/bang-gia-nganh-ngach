@@ -8,6 +8,7 @@ F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "mo.j
 BUOC = ["doi_soat", "so_huu", "huy", "tin", "lai", "tien", "no", "loang", "gia", "khop"]
 CHAN = ("doi_soat", "huy", "so_huu")   # cờ ở ba bước này là chặn: không được đưa vào Canh mua. Khớp lệnh thấp chỉ cảnh báo (chủ trang cho mã thanh khoản thấp vào Canh mua)
 KEY = re.compile(r"(?i)đại chúng|chào bán|riêng lẻ|phát hành|tăng vốn|thoái vốn|xử phạt|truy thu|vi phạm|khởi tố|thanh tra|kiểm toán|cổ tức|bất thường|đăng ký (mua|bán)|đã (mua|bán)|trúng|dự án|giấy phép|từ nhiệm|miễn nhiệm|chậm|đính chính")
+AN = re.compile(r"(?i)khởi tố|tạm giam|bị bắt|từ chối (kiểm toán|đưa ra ý kiến)|không đưa ra ý kiến")   # lãnh đạo vướng vòng lao lý hay kiểm toán từ chối trong một năm: chặn (TV1 29/12/2026: chủ tịch bị bắt, Big4 từ chối kiểm toán mà máy mổ báo "không có tin xấu")
 T = lambda: (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date()
 def web(u): return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read().decode("utf-8", "replace")
 def so_huu(s):
@@ -20,12 +21,19 @@ def so_huu(s):
 def tin(s):
     t = web(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=60&Type=1"); lo = (T() - datetime.timedelta(days=150)).isoformat()
     return [(d, x) for d, x in (("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="([^"]*)"', t, re.S)) if d >= lo and KEY.search(x)]
+def an(s):
+    lo, L = (T() - datetime.timedelta(days=365)).isoformat(), []
+    for p in (1, 2, 3):
+        t = web(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex={p}&PageSize=50&Type=2"); z = [("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="([^"]*)"', t, re.S)]
+        L += z
+        if not z or min(x[0] for x in z) < lo: break
+    return [(d, x) for d, x in L if d >= lo and AN.search(x)]
 def mo(s):
     k, t, c = last(T()), {}, {}   # t: chữ từng bước · c: cờ đỏ từng bước
     with ThreadPoolExecutor(8) as ex:
         fx = {}; fx["f"] = ex.submit(get, f"https://www.fireant.vn/api/Data/Finance/LastestFinancialInfo?symbol={s}")
         fx["q"] = ex.submit(get, f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={s}&startDate={(T() - datetime.timedelta(days=366)).isoformat()}&endDate={T().isoformat()}")
-        fx["sh"], fx["tin"] = ex.submit(so_huu, s), ex.submit(tin, s)
+        fx["sh"], fx["tin"], fx["an"] = ex.submit(so_huu, s), ex.submit(tin, s), ex.submit(an, s)
         R = {}
         for n, r in fx.items():
             try: R[n] = r.result()
@@ -35,6 +43,9 @@ def mo(s):
         from risk import risk
         z = risk([s]).get(s); t["huy"], c["huy"] = (f"{z[0]}: {z[1]}", z[1]) if z else ("không có tin cảnh báo, kiểm soát, đình chỉ trong một năm", None)
     except Exception as e: print("lỗi risk", repr(e)[:80])
+    if R["an"]:
+        t["huy"] = (t.get("huy") or "") + "".join(f"\n      {d} {x[:150]}" for d, x in R["an"][:6]); c["huy"] = c.get("huy") or f"pháp lý, kiểm toán: {R['an'][0][1][:130]} (đọc xem có đúng công ty này không)"
+    elif R["an"] is None: c["huy"] = c.get("huy") or "chưa lấy được tin pháp lý"
     if R["tin"] is not None:
         t["tin"] = f"{len(R['tin'])} tin phải mở bản gốc:" + "".join(f"\n      {d} {x[:150]}" for d, x in R["tin"][:25])
         x = [y for _, y in R["tin"] if re.search(r"(?i)đại chúng", y) and re.search(r"(?i)không|chưa|điều kiện", y)]

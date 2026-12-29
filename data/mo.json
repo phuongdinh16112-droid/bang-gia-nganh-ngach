@@ -10,12 +10,42 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "BTH": {
+  "co": {
+   "doi_soat": "Q3/2025 tiền cuối kỳ = tiền trên cân đối: 0,7 so với 289,9 tỷ",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 92% lãi quý: tách từng nguồn",
+   "tien": "tiền kinh doanh chỉ bằng 21% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "BTP": {
+  "co": {
+   "doi_soat": "Q3/2026 lãi trước thuế ở hai bảng: -10,4 so với -7,8 tỷ; không thấy trong bản gốc: lãi trước thuế -7,8 tỷ, tiền kinh doanh từ đầu năm 104,9 tỷ",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "BWE": {
   "co": {
    "khop": "mỗi phiên khớp chưa tới 2 tỷ",
    "lai": "tài chính, liên kết, khoản khác bằng 31% lãi quý: tách từng nguồn",
    "loang": "đang hoặc sắp bán thêm cổ phiếu: BWE: Đính chính nội dung trong Báo cáo kết quả đợt chào bán CP ra công chúng",
    "tien": "cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "CIA": {
+  "co": {
+   "doi_soat": "Q4/2025 lãi trước thuế ở hai bảng: 7,4 so với 8,5 tỷ",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 36% lãi quý: tách từng nguồn"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
@@ -40,6 +70,18 @@
   "tay": {
    "doi_soat": "29/12/2026 nhìn PDF trang 9, 10: quý 3 khớp cả ba dòng tiền; số từ đầu năm là -1.104,7, -290,6 và 761,0 tỷ vì công ty sửa lại nửa đầu năm"
   },
+  "thieu": []
+ },
+ "DP1": {
+  "co": {
+   "doi_soat": "Q3/2026 lãi trước thuế ở hai bảng: 52,7 so với 49,9 tỷ",
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "loang": "đang hoặc sắp bán thêm cổ phiếu: DP1: Nghị quyết HĐQT thực hiện quyền mua cổ phiểu phát hành thêm của Công ty cổ phần Dược phẩm Trung ương Vidi",
+   "tien": "từ đầu năm khấu hao bớt 2 tỷ, bằng 28% phần lãi tăng: chỉ được một nấc"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
   "thieu": []
  },
  "DXP": {
@@ -176,10 +218,55 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "PCE": {
+  "co": {
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 59% lãi quý: tách từng nguồn",
+   "so_huu": "số cổ đông vô lý, phải đối chiếu báo cáo quản trị",
+   "tien": "tiền kinh doanh chỉ bằng -35% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "PHP": {
   "co": {
    "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
    "so_huu": "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "SEA": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 86% lãi quý: tách từng nguồn",
+   "so_huu": "số cổ đông vô lý, phải đối chiếu báo cáo quản trị",
+   "tien": "tiền kinh doanh chỉ bằng -3% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "TCT": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 60% lãi quý: tách từng nguồn",
+   "tien": "tiền kinh doanh chỉ bằng -16% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "TDS": {
+  "co": {
+   "doi_soat": "kiểm toán có ý kiến, quý 2 năm 2026 (đã soát xét): …m di dời cụ thể. Sự kiện này cho thấy sự tồn tại của yếu tố không chắc chắn trọng yếu dẫn đến nghỉ ngờ đáng kể về khả năng hoạt động liên tục của Công ty. Báo cáo tài chính giữa niên độ cho kỳ kế toán từ n…",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "biên gộp tụt từ 4,8 xuống 3,3%",
+   "tien": "tiền kinh doanh chỉ bằng -470% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
@@ -210,8 +297,54 @@
   },
   "thieu": []
  },
+ "TV1": {
+  "co": {
+   "doi_soat": "không thấy trong bản gốc: phải thu ngắn hạn 356,8 tỷ, tồn kho 95,2 tỷ",
+   "huy": "pháp lý, kiểm toán: Chủ tịch bị bắt, doanh nghiệp trên sàn chứng khoán có động thái mới (đọc xem có đúng công ty này không)",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 45% lãi quý: tách từng nguồn"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "VCP": {
   "co": {},
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "VIN": {
+  "co": {
+   "doi_soat": "kiểm toán có ý kiến, hợp nhất quý 2 năm 2026 (đã soát xét): …, chúng tôi không đưa ra ý kiến kiểm toán. È 3 Cơ sở đưa ra kết luận ngoại trừ $ I Báo cáo tài chính của các công ty liên kết gồm: Công ty TNHH Vận tải Việt Nhật, Công ty TNHH Nissin Logistics (Việt…",
+   "huy": "Giải trình cổ phiếu bị cảnh báo",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 99% lãi quý: tách từng nguồn",
+   "so_huu": "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết",
+   "tien": "tiền kinh doanh chỉ bằng -35% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "VIP": {
+  "co": {
+   "doi_soat": "không thấy trong bản gốc: lãi gộp 56,3 tỷ",
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 42% lãi quý: tách từng nguồn",
+   "tien": "tiền kinh doanh chỉ bằng 1% lãi"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "VNB": {
+  "co": {
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 111% lãi quý: tách từng nguồn",
+   "tien": "tiền kinh doanh chỉ bằng -43% lãi"
+  },
   "d": "2026-12-29",
   "q": "Q3/2026",
   "thieu": []
