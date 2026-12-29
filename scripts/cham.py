@@ -31,3 +31,6 @@ if __name__ == "__main__":
         import am10; z = am10.am10()   # chỉ in cho Não đọc mỗi tối, không lên trang
         print("Lệnh đang lỗ từ 10%: " + ("; ".join(z) or "không có"))
     except Exception as e: print("Lệnh đang lỗ từ 10%: CHƯA KIỂM ĐƯỢC, phải tự xem", type(e).__name__)
+    try:
+        import dubao; dubao.main()   # sổ dự báo của Não: tự chấm câu tới hạn
+    except Exception as e: print("Sổ dự báo: CHƯA CHẤM ĐƯỢC", type(e).__name__)

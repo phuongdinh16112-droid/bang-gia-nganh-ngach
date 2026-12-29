@@ -9,7 +9,9 @@
   "bt": "29/12/2026: mã cùng độ dao động, VN-Index dưới MA50, 2016–2026, mua khi giá rơi về vùng; tính cả lần không khớp",
   "tk": "Chạm chốt trước cắt 21% theo lần, thấp hơn mức nền 23% và mức hoà vốn 25%",
   "sai": "Bỏ hẳn nếu biên ngoài điện quý 4 dưới 20%; xét lại nếu công ty tách được rác và phế liệu mà rác vẫn lãi. Lãi quý 4 phải trừ khoản bán Đăk Lô 4 ra rồi mới chấm",
-  "d": "2026-12-29"
+  "d": "2026-12-29",
+  "loai": "Lãi thật tăng: phần ngoài điện, chưa rõ có lặp lại",
+  "chua": "Giá chưa trả: biên ngoài điện 28,9% giữ được. Mắt yếu nhất: công ty, vì chưa tách được rác với phế liệu; quý 4 mới biết"
  },
  "MWG": {
   "doc": "Báo cáo quý 3/2026 bản PDF, 13/13 con số chính khớp",
@@ -22,7 +24,9 @@
   "tk": "Chạm chốt trước cắt 30%, dưới mức hoà vốn 38%; về vùng 66%. Mã lãi tăng thật giống MWG: 546 lần chỉ 33% chạm chốt, không hơn mức nền",
   "sai": "Giá thấp nhất 60 phiên, chưa thấy đáy; sai nếu tăng trưởng tháng dưới 15% hoặc lãi quý 4 dưới 2.700 tỷ",
   "d": "2026-12-29",
-  "kl": "Chưa mua, chờ báo cáo quý 4"
+  "kl": "Chưa mua, chờ báo cáo quý 4",
+  "loai": "Lãi thật tăng: bán hàng cùng tăng, giá lại rẻ nhất từ 2020",
+  "chua": "Ai cũng thấy bán hàng tăng nên phần đó đã trả. Chưa trả: quý 4 biên không tụt. Mắt yếu nhất: thị trường yếu và tiền kẹt ở hàng tồn"
  },
  "NNC": {
   "doc": "Báo cáo quý 3/2026 bản PDF, 14/14 con số chính khớp",
@@ -35,7 +39,9 @@
   "tk": "Chạm chốt trước cắt 24%, dưới mức hoà vốn 32%; về vùng 50%",
   "sai": "Mỗi phiên khớp khoảng 2,5 tỷ; rơi vào kiểu rẻ lúc lãi đỉnh, 138 lần tương tự chỉ 35% có lãi; sai nếu lãi gộp quý 4 dưới 70 tỷ",
   "d": "2026-12-29",
-  "kl": "Chờ báo cáo quý 4, chưa mua"
+  "kl": "Chờ báo cáo quý 4, chưa mua",
+  "loai": "Chu kỳ giá đá, lãi đang ở đỉnh",
+  "chua": "Rẻ theo lãi quá khứ là đã biết. Chưa trả: giá đá còn tăng. Mắt yếu nhất: mỏ mới hút hết tiền, mỏ cũ hết công suất"
  },
  "BSR": {
   "kl": "KHÔNG MUA lúc này, xét lại khi có lãi quý 4 và giá khởi điểm đấu giá",
@@ -48,6 +54,8 @@
   "bt": "Lãi 4 quý từ 2,5 lần năm trước, giá mất từ 40%, khớp từ 5 tỷ, 2015–2026, mua phiên sau",
   "tk": "166 lần trong 64 tháng: sau 60 phiên 35% có lãi, ở giữa −11,3%, tệ nhất −65%; quý sau lãi giữ được thì ở giữa −3,3%",
   "sai": "Chưa có số chênh lệch giá dầu tháng 12 từ nguồn gốc; chưa có đủ ca bị luật buộc bán để đo; nếu giá khởi điểm đấu giá cao hơn thị trường thì có thể bật mạnh",
-  "d": "2026-12-29"
+  "d": "2026-12-29",
+  "loai": "Chu kỳ hàng hoá: biên lọc dầu, lãi đang ở đỉnh",
+  "chua": "Rẻ theo lãi quá khứ là đã biết. Chưa trả: giá khởi điểm đấu giá. Mắt yếu nhất: lãi quý tới tụt"
  }
 }

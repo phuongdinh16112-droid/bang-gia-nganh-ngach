@@ -2,6 +2,42 @@
 
 Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số tài khoản vào đây.
 
+## TƯ DUY LÕI: đọc mục này trước, mọi mục dưới là chi tiết của một mắt xích (chủ trang dặn 30/12/2026: "ghép nối các mắt xích… phân tích, đối chứng, đánh giá, dự báo")
+
+**Một câu:** giá chạy khi có người *phải* hoặc *muốn* bỏ tiền ra mua trước một ngày nào đó, vì một điều mà giá *chưa trả*. Không nói được ai, vì sao, ngày nào, điều gì chưa trả thì chưa có lý do mua.
+
+**Sáu mắt xích, đi theo thứ tự. Mỗi mắt trả lời một việc, không cộng điểm với nhau:**
+1. **Tiền và thị trường → quyết định mua BAO NHIÊU.** 60 phiên mà VN-Index giảm trên 5% thì 31% số mã lỗ từ 20%; đi ngang 5%; tăng 2% (từ 2022). 69% số lần lỗ nặng rơi vào lúc đó. Mã tốt không cứu được. Nhưng nhìn VN-Index dưới MA50 KHÔNG đoán được hướng (20 phiên sau vẫn tăng 58% số lần): dùng để chọn cỡ tiền, không dùng để đoán.
+2. **Ngành → quyết định có AI ĐI CÙNG.** Giải thích khoảng 22% mức lên xuống; 66–84% mã thắng từ 30% nằm trong ngành cũng tăng trên 10%.
+3. **Công ty → quyết định mua MÃ NÀO.** 57–63% mức lên xuống là chuyện riêng của mã, nên phần lớn công sức đọc phải dồn vào đây. Lãi từ đâu, có lặp lại không, tiền sắp tiêu vào đâu.
+4. **Ai cần gì, trước ngày nào → quyết định KHI NÀO.** Ngày chốt quyền, hạn thanh tra, hạn thoái vốn, ngày báo cáo, cuối quý. Qua ngày đó thì người cần cũng thôi cần.
+5. **Giá đã trả bao nhiêu → quyết định CÓ ĐÁNG KHÔNG.** Đây là mắt hay quên nhất, xem dòng dưới.
+6. **Ai mua lại của mình → quyết định RA THẾ NÀO.** Mã mỏng thì ra trước đám đông, trước ngày hết việc.
+
+**Đã đo: gom đủ dấu tốt không phải là lợi thế** (30/12/2026, 5.915 lượt mã có ngành, 2018–2026). Chấm 5 điểm: thị trường khoẻ, ngành khoẻ, lãi tăng từ 20%, giá trên MA50, chưa chạy xa. 2018–21: mã 4–5 điểm hơn VN-Index 4,7, mã 0–2 điểm hơn 7,4. Từ 2022: mã 4–5 điểm **kém** 1,1 và 14% lỗ từ 20%; mã 0–2 điểm hơn 1,7 và chỉ 6% lỗ từ 20%. Lãi 4 quý tăng mạnh mà ai cũng biết: kém 1,2. Vì sao: điều ai cũng thấy thì giá đã trả rồi. Vậy mắt xích dùng để **nối nguyên nhân và tìm mắt yếu nhất**, không dùng để đếm. (Giới hạn: danh sách ngành chọn hôm nay nên mã đã chết bị thiếu.) Mã đã gấp đôi trong một năm hoặc tăng 25% trong 20 phiên thì từ 2022 có 39% số lần từng âm 20%.
+
+**Nhận dạng KIỂU trước, rồi mới dùng luật của kiểu đó.** Lấy luật kiểu này áp cho kiểu kia là lỗi nặng nhất từng mắc:
+| Kiểu | Ai phải mua, vì sao | Điều chưa trả | Vào, ra | Ca mẫu |
+|---|---|---|---|---|
+| Tiền bị buộc chia | cổ đông lớn, cơ quan nhà nước ép chia | số tiền trước khi có nghị quyết | vào khi đọc ra từ văn bản gốc; ra quanh ngày chốt | TMB, CLM; CST đã duyệt nên phần còn lại nhỏ |
+| Lãi thật vọt lên | quỹ và người đọc báo cáo mua dần | quý sau còn giữ được không | ngay sau báo cáo, khoảng 35 phiên; ôm 120 phiên thì kém | nhóm lãi đột biến; MWG chờ quý 4 |
+| Luật ép | người chờ thoái vốn, sáp nhập | việc phải làm, hạn chót | tin xấu về luật có thể là lý do tăng | GAS, BSR đầu 2026 |
+| Mỏng, theo lịch | không rõ ai, giá hay lên cuối kỳ | không có, chỉ có lịch | theo lịch và khi thấy tiền; ra hết trước ngày hết việc | VGR, VCR |
+| Chu kỳ hàng hoá | người đoán giá hàng | giá hàng quý tới | rẻ nhất theo lãi thường là đỉnh lãi; mua lúc lãi xấu, giá hàng thôi giảm | HPG, MSR, NNC |
+| Bán tháo | người bị ép bán xong, tiền chờ vào | nỗi sợ quá mức | mã rơi sâu nhất, ngắn ngày, chia nhiều phần | nhóm mua lúc sập |
+| Dẫn sóng | tiền lớn đuổi theo chỉ số | sức kéo còn hay hết | chỉ khi thị trường khoẻ; gãy MA50 thì ra | VIC, GEX |
+
+Không xếp được vào kiểu nào thì không mua. Một mã có thể đổi kiểu giữa đường: đổi kiểu là phải làm lại từ đầu, không được giữ lý do cũ.
+
+**Khi hai mắt xích cãi nhau:** thị trường xấu mà công ty tốt → vẫn chọn mã, nhưng tiền nhỏ hoặc đợi. Công ty tốt mà ai cũng biết → đợi giá hoặc đợi tin mới. Giá đẹp mà không rõ ai cần → không mua. Có hạn chót mà không có lối ra → không mua.
+
+**Dự báo, năm bước:** (1) lấy **mức nền** trước: chuyện này xưa nay xảy ra bao nhiêu phần trăm; (2) chỉ sửa khi có bằng chứng riêng của ca này, mỗi bằng chứng sửa 5–10 điểm; (3) nói bằng khoảng và xác suất, không nói chắc; (4) ghi "sai nếu" và hạn; (5) ghi vào `data/dubao.json` TRƯỚC, `scripts/dubao.py` tự chấm. Dưới 30 câu đã chấm thì không được tự khen.
+- Mức nền VN-Index lúc dưới MA50 và cách đỉnh 120 phiên 12–20% như bây giờ (48 lần cách nhau 20 phiên, từ 2010): 20 phiên sau tăng 50%, khoảng −8 tới +5%; 60 phiên sau tăng 65%, khoảng −8 tới +13%; nhưng 67% số lần có lúc xuống thêm 4%. Nghĩa là: ba tháng nữa cao hơn thì dễ, đi thẳng lên thì khó.
+
+**Đối chứng trước khi tin mình:** (a) nếu tôi sai thì sai ở mắt nào; (b) ai đang bán cho tôi và họ biết gì; (c) mã giống thế mà không chạy thì vì sao; (d) điều này đã đo cả sàn chưa hay mới thấy một ví dụ; (e) biết điều này rồi thì tôi đổi hành động gì, không đổi gì thì không cần biết.
+
+**Áp vào mã đang canh (30/12/2026), mắt yếu nhất của từng mã:** VCP, công ty: chưa rõ biên ngoài điện có lặp lại. MWG, thị trường yếu và phần bán hàng tăng đã được trả. NNC, kiểu chu kỳ ở đỉnh lãi. CST, giá: phần chưa trả còn nhỏ. Không mã nào đủ cả sáu mắt nên vẫn chờ, đúng như kết luận cũ. Hồ sơ mỗi mã ở `data/khuyen.json` từ nay bắt buộc có `loai` (kiểu) và `chua` (điều chưa trả, mắt yếu nhất); thiếu thì máy không gửi tin canh mua.
+
 ## Sau mỗi lần kiểm định hoặc đổi luật: rà lại toàn bộ lỗ hổng, còn lỗi thì sửa và rà lại từ đầu, sạch mới báo kết quả
 
 1. `python3 scripts/soat.py` phải ra "sạch": vốn quá to, quá nhỏ, lỗ quá mức cắt lỗ, trùng lệnh, ngày sai, số mã, tổng vốn, số trên trang lệch nhau.

@@ -1,8 +1,8 @@
-# Chặn khuyến nghị làm ẩu (chủ trang dặn 29/12/2026, CLAUDE.md luật 29): mã Não canh mua phải có đủ tám bước trong data/khuyen.json, mỗi bước ghi BẰNG CHỨNG, không ghi "đã làm".
+# Chặn khuyến nghị làm ẩu (chủ trang dặn 29/12/2026, CLAUDE.md luật 29): mã Não canh mua phải có đủ tám bước trong data/khuyen.json, kèm kiểu động cơ (loai) và điều giá chưa trả, mắt yếu nhất (chua) từ 30/12/2026, mỗi bước ghi BẰNG CHỨNG, không ghi "đã làm".
 # Thiếu bước, quá 45 ngày, hoặc chưa tự tìm chỗ sai (sai) thì máy không gửi tin "CANH MUA" và check.py báo lỗi. Chạy: python3 scripts/khuyen.py [MÃ]
 import json, os, sys, datetime
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
-B = {"doc": "đọc tin gốc", "trao": "trao đổi với chủ trang", "tich": "phân tích báo cáo", "luan": "suy luận vì sao", "sau": "đào sâu lý do ngược lại", "kiem": "kiểm định nguồn thứ hai", "bt": "backtest", "tk": "thống kê", "sai": "tự tìm chỗ sai, chỗ chưa kiểm"}
+B = {"doc": "đọc tin gốc", "trao": "trao đổi với chủ trang", "tich": "phân tích báo cáo", "luan": "suy luận vì sao", "loai": "nhận dạng kiểu động cơ", "chua": "điều giá chưa trả và mắt xích yếu nhất", "sau": "đào sâu lý do ngược lại", "kiem": "kiểm định nguồn thứ hai", "bt": "backtest", "tk": "thống kê", "sai": "tự tìm chỗ sai, chỗ chưa kiểm"}
 def rj(f):
     try: return json.load(open(os.path.join(D, f)))
     except Exception: return {}
