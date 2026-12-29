@@ -217,6 +217,7 @@ ep = sorted(({"s": v["s"], "d": v["d"], "t": v["t"], "u": u, "w": v["ep"], "nha"
 for x in ep:
     k = f"ep:{x['s']}:{x['d']}"
     if k in sent or x["d"] < since or not (topic or ghnote.on()): continue
+    if any(y["d"] < x["d"] and (y["s"] == x["s"] or y["s"] in x["nha"]) for y in ep): sent.add(k); continue   # nhà này đã lộ ở văn bản trước rồi (TVD 25/12/2026 chỉ chia 30đ, nhà than đã lộ từ CST 6/11): không báo nữa
     if day_(f"ĐỌC GẤP {x['s']}: bị buộc chia lãi", f"{x['t']} ({x['d']}). Mã cùng công ty mẹ, nhiều lãi chưa chia đứng trước: {', '.join(k_ + (f' {_tr[k_] * 100:.0f}% vốn hoá' if k_ in _tr else '') for k_ in x['nha'][:8]) or 'chưa rõ'}. Tin để đọc, chưa phải lệnh.", x["u"]): sent.add(k)
 for x in canh:   # mỗi mã một tin, một lần; đã chạy ≥25% trong 60 phiên thì không báo (kiểm định 2016–2026: bỏ 3 lần tốt nhất còn −3 tới −4% ở nhóm 25–40%)
     if x.get("r60") is None or x["r60"] >= 25: continue
