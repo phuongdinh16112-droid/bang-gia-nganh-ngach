@@ -62,8 +62,8 @@ tc = load("tin_cat.json"); ncd = len((an or {}).get("cd") or [])
 if S["san"] and not S["san"].get("err"):   # Săn tin gom luôn giao dịch của tổ chức, nội bộ
     S["san"]["n"] += f" · {ncd} giao dịch tổ chức/nội bộ"
     if not (tc and tc.get("c")): S["san"]["err"] = "Săn tin không gom được giao dịch tổ chức, nội bộ"; bad.append(S["san"]["err"])
-_dep = [k for k in ("tin", "san", "pt") if S.get(k, {}).get("err")]
-S["tp"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": "Phòng 3 bạn " + ("chưa thấy lỗi" if not _dep else "có lỗi: " + ", ".join(_dep))}
+_dep = [k for k in ("tin", "san") if S.get(k, {}).get("err")]
+S["tp"] = {"at": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": "Phòng Tin, 2 bạn " + ("chưa thấy lỗi" if not _dep else "có lỗi: " + ", ".join(_dep))}
 sc = load("screen.json"); fl = (sc or {}).get("flags") or {}
 put("loc", sc, f"{len(fl)} mã đã soát, {sum(1 for v in fl.values() if v)} mã có cờ", bool(fl), "Lọc cờ trống")
 

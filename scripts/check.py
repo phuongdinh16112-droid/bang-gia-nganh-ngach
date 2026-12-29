@@ -69,7 +69,7 @@ def run(now=None):
         from build_page import dung
         tr = open("index.html").read()
         if tr != dung(): o.append("trang lệch với khuôn page.html: có sửa đổi sẽ bị mất khi dựng lại")
-        mat = [m for m in ("Việc hôm nay", "Canh mua", "Danh sách chờ", "Tin đáng chú ý", "BÁN PHẦN MUA THÊM", "Nhật ký lệnh") if m not in tr]
+        mat = [m for m in ("Việc hôm nay", "Canh mua", "Danh sách chờ", "BÁN PHẦN MUA THÊM", "Nhật ký lệnh") if m not in tr]
         if mat: o.append("trang mất mục: " + ", ".join(mat))
     except Exception as e: o.append(f"không so được trang với khuôn {e}")
     px = {}   # cùng một phiên thì VN-Index mọi nơi phải bằng nhau
