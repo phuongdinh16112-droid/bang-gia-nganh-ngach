@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T07:15:26Z",
+ "at": "2026-12-29T07:46:39Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.84,
-  "c20": -9.6,
+  "px": 88.24,
+  "c20": -10.2,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "5 phường nào của Đà Nẵng được xếp loại đặc biệt?",
+   "u": "https://cafef.vn/5-phuong-nao-cua-da-nang-duoc-xep-loai-dac-biet-188261229134224784.chn"
+  },
   {
    "t": "Nhộn nhịp công trường xây dựng nút giao Olympic 4 tầng ở cửa ngõ Hà Nội",
    "u": "https://cafef.vn/nhon-nhip-cong-truong-xay-dung-nut-giao-olympic-4-tang-o-cua-ngo-ha-noi-188261229132728021.chn"
@@ -350,8 +354,20 @@
    "u": "https://cafef.vn/dien-mao-cau-hieu-liem-bac-qua-song-dong-nai-truoc-ngay-ve-dich-18826122707292173.chn"
   },
   {
-   "t": "Công an yêu cầu tất cả chủ xe máy, ô tô sau khẩn trương đến nộp phạt nguội theo Nghị định 168",
-   "u": "https://cafef.vn/cong-an-yeu-cau-tat-ca-chu-xe-may-o-to-sau-khan-truong-den-nop-phat-nguoi-theo-nghi-dinh-168-188261227080329941.chn"
+   "t": "Nhà sáng lập công ty AI đầu tư thua lỗ hơn 330 tỷ, rơi từ tầng 11 khách sạn, tử vong thương tâm",
+   "u": "https://cafef.vn/nha-sang-lap-cong-ty-ai-dau-tu-thua-lo-hon-330-ty-roi-tu-tang-11-khach-san-tu-vong-thuong-tam-188261229125044794.chn"
+  },
+  {
+   "t": "Người đàn ông chung sống với 7 bạn gái, 7 cô con gái và 1 cậu con trai sắp chào đời",
+   "u": "https://cafef.vn/nguoi-dan-ong-chung-song-voi-7-ban-gai-7-co-con-gai-va-1-cau-con-trai-sap-chao-doi-188261229125358475.chn"
+  },
+  {
+   "t": "Nghị sĩ Mỹ kêu gọi luận tội Tổng thống Trump sau cuộc tấn công Cuba",
+   "u": "https://cafef.vn/nghi-si-my-keu-goi-luan-toi-tong-thong-trump-sau-cuoc-tan-cong-cuba-188261229135821343.chn"
+  },
+  {
+   "t": "Cú sốc cuối năm 2026: Liên tiếp các chuyên gia \"tháo chạy\" vì sợ AI sắp vượt kiểm soát - Tình hình rất cấp bách?",
+   "u": "https://cafef.vn/cu-soc-cuoi-nam-2026-lien-tiep-cac-chuyen-gia-thao-chay-vi-so-ai-sap-vuot-kiem-soat-tinh-hinh-rat-cap-bach-188261229124825587.chn"
   },
   {
    "t": "Tàu chiến hạt nhân lớn nhất, trang bị vũ khí mạnh nhất thế giới của Nga vừa có động thái mới trên biển",
@@ -456,29 +472,13 @@
   {
    "t": "Truy tố hình sự công ty liên quan Alice Huang - người tình thị phi của Jensen Huang",
    "u": "https://cafef.vn/truy-to-hinh-su-cong-ty-lien-quan-alice-huang-nguoi-tinh-thi-phi-cua-jensen-huang-188261228152724315.chn"
-  },
-  {
-   "t": "Ít nhất 21 người tử vong trong thảm kịch giẫm đạp tại show diễn của rapper nổi tiếng",
-   "u": "https://cafef.vn/quan-doi-my-tan-cong-cuba-bang-may-bay-f-35-iran-len-tieng-phan-doi-188261228152413318.chn"
-  },
-  {
-   "t": "Nhiệt độ lao dốc bất ngờ, lục địa Australia bất ngờ đón Giáng sinh trắng hiếm thấy sau 20 năm dù đang là mùa hè",
-   "u": "https://cafef.vn/nhiet-do-lao-doc-bat-ngo-luc-dia-australia-bat-ngo-don-giang-sinh-trang-hiem-thay-sau-20-nam-du-dang-la-mua-he-188261228153019284.chn"
-  },
-  {
-   "t": "Tổng thống Donald Trump: Quân đội Mỹ đã tấn công Cuba",
-   "u": "https://cafef.vn/tong-thong-donald-trump-quan-doi-my-da-tan-cong-cuba-188261228151231498.chn"
-  },
-  {
-   "t": "Ông Putin nhận thấy ‘sự ăn ý nhất định’ trong mối quan hệ với ông Trump",
-   "u": "https://cafef.vn/ong-putin-nhan-thay-su-an-y-nhat-dinh-trong-moi-quan-he-voi-ong-trump-188261228111227497.chn"
   }
  ],
  "hh": {
-  "brent": -9.6,
-  "brent_px": 88.83,
-  "gas": -12.2,
-  "gas_px": 2.758,
+  "brent": -10.2,
+  "brent_px": 88.24,
+  "gas": -11.9,
+  "gas_px": 2.766,
   "act": [
    "Nhựa"
   ],
@@ -492,11 +492,11 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (9 bài, vd: “Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở ”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Pháp, Đức cho rằng Mỹ vi phạm luật pháp quốc tế khi tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Nghị sĩ Mỹ kêu gọi luận tội Tổng thống Trump sau cuộc tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -9,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
@@ -514,9 +514,9 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 4,
-   "ex": "Pháp, Đức cho rằng Mỹ vi phạm luật pháp quốc tế khi tấn công Cuba",
-   "u": "https://cafef.vn/phap-duc-cho-rang-my-vi-pham-luat-phap-quoc-te-khi-tan-cong-cuba-188261229103958469.chn",
+   "n": 5,
+   "ex": "Nghị sĩ Mỹ kêu gọi luận tội Tổng thống Trump sau cuộc tấn công Cuba",
+   "u": "https://cafef.vn/nghi-si-my-keu-goi-luan-toi-tong-thong-trump-sau-cuoc-tan-cong-cuba-188261229135821343.chn",
    "plus": [
     "Dầu khí thượng nguồn",
     "Vận tải biển",
