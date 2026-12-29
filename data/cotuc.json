@@ -347,14 +347,14 @@
   "hi": "2027-08-10",
   "mid": "2027-07-31",
   "xem": "2026-12-29",
-  "nb": "Chờ lãi quý 4",
+  "nb": "Dễ thấp hơn kế hoạch, chờ lãi quý 4",
   "them": {
    "last": "2026-07-31",
    "lastd": 750,
    "ttm": 750,
    "val": 4.1
   },
-  "ng": "Tờ trình 1122 ngày 09/06/2026: kế hoạch 2026 lãi sau thuế tối thiểu 491 tỷ, chia tối thiểu 211 tỷ; 120 triệu cổ sau thưởng 1:3 nên khoảng 1.758đ. 9 tháng mới lãi 246 tỷ, bằng nửa kế hoạch, nên phải chờ quý 4. Năm 2025 trả 3.000đ, tính theo số cổ mới là 750đ"
+  "ng": "Tờ trình 1122 ngày 09/06/2026: kế hoạch 2026 lãi sau thuế tối thiểu 491 tỷ, chia tối thiểu 211 tỷ; 120 triệu cổ sau thưởng 1:3 nên khoảng 1.758đ. 9 tháng mới lãi 246 tỷ, bằng nửa kế hoạch, nên phải chờ quý 4. Năm 2025 trả 3.000đ, tính theo số cổ mới là 750đ. Ước tính: cả năm lãi khoảng 363 tỷ (quý 4 bằng năm trước), chia 36-43% thì 1.090-1.300đ"
  },
  "HPA": {
   "d": 1200,
@@ -379,14 +379,14 @@
   "hi": "2027-12-01",
   "mid": "2027-11-26",
   "xem": "2026-12-29",
-  "nb": "Chờ đại hội tháng 4",
+  "nb": "Tiền về yếu, chờ đại hội tháng 4",
   "them": {
    "last": "2026-11-26",
    "lastd": 4000,
    "ttm": 5000,
    "val": 3.1
   },
-  "ng": "Năm 2025 và 2026 đều ứng 4.000đ cuối tháng 11, thêm 1.000đ tháng 5/2026. Mức cho năm 2027 chưa có, lấy theo năm trước. 9 tháng lãi cổ đông 442 tỷ, tiền gửi 1.436 tỷ, nợ vay 1.360 tỷ"
+  "ng": "Năm 2025 và 2026 đều ứng 4.000đ cuối tháng 11, thêm 1.000đ tháng 5/2026. Mức cho năm 2027 chưa có, lấy theo năm trước. 9 tháng lãi cổ đông 442 tỷ, tiền gửi 1.436 tỷ, nợ vay 1.360 tỷ. Tiền kinh doanh 4 quý gần bằng 0 trên lãi trước thuế 823 tỷ, trong khi trả cổ tức 582 tỷ"
  },
  "QTP": {
   "d": 0,

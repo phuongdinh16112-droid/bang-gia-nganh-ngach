@@ -401,6 +401,15 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "TRC": {
+  "co": {
+   "loang": "đang hoặc sắp bán thêm cổ phiếu: TRC: Đã phát hành 90.000.000 cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu",
+   "tien": "cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "TV1": {
   "co": {
    "doi_soat": "không thấy trong bản gốc: phải thu ngắn hạn 356,8 tỷ, tồn kho 95,2 tỷ",
@@ -492,6 +501,24 @@
    "khop": "mỗi phiên khớp chưa tới 2 tỷ",
    "lai": "biên gộp tụt từ 36,2 xuống 22,2%; tài chính, liên kết, khoản khác bằng 55% lãi quý: tách từng nguồn",
    "tien": "từ đầu năm khấu hao bớt 45 tỷ, bằng 74% phần lãi tăng: chỉ được một nấc"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "MSH": {
+  "co": {
+   "tien": "tiền kinh doanh chỉ bằng -0% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "HPA": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "loang": "đang hoặc sắp bán thêm cổ phiếu: HPA: Báo cáo tiến độ sử dụng vốn thu được từ đợt chào bán"
   },
   "d": "2026-12-29",
   "q": "Q3/2026",
