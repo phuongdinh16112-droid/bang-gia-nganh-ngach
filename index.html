@@ -997,7 +997,7 @@ function drawBig() {
     <td><b>${esc(x.s)}</b>${x.big && Math.max(x.big.dyT, x.big.dy3) >= 10 ? ' <span class="kb" title="Cổ tức khủng: ' + fmtN(x.big.dyT, 1) + '% 12 tháng, TB 3 năm ' + fmtN(x.big.dy3, 1) + '%">★</span>' : ''}</td>
     <td class="l">${x.ex ? (x.rank === 2 ? (x.when || '~' + dmy(x.ex)) : dmy(x.ex)) : '—'}</td><td class="l"><span class="b ${kc[x.kind]}">${x.kind}</span></td>
     <td class="${x.dy >= 5 ? 'up' : 'ref'}">${x.dy != null ? `<b>${fmtN(x.dy, 1)}%</b> <span class="sub">${fmtN(x.d, 0)}đ</span>` : '—'}</td>
-    <td class="${x.yr >= 10 ? 'up' : 'ref'}" title="${x.big ? esc(ys.map((y) => y + ': ' + fmtN(x.big.yrs[y], 0) + 'đ').join(' · ')) : ''}">${x.yr != null ? fmtN(x.yr, 1) + '%' : '—'}</td>
+    <td class="${x.yr >= 10 ? 'up' : 'ref'}" title="${x.big ? esc(ys.filter((y) => y in x.big.yrs).map((y) => y + ': ' + fmtN(x.big.yrs[y], 0) + 'đ').join(' · ')) : ''}">${x.yr != null ? fmtN(x.yr, 1) + '%' : '—'}</td>
     <td class="l">${x.plan}</td><td>${fmtP(x.px)}</td>${hs ? `<td class="l sub src">${x.src || (x.rank === 0 ? 'Lịch công khai' : '')}</td>` : ''}</tr>`).join('')).join('')}
   </tbody></table></div>
   `;

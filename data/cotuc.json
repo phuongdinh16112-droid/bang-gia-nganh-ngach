@@ -339,5 +339,63 @@
   "xem": "2026-12-29",
   "nb": "Chờ đại hội tháng 4",
   "ng": "Mức 3.000đ của năm 2026 đã trả ngày 09/12/2026. Đợt sau thuộc năm 2027, chưa có kế hoạch, lấy theo năm trước"
+ },
+ "TRC": {
+  "d": 1758,
+  "k": "Kế hoạch",
+  "lo": "2027-07-10",
+  "hi": "2027-08-10",
+  "mid": "2027-07-31",
+  "xem": "2026-12-29",
+  "nb": "Chờ lãi quý 4",
+  "them": {
+   "last": "2026-07-31",
+   "lastd": 750,
+   "ttm": 750,
+   "val": 4.1
+  },
+  "ng": "Tờ trình 1122 ngày 09/06/2026: kế hoạch 2026 lãi sau thuế tối thiểu 491 tỷ, chia tối thiểu 211 tỷ; 120 triệu cổ sau thưởng 1:3 nên khoảng 1.758đ. 9 tháng mới lãi 246 tỷ, bằng nửa kế hoạch, nên phải chờ quý 4. Năm 2025 trả 3.000đ, tính theo số cổ mới là 750đ"
+ },
+ "HPA": {
+  "d": 1200,
+  "k": "Kế hoạch",
+  "lo": "2027-05-05",
+  "hi": "2027-05-25",
+  "mid": "2027-05-18",
+  "xem": "2026-12-29",
+  "nb": "Khớp ít, chờ đại hội tháng 4",
+  "them": {
+   "last": "2026-11-11",
+   "lastd": 1800,
+   "ttm": 3900,
+   "val": 1.05
+  },
+  "ng": "Kế hoạch 2026 chia 30%, đã ứng 18% ngày 11/11/2026, còn 12% = 1.200đ (theo tin đại hội 21/04/2026, chưa mở được trang nghị quyết ghi mức này). 9 tháng lãi 948 tỷ, đạt 94% kế hoạch"
+ },
+ "MSH": {
+  "d": 4000,
+  "k": "Dự kiến",
+  "lo": "2027-11-26",
+  "hi": "2027-12-01",
+  "mid": "2027-11-26",
+  "xem": "2026-12-29",
+  "nb": "Chờ đại hội tháng 4",
+  "them": {
+   "last": "2026-11-26",
+   "lastd": 4000,
+   "ttm": 5000,
+   "val": 3.1
+  },
+  "ng": "Năm 2025 và 2026 đều ứng 4.000đ cuối tháng 11, thêm 1.000đ tháng 5/2026. Mức cho năm 2027 chưa có, lấy theo năm trước. 9 tháng lãi cổ đông 442 tỷ, tiền gửi 1.436 tỷ, nợ vay 1.360 tỷ"
+ },
+ "QTP": {
+  "d": 0,
+  "k": "Dự kiến",
+  "lo": "2027-01-08",
+  "hi": "2027-01-26",
+  "mid": "2027-01-26",
+  "xem": "2026-12-29",
+  "nb": "Bỏ: đã trả đủ cho năm 2026",
+  "ng": "Đại hội tháng 5/2026: kế hoạch 2026 chia 7%, đã trả 700đ ngày 05/11/2026. Tháng 1/2027 không có đợt nào"
  }
 }

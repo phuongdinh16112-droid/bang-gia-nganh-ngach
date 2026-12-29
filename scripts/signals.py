@@ -244,6 +244,12 @@ else:
 # Đã đọc nghị quyết, kế hoạch cổ tức bản gốc thì dùng số đó thay cho số đoán (data/cotuc.json, bỏ khi đợt đó đã chốt xong)
 try:
     CT_ = json.load(open("data/cotuc.json"))
+    TM_ = {s_: z_ for s_, z_ in CT_.items() if z_.get("them")}   # mã chia lớn mà bộ lọc bỏ qua, Não đã đọc giấy tờ và thêm tay (TRC, HPA, MSH 29/12/2026)
+    big[:] = [c_ for c_ in big if not c_.get("tay")]
+    TM_ = {s_: z_ for s_, z_ in TM_.items() if s_ not in {c_["s"] for c_ in big}}
+    for q_ in (get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(TM_)) if TM_ else None) or []:
+        p_, h_ = float(q_.get("lastPrice") or 0) or float(q_.get("r") or 0), TM_[q_["sym"]]["them"]
+        if p_: big.append({"s": q_["sym"], "last": h_["last"], "lastd": h_["lastd"], "px": p_ * 1000, "ttm": h_["ttm"], "dyT": round(h_["ttm"] / p_ / 10, 1), "dy3": 0, "yrs": {}, "n4": 0, "spike": False, "val": h_["val"], "fl": [], "nx": None, "fc": None, "board": False, "tay": 1})
     for c_ in big:   # lịch cũ chưa đủ hai năm nhưng sổ đã đọc có ngày thì vẫn hiện (VIB 29/12/2026)
         z = CT_.get(c_["s"])
         if z and not c_.get("fc") and z.get("mid") and c_["last"] <= z["xem"]: c_["fc"] = {"lo": z["lo"], "hi": z["hi"], "mid": z["mid"], "ny": 1, "d": z["d"]}
