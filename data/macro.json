@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T09:28:46Z",
+ "at": "2026-12-29T10:31:22Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.79,
-  "c20": -9.7,
+  "px": 88.8,
+  "c20": -9.6,
   "ma50": false
  },
  "vni": {
@@ -154,6 +154,18 @@
  ],
  "news": [
   {
+   "t": "Đúng ngày 6/1/2027, siêu dự án năng lượng 57.000 tỷ đồng tại miền Trung Việt Nam sẽ chính thức khởi công",
+   "u": "https://cafef.vn/dung-ngay-6-1-2027-sieu-du-an-nang-luong-57000-ty-dong-tai-mien-trung-viet-nam-se-chinh-thuc-khoi-cong-188261229171941513.chn"
+  },
+  {
+   "t": "8 ngày nữa, tỉnh có đường bờ biển dài nhất cả nước sẽ khởi công tổ hợp năng lượng - công nghiệp Cà Ná hơn 61.200 tỷ đồng",
+   "u": "https://cafef.vn/8-ngay-nua-tinh-co-duong-bo-bien-dai-nhat-ca-nuoc-se-khoi-cong-to-hop-nang-luong-cong-nghiep-ca-na-hon-61200-ty-dong-188261229155018063.chn"
+  },
+  {
+   "t": "Đà Nẵng công bố dự án hơn 9.400 tỷ đồng nối dài đường Nguyễn Sinh Sắc",
+   "u": "https://cafef.vn/da-nang-cong-bo-du-an-hon-9400-ty-dong-noi-dai-duong-nguyen-sinh-sac-18826122915135498.chn"
+  },
+  {
    "t": "Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô hơn 384ha, nằm tại tỉnh rộng thứ hai Việt Nam",
    "u": "https://cafef.vn/chinh-thuc-khoi-cong-du-an-khu-cong-nghiep-hon-4350-ty-dong-quy-mo-hon-384ha-nam-tai-tinh-rong-thu-hai-viet-nam-188261229152413487.chn"
   },
@@ -226,7 +238,7 @@
    "u": "https://cafef.vn/hai-phong-thuong-tet-tang-11-muc-cao-nhat-hon-143-trieu-dong-188261229055459834.chn"
   },
   {
-   "t": "Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở hữu di sản kép được được UNESCO ghi danh, hướng tới 2 triệu khách/năm vào 2030",
+   "t": "Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở hữu di sản kép được UNESCO ghi danh, hướng tới 2 triệu khách/năm vào 2030",
    "u": "https://cafef.vn/viet-nam-sap-co-san-bay-quoc-te-tai-tinh-giap-ha-noi-noi-duy-nhat-so-huu-di-san-kep-duoc-duoc-unesco-ghi-danh-huong-toi-2-trieu-khach-nam-vao-2030-188261229054540859.chn"
   },
   {
@@ -342,16 +354,20 @@
    "u": "https://cafef.vn/lam-viec-dong-thoi-tai-2-cong-ty-dong-bhxh-o-dau-188261227133942644.chn"
   },
   {
-   "t": "Metro số 2 TP.HCM: Hoàn thành tường vây ga ngầm ST10, chuẩn bị đào đường hầm",
-   "u": "https://cafef.vn/metro-so-2-tphcm-hoan-thanh-tuong-vay-ga-ngam-st10-chuan-bi-dao-duong-ham-188261227133048273.chn"
+   "t": "Nhập khẩu LNG của EU đạt mức cao kỷ lục trong tháng 12",
+   "u": "https://cafef.vn/nhap-khau-lng-cua-eu-dat-muc-cao-ky-luc-trong-thang-12-188261229140729159.chn"
   },
   {
-   "t": "Bộ Nội vụ thông tin về tiền lương, phụ cấp với nhà giáo và cán bộ quản lý",
-   "u": "https://cafef.vn/bo-noi-vu-thong-tin-ve-tien-luong-phu-cap-voi-nha-giao-va-can-bo-quan-ly-188261227133249014.chn"
+   "t": "Phát hiện máy bay không người lái Trung Quốc di chuyển hơn 500 km ở độ cao 3.000 mét, tốc độ 245 km/h, cung cấp dữ liệu đặc biệt",
+   "u": "https://cafef.vn/phat-hien-may-bay-khong-nguoi-lai-trung-quoc-di-chuyen-hon-500-km-o-do-cao-3000-met-toc-do-245-km-h-cung-cap-du-lieu-dac-biet-188261229151451324.chn"
   },
   {
-   "t": "Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026",
-   "u": "https://cafef.vn/hai-phong-thu-hut-gan-446-ty-usd-von-fdi-nam-2026-188261227072330687.chn"
+   "t": "Mẹ đơn thân chi 142 triệu đồng cho dịch vụ mai mối cao cấp, được ghép đôi với người đàn ông đang nợ 155 tỷ đồng",
+   "u": "https://cafef.vn/me-don-than-chi-142-trieu-dong-cho-dich-vu-mai-moi-cao-cap-duoc-ghep-doi-voi-nguoi-dan-ong-dang-no-155-ty-dong-188261229134908338.chn"
+  },
+  {
+   "t": "Người dân Cuba tuyên bố đoàn kết, khẳng định quyền tự vệ trước sức ép từ Mỹ",
+   "u": "https://cafef.vn/nguoi-dan-cuba-tuyen-bo-doan-ket-khang-dinh-quyen-tu-ve-truoc-suc-ep-tu-my-188261229150030113.chn"
   },
   {
    "t": "Năm 2026 kì lạ của vàng: Đánh mất vị thế 'hầm trú ẩn', bị bán tháo như cổ phiếu",
@@ -456,29 +472,13 @@
   {
    "t": "Hàng tấn rác thải từ nước ngoài liên tiếp trôi dạt vào bờ biển Australia",
    "u": "https://cafef.vn/hang-tan-rac-thai-tu-nuoc-ngoai-lien-tiep-troi-dat-vao-bo-bien-australia-188261229070917377.chn"
-  },
-  {
-   "t": "Thế giới sa vào hỗn loạn, Iran tăng tốc làm giàu uranium",
-   "u": "https://cafef.vn/the-gioi-sa-vao-hon-loan-iran-tang-toc-lam-giau-uranium-188261229070802865.chn"
-  },
-  {
-   "t": "Chính thức khởi động nhà máy tích trữ năng lượng trong hang muối, đủ cung cấp điện cho 600.000 hộ dân",
-   "u": "https://cafef.vn/chinh-thuc-khoi-dong-nha-may-tich-tru-nang-luong-trong-hang-muoi-du-cung-cap-dien-cho-600000-ho-dan-18826122823550198.chn"
-  },
-  {
-   "t": "'72 giờ mất kết nối' - nhiều quốc gia chuẩn bị, chuyện gì đang xảy ra?",
-   "u": "https://cafef.vn/72-gio-mat-ket-noi-nhieu-quoc-gia-chuan-bi-chuyen-gi-dang-xay-ra-188261229061855005.chn"
-  },
-  {
-   "t": "6,2kg khí siêu tinh khiết: \"Hạt vàng\" mới của Nga đủ làm chao đảo chuỗi cung ứng chip?",
-   "u": "https://cafef.vn/62kg-khi-sieu-tinh-khiet-hat-vang-moi-cua-nga-du-lam-chao-dao-chuoi-cung-ung-chip-188261229061321636.chn"
   }
  ],
  "hh": {
   "brent": -9.7,
-  "brent_px": 88.74,
-  "gas": -12.3,
-  "gas_px": 2.754,
+  "brent_px": 88.79,
+  "gas": -12.0,
+  "gas_px": 2.763,
   "act": [
    "Nhựa"
   ],
@@ -493,10 +493,10 @@
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (10 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Nghị sĩ Mỹ kêu gọi luận tội Tổng thống Trump sau cuộc tấn công Cuba”) → Dầu khí thượng nguồn, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Tin fdi / khu công nghiệp (2 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -9,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -9,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
@@ -529,7 +529,7 @@
   },
   {
    "th": "FDI / khu công nghiệp",
-   "n": 2,
+   "n": 1,
    "ex": "Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô hơn 384ha, nằm tại tỉnh rộng thứ hai Việt Nam",
    "u": "https://cafef.vn/chinh-thuc-khoi-cong-du-an-khu-cong-nghiep-hon-4350-ty-dong-quy-mo-hon-384ha-nam-tai-tinh-rong-thu-hai-viet-nam-188261229152413487.chn",
    "plus": [
