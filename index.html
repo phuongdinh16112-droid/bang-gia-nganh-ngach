@@ -76,7 +76,7 @@ th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white
 th{color:var(--mut);font-weight:500;font-size:13px;cursor:pointer;user-select:none}
 th:first-child,td:first-child,th[data-k=st],th[data-k=tip],td.l{text-align:left}
 td:first-child{font-weight:700}
-#tb td.l{white-space:normal;min-width:6.5em}
+#tb td.l{white-space:normal;min-width:13em}
 .tag{font-size:11px;background:#2a2410;color:var(--ref);border-radius:4px;padding:0 5px;margin-left:5px;font-weight:600}
 .flash{animation:f 1s}
 @keyframes f{from{background:#f2c23040}to{background:transparent}}
@@ -1062,8 +1062,8 @@ const pc2 = (v) => `<td class="${cl(v)}">${v == null ? '—' : pc1(v)}</td>`;
 // ---------- Giá trực tiếp từ bảng giá VPS (gọi thẳng từ trình duyệt) ----------
 const VPS = 'https://bgapidatafeed.vps.com.vn/getliststockdata/' + syms.join(',');
 let liveAt = 0, vBusy = false;
-function giaThat(q) { const r = Number(q.r) || 0, p = Number(q.lastPrice) || 0, b = parseFloat(q.g1) || 0, a = parseFloat(q.g4) || 0;   // như gia_that trong groups.py: khớp lẻ dưới 1.000 cổ, giá nằm ngoài mua/bán đang chờ quá 2% thì không tin
-  return p > 0 && r > 0 && b > 0 && b < a && (Number(q.lot) || 0) * 10 < 1000 && (p > a * 1.02 || p < b * .98) ? Math.min(Math.max(r, b), a) : p || r; }
+function giaThat(q) { const r = Number(q.r) || 0, p = Number(q.lastPrice) || 0, b = parseFloat(q.g1) || 0, a = parseFloat(q.g4) || 0;   // như gia_that trong groups.py: khớp lẻ dưới 1.000 cổ, giá nằm ngoài mua/bán đang chờ quá 2%, hoặc mua/bán cách nhau trên 5% mà giá lệch tham chiếu trên 3% thì không tin
+  return p > 0 && r > 0 && b > 0 && b < a && (Number(q.lot) || 0) * 10 < 1000 && (p > a * 1.02 || p < b * .98 || (a > b * 1.05 && Math.abs(p / r - 1) > .03)) ? Math.min(Math.max(r, b), a) : p || r; }
 async function vps() {
   if (vBusy) return; vBusy = true;
   try {
