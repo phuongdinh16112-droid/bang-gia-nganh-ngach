@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-29",
- "at": "2026-12-29T03:10:55Z",
+ "at": "2026-12-29T03:40:57Z",
  "brent": {
   "d": "2026-12-29",
-  "px": 88.89,
-  "c20": -9.6,
+  "px": 88.92,
+  "c20": -9.5,
   "ma50": false
  },
  "vni": {
@@ -353,6 +353,10 @@
    "u": "https://cafef.vn/chinh-thuc-khoi-cong-nha-may-che-bien-rau-qua-xuat-khau-500-ty-dong-quy-mo-gan-93ha-tai-tinh-mien-trung-du-kien-tao-viec-lam-cho-500-700-lao-dong-188261226163248198.chn"
   },
   {
+   "t": "Ông Putin: Quân đội đã không kịp bắn hạ Kh-101, chiếc Ruslan bay vào không phận Phần Lan trong 3 phút",
+   "u": "https://cafef.vn/ong-putin-quan-doi-da-khong-kip-ban-ha-kh-101-chiec-ruslan-bay-vao-khong-phan-phan-lan-trong-3-phut-188261229095738823.chn"
+  },
+  {
    "t": "Tổng thống Vladimir Putin xác nhận sự cố tên lửa Nga bay vào Phần Lan",
    "u": "https://cafef.vn/tong-thong-vladimir-putin-xac-nhan-su-co-ten-lua-nga-bay-vao-phan-lan-188261229082556656.chn"
   },
@@ -467,17 +471,13 @@
   {
    "t": "Nhật Bản tê liệt vì bão tuyết: Tuyết rơi dày gần nửa mét, hàng trăm chuyến bay bị hủy",
    "u": "https://cafef.vn/nhat-ban-te-liet-vi-bao-tuyet-tuyet-roi-day-gan-nua-met-hang-tram-chuyen-bay-bi-huy-18826122811152757.chn"
-  },
-  {
-   "t": "Tổng thống Nga Putin tiết lộ kế hoạch đón Giao thừa",
-   "u": "https://cafef.vn/tong-thong-nga-putin-tiet-lo-ke-hoach-don-giao-thua-188261228090422485.chn"
   }
  ],
  "hh": {
-  "brent": -9.6,
-  "brent_px": 88.89,
-  "gas": -12.5,
-  "gas_px": 2.749,
+  "brent": -9.5,
+  "brent_px": 88.92,
+  "gas": -12.8,
+  "gas_px": 2.738,
   "act": [
    "Nhựa"
   ],
@@ -495,7 +495,7 @@
   "Tin fdi / khu công nghiệp (2 bài, vd: “Hải Phòng thu hút gần 4,46 tỷ USD vốn FDI năm 2026”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
   "Tin dịch bệnh (1 bài, vd: “Tất cả những điều cần biết về 3 ca nhiễm MERS-CoV mới bí ẩn ở Trung Qu”) Bất lợi cho Dịch vụ hàng không.",
-  "Brent -9,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -9,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
