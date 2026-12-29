@@ -967,7 +967,7 @@ function drawBig() {
   const inL = new Set((TIN.L || []).map((l) => l.s));
   const R = [...M.values()].filter((x) => !inL.has(x.s)).map((x) => {
     const px = TIN.px[x.s] || x.px0, dy = x.d ? x.d / px * 100 : null, yr = x.big ? x.big.ttm / px * 100 : null;
-    const [hi, lo] = dy >= 8 ? [25, 7] : [20, 5]; const to = x.rank === 2 && x.nb && x.big && x.big.tay && yr >= 10;   // não ghi tay, 12 tháng chia từ 10% giá: vẫn hiện dù đợt tới dưới 5% (SIP 29/12/2026)
+    const [hi, lo] = dy >= 8 ? [25, 7] : [20, 5]; const to = x.rank === 2 && x.nb && yr >= 10 && dy >= 3;   // 12 tháng chia từ 10% giá: vẫn hiện khi đợt tới từ 3% (SIP, SAB 29/12/2026)
     let plan = '', st = '';
     if (!x.ex) plan = '<span class="sub">Chưa có ngày · chờ công bố</span>';
     else if (dy != null && dy < 5 && !to) plan = `<span class="sub">Đợt này &lt; 5% giá: không lướt</span>`;
