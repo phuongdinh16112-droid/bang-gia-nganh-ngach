@@ -18,15 +18,30 @@ def so_huu(s):
     L = sorted(((float((x["AssetRate"] or "0").replace(",", ".")), x["Name"], x["UpdatedDate"]) for x in d), reverse=True)
     if not L: return "chưa có số cổ đông, phải mở báo cáo quản trị", None
     t = f"lớn nhất {L[0][1]} {vn(L[0][0], 1)}%, các cổ đông lớn cộng lại {vn(sum(x[0] for x in L), 1)}% (cập nhật {L[0][2]})"
-    if sum(x[0] for x in L) > 100: return t, "số cổ đông vô lý, phải đối chiếu báo cáo quản trị"
-    return t, "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết: mở công bố xem có được miễn theo Khoản 7 Điều 59 Luật 68/2025 không, hạn chót ngày nào" if L[0][0] > 90 else None
+    lon, L5 = sum(x[0] for x in L if x[0] >= 5), [x for x in L if x[0] >= 5]
+    try: dc = dai_chung(s)
+    except Exception as e: dc = None; print("lỗi tin đại chúng", s, repr(e)[:60])
+    if dc: return t, f"công ty đã công bố thiếu điều kiện công ty đại chúng ({dc[0]}: {dc[1][:90]}): mở bản mới nhất xem đã sửa chưa, hạn chót ngày nào, có được miễn theo Khoản 7 Điều 59 Luật 68/2025 không"
+    if L[0][0] > 90: return t, "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết: mở công bố xem có được miễn theo Khoản 7 Điều 59 Luật 68/2025 không, hạn chót ngày nào"
+    if sum(x[0] for x in L) > 100: return t, "số cổ đông vô lý, phải đối chiếu báo cáo quản trị; cộng các cổ đông từ 5% đang còn, trên 90% là thiếu điều kiện công ty đại chúng"
+    if lon > 88: return t, f"{len(L5)} cổ đông từ 5% trở lên giữ {vn(lon, 1)}%, cổ đông nhỏ còn {vn(100 - lon, 1)}% ({'dưới' if lon > 90 else 'sát'} mức 10% để là công ty đại chúng), có thể bị huỷ niêm yết: đối chiếu báo cáo gần nhất"
+    return t, None
+def dai_chung(s):   # công bố "không đáp ứng điều kiện công ty đại chúng" gần nhất, không giới hạn 150 ngày (DHG báo 25/3/2026, VGR báo 15/5/2025 mà bước tin không thấy)
+    o = []
+    for p in range(1, 9):   # đọc lùi tới đầu 2025, lúc luật mới có hiệu lực
+        t = web(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex={p}&PageSize=60&Type=1")
+        z = [("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="(.*?)">', t, re.S)]
+        o += z
+        if not z or min(x[0] for x in z) < "2025-01-01": break
+    o = sorted(((d, x) for d, x in o if re.search(r"(?i)đại chúng", x) and re.search(r"(?i)không|chưa|đáp ứng|điều kiện", x) and re.match(s + ":", x)), reverse=True)
+    return o[0] if o and re.search(r"(?i)không|chưa", o[0][1]) else None
 def tin(s):
     t = web(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=60&Type=1"); lo = (T() - datetime.timedelta(days=150)).isoformat()
-    return [(d, x) for d, x in (("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="([^"]*)"', t, re.S)) if d >= lo and (KEY.search(x) or KIN.search(x))]
+    return [(d, x) for d, x in (("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="(.*?)">', t, re.S)) if d >= lo and (KEY.search(x) or KIN.search(x))]
 def an(s):
     lo, L = (T() - datetime.timedelta(days=365)).isoformat(), []
     for p in (1, 2, 3):
-        t = web(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex={p}&PageSize=50&Type=2"); z = [("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="([^"]*)"', t, re.S)]
+        t = web(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex={p}&PageSize=50&Type=2"); z = [("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="(.*?)">', t, re.S)]
         L += z
         if not z or min(x[0] for x in z) < lo: break
     return [(d, x) for d, x in L if d >= lo and AN.search(x)]

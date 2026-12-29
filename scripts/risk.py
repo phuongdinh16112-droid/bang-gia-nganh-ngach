@@ -17,7 +17,7 @@ def titles(s, lo):
                 t = urllib.request.urlopen(urllib.request.Request(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex={p}&PageSize=30&Type=1", headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8", "replace"); break
             except Exception: pass
         if t is None: return None   # nguồn lỗi: không kết luận là sạch
-        z = [("-".join(reversed(d.split("/"))), html.unescape(x).strip()) for d, x in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="([^"]*)"', t, re.S)]
+        z = [("-".join(reversed(d.split("/"))), html.unescape(x).strip()) for d, x in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="(.*?)">', t, re.S)]
         n = [x for x in z if x not in L]; L += n
         if not n or min(x[0] for x in z) < lo: break
     return L

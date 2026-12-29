@@ -30,7 +30,7 @@ except Exception as e: print("tin Sở GDCK lỗi", e)
 print("tin từ Sở GDCK:", nh)
 for sym, page in pages.items():
     if not page: continue
-    for m in re.finditer(r'timeTitle">([^<]+)</span>.*?href="([^"]+)" title="([^"]*)"', page, re.S):
+    for m in re.finditer(r'timeTitle">([^<]+)</span>.*?href="([^"]+)" title="(.*?)">', page, re.S):
         ts, href, title = m.group(1).strip(), m.group(2), " ".join(html.unescape(m.group(3)).split())
         try: dt = datetime.datetime.strptime(ts, "%d/%m/%Y %H:%M").replace(tzinfo=now.tzinfo)
         except ValueError: continue

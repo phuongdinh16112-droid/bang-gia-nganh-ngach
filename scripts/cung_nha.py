@@ -16,7 +16,7 @@ def cong_bo(s):   # công bố 90 ngày gần nhất có thể là cớ chia ti�
     try: t = urllib.request.urlopen(urllib.request.Request(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=30&Type=2", headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read().decode("utf-8", "replace")
     except Exception: return ["chưa lấy được công bố"]
     lo = (T - datetime.timedelta(days=90)).isoformat()
-    return [f"{d} {html.unescape(x)[:110]}" for d, x in (("-".join(reversed(a.split("/"))), b) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="([^"]*)"', t, re.S)) if d >= lo and CB.search(x)][:4]
+    return [f"{d} {html.unescape(x)[:110]}" for d, x in (("-".join(reversed(a.split("/"))), b) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="(.*?)">', t, re.S)) if d >= lo and CB.search(x)][:4]
 def web(u, n=3):
     for i in range(n):
         try: return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read())

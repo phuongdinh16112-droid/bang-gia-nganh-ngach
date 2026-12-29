@@ -40,7 +40,7 @@ DOCT = re.compile(r"(tài liệu|nghị quyết|tờ trình|biên bản|thông b
 def docs(s):
     p = get(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=40&Type=1") or ""
     out = []
-    for m in re.finditer(r'timeTitle">([^<]+)</span>.*?href="([^"]+)" title="([^"]*)"', p, re.S):
+    for m in re.finditer(r'timeTitle">([^<]+)</span>.*?href="([^"]+)" title="(.*?)">', p, re.S):
         try: d = datetime.datetime.strptime(m.group(1).strip(), "%d/%m/%Y %H:%M").date().isoformat()
         except ValueError: continue
         t = " ".join(html.unescape(m.group(3)).split()); h = m.group(2)
