@@ -4,6 +4,7 @@ import json, sys, collections, datetime
 MAXW = {"PP1": .125, "LN": .15, "S6": .10, "DD": .05, "SAP": .06, "CQ": .10}; MAXN = {"PP1": 4, "LN": 8, "S6": 4, "DD": 1, "SAP": 5, "CQ": 3}
 STOP = {"PP1": 25, "S6": 25, "DD": 22}   # cắt lỗ 20% / 20% / 15%, cộng thêm phần giá rơi tiếp trong phiên bán (tối đa 1 phiên sàn)
 MINW, NAMES = 0.039, 12
+SAN = {("TIP", "2019-08-02")}   # đã soi tay 29/12/2026: đóng cửa −23,4% ngày 30/8, phiên bán 3/9 nằm sàn, bán được ở giá mở cửa 4/9. Thêm mã nào cũng phải soi giá thật trước
 def soat(D="data/"):
     o = []; J, P = (json.load(open(D + f)) for f in ("journal.json", "perf.json")); T = J["t"]; seen = set()
     for t in T:
@@ -16,8 +17,8 @@ def soat(D="data/"):
             if d < "9" and datetime.date.fromisoformat(d).weekday() > 4: o.append(f"{n}: {d} là cuối tuần")
         if (m, g, b) in seen: o.append(f"{n}: trùng lệnh")
         seen.add((m, g, b))
-        if g in STOP and min(r, r1) < -STOP[g]: o.append(f"{n}: lỗ {min(r, r1)}% quá mức cắt lỗ")
-        if min(r, r1) < -30: o.append(f"{n}: lỗ {min(r, r1)}%")
+        if (m, b) not in SAN and g in STOP and min(r, r1) < -STOP[g]: o.append(f"{n}: lỗ {min(r, r1)}% quá mức cắt lỗ")
+        if (m, b) not in SAN and min(r, r1) < -30: o.append(f"{n}: lỗ {min(r, r1)}%")
         if not pb or not ps or pb <= 0 or ps <= 0: o.append(f"{n}: thiếu giá")
         elif abs((1 + r1 / 100) / (ps / pb) - 1) > 0.05: o.append(f"{n}: % lãi {r1} không khớp giá {pb} → {ps}")
     for d in sorted({t[0] for t in T}):   # chỉ ngày có mua mới tăng số mã

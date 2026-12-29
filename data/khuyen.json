@@ -1,14 +1,14 @@
 {
  "VCP": {
-  "doc": "Báo cáo quý 3/2026 bản PDF, 14/14 con số chính khớp",
+  "doc": "Báo cáo quý 3/2026 và bán niên 2026 bản PDF, số chính khớp",
   "trao": "Chủ trang đã nêu mã này và đang theo dõi",
   "tich": "Lãi công ty mẹ 7 quý 75→245 tỷ, biên gộp 34,9→42,2%, tiền kinh doanh 4 quý 1.187 tỷ trên lãi trước thuế 852",
-  "luan": "Mảng rác và phế liệu lãi mạnh, kéo biên gộp lên",
-  "sau": "Giá đã tăng 68% trong 60 phiên; nợ vay 4.282 tỷ trên vốn chủ 3.270; đầu tư và gửi tiền 4 quý 2.045 tỷ",
+  "luan": "Sáu tháng lãi gộp tăng 223 tỷ: điện 156, rác 40, phế liệu 27. Quý 3 thì ngược lại: điện chỉ tăng 24, phần ngoài điện tăng 106 mà công ty không tách",
+  "sau": "Biên ngoài điện 14,9% nửa đầu năm nhảy lên 28,9% quý 3, chưa rõ vì sao; hàng hoá tồn kho 238→632 tỷ; cho vay 823 tỷ, có khoản tín chấp và khoản cầm chính cổ phiếu VCP; mua 51% một công ty giá 546 tỷ, trong đó 250 tỷ là lợi thế thương mại",
   "kiem": "Hai nguồn số và bản PDF khớp; khấu hao quý 3 ghi hai số lệch nhau 62 tỷ, đã hạ vùng mua",
   "bt": "29/12/2026: mã cùng độ dao động, VN-Index dưới MA50, 2016–2026, mua khi giá rơi về vùng; tính cả lần không khớp",
-  "tk": "Chạm chốt trước cắt 24%, ngang mức hoà vốn 24%; về vùng 40%. Mã lãi tăng thật giống VCP: theo tháng 29%, theo lần 21%, sát mức hoà vốn 25%",
-  "sai": "Chưa rõ vì sao khấu hao lệch 62 tỷ; giá phải giảm khoảng 15% mới về vùng",
+  "tk": "Chạm chốt trước cắt 21% theo lần, thấp hơn mức nền 23% và mức hoà vốn 25%",
+  "sai": "Bỏ hẳn nếu biên ngoài điện quý 4 dưới 20%; xét lại nếu công ty tách được rác và phế liệu mà rác vẫn lãi",
   "d": "2026-12-29"
  },
  "MWG": {

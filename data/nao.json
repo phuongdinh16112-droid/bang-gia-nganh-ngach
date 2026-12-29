@@ -7,24 +7,25 @@
    "hi": 32,
    "tp": 40,
    "sl": 29.5,
-   "han": "2027-01-31",
-   "ok": true,
-   "ly": "Mảng rác, phế liệu lãi mạnh",
+   "han": "2027-02-26",
+   "ok": false,
+   "ly": "Điện lãi mạnh, mảng rác chưa chắc",
    "st": "canh",
    "last": "2026-12-28",
-   "sua": "28/12 tối, trước khi khớp: hạ vùng mua vì khấu hao trong báo cáo quý 3 ghi hai số lệch nhau 62 tỷ",
+   "sua": "29/12, trước khi khớp: chuyển sang chờ báo cáo quý 4. Xác suất 28% lấy từ cách đếm có lợi; đếm theo lần chỉ 21%. Nửa đầu năm 70% phần lãi gộp tăng thêm là từ điện, không phải rác",
    "p0": 37.8,
    "w": 5,
    "xs": [
     40,
     24
    ],
-   "xn": 28,
-   "xl": "Các mã cùng độ nảy, lãi tăng 1,5–2,5 lần, thị trường yếu: 29% theo tháng",
+   "xn": 22,
+   "xl": "Đếm theo lần 21%, thấp hơn mức nền 23%",
    "lc": [
     "2026-12-28",
     37.8
-   ]
+   ],
+   "cho": "chờ lãi quý 4"
   },
   {
    "s": "CST",
