@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-29T23:59:53Z",
+ "at": "2026-12-30T00:07:25Z",
  "brent": {
   "d": "2026-12-30",
   "px": 87.13,
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/ha-noi-tinh-xay-ham-chong-ngap-o-do-sau-den-40m-188261227133648421.chn"
   },
   {
+   "t": "Hội đồng Bảo an LHQ họp khẩn: Nga - Trung Quốc lên án Mỹ tấn công Cuba",
+   "u": "https://cafef.vn/hoi-dong-bao-an-lhq-hop-khan-nga-trung-quoc-len-an-my-tan-cong-cuba-188261230070457545.chn"
+  },
+  {
    "t": "2,5 tấn dưới bụng tiêm kích Su-30MKI: Đội kỹ sư Ấn Độ bắt tay làm một việc chưa từng",
    "u": "https://cafef.vn/25-tan-duoi-bung-tiem-kich-su-30mki-doi-ky-su-an-do-bat-tay-lam-mot-viec-chua-tung-188261229202331363.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Tàu chiến hạt nhân lớn nhất, trang bị vũ khí mạnh nhất thế giới của Nga vừa có động thái mới trên biển",
    "u": "https://cafef.vn/tau-chien-hat-nhan-lon-nhat-trang-bi-vu-khi-manh-nhat-the-gioi-cua-nga-vua-co-dong-thai-moi-tren-bien-188261229124507327.chn"
-  },
-  {
-   "t": "Quốc gia có tiềm lực quân sự mạnh thứ 3 thế giới chế tạo thành công chiến hạm hơn 40.000 tấn, sắp chính thức gia nhập hải quân",
-   "u": "https://cafef.vn/quoc-gia-co-tiem-luc-quan-su-manh-thu-3-the-gioi-che-tao-thanh-cong-chien-ham-hon-40000-tan-sap-chinh-thuc-gia-nhap-hai-quan-188261229112525329.chn"
   }
  ],
  "hh": {
   "brent": -14.4,
   "brent_px": 87.13,
   "gas": -9.7,
-  "gas_px": 2.8,
+  "gas_px": 2.798,
   "act": [
    "Nhựa"
   ],
@@ -492,7 +492,7 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (12 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Nếu xung đột với NATO, đòn tấn công trả đũa đầu tiên của Nga sẽ nhằm v”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Hội đồng Bảo an LHQ họp khẩn: Nga - Trung Quốc lên án Mỹ tấn công Cuba”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
@@ -514,9 +514,9 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 4,
-   "ex": "Nếu xung đột với NATO, đòn tấn công trả đũa đầu tiên của Nga sẽ nhằm vào Ba Lan và Romania",
-   "u": "https://cafef.vn/neu-xung-dot-voi-nato-don-tan-cong-tra-dua-dau-tien-cua-nga-se-nham-vao-ba-lan-va-romania-188261229190537915.chn",
+   "n": 5,
+   "ex": "Hội đồng Bảo an LHQ họp khẩn: Nga - Trung Quốc lên án Mỹ tấn công Cuba",
+   "u": "https://cafef.vn/hoi-dong-bao-an-lhq-hop-khan-nga-trung-quoc-len-an-my-tan-cong-cuba-188261230070457545.chn",
    "plus": [
     "Dầu khí",
     "Vận tải biển",
