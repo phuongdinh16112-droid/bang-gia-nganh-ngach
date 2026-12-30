@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T01:23:08Z",
+ "at": "2026-12-30T01:49:29Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 86.52,
+  "px": 86.56,
   "c20": -15.0,
   "ma50": false
  },
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Dự án du lịch nghìn tỷ ‘đắp chiếu’",
+   "u": "https://cafef.vn/du-an-du-lich-nghin-ty-dap-chieu-188261230082633056.chn"
+  },
   {
    "t": "TP.HCM đặt mục tiêu tăng trưởng đến 11% trong năm 2027",
    "u": "https://cafef.vn/tphcm-dat-muc-tieu-tang-truong-den-11-trong-nam-2027-188261230002858669.chn"
@@ -350,8 +354,8 @@
    "u": "https://cafef.vn/tu-ngay-01-01-2027-thue-vat-tro-lai-muc-10-188261227153624171.chn"
   },
   {
-   "t": "Bộ Xây dựng nói gì về việc địa phương đề xuất xây sân bay?",
-   "u": "https://cafef.vn/bo-xay-dung-noi-gi-ve-viec-dia-phuong-de-xuat-xay-san-bay-188261227133331969.chn"
+   "t": "Tổng thống Putin điện đàm với Chủ tịch Cuba, khẳng định tình đoàn kết",
+   "u": "https://cafef.vn/tong-thong-putin-dien-dam-voi-chu-tich-cuba-khang-dinh-tinh-doan-ket-188261230072438186.chn"
   },
   {
    "t": "Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức",
@@ -468,17 +472,13 @@
   {
    "t": "Hạ giá 11 bất động sản của bà Trương Mỹ Lan xuống 155 tỷ đồng, vẫn lo vắng người mua",
    "u": "https://cafef.vn/ha-gia-11-bat-dong-san-cua-ba-truong-my-lan-xuong-155-ty-dong-van-lo-vang-nguoi-mua-188261229142041228.chn"
-  },
-  {
-   "t": "Nhà sáng lập công ty AI đầu tư thua lỗ hơn 330 tỷ, rơi từ tầng 11 khách sạn, tử vong thương tâm",
-   "u": "https://cafef.vn/nha-sang-lap-cong-ty-ai-dau-tu-thua-lo-hon-330-ty-roi-tu-tang-11-khach-san-tu-vong-thuong-tam-188261229125044794.chn"
   }
  ],
  "hh": {
   "brent": -15.0,
-  "brent_px": 86.52,
-  "gas": -10.1,
-  "gas_px": 2.788,
+  "brent_px": 86.57,
+  "gas": -10.0,
+  "gas_px": 2.789,
   "act": [
    "Nhựa"
   ],
@@ -491,7 +491,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
-  "Tin đầu tư công / hạ tầng (12 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (11 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (6 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -502,7 +502,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 12,
+   "n": 11,
    "ex": "Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời mời tới hãng hàng không của Sun Group",
    "u": "https://cafef.vn/thu-tu-du-lich-hon-36000-ty-dong-mot-tinh-co-hai-san-bay-vua-gui-loi-moi-toi-hang-hang-khong-cua-sun-group-188261229141631455.chn",
    "plus": [
