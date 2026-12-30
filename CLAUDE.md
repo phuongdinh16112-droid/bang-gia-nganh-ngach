@@ -53,7 +53,7 @@ Không xếp được vào kiểu nào thì không mua. Đổi kiểu giữa đ�
 
 **Vĩ mô nối vi mô.** Vĩ mô không trả lời "VN-Index lên hay xuống" mà trả lời "giá bán, giá mua, lãi vay, đơn hàng của công ty này đổi bao nhiêu". Năm bước, đứt ở đâu dừng ở đó: (1) tiền rẻ hay đắt, ở kỳ hạn nào; (2) mùa vụ hay thiếu thật; (3) chạm dòng nào của báo cáo (`mo.py`, dòng NHẠY); (4) vào sổ quý nào; (5) giá đã trả chưa. Chỉ dùng cho ba việc: hỏi các mã đang giữ có chung rủi ro không, chọn dòng báo cáo soi trước, ghi lời đoán có hạn. Muốn tăng giảm tiền theo vĩ mô thì phải qua kiểm định và cổng duyệt.
 
-**Đo dư nợ vay mua cổ phiếu là việc cố định** (chủ trang dặn 30/12/2026): `python3 scripts/vay.py`, 16 công ty chứng khoán, cả tổng lẫn từng công ty, lưu `data/vay.json`. `cham.py` in mỗi tối và tự đo lại trong mùa báo cáo (ngày 18 tháng đầu quý tới ngày 10 tháng sau). Đủ số quý mới thì báo chủ trang: tổng tăng bao nhiêu, công ty nào vọt, công ty nào sát trần 2 lần vốn. Tổng tăng từ 50% so cùng kỳ là "NÓNG", đọc lại thị trường; chưa phải luật mua bán.
+**Đo chu kỳ là việc cố định** (chủ trang dặn 30/12/2026: "đo để biết chu kỳ chứng khoán đang ở pha nào", không phải nhắc mỗi tối). Ghép sáu thước: lãi suất, tiền trong dân, tín dụng, kinh tế, dòng tiền trên sàn, dư nợ vay mua cổ phiếu (`python3 scripts/vay.py`, 16 công ty, `data/vay.json`). Đo mỗi quý và khi lãi suất đổi. Chưa phải luật mua bán.
 
 **Mã đang canh (30/12/2026), chưa mã nào đủ sáu mắt:** VCP (chưa rõ biên ngoài điện có lặp lại), MWG (thị trường yếu, phần bán hàng đã trả), NNC (chu kỳ ở đỉnh lãi), CST (phần chưa trả còn nhỏ). MSR, PHR, DCM chờ quý 4; MZG chờ bán xong cổ phiếu mới. Trước đợt 01/02 phải so lãi quý 4 với cả nền tự báo lẫn nền kiểm toán (NT2 lệch 131 tỷ).
 
