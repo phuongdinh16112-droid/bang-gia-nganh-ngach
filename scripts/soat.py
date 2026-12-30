@@ -42,8 +42,8 @@ def luat():   # nhân viên nào thiếu luật chung (30/12/2026: mã dẫn ch�
     for f in ("signals.py", "earn.py", "qend.py", "crash.py", "lead.py", "scout.py"):
         if "from risk import risk" not in rd(f): o.append(f"{f} chọn mã mà không bỏ mã nguy cơ huỷ niêm yết")
     if "not wn(x[" not in rd("analyst.py"): o.append("analyst.py lập danh sách 6/6 mà không bỏ mã nguy cơ huỷ niêm yết")
-    for f in ("analyst.py", "scout.py", "alert.py"):
-        if "import thieu" not in rd(f): o.append(f"{f} nhắn khuyên mua mà không hỏi đủ tám bước")
+    for f, k in (("analyst.py", "import y as nao_"), ("scout.py", "import y as nao_"), ("alert.py", "import thieu")):
+        if k not in rd(f): o.append(f"{f} nhắn khuyên mua mà không hỏi đủ tám bước")
     return o
 if __name__ == "__main__":
     o = soat(sys.argv[1] if len(sys.argv) > 1 else "data/") + luat(); print("\n".join(o) or "sạch"); sys.exit(bool(o))

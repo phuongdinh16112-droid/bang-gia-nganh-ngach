@@ -212,7 +212,7 @@ for x in canh.values():   # đã có nghị quyết cổ đông ghi đúng số 
     q_ = [v["d"] for v in cache.values() if v["s"] == x["s"] and v["d"] > x["d"] and (v.get("cash") or 0) >= x["cash"] * .95 and re.search(r"nghị quyết (?:đại hội|đhđcđ|đhcđ)", v["t"], re.I)]
     if q_: x["cho"] = f"Cổ đông đã duyệt {max(q_)[8:10]}/{max(q_)[5:7]}, chưa có ngày chốt"
 canh = sorted(canh.values(), key=lambda x: -x["dy"])[:8]
-from khuyen import thieu as KH_   # chưa đủ tám bước của luật 29 thì chỉ báo tin, không khuyên mua
+from khuyen import y as nao_   # chưa đủ tám bước của luật 29 thì chỉ báo tin, không khuyên mua
 if MERGE and nm < 6: GD = {**{k: v for k, v in (old.get("gd") or {}).items() if k.split(":")[1] >= today.isoformat()}, **GD}   # thiếu phần của máy nào thì giữ lịch GDKHQ lần trước
 topic = os.environ.get("NTFY_TOPIC")
 def day_(ti, bo, u, pr=4):
@@ -233,7 +233,8 @@ for x in canh:   # mỗi mã một tin, một lần; đã chạy ≥25% trong 60
     if x.get("r60") is None or x["r60"] >= 25: continue
     k = f"canh:{x['s']}:{x['cash']:.0f}"
     if k in sent or not (topic or ghnote.on()): continue
-    du = not KH_(x["s"])
+    if nao_(x["s"], ngay=x["d"]) == "thôi": continue   # Não đã đọc và bảo chờ hoặc bỏ
+    du = nao_(x["s"], ngay=x["d"]) == "mua"
     if day_(f"{'CANH MUA' if du else 'CHIA TIỀN LỚN'} {x['s']}: chia {x['cash'] * 100:,.0f}đ (~{x['dy']:.0f}% giá)".replace(",", "."), f"Giá {x['px']:,.0f}. ".replace(",", ".") + (f"Mua tối đa ~{x['cap']:,} tr trong 3 phiên. ".replace(",", ".") if du else "") + (f"{x['cho']}. " if x.get("cho") else "") + ("Chỉ để canh, chưa phải lệnh của máy." if du else "Não chưa đọc bản gốc, chưa khuyên mua."), x["u"]): sent.update({k, f"{x['s']}:{x['d']}"})
 for x in items:
     k = f"{x['s']}:{x['d']}"

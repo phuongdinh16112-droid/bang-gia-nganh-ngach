@@ -16,6 +16,15 @@ def thieu(s, hom=None):   # danh sách bước còn thiếu của một mã; r�
 from nao import hv   # mức hoà vốn đã tính phí
 DU = 5   # mức tin phải hơn hoà vốn ít nhất 5 điểm: ước lượng của Não thường lệch cỡ đó
 def loi(): return [f"{x['s']} canh mua mà thiếu bước: {', '.join(t)}" for x in rj("nao.json").get("t") or [] if x.get("ok") and x["st"] == "canh" for t in [thieu(x["s"])] if t] + [f"{x['s']} canh mua mà xác suất Não ({x.get('xn')}%) chưa hơn mức hoà vốn {hv(x):.0f}% đủ {DU} điểm" for x in rj("nao.json").get("t") or [] if x.get("ok") and x["st"] == "canh" and not (x.get("xn") or 0) >= hv(x) + DU]
+def quy(d):   # ngày Não đọc -> báo cáo quý mới nhất lúc đó, báo cáo ra sau khi hết quý khoảng 20 ngày
+    d = datetime.date.fromisoformat(d) - datetime.timedelta(days=20); q = (d.month - 1) // 3
+    return f"Q{q or 4}/{d.year if q else d.year - 1}"
+def y(s, q=None, ngay=None):   # Não nói gì về mã này: "mua" (đang canh mua và đủ tám bước), "thôi" (đã đọc, bảo chờ hoặc bỏ), "chưa" (chưa đọc). Bạn nào nhắn điện thoại cũng phải hỏi hàm này
+    # q: báo cáo quý đang xét, ngay: ngày văn bản đang xét; Não đọc trước báo cáo hay văn bản đó thì coi như chưa đọc
+    n = rj("nao.json"); t = [x for x in n.get("t") or [] if x["s"] == s and x["st"] in ("canh", "giữ")]
+    if any(x.get("ok") for x in t): return "mua" if not thieu(s) else "chưa"
+    L = t + [x for x in (n.get("doc") or []) + (rj("ykien.json").get("m") or []) if x["s"] == s]
+    return "thôi" if any((not q or (x.get("q") or quy(x["d"])) == q) and (not ngay or x["d"] >= ngay) for x in L) else "chưa"
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         for s in sys.argv[1:]: print(s, "đủ tám bước" if not thieu(s) else "CHƯA ĐƯỢC KHUYÊN, thiếu: " + ", ".join(thieu(s)))
