@@ -94,6 +94,8 @@ def mo(s):
         if None not in z_ and z_[1] > 0 and z_[3] > 0 and z_[0] < z_[1] and z_[2] > z_[3]:
             f_ = lambda v: "+" * (v >= 0) + vn(v / 1e9); d_ = lambda n: (i(n).get(P) or 0) - (i(n).get(prev(P, 4)) or 0); g_ = d_("5") - d_("9") - d_("10") if i("5") and i("9") else None
             w.append(f"LÃI GIẢM LẦN ĐẦU: quý này {vn(z_[0] / 1e9)} so cùng kỳ {vn(z_[1] / 1e9)} tỷ, quý trước còn tăng" + (f"; hoạt động chính {f_(g_)} tỷ, liên doanh và khoản khác {f_(d_('8') + d_('14'))} tỷ" if g_ is not None else "") + ". Giá 60 phiên còn hơn mặt bằng thì mua vì lãi tăng là hết lý do; giảm từ hoạt động chính thì bán, giảm vì năm trước có khoản bất thường thì có thể giữ")
+        kh4 = sum((i("14").get(x) or 0) + (i("6").get(x) or 0) for x in k4); pt4 = sum(pt.get(x) or 0 for x in k4)   # một quý cũ có lãi mua rẻ, đánh giá lại thì giá trên lãi 4 quý vô nghĩa (AGG quý 2/2026: 205 trong 281 tỷ)
+        if pt4 > 0 and kh4 >= .4 * pt4 and "15" in I[0]: t["lai"] += f"\n      phải đọc: bốn quý qua tài chính và khoản khác bằng {vn(kh4 / pt4 * 100)}% lãi trước thuế: tách ra rồi mới nói giá gấp mấy lần lãi"
         c["lai"] = "; ".join(w) or None
         if C:
             cf, ts, kh, ct = l("kd"), l("ts"), l("kh"), l("ct"); t["tien"] = f"tiền kinh doanh {J(cf)}, 4 quý {vn(S(cf))} trên lãi trước thuế {vn(S(pt))} · mua sắm, xây dựng 4 quý {vn(S(ts))}, cả mua công ty và gửi tiền {vn(S(l("dt")))} · khấu hao {J(kh)} · cổ tức trả 4 quý {vn(S(ct))}"
@@ -123,6 +125,9 @@ def mo(s):
             if gk >= .1 * von and no >= .5 * von: hoi.append(f"{vn(gk)} tỷ đang tính là tiền gửi trong khi nợ vay {vn(no)} tỷ: mở thuyết minh xem có phải tiền đem cho vay không (KBC quý 3/2026: 5.117 tỷ thì 5.010 tỷ là cho vay)")
             hoi += [f"{x} nhảy từ {vn(m_(i, Z))} lên {vn(m_(i, P))} tỷ trong một quý" for i, x in KH.items() if m_(i, P) - m_(i, Z) >= .1 * von]
             hoi += [f"{x} giảm từ {vn(m_(i, Z))} còn {vn(m_(i, P))} tỷ trong một quý: phần thu lại này có thể làm đẹp tiền kinh doanh, trừ ra rồi mới khen" for i, x in KH.items() if "phải thu" in x and m_(i, Z) - m_(i, P) >= .1 * von]
+            vn_ = m_("3010101", P); tm_ = m_("10101", P)   # AGG quý 3/2026: bước nợ báo ổn trong khi 595 tỷ vay nước ngoài đến hạn đúng 31/12/2026, tiền chỉ 495
+            chinh = sum((i("5").get(x) or 0) - abs(i("9").get(x) or 0) - abs(i("10").get(x) or 0) for x in k4) / 1e9 if B and I else 0
+            if vn_ >= .4 * von and vn_ > 2 * tm_ and chinh < .15 * vn_: hoi.append(f"{vn(vn_)} tỷ vay phải trả trong một năm, tiền mặt chỉ {vn(tm_)} tỷ: mở thuyết minh vay, ghi ra khoản nào của ai, đến hạn NGÀY NÀO, trả bằng gì")
             g_ = m_("10207", P) - m_("10207", prev(P, 4))
             if g_ >= .05 * von: hoi.append(f"lợi thế thương mại một năm tăng {vn(g_)} tỷ: mở mục hợp nhất kinh doanh xem mua về tài sản gì, có phải phần lớn là khoản phải thu không")
             cc = m_("3010107", P) + m_("3010112", P)   # chi phí đã ghi mà chưa chi (CST quý 3/2026: tiền 196 tỷ, chi phí chưa chi 438 tỷ)
