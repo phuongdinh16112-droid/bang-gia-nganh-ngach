@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T05:57:47Z",
+ "at": "2026-12-30T06:25:03Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 86.37,
-  "c20": -15.2,
+  "px": 85.99,
+  "c20": -15.5,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/thong-xe-17km-duong-vanh-dai-3-tphcm-xe-nao-duoc-phep-luu-thong-188261228132937972.chn"
   },
   {
+   "t": "Báo Thái Lan thừa nhận: Việt Nam đã vượt Thái Lan trong lĩnh vực từng là thế mạnh của Bangkok",
+   "u": "https://cafef.vn/bao-thai-lan-thua-nhan-viet-nam-da-vuot-thai-lan-trong-linh-vuc-tung-la-the-manh-cua-bangkok-18826123013000011.chn"
+  },
+  {
    "t": "Chiếc máy bay Nga bay suốt 2 năm mà “không 1 bóng người”: Mỗi chuyến tốn 70 tấn dầu, nóng đến mức \"tự dài ra 10cm\"",
    "u": "https://cafef.vn/chiec-may-bay-nga-bay-suot-2-nam-ma-khong-1-bong-nguoi-moi-chuyen-ton-70-tan-dau-nong-den-muc-tu-dai-ra-10cm-188261230112925893.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Nếu xung đột với NATO, đòn tấn công trả đũa đầu tiên của Nga sẽ nhằm vào Ba Lan và Romania",
    "u": "https://cafef.vn/neu-xung-dot-voi-nato-don-tan-cong-tra-dua-dau-tien-cua-nga-se-nham-vao-ba-lan-va-romania-188261229190537915.chn"
-  },
-  {
-   "t": "Bên trong công xưởng livestream nông sản ở Trung Quốc: 3,7 triệu đồng dựng vườn giả, khóa học bán hàng giá 55 triệu đồng",
-   "u": "https://cafef.vn/ben-trong-cong-xuong-livestream-nong-san-o-trung-quoc-37-trieu-dong-dung-vuon-gia-khoa-hoc-ban-hang-gia-55-trieu-dong-188261229190409744.chn"
   }
  ],
  "hh": {
-  "brent": -15.2,
-  "brent_px": 86.37,
-  "gas": -11.0,
-  "gas_px": 2.758,
+  "brent": -15.5,
+  "brent_px": 85.99,
+  "gas": -12.2,
+  "gas_px": 2.721,
   "act": [
    "Nhựa"
   ],
@@ -495,7 +495,7 @@
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -15,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -15,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
