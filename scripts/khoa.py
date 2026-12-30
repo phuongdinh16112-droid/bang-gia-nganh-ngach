@@ -9,7 +9,7 @@ LUAT = {
     "earn.py": ["if pg > 0.5 and rg > 0 and bs < 0.6 and pc >= 5e9 and sh >= 0.3:", "c[\"val\"] >= 1", "c.get(\"adv\", 0) >= 10", "c[\"pe\"] >= 15", "for c in cand[:8] if c.get(\"dinh\", 0) >= -30"],
     "six.py": ["now.hour * 100 + now.minute, 4, 0.10"],
     "qend.py": ["K, Q, X, N, LQ, W = 8, 6, 0.15, 3, 0.3, 0.10"],
-    "crash.py": ["= 10, -0.12, 0.015, 10, 15, 5, 0.3, 20, -0.03, 5"],
+    "crash.py": ["= 10, -0.12, 0.015, 10, 15, 5, 0.3, 20, -0.03, 5; LQM = 2"],
     "lead.py": ["= 10, 120, 0.2, 50, 20, 0.05, 0.06, 0.15", "if not pos and OKS and not ban and KHOE:"],
     "surf.py": ["DN, UP, MAX = 0.06, 0.08, 10"],
     "live.py": ["CUT, NEW = 0.20, False", "if g not in (\"PP1\", \"S6\")"],

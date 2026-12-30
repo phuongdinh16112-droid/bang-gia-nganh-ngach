@@ -4,11 +4,13 @@
 # → chọn 10 mã rơi mạnh nhất 20 phiên, từ 27/12/2026 chỉ MUA 5 mã rơi mạnh nhất còn lại sau phiên chờ (kiểm định: 28,6 -> 28,9%/năm, sụt không sâu hơn; GTGD ≥ 5 tỷ, không có nguy cơ huỷ niêm yết), tổng 20% tiền rảnh, bán ATC sau 15 phiên. Hai lần mua cách nhau ≥ 20 phiên.
 # Từ 27/12/2026: phiên chờ mà mã nào vẫn giảm từ 3% thì bỏ mã đó, tiền chia cho mã còn lại (kiểm định: 27,9 -> 28,3%/năm; 2016–26 chỉ loại 3 mã DAH, PDR, NVL)
 # Mua cả mã mở cửa ở giá sàn, chỉ bỏ mã trần trắng (đúng như kiểm định). Kiểm định 2016–2026: 11 đợt, 8 đợt lãi; từ 2022 phần lãi thêm gần như nhờ đợt 11/2022, nên không tăng tỷ trọng.
+# Từ 30/12/2026: khớp ở mức giữa 20 phiên cũng phải ≥ 2 tỷ (DCL khớp thường 0,8 tỷ, một phiên xả kéo trung bình lên 16 tỷ; kiểm định 11 đợt, 109 mã: không mã cũ nào bị bỏ)
 import json, sys, os, re, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from statistics import median
 from groups import UA
 from chot import chot, fa
-OUT = "data/crash.json"; W, X, B, N, HOLD, LQ, TOT, GAP, FALL, KEEP = 10, -0.12, 0.015, 10, 15, 5, 0.3, 20, -0.03, 5
+OUT = "data/crash.json"; W, X, B, N, HOLD, LQ, TOT, GAP, FALL, KEEP = 10, -0.12, 0.015, 10, 15, 5, 0.3, 20, -0.03, 5; LQM = 2
 now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); D = datetime.date
 HOL = set(re.findall(r"'(20\d\d-\d\d-\d\d)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py")).read().split("D = datetime.date")[0]))
 is_s = lambda d: d.weekday() < 5 and d.isoformat() not in HOL
@@ -40,11 +42,11 @@ for h in H.values():
     for d in h: cnt[d] = cnt.get(d, 0) + 1
 days = sorted(d for d, n in cnt.items() if n >= max(40, 0.15 * len(H)))
 if miss > 0.05 * len(R) or not days or days[-1] != last or len(days) < 110: print("chưa đủ dữ liệu phiên", last, "thiếu", miss, days[-1:]); sys.exit(1)
-C, L = {}, {}
+C, L, V = {}, {}, {}
 for s, h in H.items():
     c, p = [], None
     for d in days: p = h[d][0] if d in h else p; c.append(p)
-    v = [h.get(d, (0, 0, 0))[1] for d in days]; C[s] = c; L[s] = [sum(v[max(0, i - 19):i + 1]) / 20 for i in range(len(days))]
+    v = [h.get(d, (0, 0, 0))[1] for d in days]; C[s] = c; L[s] = [sum(v[max(0, i - 19):i + 1]) / 20 for i in range(len(days))]; V[s] = v
 n = len(days); MI = [1.0] * n
 for i in range(61, n):
     r = [max(-.15, min(.15, C[s][i] / C[s][i - 1] - 1)) for s in C if L[s][i] >= 2 and C[s][i - 60]]
@@ -59,7 +61,7 @@ o = {"at": now.strftime("%Y-%m-%dT%H:%M:%S"), "day": last, "r": round((MI[-1] / 
      "ud": last if full else P["ud"], "uni": sorted(s for s in L if max(L[s][-5:]) >= 0.7) if full else P["uni"]}
 def choose(i):   # 10 mã rơi mạnh nhất 20 phiên tính tới phiên bật i
     from risk import risk
-    k = sorted((s for s in C if L[s][i] >= LQ and C[s][i - 20]), key=lambda s: C[s][i] / C[s][i - 20]); RK = {} if os.environ.get("ASOF") else risk(k[:30]); k = [s for s in k if s not in RK][:N]
+    k = sorted((s for s in C if L[s][i] >= LQ and median(V[s][i - 19:i + 1]) >= LQM and C[s][i - 20]), key=lambda s: C[s][i] / C[s][i - 20]); RK = {} if os.environ.get("ASOF") else risk(k[:30]); k = [s for s in k if s not in RK][:N]
     F = {q.get("sym"): {"10": "HOSE", "02": "HNX", "03": "UPCOM"}.get(q.get("mc")) for q in get("https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(k)) or []}
     print("nguy cơ huỷ niêm yết, bỏ:", RK)
     return [{"s": s, "p": round(C[s][i]), "f": round((C[s][i] / C[s][i - 20] - 1) * 100), "liq": round(L[s][i], 2), "sx": F.get(s)} for s in k]
