@@ -2,16 +2,16 @@
  "VCP": {
   "doc": "Báo cáo quý 3/2026 và bán niên 2026 bản PDF, số chính khớp",
   "trao": "Chủ trang đã nêu mã này và đang theo dõi",
-  "tich": "Lãi công ty mẹ 7 quý 75→245 tỷ, biên gộp 34,9→42,2%, tiền kinh doanh 4 quý 1.187 tỷ trên lãi trước thuế 852",
+  "tich": "Lãi công ty mẹ 7 quý 75→245 tỷ, biên gộp 34,9→42,2%. Tiền kinh doanh 4 quý 1.187 tỷ nhưng khoảng 353 tỷ là thu lại khoản tạm ứng có sẵn trong công ty vừa mua, trừ ra còn khoảng 834 trên lãi trước thuế 852",
   "luan": "Sáu tháng lãi gộp tăng 223 tỷ: điện 156 (một phần nhờ mua thêm công ty điện từ 27/3), rác 40, phế liệu 27. Quý 3 thì ngược lại: điện chỉ tăng 24, phần ngoài điện tăng 106 mà công ty không tách",
-  "sau": "Biên ngoài điện 14,9% nửa đầu năm nhảy lên 28,9% quý 3, chưa rõ vì sao; hàng hoá tồn kho 238→632 tỷ; cho vay 823 tỷ, có khoản tín chấp và khoản cầm chính cổ phiếu VCP; mua 51% một công ty giá 546 tỷ, trong đó 250 tỷ là lợi thế thương mại. 22/12 bán 100% thuỷ điện Đăk Lô 4 giá từ 177,5 tỷ (vốn góp 181), nhưng khoảng 160 tỷ là cấn trừ nợ của chính VCP, tiền mặt về chỉ khoảng 17 tỷ",
-  "kiem": "Hai nguồn số và bản PDF khớp; khấu hao quý 3 ghi hai số lệch nhau 62 tỷ, đã hạ vùng mua",
+  "sau": "Biên ngoài điện 14,9% nửa đầu năm nhảy lên 28,9% quý 3, chưa rõ vì sao; hàng hoá tồn kho 238→632 tỷ; cho vay 823 tỷ, có khoản tín chấp và khoản cầm chính cổ phiếu VCP; mua 51% một công ty giá 546 tỷ, trong đó 250 tỷ là lợi thế thương mại. 22/12 bán 100% thuỷ điện Đăk Lô 4 giá từ 177,5 tỷ (vốn góp 181), nhưng khoảng 160 tỷ là cấn trừ nợ của chính VCP, tiền mặt về chỉ khoảng 17 tỷ. Đọc thuyết minh bán niên 30/12: công ty mua 51% ngày 27/3 giá 546 tỷ, lúc mua có 580 tỷ tài sản thì 359 tỷ là khoản phải thu, trong đó 353 tỷ tạm ứng cho một cá nhân (báo đã thu lại bằng tiền ngày 11/8). Quý 3 nhà VCP chi tiếp 939,5 tỷ góp vốn, và trên sổ mọc ra 696,5 tỷ tài sản ngắn hạn khác không có lời giải thích, nằm ở công ty con chứ không ở công ty mẹ",
+  "kiem": "Hai nguồn số và bản PDF khớp; khấu hao quý 3 ghi hai số lệch nhau 62 tỷ, đã hạ vùng mua; 696,5 tỷ có trong báo cáo hợp nhất, không có trong báo cáo riêng của công ty mẹ (đã so hai bản PDF)",
   "bt": "29/12/2026: mã cùng độ dao động, VN-Index dưới MA50, 2016–2026, mua khi giá rơi về vùng; tính cả lần không khớp",
   "tk": "Chạm chốt trước cắt 21% theo lần, thấp hơn mức nền 23% và mức hoà vốn 25%",
-  "sai": "Bỏ hẳn nếu biên ngoài điện quý 4 dưới 20%; xét lại nếu công ty tách được rác và phế liệu mà rác vẫn lãi. Lãi quý 4 phải trừ khoản bán Đăk Lô 4 ra rồi mới chấm",
-  "d": "2026-12-29",
+  "sai": "Bỏ nếu báo cáo quý 4 vẫn không nói 696,5 tỷ là của ai, để làm gì, hoặc khoản này thành cho vay, tạm ứng cho cá nhân. Bỏ hẳn nếu biên ngoài điện quý 4 dưới 20%; xét lại nếu công ty tách được rác và phế liệu mà rác vẫn lãi. Lãi quý 4 phải trừ khoản bán Đăk Lô 4 ra rồi mới chấm",
+  "d": "2026-12-30",
   "loai": "Lãi thật tăng: phần ngoài điện, chưa rõ có lặp lại",
-  "chua": "Giá chưa trả: biên ngoài điện 28,9% giữ được. Mắt yếu nhất: công ty, vì chưa tách được rác với phế liệu; quý 4 mới biết"
+  "chua": "Giá chưa trả: biên ngoài điện 28,9% giữ được. Mắt yếu nhất: công ty, vì chưa biết 696,5 tỷ đi đâu và chưa tách được rác với phế liệu; quý 4 mới biết"
  },
  "MWG": {
   "doc": "Báo cáo quý 3/2026 bản PDF, 13/13 con số chính khớp",
@@ -57,5 +57,20 @@
   "d": "2026-12-29",
   "loai": "Chu kỳ hàng hoá: biên lọc dầu, lãi đang ở đỉnh",
   "chua": "Rẻ theo lãi quá khứ là đã biết. Chưa trả: giá khởi điểm đấu giá. Mắt yếu nhất: lãi quý tới tụt"
+ },
+ "CST": {
+  "kl": "Chưa mua, chỉ xét khi giá về 13,5–13,9",
+  "doc": "Biên bản và nghị quyết đại hội bất thường 29/12/2026, nghị quyết HĐQT 6/11/2026, báo cáo quý 3/2026 bản PDF khớp 13/13 số",
+  "trao": "Đã báo chủ trang 29/12/2026, chưa có ý kiến",
+  "tich": "Duyệt chia 3.802,24đ mỗi cổ, bằng 25% giá 15,1; tiền 196 tỷ đủ trả 163 tỷ; nợ vay 130 tỷ, vốn chủ 961 tỷ",
+  "luan": "Chia tiền vì tập đoàn mẹ yêu cầu bằng công văn, mẹ giữ 65,1%",
+  "sau": "Lãi 9 tháng giảm 32% (15,9 so 23,4 tỷ), quý 3 lỗ 4,4 tỷ; giá đã tăng 47% trong 60 phiên; trả xong thì tiền còn khoảng 33 tỷ, ít hơn nợ vay",
+  "kiem": "Hai nguồn số và bản PDF khớp; giá trước tin 12,3 cộng cổ tức sau thuế 3,6 là 15,9",
+  "bt": "29/12/2026: mã cùng độ dao động, VN-Index dưới MA50, 2016–2026, mua khi giá rơi về vùng; tính cả lần không khớp",
+  "tk": "Chạm chốt trước cắt 36%, bằng mức nền; hoà vốn cần 31%; về vùng 50%. Đuổi ở 15,1 phải đúng 74% mới hoà",
+  "sai": "Chưa có ngày chốt quyền; mỗi phiên khớp khoảng 1 tỷ nên khó ra; sai nếu ngày chốt ra gần mà giá không về vùng, khi đó coi như lỡ, không đuổi",
+  "d": "2026-12-30",
+  "loai": "Tiền bị buộc chia: tập đoàn mẹ yêu cầu chia hết lãi cũ",
+  "chua": "Số tiền và việc duyệt đã biết hết nên phần chưa trả còn nhỏ, chỉ còn ngày chốt quyền. Mắt yếu nhất: giá đã trả trước và khó bán ra"
  }
 }

@@ -97,6 +97,15 @@ def mo(s):
         ckd = ((b("1010201").get(P) or 0) + (b("1010202").get(P) or 0)) / 1e9; tien_ -= ckd   # chứng khoán kinh doanh không phải tiền (DHA quý 3/2026: "352 tỷ tiền" thật ra 151 tỷ tiền và 201 tỷ cổ phiếu VLB)
         t["no"] = f"nợ vay {vn(no)} tỷ, tiền và tiền gửi {vn(tien_)} tỷ{f", thêm {vn(ckd)} tỷ chứng khoán nắm để bán" if ckd >= 1 else ""}, vốn chủ {vn(von)} tỷ · phải thu {J(b('10103'))} · tồn kho {J(b('10104'))}"
         c["no"] = f"nợ vay trừ tiền gấp {vn((no - tien_) / von, 1)} lần vốn" if von > 0 and no - tien_ > von else "vốn chủ âm" if von <= 0 else None
+        if von > 0:   # câu phải hỏi, chưa phải cờ: tiền nằm ở khoản không rõ là gì (VCP quý 3/2026: 696 tỷ "tài sản ngắn hạn khác" không có lời giải thích)
+            KH = {"1010306": "phải thu ngắn hạn khác", "1020105": "phải thu dài hạn khác", "1010505": "tài sản ngắn hạn khác", "1010305": "cho vay ngắn hạn", "1020104": "cho vay dài hạn"}
+            m_ = lambda i, x: (b(i).get(x) or 0) / 1e9; Z = prev(P, 1); tg = sum(m_(i, P) for i in KH); hoi = []
+            if tg >= .2 * von: hoi.append(f"{vn(tg)} tỷ, bằng {vn(tg / von * 100)}% vốn chủ, nằm ở " + ", ".join(f"{x} {vn(m_(i, P))}" for i, x in KH.items() if m_(i, P) >= .02 * von) + ": mở thuyết minh xem của ai, để làm gì")
+            hoi += [f"{x} nhảy từ {vn(m_(i, Z))} lên {vn(m_(i, P))} tỷ trong một quý" for i, x in KH.items() if m_(i, P) - m_(i, Z) >= .1 * von]
+            hoi += [f"{x} giảm từ {vn(m_(i, Z))} còn {vn(m_(i, P))} tỷ trong một quý: phần thu lại này có thể làm đẹp tiền kinh doanh, trừ ra rồi mới khen" for i, x in KH.items() if "phải thu" in x and m_(i, Z) - m_(i, P) >= .1 * von]
+            g_ = m_("10207", P) - m_("10207", prev(P, 4))
+            if g_ >= .05 * von: hoi.append(f"lợi thế thương mại một năm tăng {vn(g_)} tỷ: mở mục hợp nhất kinh doanh xem mua về tài sản gì, có phải phần lớn là khoản phải thu không")
+            t["no"] += "".join(f"\n      phải đọc: {x}" for x in hoi)
         cp = b("3020101"); u, v = cp.get(P), cp.get(prev(P, 4))
         if R["tin"] is not None:
             ph = [y for _, y in R["tin"] if re.search(r"(?i)chào bán|riêng lẻ|phát hành thêm|tăng vốn", y) and not re.search(r"(?i)trái phiếu|esop|người lao động|đang sở hữu|sở hữu ra công chúng", y)]
