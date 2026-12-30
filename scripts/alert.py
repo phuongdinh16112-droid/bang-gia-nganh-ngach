@@ -251,6 +251,8 @@ try:   # mã đạt 6/6 (data/six.json, scripts/six.py): mua cùng ngày lãi đ
 except Exception as e: print("mã 6/6 lỗi", e)
 try: ow_ = {z["s"] for z in json.load(open("data/own.json"))["t"] if not z.get("x") and z["e"] == Qd.get("qe")}   # mã chủ trang tự mua: chữ phải khớp ô trên trang
 except Exception: ow_ = set()
+try: gia_ = {z["s"]: f"Đặt bán quanh {z['g'] / 1000:g}".replace(".", ",") + ", chưa khớp thì chờ" for z in json.load(open("data/own.json"))["t"] if z.get("g") and not z.get("x")}
+except Exception: gia_ = {}
 try:   # cuối quý (từ kỳ 31/3/2027, tối đa 3 mã × 10% vốn): mua ngày mua, bán hết trong phiên cuối quý; UPCoM không có ATC
     qk = [f"CQ:{x['s']}:{Qd['qe']}" for x in qp]
     if qp and Qd["buy"] == today and not any(done_(k) for k in qk) and ROOM / len(qp) >= MINW:
@@ -258,7 +260,7 @@ try:   # cuối quý (từ kỳ 31/3/2027, tối đa 3 mã × 10% vốn): mua ng
         msgs.append((f"cq-buy:{Qd['qe']}", "MUA cuối quý " + ", ".join(f"{x['s']} {pcs(round(wq, 3))}% vốn" + mxl({"val": x.get("liq"), "pct": wq}) for x in qp), f"Mua rải trong phiên hôm nay (trần thì bỏ), bán hết rải trong phiên {dm(Qd['qe'])}, đừng để tới phiên sau. Giá giật rất mạnh, không mua quá mức này"))
     if qp and Qd["buy"] < today and add(Qd["qe"], -1) == today:
         qh = [x["s"] for x, k in zip(qp, qk) if done_(k) or Qd["buy"] < "2026-12-25"]
-        for s_ in qh: msgs.append((f"cq-pre:{Qd['qe']}:{s_}", f"BÁN MỘT NỬA {s_} hôm nay" if s_ in ow_ else f"Mai BÁN HẾT cuối quý {s_}", f"Bán rải trong phiên, không bán lúc mở cửa. {dm(Qd['qe'])} bán hết phần còn lại, xong trước 15:00" if s_ in ow_ else f"Phiên cuối quý là {dm(Qd['qe'])}. Đang có lãi thì có thể bán trước một phần hôm nay"))
+        for s_ in qh: msgs.append((f"cq-pre:{Qd['qe']}:{s_}", f"BÁN MỘT NỬA {s_} hôm nay" if s_ in ow_ else f"Mai BÁN HẾT cuối quý {s_}", f"{gia_.get(s_) or 'Bán rải trong phiên, không bán lúc mở cửa'}. {dm(Qd['qe'])} bán hết phần còn lại, xong trước 15:00" if s_ in ow_ else f"Phiên cuối quý là {dm(Qd['qe'])}. Đang có lãi thì có thể bán trước một phần hôm nay"))
 except Exception as e: print("cuối quý lỗi", e)
 # ---- BÁN: lấy từ sổ lệnh thật. Mã ngừng giao dịch đúng ngày bán thì dời sang phiên mở lại; lỡ ngày bán vì máy không chạy thì nhắc bù trong 3 phiên
 SLT = {"CL": "CẮT LỖ ", "LN": "BÁN lãi đột biến ", "S6": "BÁN HẾT mã 6/6 ", "SAP": "BÁN HẾT mã mua lúc thị trường sập ", "CQ": "BÁN HẾT cuối quý ", "DD": "BÁN mã dẫn chỉ số "}
