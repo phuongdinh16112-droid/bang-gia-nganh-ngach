@@ -112,6 +112,8 @@ def mo(s):
             hoi += [f"{x} giảm từ {vn(m_(i, Z))} còn {vn(m_(i, P))} tỷ trong một quý: phần thu lại này có thể làm đẹp tiền kinh doanh, trừ ra rồi mới khen" for i, x in KH.items() if "phải thu" in x and m_(i, Z) - m_(i, P) >= .1 * von]
             g_ = m_("10207", P) - m_("10207", prev(P, 4))
             if g_ >= .05 * von: hoi.append(f"lợi thế thương mại một năm tăng {vn(g_)} tỷ: mở mục hợp nhất kinh doanh xem mua về tài sản gì, có phải phần lớn là khoản phải thu không")
+            cc = m_("3010107", P) + m_("3010112", P)   # chi phí đã ghi mà chưa chi (CST quý 3/2026: tiền 196 tỷ, chi phí chưa chi 438 tỷ)
+            if cc >= .1 * von and cc > tien_: hoi.append(f"{vn(cc)} tỷ chi phí đã ghi mà chưa chi, nhiều hơn {vn(tien_)} tỷ tiền đang có: đừng coi tiền đó là tiền dư để chia cổ tức")
             t["no"] += "".join(f"\n      phải đọc: {x}" for x in hoi)
         cp = b("3020101"); u, v = cp.get(P), cp.get(prev(P, 4))
         if R["tin"] is not None:
