@@ -180,6 +180,15 @@
   },
   "thieu": []
  },
+ "DHC": {
+  "co": {
+   "loang": "đang hoặc sắp bán thêm cổ phiếu: DHC: Nghị quyết HĐQT về ngày đăng ký cuối cùng để thực hiện quyền phát hành cổ phiếu để tăng vốn cổ phần từ ng",
+   "tien": "cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-30",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "DP1": {
   "co": {
    "doi_soat": "Q3/2026 lãi trước thuế ở hai bảng: 52,7 so với 49,9 tỷ",
@@ -297,6 +306,17 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "GMD": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "lai": "biên gộp tụt từ 52,5 xuống 31,8%; tài chính, liên kết, khoản khác bằng 63% lãi quý: tách từng nguồn",
+   "loang": "đang hoặc sắp bán thêm cổ phiếu: GMD: Nhận được công văn của UBCKNN về tài liệu báo cáo kết quả phát hành CP để tăng vốn cổ phần từ nguồn vốn C",
+   "tien": "tiền kinh doanh chỉ bằng 38% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-30",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "GVR": {
   "co": {
    "doi_soat": "Q3/2025 lãi trước thuế ở hai bảng: 2.702,7 so với 2.618,9 tỷ",
@@ -384,6 +404,21 @@
    "tien": "tiền kinh doanh chỉ bằng -1.070% lãi"
   },
   "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "KSV": {
+  "co": {
+   "doi_soat": "không thấy trong bản gốc: vốn chủ 7.967,6 tỷ, tồn kho 3.286,9 tỷ, vay ngắn hạn 953,7 tỷ, doanh thu 4.796,2 tỷ, lãi gộp 1.514,7 tỷ, lãi sau thuế 1.036,4 tỷ",
+   "gia": "RẺ LÚC LÃI ĐỈNH: lãi 4 quý 3.974 tỷ so với 1.858 tỷ năm trước mà giá đã mất trên 40%. 138 lần tương tự, sau 60 phiên chỉ 35% có lãi, ở giữa −6%. P/E thấp không phải lý do mua, phải biết lãi quý tới",
+   "huy": "pháp lý, kiểm toán: Khởi tố Tổng Giám đốc Công ty Khoáng sản TKV Trịnh Văn Tuệ (đọc xem có đúng công ty này không)",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "biên gộp tụt từ 47,4 xuống 31,6%",
+   "loang": "đang hoặc sắp bán thêm cổ phiếu: KSV: Nghị quyết HĐQT thông qua Phương án chào bán cổ phiếu Công ty cổ phần Khoáng sản 3 - Vimico",
+   "so_huu": "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết: mở công bố xem có được miễn theo Khoản 7 Điều 59 Luật 68/2025 không, hạn chót ngày nào",
+   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-12-24 KSV: Nghị quyết Hội đồng quản trị Điều chỉnh một số nội dung tại Nghị quyết Hội đồng quản  · 2026-12-24 KSV: Nghị quyết Hội đồng quản trị Số 3693 NQ - VIMICO"
+  },
+  "d": "2026-12-30",
   "q": "Q3/2026",
   "thieu": []
  },
@@ -701,6 +736,18 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "SCL": {
+  "co": {
+   "doi_soat": "không thấy trong bản gốc: tiền kinh doanh từ đầu năm 9,1 tỷ",
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "loang": "vốn góp tăng 73% trong một năm",
+   "tien": "tiền kinh doanh chỉ bằng 6% lãi"
+  },
+  "d": "2026-12-30",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "SCS": {
   "co": {
    "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên"
@@ -878,6 +925,16 @@
    "lai": "tài chính, liên kết, khoản khác bằng 45% lãi quý: tách từng nguồn"
   },
   "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "TV2": {
+  "co": {
+   "gia": "RẺ LÚC LÃI ĐỈNH: lãi 4 quý 211 tỷ so với 66 tỷ năm trước mà giá đã mất trên 40%. 166 lần tương tự, sau 60 phiên chỉ 35% có lãi, ở giữa −11%. P/E thấp không phải lý do mua, phải biết lãi quý tới",
+   "huy": "pháp lý, kiểm toán: Cả Chủ tịch và Kế toán trưởng TV2 bị khởi tố, kiểm toán đưa ra vấn đề nhấn mạnh (đọc xem có đúng công ty này không)",
+   "lai": "tài chính, liên kết, khoản khác bằng 49% lãi quý: tách từng nguồn"
+  },
+  "d": "2026-12-30",
   "q": "Q3/2026",
   "thieu": []
  },
