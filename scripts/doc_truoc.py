@@ -60,6 +60,6 @@ def tu_earn(F_, Q):   # F_ của earn.py: {mã: (lãi, doanh thu, bảng) hoặc
     main({s: loc(v[0], v[1], Q) if v else None for s, v in F_.items()}, Q)
 def dong():   # một dòng cho bảng chấm mỗi tối
     if not os.path.exists(F): return "Phải đọc trước mùa báo cáo: chưa lập danh sách"
-    J = json.load(open(F)); c = [x for x in J["t"] if x["s"] not in J["doc"]]; k = [x["s"] for x in c if x["vao"]]
+    J = json.load(open(F)); c = [x for x in J["t"] if x["s"] not in J["doc"]]; c.sort(key=lambda x: x["tk"] < 1); k = [x["s"] for x in c if x["vao"]]
     return f"Phải đọc trước mùa báo cáo ({J['q']}, lập {J['d']}): còn {len(c)}/{len(J['t'])} mã" + (": " + ", ".join(x["s"] for x in c[:6]) if c else "") + (" · TIỀN VỪA VÀO, ĐỌC NGAY: " + ", ".join(k) if k else "") + (" · danh sách cũ quá 7 ngày, chạy lại doc_truoc.py" if (T - datetime.date.fromisoformat(J["d"])).days > 7 else "")
 if __name__ == "__main__": main(); print(dong())
