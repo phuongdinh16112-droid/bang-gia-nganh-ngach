@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T02:19:52Z",
+ "at": "2026-12-30T02:47:30Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 86.35,
-  "c20": -15.2,
+  "px": 86.46,
+  "c20": -15.1,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Từ 1/3/2027, giấy ủy quyền nhận lương hưu có phải làm lại hằng năm?",
+   "u": "https://cafef.vn/tu-1-3-2027-giay-uy-quyen-nhan-luong-huu-co-phai-lam-lai-hang-nam-188261230082843968.chn"
+  },
   {
    "t": "Xử phạt nhiều hộ kinh doanh du lịch ở Lô Lô Chải",
    "u": "https://cafef.vn/xu-phat-nhieu-ho-kinh-doanh-du-lich-o-lo-lo-chai-18826123008255943.chn"
@@ -350,8 +354,8 @@
    "u": "https://cafef.vn/hai-tuyen-duong-lon-phia-nam-du-kien-thong-xe-truoc-tet-duong-lich-18826122807163346.chn"
   },
   {
-   "t": "TP Hồ Chí Minh khánh thành, đưa công trình chống ngập phục vụ 6,5 triệu dân vào hoạt động",
-   "u": "https://cafef.vn/tp-ho-chi-minh-khanh-thanh-dua-cong-trinh-chong-ngap-phuc-vu-65-trieu-dan-vao-hoat-dong-188261228072008921.chn"
+   "t": "138 tài khoản ngân hàng bị \"bốc hơi\" gần 4,6 tỷ đồng, nhà băng phải ngắt dịch vụ khẩn",
+   "u": "https://cafef.vn/138-tai-khoan-ngan-hang-bi-boc-hoi-gan-46-ty-dong-nha-bang-phai-ngat-dich-vu-khan-188261230072845946.chn"
   },
   {
    "t": "Nga tuyên bố đang thử nghiệm tiêm kích tàng hình Su-57D thế hệ mới, có thể trở thành sở chỉ huy trên không",
@@ -468,17 +472,13 @@
   {
    "t": "Nhờ Nga hậu thuẫn, giấc mơ 70 năm của người Thổ Nhĩ Kỳ thành hiện thực",
    "u": "https://cafef.vn/nho-nga-hau-thuan-giac-mo-70-nam-cua-nguoi-tho-nhi-ky-thanh-hien-thuc-18826122913594289.chn"
-  },
-  {
-   "t": "Một khách hàng châu Á muốn xây đường ống dẫn dầu nối thẳng với Nga, công suất 20 triệu tấn, chi phí ước tính 5 tỷ USD",
-   "u": "https://cafef.vn/mot-khach-hang-chau-a-muon-xay-duong-ong-dan-dau-noi-thang-voi-nga-cong-suat-20-trieu-tan-chi-phi-uoc-tinh-5-ty-usd-188261229135634059.chn"
   }
  ],
  "hh": {
-  "brent": -15.2,
-  "brent_px": 86.35,
+  "brent": -15.1,
+  "brent_px": 86.47,
   "gas": -9.8,
-  "gas_px": 2.797,
+  "gas_px": 2.795,
   "act": [
    "Nhựa"
   ],
@@ -490,14 +490,14 @@
   "ln": false
  },
  "expert": [
-  "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
+  "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
   "Tin đầu tư công / hạ tầng (11 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -15,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
-  "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
+  "Brent -15,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
