@@ -661,6 +661,13 @@
 "m": "VĨ MÔ",
 "q": "lãi suất liên ngân hàng VND kỳ hạn 1 tháng xuống dưới 6%/năm vào một phiên bất kỳ từ 15/02 tới 05/03/2027: căng cuối năm chủ yếu là mùa vụ",
 "p": 60
+},
+{
+"d": "2026-12-30",
+"h": "2027-02-05",
+"m": "VĨ MÔ",
+"q": "giá vốn 12 ngân hàng quý 4/2026 theo scripts/pha.py từ 5,29% trở lên (không thấp hơn quý 3): lãi gửi niêm yết vừa giảm nhưng tiền gửi cũ lãi cao chưa đáo hạn",
+"p": 75
 }
 ]
 }

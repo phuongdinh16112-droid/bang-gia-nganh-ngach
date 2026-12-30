@@ -1,0 +1,39 @@
+{
+"tay": {
+"Tiền gửi dân cư": {
+"d": "2026-09-30",
+"s": "11,61 triệu tỷ, tăng 12,35% so cuối 2025",
+"n": "báo chí dẫn Ngân hàng Nhà nước"
+},
+"GDP": {
+"d": "2026-09-30",
+"s": "quý 1 +7,83%, quý 2 +8,39%, quý 3 +9,95% so cùng kỳ (số ước)",
+"n": "báo chí dẫn Cục Thống kê"
+},
+"Lãi liên ngân hàng 1 tháng": {
+"d": "2026-12-17",
+"s": "7,46%/năm, qua đêm 2,16%",
+"n": "cafef dẫn thoibaonganhang"
+},
+"Lãi gửi": {
+"d": "2026-12-20",
+"s": "ít nhất 6 ngân hàng vừa giảm tới 0,5 điểm",
+"n": "cafef dẫn thoibaonganhang"
+}
+},
+"q": {
+"2026Q3": {
+"n": 12,
+"gv": 5.29,
+"gv2": 4.17,
+"gui": 15.5,
+"vay": 17.1,
+"d": "2026-12-30",
+"vni": 1574.46,
+"ma200": 1764.0,
+"cach_dinh": -18.3,
+"margin": 6.3,
+"pha": 4
+}
+}
+}
