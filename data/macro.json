@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T07:21:19Z",
+ "at": "2026-12-30T07:50:58Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 86.03,
-  "c20": -15.5,
+  "px": 86.21,
+  "c20": -15.3,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,14 @@
   "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
  ],
  "news": [
+  {
+   "t": "Cơ quan Thuế gửi thông báo quan trọng đến cá nhân, hộ kinh doanh",
+   "u": "https://cafef.vn/co-quan-thue-gui-thong-bao-quan-trong-den-ca-nhan-ho-kinh-doanh-188261230134106698.chn"
+  },
+  {
+   "t": "Việt Nam cùng APEC kiến tạo tương lai thịnh vượng chung",
+   "u": "https://cafef.vn/viet-nam-cung-apec-kien-tao-tuong-lai-thinh-vuong-chung-188261230133134137.chn"
+  },
   {
    "t": "Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì người tiêu dùng và phát triển bền vững",
    "u": "https://cafef.vn/nganh-do-uong-viet-nam-dau-tu-cong-nghe-nang-chuan-chat-luong-vi-nguoi-tieu-dung-va-phat-trien-ben-vung-188261230140019947.chn"
@@ -346,14 +354,6 @@
    "u": "https://cafef.vn/hop-long-cau-duong-bo-vuot-song-hong-1500-ty-dong-dai-330m-bien-gioi-viet-nam-trung-quoc-188261228151945822.chn"
   },
   {
-   "t": "Cho thuê nhà, bán hàng không phải nộp thuế vẫn phải nhớ quy định này",
-   "u": "https://cafef.vn/cho-thue-nha-ban-hang-khong-phai-nop-thue-van-phai-nho-quy-dinh-nay-188261228143325109.chn"
-  },
-  {
-   "t": "Tin chọn nhà thầu Trung Quốc, đường sắt 20.000 tỷ đồng của Việt Nam sở hữu công nghệ hiện đại, nay tiếp tục được chọn cho dự án mới",
-   "u": "https://cafef.vn/tin-chon-nha-thau-trung-quoc-duong-sat-20000-ty-dong-cua-viet-nam-mat-10-nam-de-hoan-thanh-so-huu-cong-nghe-hien-dai-nay-tiep-tuc-duoc-chon-cho-du-an-moi-188261228145415334.chn"
-  },
-  {
    "t": "Giá dầu Nga đang thấp khó tin",
    "u": "https://cafef.vn/gia-dau-nga-dang-thap-kho-tin-188261230133303877.chn"
   },
@@ -475,10 +475,10 @@
   }
  ],
  "hh": {
-  "brent": -15.5,
-  "brent_px": 86.03,
+  "brent": -15.3,
+  "brent_px": 86.21,
   "gas": -12.4,
-  "gas_px": 2.715,
+  "gas_px": 2.716,
   "act": [
    "Nhựa"
   ],
@@ -491,18 +491,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (11 bài, vd: “Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì ngư”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (10 bài, vd: “Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì ngư”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin thủy sản / cá tra / tôm (2 bài, vd: “Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -15,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -15,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 11,
+   "n": 10,
    "ex": "Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì người tiêu dùng và phát triển bền vững",
    "u": "https://cafef.vn/nganh-do-uong-viet-nam-dau-tu-cong-nghe-nang-chuan-chat-luong-vi-nguoi-tieu-dung-va-phat-trien-ben-vung-188261230140019947.chn",
    "plus": [
