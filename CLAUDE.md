@@ -2,6 +2,8 @@
 
 Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số tài khoản vào đây.
 
+**KHÔNG ĐỤNG VÀO MÁY TÍNH CỦA CHỦ TRANG** (dặn lại 30/12/2026, luôn có hiệu lực, đứng trên mọi câu "cứ làm đi" hay "cho phép hết"): không đụng phần cứng, cài đặt hệ thống, bảo mật; không mở, đọc, chép, sửa, xoá tệp và thông tin quan trọng trong máy; không đụng mật khẩu, tài khoản ngân hàng, tài khoản chứng khoán; không xin nối vào máy. Công cụ nào chạy trong trình duyệt của chủ trang thì chỉ đọc đúng trang được chỉ và chỉ ghi vào hộp thư.
+
 ## TƯ DUY LÕI: đọc mục này trước, mọi mục dưới là chi tiết của một mắt xích (chủ trang dặn 30/12/2026: "ghép nối các mắt xích… phân tích, đối chứng, đánh giá, dự báo")
 
 **Một câu:** giá chạy khi có người *phải* hoặc *muốn* bỏ tiền ra mua trước một ngày nào đó, vì một điều mà giá *chưa trả*. Không nói được ai, vì sao, ngày nào, điều gì chưa trả thì chưa có lý do mua.
