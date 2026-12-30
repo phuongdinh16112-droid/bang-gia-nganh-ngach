@@ -17,6 +17,7 @@ Vĩ mô không trả lời "VN-Index lên hay xuống", mà trả lời "lãi c�
 - Đứt ở bước nào thì dừng, không nhảy thẳng từ tin tới mã.
 - Đã đo và không đạt: ngành theo pha kinh tế, dầu giảm mua nhựa lốp hàng không, hàng hoá lúc lãi ở đáy.
 - `python3 scripts/tien.py`: dấu hiệu tiền quay lại, chỉ để đọc.
+- `python3 scripts/vay.py`: mỗi quý xem người mua cổ phiếu đang vay nhiều tới đâu, chỉ để đọc.
 
 ## Tự chấm (30/12/2026)
 5/10. Nối được tin với số của công ty; chưa có lời đoán vĩ mô nào tới hạn chấm.
