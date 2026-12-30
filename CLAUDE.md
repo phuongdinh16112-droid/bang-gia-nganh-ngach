@@ -25,7 +25,7 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 | Lãi thật vọt lên | quỹ và người đọc báo cáo mua dần | quý sau còn giữ được không | ngay sau báo cáo, khoảng 35 phiên; ôm 120 phiên thì kém | nhóm lãi đột biến; MWG chờ quý 4 |
 | Luật ép | người chờ thoái vốn, sáp nhập | việc phải làm, hạn chót | tin xấu về luật có thể là lý do tăng | GAS, BSR đầu 2026 |
 | Mỏng, theo lịch | không rõ ai, giá hay lên cuối kỳ | không có, chỉ có lịch | theo lịch và khi thấy tiền; ra hết trước ngày hết việc | VGR, VCR |
-| Chu kỳ hàng hoá | người đoán giá hàng | giá hàng quý tới | rẻ nhất theo lãi thường là đỉnh lãi; mua lúc lãi xấu, giá hàng thôi giảm | HPG, MSR, NNC |
+| Chu kỳ hàng hoá | người đoán giá hàng | giá hàng quý tới | lãi xấu hay lãi đỉnh đều không tự là lý do mua (đo 30/12/2026, 1.603 lượt: lãi thấp trừ lãi cao −2,6 điểm trước 2022, +0,1 từ 2022); phải đọc ra giá hàng quý tới | HPG, MSR, NNC |
 | Bán tháo | người bị ép bán xong, tiền chờ vào | nỗi sợ quá mức | mã rơi sâu nhất, ngắn ngày, chia nhiều phần | nhóm mua lúc sập |
 | Dẫn sóng | tiền lớn đuổi theo chỉ số | sức kéo còn hay hết | chỉ khi thị trường khoẻ; gãy MA50 thì ra | VIC, GEX |
 
