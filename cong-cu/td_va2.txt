@@ -1,0 +1,4 @@
+    for a,b in (("pos.append(dict(k='CQ',s=p['s'],","pos.append(dict(k='CQ',ns=p.get('ns',0),g=p.get('g','CQ'),s=p['s'],"),("if h['s'] not in sy: continue","if h['s'] not in sy or h.get('ns')==1: continue"),("i<h['e']-1 and ok(j,i) and (h['k']=='LN' or THEM[0] and not(i>h['e']-5 or","(i<h['e']-1 or h.get('ns')==2) and ok(j,i) and (h['k']=='LN' or THEM[0] and not(i>h['e']-5 and h.get('ns')!=2 or"),("by=min(i+mx_,h['e']-1)","by=min(i+mx_,h['e']-(0 if h.get('ns')==2 else 1))"),("if k=='CQ':","if k in('CQ','TT'):"),("min(cqw*eq,","min((p['tw'] if k=='TT' else cqw)*eq,")):
+        assert s.count(a)==1,a
+        s=s.replace(a,b)
+    return s

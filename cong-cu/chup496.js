@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const [,,url,out,w,dark]=process.argv;const p=await b.newPage({viewport:{width:+w||390,height:844},deviceScaleFactor:1,colorScheme:dark?'dark':'light'});await p.goto(url);await p.waitForTimeout(3500);
+const t=p.locator('text=/^\\s*Tín hiệu/').first();try{await t.click({timeout:3000})}catch(e){console.log('khong bam duoc')};await p.waitForTimeout(1200);await p.screenshot({path:out,fullPage:true});console.log(await p.evaluate(()=>document.documentElement.scrollHeight));await b.close()})()

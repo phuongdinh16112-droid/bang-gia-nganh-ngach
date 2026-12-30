@@ -1,0 +1,20 @@
+    for a,b in (("pos.append(dict(k='CQ',s=p['s'],","pos.append(dict(k='CQ',ns=p.get('ns',0),g=p.get('g','CQ'),s=p['s'],"),("if h['s'] not in sy: continue","if h['s'] not in sy or h.get('ns')==1: continue"),("i<h['e']-1 and ok(j,i) and (h['k']=='LN' or THEM[0] and not(i>h['e']-5 or","(i<h['e']-1 or h.get('ns')==2) and ok(j,i) and (h['k']=='LN' or THEM[0] and not(i>h['e']-5 and h.get('ns')!=2 or"),("by=min(i+mx_,h['e']-1)","by=min(i+mx_,h['e']-(0 if h.get('ns')==2 else 1))"),("if k=='CQ':","if k in('CQ','TT'):"),("min(cqw*eq,","min((p['tw'] if k=='TT' else cqw)*eq,")):
+        assert s.count(a)==1,a
+        s=s.replace(a,b)
+    a="            if i>=h['e']:\n                if h['k']=='PP1': am=h['c']*(1+h['t'][3]-ppx)\n";assert s.count(a)==1
+    s=s.replace(a,"""            _x=SLX[0].get(h.get('g') if h.get('g') in('S6','DD') else h['k'])
+            if _x and i<h['e'] and h['s'] in sy and ok(sy[h['s']],i):
+                h.setdefault('i',i);_c=pr(h['s'],i)
+                if h['k']=='PP1': _b=h['t'][7]*1000
+                else: _b=h['c']*(1-BC)/h['q'] if h['q'] else 0
+                if h.get('sl') or (SLX[1]==0 and i>=h['i']+3 and _b and _c<=_b*(1-_x)):
+                    _p=_c
+                    if _c/C[sy[h['s']],i-1]-1<=-(BD(h['s'])-.008) and i+1<N: _p=min(_c,O[sy[h['s']],i+1])
+                    SLN[0]+=1;SLN.append((h['s'],h['k'],h.get('i'),h['t'][0] if h['k']=='PP1' else '',i,_p,_b))
+                    am=h['c']*(_p/_b*(1-BC)*(1-SC_)-ppx) if h['k']=='PP1' else h['q']*_p*(1-SC_)
+                    recv(i,am);pos.remove(h)
+                    if h.get('a'): a=h['a'];recv(i,a['q']*_p*(1-SL-sfs)*(1-TX-FE));h['a']=None
+                    continue
+                if SLX[1]==1 and i>=h['i']+2 and _b and _c<=_b*(1-_x): h['sl']=1
+"""+a)
+    return s
