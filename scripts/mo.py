@@ -2,7 +2,7 @@
 # python3 scripts/mo.py MÃ [MÃ...] · check.py gọi thieu(): mã trong Canh mua của Não chưa qua đủ bước, hoặc dính cờ chặn, thì báo lỗi.
 import json, re, sys, os, html, datetime, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from review import prev, last, vn, get
+from review import prev, last, vn, get, rows
 from doi_soat import doi_soat, bang, no_vay, LC
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "mo.json")
 BUOC = ["doi_soat", "so_huu", "huy", "tin", "lai", "tien", "no", "loang", "gia", "khop"]
@@ -56,6 +56,7 @@ def mo(s):
         fx = {}; fx["f"] = ex.submit(get, f"https://www.fireant.vn/api/Data/Finance/LastestFinancialInfo?symbol={s}")
         fx["q"] = ex.submit(get, f"https://www.fireant.vn/api/Data/Markets/HistoricalQuotes?symbol={s}&startDate={(T() - datetime.timedelta(days=366)).isoformat()}&endDate={T().isoformat()}")
         fx["sh"], fx["tin"], fx["an"] = ex.submit(so_huu, s), ex.submit(tin, s), ex.submit(an, s)
+        fx["nam"] = ex.submit(rows, s, 2, (k[0] - 1, 0), 1)
         R = {}
         for n, r in fx.items():
             try: R[n] = r.result()
@@ -82,6 +83,9 @@ def mo(s):
         J = lambda v: " ".join(vn(v[x] / 1e9) if v.get(x) is not None else "–" for x in ks); S = lambda v: sum(v.get(x) or 0 for x in k4) / 1e9
         dt, lg, me = i("3") or i("thu"), i("5"), i("21") or i("19"); bg = {x: lg[x] / dt[x] * 100 for x in ks if dt.get(x) and lg.get(x) is not None}
         t["lai"] = f"7 quý tới Q{P[1]}/{P[0]} (tỷ) · doanh thu {J(dt)} · lãi gộp {J(lg)} · biên gộp " + " ".join(vn(v, 1) for v in bg.values()) + f" · lãi công ty mẹ {J(me)}"
+        A_ = next((v for i_ in ("21", "19") for v in ((R["nam"] or ({},))[0].get(i_) or {}).values() if v), None); y_ = [me.get((k[0] - 1, q)) for q in (1, 2, 3, 4)]
+        if A_ and None not in y_ and abs(A_ - sum(y_)) >= max(.1 * abs(y_[3]), 1e9):   # số quý là công ty tự báo, số năm đã kiểm toán (NT2 2025: kiểm toán thêm 131 tỷ, nền quý 4 không phải 422 tỷ)
+            t["lai"] += f"\n      phải đọc: kiểm toán năm {k[0] - 1} {'thêm' if A_ > sum(y_) else 'bớt'} {vn(abs(A_ - sum(y_)) / 1e9)} tỷ lãi so với bốn quý tự báo. Nếu tính hết vào quý 4 thì nền quý 4/{k[0] - 1} là {vn((y_[3] + A_ - sum(y_)) / 1e9)} tỷ chứ không phải {vn(y_[3] / 1e9)} tỷ"
         w = []; g1, g2 = bg.get(P), bg.get(prev(P))
         if g1 is not None and g2 and g1 < .8 * g2: w.append(f"biên gộp tụt từ {vn(g2, 1)} xuống {vn(g1, 1)}%")
         ngoai = sum(i(n).get(P) or 0 for n in ("6", "8", "14"))
@@ -97,6 +101,9 @@ def mo(s):
             if S(ct) < 0 and -S(ct) > max(S(cf) + S(ts), 0): w.append("cổ tức trả nhiều hơn tiền dư sau đầu tư")
             q_, v_ = b("1010201"), (b("302").get(P) or 0) / 1e9; ck = ((q_.get(P) or 0) - (q_.get(prev(P, 4)) or 0)) / 1e9   # mua chứng khoán, trái phiếu để bán bị tính vào tiền kinh doanh (SIP quý 3/2026: âm 462 tỷ vì mua 1.821 tỷ)
             if v_ > 0 and ck >= .1 * v_: t["tien"] += f" · một năm mua thêm {vn(ck)} tỷ chứng khoán, trái phiếu"; w.append(f"mua thêm {vn(ck)} tỷ chứng khoán, trái phiếu bằng {vn(ck / v_ * 100)}% vốn chủ: mở thuyết minh xem của công ty nào, và cộng lại trước khi chê tiền kinh doanh")
+            sau = lambda x: (x[0], x[1] + 1) if x[1] < 4 else (x[0] + 1, 1)
+            tm = {x: (b("10101").get(x) or 0) + (b("10102").get(x) or 0) for x in ks + [prev(P, 7)]}; kt = [x for x in tm if x[1] in (2, 4) and prev(x) in tm and sau(x) in tm]   # tiền chỉ nhiều vào ngày kiểm toán, soát xét rồi vơi ngay quý sau (HDA 6/6 lần; 101 mã đo 30/12/2026 chỉ mình HDA)
+            if len(kt) >= 3 and v_ > 0 and all(tm[x] > 1.5 * max(tm[prev(x)], tm[sau(x)]) for x in kt) and sum(tm[x] - max(tm[prev(x)], tm[sau(x)]) for x in kt) / len(kt) / 1e9 >= .05 * v_: w.append("tiền chỉ nhiều vào cuối quý 2, quý 4 là lúc kiểm toán xem, quý liền trước và liền sau đều vơi: tiền thật là số của quý vơi, hỏi tiền đi đâu")
             c["tien"] = "; ".join(w) or None
         if "thu" in I[0]: t["tien"] = "ngân hàng, chứng khoán: dòng tiền kinh doanh không nói lên lãi thật; thay bằng nợ xấu, nợ nhóm 2, dự phòng, lãi dự thu hoặc tự doanh trong báo cáo gốc"
         no, von, tien_ = no_vay(B, P) / 1e9, (b("302").get(P) or 0) / 1e9, ((b("10101").get(P) or 0) + (b("10102").get(P) or 0)) / 1e9
@@ -108,6 +115,8 @@ def mo(s):
             KH = {"1010306": "phải thu ngắn hạn khác", "1020105": "phải thu dài hạn khác", "1010505": "tài sản ngắn hạn khác", "1010305": "cho vay ngắn hạn", "1020104": "cho vay dài hạn"}
             m_ = lambda i, x: (b(i).get(x) or 0) / 1e9; Z = prev(P, 1); tg = sum(m_(i, P) for i in KH); hoi = []
             if tg >= .2 * von: hoi.append(f"{vn(tg)} tỷ, bằng {vn(tg / von * 100)}% vốn chủ, nằm ở " + ", ".join(f"{x} {vn(m_(i, P))}" for i, x in KH.items() if m_(i, P) >= .02 * von) + ": mở thuyết minh xem của ai, để làm gì" + (" (mẫu báo cáo 2026 để tiền gửi bị ngân hàng phong toả vào tài sản ngắn hạn khác, DCM là vậy: đi vay thì xem khoản này trước)" if m_("1010505", P) >= .02 * von else ""))
+            gk = m_("10102", P) - ckd
+            if gk >= .1 * von and no >= .5 * von: hoi.append(f"{vn(gk)} tỷ đang tính là tiền gửi trong khi nợ vay {vn(no)} tỷ: mở thuyết minh xem có phải tiền đem cho vay không (KBC quý 3/2026: 5.117 tỷ thì 5.010 tỷ là cho vay)")
             hoi += [f"{x} nhảy từ {vn(m_(i, Z))} lên {vn(m_(i, P))} tỷ trong một quý" for i, x in KH.items() if m_(i, P) - m_(i, Z) >= .1 * von]
             hoi += [f"{x} giảm từ {vn(m_(i, Z))} còn {vn(m_(i, P))} tỷ trong một quý: phần thu lại này có thể làm đẹp tiền kinh doanh, trừ ra rồi mới khen" for i, x in KH.items() if "phải thu" in x and m_(i, Z) - m_(i, P) >= .1 * von]
             g_ = m_("10207", P) - m_("10207", prev(P, 4))

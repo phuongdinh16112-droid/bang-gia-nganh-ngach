@@ -300,8 +300,8 @@
  "HDA": {
   "co": {
    "doi_soat": "Q3/2025 lãi trước thuế ở hai bảng: 3,6 so với 14,8 tỷ",
-   "gia": "GIÁ LÊN MÀ LÃI KHÔNG THEO KỊP: một năm giá +71%, lãi 4 quý 40 → 21 tỷ, giá gấp 14 lần lãi. Đây là câu hỏi, không phải lý do loại (đo 30/12/2026: 3.607 lần, 2018–21 còn hơn mặt bằng 5 điểm sau 60 phiên, từ 2022 kém 1). Điều đo được: giá đã gấp đôi trong một năm thì từ 2022 cứ ba lần có một lần rơi trên 30% trong 60 phiên, dù lãi tăng hay giảm",
-   "tien": "tiền kinh doanh chỉ bằng -10% lãi"
+   "gia": "GIÁ LÊN MÀ LÃI KHÔNG THEO KỊP: một năm giá +70%, lãi 4 quý 40 → 21 tỷ, giá gấp 14 lần lãi. Đây là câu hỏi, không phải lý do loại (đo 30/12/2026: 3.607 lần, 2018–21 còn hơn mặt bằng 5 điểm sau 60 phiên, từ 2022 kém 1). Điều đo được: giá đã gấp đôi trong một năm thì từ 2022 cứ ba lần có một lần rơi trên 30% trong 60 phiên, dù lãi tăng hay giảm",
+   "tien": "tiền kinh doanh chỉ bằng -10% lãi; tiền chỉ nhiều vào cuối quý 2, quý 4 là lúc kiểm toán xem, quý liền trước và liền sau đều vơi: tiền thật là số của quý vơi, hỏi tiền đi đâu"
   },
   "d": "2026-12-30",
   "q": "Q3/2026",
@@ -362,8 +362,7 @@
  },
  "KBC": {
   "co": {
-   "tien": "tiền kinh doanh chỉ bằng -387% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư",
-   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-09-29 KBC: Giấy chứng nhận đăng ký doanh nghiệp thay đổi lần thứ 24, Nghị quyết HĐQT số 2909/202"
+   "tien": "tiền kinh doanh chỉ bằng -387% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
   },
   "d": "2026-12-30",
   "q": "Q3/2026",
