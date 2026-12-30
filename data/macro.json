@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T12:47:24Z",
+ "at": "2026-12-30T13:54:54Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 85.15,
-  "c20": -16.4,
+  "px": 85.25,
+  "c20": -16.3,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,14 @@
    "u": "https://cafef.vn/tong-bi-thu-chu-tich-nuoc-chu-tri-buoi-lam-viec-ve-xay-dung-de-an-chien-luoc-tu-chu-quoc-gia-188261228191620796.chn"
   },
   {
+   "t": "UAE đưa phi công phụ của flydubai ra xét xử với cáo buộc khủng bố",
+   "u": "https://cafef.vn/uae-dua-phi-cong-phu-cua-flydubai-ra-xet-xu-voi-cao-buoc-khung-bo-188261230191649177.chn"
+  },
+  {
+   "t": "Vụ nổ bí ẩn làm rung chuyển hàng loạt tỉnh thành Ukraine: Không phải Oreshnik, siêu vũ khí “bị lãng quên” đã tái xuất",
+   "u": "https://cafef.vn/vu-no-bi-an-lam-rung-chuyen-hang-loat-tinh-thanh-ukraine-khong-phai-oreshnik-sieu-vu-khi-bi-lang-quen-da-tai-xuat-18826123019122786.chn"
+  },
+  {
    "t": "Cựu Thứ trưởng Quốc phòng Nga lĩnh thêm án tù vì nhận hối lộ",
    "u": "https://cafef.vn/cuu-thu-truong-quoc-phong-nga-linh-them-an-tu-vi-nhan-hoi-lo-188261230190734279.chn"
   },
@@ -464,21 +472,13 @@
   {
    "t": "Đang chuyển đồ trong phòng ngủ, vợ chồng phát hiện giếng sâu 7m dưới sàn nhà",
    "u": "https://cafef.vn/dang-chuyen-do-trong-phong-ngu-vo-chong-phat-hien-gieng-sau-7m-duoi-san-nha-18826123007095385.chn"
-  },
-  {
-   "t": "Sức mạnh lô tiêm kích Su-35S mới vừa được bàn giao cho Bộ Quốc phòng Nga",
-   "u": "https://cafef.vn/suc-manh-lo-tiem-kich-su-35s-moi-vua-duoc-ban-giao-cho-bo-quoc-phong-nga-188261230071909334.chn"
-  },
-  {
-   "t": "Hội đồng Bảo an LHQ họp khẩn: Nga - Trung Quốc lên án Mỹ tấn công Cuba",
-   "u": "https://cafef.vn/hoi-dong-bao-an-lhq-hop-khan-nga-trung-quoc-len-an-my-tan-cong-cuba-188261230070457545.chn"
   }
  ],
  "hh": {
   "brent": -16.3,
-  "brent_px": 85.17,
-  "gas": -10.8,
-  "gas_px": 2.766,
+  "brent_px": 85.23,
+  "gas": -11.8,
+  "gas_px": 2.734,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (2 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (2 bài, vd: “Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Brent -16,4%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -16,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
