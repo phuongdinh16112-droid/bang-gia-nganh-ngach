@@ -55,6 +55,8 @@ Không xếp được vào kiểu nào thì không mua. Đổi kiểu giữa đ�
 
 **Đo chu kỳ là việc cố định, mỗi quý** (chủ trang dặn 30/12/2026: "đo để biết chu kỳ chứng khoán đang ở pha nào", không phải nhắc mỗi tối): `python3 scripts/vay.py` rồi `python3 scripts/pha.py` (lãi suất, tiền gửi, tín dụng, giá, dư nợ vay mua cổ phiếu; tiền dân cư, GDP, liên ngân hàng ghi tay trong `data/pha.json`). 30/12/2026: pha 4, giá vốn ngân hàng 5,29%, gần đỉnh 2023 (5,54%). **Đã đo: tên pha KHÔNG đoán được VN-Index** (pha 4: 10 quý, 7 lần tăng sau 120 phiên, bằng mức thường). Chỉ dùng để biết đang đứng đâu và soi mã vay nhiều trước; không nói "đang pha giảm nên bán".
 
+**Thứ tự phân tích bắt buộc** (chủ trang dặn 30/12/2026: học xong phải đối chiếu số liệu với nhau, phân tích như chuyên gia): **thị trường chung → ngành → mã**, xong bước trên mới xuống bước dưới. (1) `pha.py`, `vay.py`: các số có khớp nhau không, số nào ngược thì nói vì sao. (2) `python3 scripts/nganh.py`: ngành nào lãi tăng đều nhiều mã, ngành nào chỉ một công ty kéo; nối với bước 1. (3) `mo.py` cho mã trong ngành đó: tiền có về không, vay bao nhiêu, giá trả bao nhiêu. **Đã đo 39 quý: chọn ngành lãi tăng đều chỉ hơn 0,5 điểm, ngành khoẻ giá hết tác dụng từ 2022.** Thứ tự này để hiểu, không phải lý do mua.
+
 **Mã đang canh (30/12/2026), chưa mã nào đủ sáu mắt:** VCP (chưa rõ biên ngoài điện có lặp lại), MWG (thị trường yếu, phần bán hàng đã trả), NNC (chu kỳ ở đỉnh lãi), CST (phần chưa trả còn nhỏ). MSR, PHR, DCM chờ quý 4; MZG chờ bán xong cổ phiếu mới. Trước đợt 01/02 phải so lãi quý 4 với cả nền tự báo lẫn nền kiểm toán (NT2 lệch 131 tỷ).
 
 ## Sau mỗi lần kiểm định hoặc đổi luật: rà lại từ đầu, sạch mới báo

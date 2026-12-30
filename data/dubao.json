@@ -668,6 +668,13 @@
 "m": "VĨ MÔ",
 "q": "giá vốn 12 ngân hàng quý 4/2026 theo scripts/pha.py từ 5,29% trở lên (không thấp hơn quý 3): lãi gửi niêm yết vừa giảm nhưng tiền gửi cũ lãi cao chưa đáo hạn",
 "p": 75
+},
+{
+"d": "2026-12-30",
+"h": "2027-02-05",
+"m": "VĨ MÔ",
+"q": "quý 4/2026 có từ 8 trên 12 ngân hàng (VCB BID CTG MBB ACB TCB VPB STB SHB HDB TPB VIB) lãi sau thuế tăng so cùng kỳ, theo scripts/nganh.py (quý 3 là 11/12, giá vốn đang tăng)",
+"p": 70
 }
 ]
 }
