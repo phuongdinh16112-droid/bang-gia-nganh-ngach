@@ -373,6 +373,77 @@
    ],
    "d": "2026-12-30",
    "p": 41.5
+  },
+  {
+   "s": "NTP",
+   "q": "Q3/2026",
+   "v": "Đợi báo cáo quý 4",
+   "ly": [
+    "Lãi 4 quý tăng 22%, giá gấp 8,4 lần lãi, tiền nhiều hơn nợ",
+    "Quý 4 năm ngoái chỉ lãi 203 tỷ nên dễ tăng; cần từ 244 tỷ, tin 60%",
+    "Vợ chủ tịch đăng ký mua 1,5 triệu cổ tới 08/01, mới là đăng ký",
+    "Ngược lại: quý 3 chi bán hàng tăng 72% nên lãi chỉ tăng 12%, mỗi phiên khớp khoảng 6 tỷ"
+   ],
+   "d": "2026-12-30",
+   "p": 49.95
+  },
+  {
+   "s": "VNM",
+   "q": "Q3/2026",
+   "v": "Chưa mua, lãi tăng chậm dần",
+   "ly": [
+    "Lãi công ty mẹ tăng 55%, 28%, 17% qua ba quý; lãi kinh doanh chính quý 3 chỉ tăng 5%",
+    "Tổng giám đốc xin nghỉ từ 21/01/2027, chưa công bố người thay",
+    "Giữ giá tốt lúc thị trường rơi, chia tiền đều"
+   ],
+   "d": "2026-12-30",
+   "p": 55.3
+  },
+  {
+   "s": "QNS",
+   "q": "Q3/2026",
+   "v": "Chưa mua, lãi gần như đi ngang",
+   "ly": [
+    "Lãi 4 quý chỉ tăng 4%, chi bán hàng quý 3 tăng 37%",
+    "Tổng giám đốc đăng ký mua 1 triệu cổ tháng 11 nhưng mua 0 cổ, giờ đăng ký lại",
+    "Chia 1.000đ, chốt 11/01, chỉ 2% giá"
+   ],
+   "d": "2026-12-30",
+   "p": 49.8
+  },
+  {
+   "s": "PVT",
+   "q": "Q3/2026",
+   "v": "Chưa mua, biên lãi vừa tụt",
+   "ly": [
+    "Lãi quý 3 tăng 42% nhưng thấp hơn quý 2, biên gộp 17,8 xuống 14,1%",
+    "Báo lãi tăng mà giá vẫn sàn: tin tốt đã nằm trong giá"
+   ],
+   "d": "2026-12-30",
+   "p": 17.65
+  },
+  {
+   "s": "PLX",
+   "q": "Q3/2026",
+   "v": "Chưa mua, lãi theo giá dầu",
+   "ly": [
+    "Ba quý lỗ 763, lãi 2.800, lãi 1.241 tỷ: lên xuống theo giá dầu",
+    "Tiền kinh doanh quý 2 và quý 3 âm gần 11.900 tỷ",
+    "Giá đang ở sát đáy năm"
+   ],
+   "d": "2026-12-30",
+   "p": 25.55
+  },
+  {
+   "s": "FOX",
+   "q": "Q3/2026",
+   "v": "Chưa mua, biên lãi giảm",
+   "ly": [
+    "Biên gộp từ 51,1 xuống 43,4%, lãi gộp chỉ tăng 2%",
+    "Cổ đông lớn giữ 97%, mỗi phiên khớp 2 tỷ"
+   ],
+   "d": "2026-12-30",
+   "p": 41.2
   }
  ]
 }
