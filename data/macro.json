@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T14:47:13Z",
+ "at": "2026-12-30T15:45:57Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 84.99,
+  "px": 84.97,
   "c20": -16.5,
   "ma50": false
  },
@@ -354,6 +354,14 @@
    "u": "https://cafef.vn/tong-bi-thu-chu-tich-nuoc-chu-tri-buoi-lam-viec-ve-xay-dung-de-an-chien-luoc-tu-chu-quoc-gia-188261228191620796.chn"
   },
   {
+   "t": "Ấn Độ nói gì trước thông tin muốn bán bớt phi đội Su-30MKI?",
+   "u": "https://cafef.vn/an-do-noi-gi-truoc-thong-tin-muon-ban-bot-phi-doi-su-30mki-188261230192450957.chn"
+  },
+  {
+   "t": "Chủ hãng sữa Enfamil chi 425 triệu USD dàn xếp các vụ kiện tại Mỹ",
+   "u": "https://cafef.vn/chu-hang-sua-enfamil-chi-425-trieu-usd-dan-xep-cac-vu-kien-tai-my-188261230191751416.chn"
+  },
+  {
    "t": "Quốc hội Mỹ dự kiến bỏ phiếu đình chỉ hành động quân sự ở Cuba",
    "u": "https://cafef.vn/quoc-hoi-my-du-kien-bo-phieu-dinh-chi-hanh-dong-quan-su-o-cuba-188261230213222097.chn"
   },
@@ -464,21 +472,13 @@
   {
    "t": "Nigeria: Tai nạn xe tải thảm khốc và rơi máy bay trong cùng một ngày, hơn 100 người thương vong",
    "u": "https://cafef.vn/nigeria-tai-nan-xe-tai-tham-khoc-va-roi-may-bay-trong-cung-mot-ngay-hon-100-nguoi-thuong-vong-188261230072707895.chn"
-  },
-  {
-   "t": "Tổng thống Putin điện đàm với Chủ tịch Cuba, khẳng định tình đoàn kết",
-   "u": "https://cafef.vn/tong-thong-putin-dien-dam-voi-chu-tich-cuba-khang-dinh-tinh-doan-ket-188261230072438186.chn"
-  },
-  {
-   "t": "Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức",
-   "u": "https://cafef.vn/cuu-thu-tuong-israel-netanyahu-chua-roi-nha-cong-vu-du-da-mat-chuc-188261230072239079.chn"
   }
  ],
  "hh": {
   "brent": -16.5,
-  "brent_px": 84.99,
-  "gas": -11.0,
-  "gas_px": 2.758,
+  "brent_px": 84.97,
+  "gas": -11.6,
+  "gas_px": 2.741,
   "act": [
    "Nhựa"
   ],
