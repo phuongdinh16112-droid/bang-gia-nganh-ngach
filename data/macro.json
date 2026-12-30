@@ -1,28 +1,28 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T07:50:58Z",
+ "at": "2026-12-30T08:39:43Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 86.21,
-  "c20": -15.3,
+  "px": 85.91,
+  "c20": -15.6,
   "ma50": false
  },
  "vni": {
-  "d": "2026-12-29",
-  "px": 1571.66,
-  "c20": -6.2,
-  "ma50": 1685.0,
+  "d": "2026-12-30",
+  "px": 1574.46,
+  "c20": -5.7,
+  "ma50": 1682.7,
   "up": false
  },
  "groups": [
   {
    "g": "Than",
-   "r10": 14.3,
+   "r10": 11.0,
    "n": 2
   },
   {
    "g": "Nhựa",
-   "r10": 0.7,
+   "r10": 0.1,
    "n": 6
   },
   {
@@ -31,106 +31,106 @@
    "n": 2
   },
   {
-   "g": "Vận tải biển",
-   "r10": -2.2,
-   "n": 4
-  },
-  {
    "g": "Điện tái tạo & thủy điện",
    "r10": -3.1,
    "n": 5
   },
   {
-   "g": "Cảng biển",
-   "r10": -4.5,
-   "n": 6
-  },
-  {
-   "g": "Chăn nuôi",
-   "r10": -5.1,
+   "g": "Vận tải biển",
+   "r10": -3.3,
    "n": 4
   },
   {
-   "g": "Đá & VLXD",
-   "r10": -6.3,
-   "n": 6
+   "g": "Chăn nuôi",
+   "r10": -5.2,
+   "n": 4
   },
   {
    "g": "Khu công nghiệp",
-   "r10": -6.7,
+   "r10": -6.8,
+   "n": 6
+  },
+  {
+   "g": "Đá & VLXD",
+   "r10": -7.3,
+   "n": 6
+  },
+  {
+   "g": "Dệt may & sợi",
+   "r10": -8.5,
+   "n": 4
+  },
+  {
+   "g": "Cảng biển",
+   "r10": -8.8,
+   "n": 6
+  },
+  {
+   "g": "Dầu khí",
+   "r10": -9.5,
    "n": 6
   },
   {
    "g": "Dịch vụ hàng không",
-   "r10": -7.6,
+   "r10": -9.8,
    "n": 2
   },
   {
    "g": "Phân bón & hóa chất",
-   "r10": -8.2,
+   "r10": -10.0,
    "n": 8
   },
   {
-   "g": "Dầu khí",
-   "r10": -9.8,
+   "g": "Cao su tự nhiên",
+   "r10": -10.7,
    "n": 6
   },
   {
    "g": "Thủy sản",
-   "r10": -10.1,
+   "r10": -11.5,
    "n": 3
-  },
-  {
-   "g": "Dệt may & sợi",
-   "r10": -10.1,
-   "n": 4
-  },
-  {
-   "g": "Cao su tự nhiên",
-   "r10": -10.2,
-   "n": 6
   }
  ],
  "top": [
   {
    "s": "VCP",
    "g": "Điện tái tạo & thủy điện",
-   "r20": 33.5,
-   "liq": 7.3,
+   "r20": 36.2,
+   "liq": 7.8,
    "ma20": true,
-   "px": 37900.0
+   "px": 39500.0
   },
   {
    "s": "TMB",
    "g": "Than",
-   "r20": 18.6,
+   "r20": 20.3,
    "liq": 1.4,
    "ma20": true,
-   "px": 22800.0
-  },
-  {
-   "s": "VGR",
-   "g": "Cảng biển",
-   "r20": 17.8,
-   "liq": 6.7,
-   "ma20": true,
-   "px": 179000.0
+   "px": 23000.0
   },
   {
    "s": "VTZ",
    "g": "Nhựa",
-   "r20": 9.3,
-   "liq": 10.8,
+   "r20": 9.0,
+   "liq": 11.0,
    "ma20": true,
-   "px": 20200.0
+   "px": 20150.0
   },
   {
    "s": "HAH",
    "g": "Vận tải biển",
-   "r20": 7.7,
-   "liq": 13.6,
+   "r20": 7.1,
+   "liq": 13.5,
    "ma20": true,
-   "px": 48000.0
+   "px": 47800.0
+  },
+  {
+   "s": "QNS",
+   "g": "Đường mía",
+   "r20": 3.3,
+   "liq": 5.3,
+   "ma20": true,
+   "px": 49800.0
   }
  ],
  "pp2": {
@@ -153,6 +153,14 @@
   "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
  ],
  "news": [
+  {
+   "t": "Thiếu tướng Công an thông tin việc gỡ lệnh tạm hoãn xuất cảnh",
+   "u": "https://cafef.vn/thieu-tuong-cong-an-thong-tin-viec-go-lenh-tam-hoan-xuat-canh-188261230135741671.chn"
+  },
+  {
+   "t": "Tập đoàn Tân Á Đại Thành đề xuất nghiên cứu dự án lấn biển 700 ha, vốn hơn 105.000 tỷ đồng tại Phú Quốc",
+   "u": "https://cafef.vn/tap-doan-tan-a-dai-thanh-de-xuat-nghien-cuu-du-an-lan-bien-700-ha-von-hon-105000-ty-dong-tai-phu-quoc-188261230134244655.chn"
+  },
   {
    "t": "Cơ quan Thuế gửi thông báo quan trọng đến cá nhân, hộ kinh doanh",
    "u": "https://cafef.vn/co-quan-thue-gui-thong-bao-quan-trong-den-ca-nhan-ho-kinh-doanh-188261230134106698.chn"
@@ -346,12 +354,8 @@
    "u": "https://cafef.vn/lo-dien-nut-giao-olympic-4-tang-tren-truc-khong-gian-quoc-lo-1a-rong-90m-188261228155950291.chn"
   },
   {
-   "t": "Một xã ở Việt Nam có thu nhập bình quân đầu người chỉ hơn 25 triệu đồng/năm",
-   "u": "https://cafef.vn/mot-xa-o-viet-nam-co-thu-nhap-binh-quan-dau-nguoi-chi-hon-25-trieu-dong-nam-188261228160649467.chn"
-  },
-  {
-   "t": "Hợp long cầu đường bộ vượt sông Hồng 1.500 tỷ đồng, dài 330m biên giới Việt Nam – Trung Quốc",
-   "u": "https://cafef.vn/hop-long-cau-duong-bo-vuot-song-hong-1500-ty-dong-dai-330m-bien-gioi-viet-nam-trung-quoc-188261228151945822.chn"
+   "t": "Máy bay rơi xuống đất rồi bốc cháy, 4 người thiệt mạng",
+   "u": "https://cafef.vn/may-bay-roi-xuong-dat-roi-boc-chay-4-nguoi-thiet-mang-188261230140209572.chn"
   },
   {
    "t": "Giá dầu Nga đang thấp khó tin",
@@ -468,17 +472,13 @@
   {
    "t": "Tại sao một số sân bay bắt bạn lấy laptop ra khỏi túi khi qua cửa an ninh, một số thì không?",
    "u": "https://cafef.vn/tai-sao-mot-so-san-bay-bat-ban-lay-laptop-ra-khoi-tui-khi-qua-cua-an-ninh-mot-so-thi-khong-188261229195308095.chn"
-  },
-  {
-   "t": "Trung Quốc thử nghiệm cánh tay robot 'bắt' tên lửa nặng 100 tấn",
-   "u": "https://cafef.vn/trung-quoc-thu-nghiem-canh-tay-robot-bat-ten-lua-nang-100-tan-188261229190643627.chn"
   }
  ],
  "hh": {
-  "brent": -15.3,
-  "brent_px": 86.21,
-  "gas": -12.4,
-  "gas_px": 2.716,
+  "brent": -15.6,
+  "brent_px": 85.91,
+  "gas": -11.8,
+  "gas_px": 2.733,
   "act": [
    "Nhựa"
   ],
@@ -492,11 +492,11 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
   "Tin đầu tư công / hạ tầng (10 bài, vd: “Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì ngư”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin thủy sản / cá tra / tôm (2 bài, vd: “Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -15,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -15,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
@@ -514,7 +514,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 4,
+   "n": 3,
    "ex": "Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức",
    "u": "https://cafef.vn/cuu-thu-tuong-israel-netanyahu-chua-roi-nha-cong-vu-du-da-mat-chuc-188261230072239079.chn",
    "plus": [
