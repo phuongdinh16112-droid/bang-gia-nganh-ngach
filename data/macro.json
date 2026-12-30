@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T08:39:43Z",
+ "at": "2026-12-30T09:29:45Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 85.91,
-  "c20": -15.6,
+  "px": 86.04,
+  "c20": -15.5,
   "ma50": false
  },
  "vni": {
@@ -154,6 +154,14 @@
  ],
  "news": [
   {
+   "t": "Ngoài xuất khẩu, Việt Nam ghi nhận thêm một chỉ tiêu kinh tế lập kỷ lục chưa từng có trong lịch sử, lần đầu vượt mốc 3 triệu tỷ đồng",
+   "u": "https://cafef.vn/ngoai-xuat-khau-viet-nam-ghi-nhan-them-mot-chi-tieu-kinh-te-lap-ky-luc-chua-tung-co-trong-lich-su-lan-dau-vuot-moc-3-trieu-ty-dong-188261229224141528.chn"
+  },
+  {
+   "t": "Sắp hết thời hạn đăng ký người phụ thuộc, người nộp thuế cần lưu ý gì?",
+   "u": "https://cafef.vn/sap-het-thoi-han-dang-ky-nguoi-phu-thuoc-nguoi-nop-thue-can-luu-y-gi-188261230154334014.chn"
+  },
+  {
    "t": "Thiếu tướng Công an thông tin việc gỡ lệnh tạm hoãn xuất cảnh",
    "u": "https://cafef.vn/thieu-tuong-cong-an-thong-tin-viec-go-lenh-tam-hoan-xuat-canh-188261230135741671.chn"
   },
@@ -244,10 +252,6 @@
   {
    "t": "Hà Nội đặt mục tiêu công nghiệp tăng trưởng 9,52% năm 2027",
    "u": "https://cafef.vn/ha-noi-dat-muc-tieu-cong-nghiep-tang-truong-952-nam-2027-188261230003143778.chn"
-  },
-  {
-   "t": "Việt Nam ghi nhận một chỉ tiêu kinh tế lập kỷ lục chưa từng có trong lịch sử, lần đầu vượt mốc 3 triệu tỷ đồng",
-   "u": "https://cafef.vn/viet-nam-ghi-nhan-mot-chi-tieu-kinh-te-lap-ky-luc-chua-tung-co-trong-lich-su-lan-dau-vuot-moc-3-trieu-ty-dong-188261229224141528.chn"
   },
   {
    "t": "Phát triển thành phố Cần Thơ theo 2 cực, 6 phân vùng",
@@ -350,8 +354,12 @@
    "u": "https://cafef.vn/gan-1500-ty-dong-xay-dung-cai-tao-duong-cat-ha-canh-cang-hang-khong-quoc-te-da-nang-188261228170416509.chn"
   },
   {
-   "t": "Lộ diện nút giao Olympic 4 tầng trên trục không gian Quốc lộ 1A rộng 90m",
-   "u": "https://cafef.vn/lo-dien-nut-giao-olympic-4-tang-tren-truc-khong-gian-quoc-lo-1a-rong-90m-188261228155950291.chn"
+   "t": "Hai lữ đoàn Nga nay chỉ còn một tiểu đoàn: Na Uy phát hiện điều bất thường sát biên giới NATO",
+   "u": "https://cafef.vn/hai-lu-doan-nga-nay-chi-con-mot-tieu-doan-na-uy-phat-hien-dieu-bat-thuong-sat-bien-gioi-nato-188261230142238293.chn"
+  },
+  {
+   "t": "Khoảnh khắc người phụ nữ hoảng loạn tháo chạy khi tòa nhà 16 tầng bất ngờ đổ sập",
+   "u": "https://cafef.vn/khoanh-khac-nguoi-phu-nu-hoang-loan-thao-chay-khi-toa-nha-16-tang-bat-ngo-do-sap-188261230143052551.chn"
   },
   {
    "t": "Máy bay rơi xuống đất rồi bốc cháy, 4 người thiệt mạng",
@@ -464,21 +472,13 @@
   {
    "t": "Bố mẹ vay tiền cho con gái học y, bằng thạc sĩ nhưng làm tại bệnh viện lương chưa tới 10 triệu đồng/tháng",
    "u": "https://cafef.vn/bo-me-vay-tien-cho-con-gai-hoc-y-bang-thac-si-nhung-lam-tai-benh-vien-luong-chua-toi-10-trieu-dong-thang-188261229194339349.chn"
-  },
-  {
-   "t": "Cặp song sinh hai đầu kỳ lạ nhất hành tinh: hai bộ não điều khiển cùng một thân thể như thế nào?",
-   "u": "https://cafef.vn/cap-song-sinh-hai-dau-ky-la-nhat-hanh-tinh-hai-bo-nao-dieu-khien-cung-mot-than-the-nhu-the-nao-18826122919550406.chn"
-  },
-  {
-   "t": "Tại sao một số sân bay bắt bạn lấy laptop ra khỏi túi khi qua cửa an ninh, một số thì không?",
-   "u": "https://cafef.vn/tai-sao-mot-so-san-bay-bat-ban-lay-laptop-ra-khoi-tui-khi-qua-cua-an-ninh-mot-so-thi-khong-188261229195308095.chn"
   }
  ],
  "hh": {
-  "brent": -15.6,
-  "brent_px": 85.91,
-  "gas": -11.8,
-  "gas_px": 2.733,
+  "brent": -15.5,
+  "brent_px": 85.99,
+  "gas": -12.0,
+  "gas_px": 2.728,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin thủy sản / cá tra / tôm (2 bài, vd: “Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -15,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -15,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
