@@ -250,6 +250,11 @@ Không xếp được vào kiểu nào thì không mua. Một mã có thể đ�
       - *VBB 12,6: CHỜ.* Bình thường khớp 0,13 tỷ, nay có phiên 206 tỷ. Hạn nộp tiền mua thêm giá 10.000đ là 15/01/2027, qua ngày đó mới biết giá thật.
       - *VCP 39,2: vẫn CHỜ quý 4.* Mã duy nhất trong năm mã tăng vì lãi thật. Nghị quyết 23/12 bán công ty con thủy điện: giá sàn 177,5 tỷ, vốn góp 181 tỷ, khoảng 160 tỷ là cấn trừ nợ, tiền về chừng 17 tỷ. Đừng tính là lãi quý 4.
       - *Đo lại, mã khớp 0,1–0,5 tỷ tăng từ 15% trong 8 phiên:* từ 2022 vọt đúng cuối quý thì 8 phiên sau −5,0%, 76% giảm (74 lần); vọt giữa quý +5,0%, 45% giảm. **2016–21 không có chuyện này** (+1,6 và +2,4), nên chỉ là cảnh báo của mấy năm gần đây, không phải quy luật lâu dài. Mã khớp từ 2 tỷ thì không khác.
+    - **Phát hiện muộn thì làm gì, bài học VCP** (chủ trang nhắc 30/12/2026):
+      - *Vì sao muộn:* quý 2/2026 lãi đã tăng 72%, giá 23–24, nhưng mỗi phiên chỉ khớp khoảng 0,2 tỷ nên bộ lọc thanh khoản bỏ. Tiền vào từ 26/10 ở 25,5; ngày 16/11 đã 44,7, về 28,4 ngày 1/12, rồi lên lại 38–39.
+      - *Mua đuổi mã lãi tăng, giá đã tăng từ 50% trong 60 phiên* (895 lần): sau 60 phiên +11,2% (2016–21) nhưng −4,2% từ 2022, một nửa số lần lỗ từ 10%.
+      - *Chờ hồi rồi mua cũng không cứu:* hồi 10% thì +3,9 và −10,1%; hồi 18% thì +2,1 và −8,3%. **Giá về chỉ là điều kiện, tin mới mới là lý do.** VCP phải đủ cả hai: về 31–32 VÀ báo cáo quý 4 đạt, nói rõ 696,5 tỷ.
+      - *Bắt sớm mã mỏng lãi tăng khi tiền vừa vào* (633 lần): chỉ hơn mặt bằng 0,4 và 0,9 điểm, không đủ. Không nới bộ lọc vì một mã chạy đẹp.
     - **Luật công bố thông tin, đọc bản gốc** (30/12/2026: Thông tư 96/2020/TT-BTC và bản hợp nhất 10/VBHN-BTC ngày 20/04/2026, tải ở datafiles.chinhphu.vn; đang có dự thảo thay thế, có bản mới thì đọc lại):
       - *Báo cáo quý* (Điều 14 khoản 3): 20 ngày sau khi hết quý; công ty mẹ hoặc có đơn vị hạch toán riêng 30 ngày. Quý 4/2026 là 20/01 và 30/01/2027, nên soát lần cuối ngày 31/01 rồi mới mua 01/02.
       - *Phải giải trình* (Điều 14 khoản 4): lãi sau thuế đổi từ 10% so cùng kỳ; bị lỗ hoặc đổi giữa lãi và lỗ; lệch từ 5% trước và sau kiểm toán. Lãi vọt mà không thấy văn bản giải trình thì phải hỏi.
