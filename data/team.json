@@ -1,5 +1,5 @@
 {
-"at": "2026-12-30T09:30:31Z",
+"at": "2026-12-30T09:45:26Z",
 "s": {
 "gia": {
 "at": "2026-12-30T08:04:48Z",
@@ -11,7 +11,7 @@
 },
 "tin": {
 "at": "2026-12-30T09:28:54Z",
-"n": "23 tin 24 giờ · 30 mã có tin đáng chú ý"
+"n": "21 tin 24 giờ · 30 mã có tin đáng chú ý"
 },
 "san": {
 "at": "2026-12-30T08:14:46Z",
@@ -22,7 +22,7 @@
 "n": "mổ xẻ 167 báo cáo · 5 mã đạt 6/6: NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-30T09:30:31Z",
+"at": "2026-12-30T09:45:26Z",
 "n": "Phòng Tin, 2 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -38,13 +38,13 @@
 "n": "Brent 86.04 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-30T09:30:31Z",
+"at": "2026-12-30T09:45:26Z",
 "n": "2 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-30T09:30:31Z",
+"at": "2026-12-30T09:45:26Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
