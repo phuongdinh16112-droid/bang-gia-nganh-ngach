@@ -152,6 +152,7 @@ def mo(s):
         if len(q) > 60 and sl:
             A = [x["Close"] / (x.get("AdjRatio") or 1) for x in q]; p = q[-1]["Close"]; l4 = S(me); gt = sorted(x["Volume"] * x["Close"] / 1e9 for x in q[-20:]); mc = p * sl / 1e9
             t["gia"] = f"giá {vn(p / 1000, 2)}, vốn hoá {vn(mc)} tỷ, gấp {vn(mc / l4, 1) if l4 > 0 else 'âm'} lần lãi 4 quý · 20 phiên {vn((A[-1] / A[-21] - 1) * 100)}%, 60 phiên {vn((A[-1] / A[-61] - 1) * 100)}% · cách đỉnh năm {vn((A[-1] / max(A) - 1) * 100)}%, trên đáy năm {vn((A[-1] / min(A) - 1) * 100)}%"
+            q1_, q0_ = (me.get(P) or 0) / 1e9, (me.get(prev(P, 4)) or 0) / 1e9; t["gia"] += f"\n      GIÁ ĐANG TIN: nếu đòi lãi 13%/năm và công ty không lớn thêm thì cần {vn(mc * .13 / 4)} tỷ lãi mỗi quý, quý vừa rồi {vn(q1_)}, cùng quý năm trước {vn(q0_)}. Mình tin khác giá ở con số nào, vì sao? (cách tính, chưa kiểm định, không phải lý do mua)"
             c["gia"] = "đang rơi, chưa thấy đáy: thấp nhất 60 phiên" if A[-1] <= min(A[-60:]) * 1.01 else None
             n_ = T(); cq = n_.month in (3, 6, 9, 12) and n_.day >= 18 or n_.month in (1, 4, 7, 10) and n_.day <= 12; g8 = A[-1] / A[-9] - 1; tm = sorted(x["Volume"] * x["Close"] / 1e9 for x in q[-68:-8])[len(q[-68:-8]) // 2]   # mã mỏng vọt sát cuối quý: đo 30/12/2026
             if cq and g8 >= .15 and tm < 2: c["gia"] = f"MỎNG MÀ VỌT CUỐI QUÝ: 8 phiên +{vn(g8 * 100)}%, trước đó khớp {vn(tm, 2)} tỷ mỗi phiên. Từ 2022 có 229 lần như vậy, 8 phiên sau 73% giảm, kém các mã mỏng khác 4 điểm. Không mua đuổi; đang cầm thì bán trước khi hết quý. Hỏi: ai ghi sổ theo giá này, tới ngày nào"
@@ -169,6 +170,11 @@ def mo(s):
         t["quy"] = f"Q{P[1]}/{P[0]}"
     r = {"d": T().isoformat(), "q": t.get("quy"), "thieu": [b for b in BUOC if b not in t], "co": {b: x for b, x in c.items() if x}}
     print(f"\n===== {s} · {r['q']}")
+    try:   # 30/12/2026: PHP, BSR đọc lại từ đầu mà quên đã có kết luận trước
+        N_ = json.load(open(os.path.join(os.path.dirname(F), "nao.json")))
+        for x in N_["doc"] + N_["t"]:
+            if x["s"] == s: print(f"  ĐÃ CÓ KẾT LUẬN {x['d']}, giá {x.get('p') or x.get('p0')}: {x.get('v') or x.get('st')} · " + " · ".join(x["ly"] if isinstance(x["ly"], list) else [x["ly"]]) + "\n  Đổi ý thì nói rõ tin mới nào làm đổi")
+    except Exception as e: print("  chưa xem được kết luận cũ:", type(e).__name__)
     for b in BUOC: print(f"  [{'THIẾU' if b not in t else 'CỜ' if c.get(b) else 'ok'}] {b}: {t.get(b, 'không lấy được, phải tự mở báo cáo')}" + (f"\n      >> {c[b]}" if c.get(b) else ""))
     if t.get("khuc"): print("  Khúc giá: " + t["khuc"])
     for h in json.load(open("data/ho.json"))["nha"]:   # cùng nhà với ai: số là mức đi cùng nhau trong ngày sau khi trừ VN-Index, từ 2022 (cặp bất kỳ 0,07)
