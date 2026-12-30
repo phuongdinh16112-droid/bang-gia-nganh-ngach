@@ -30,6 +30,7 @@ Tầng 1 tới 5 chỉ đặt câu hỏi, KHÔNG được ra lệnh mua, bán ha
 - Thị trường rẻ → tăng: không đạt khi tính bằng lãi chính. Tách lãi chính khỏi lãi báo, và tính riêng khi bỏ VIC, VHM vì hai mã này làm lệch cả thị trường.
 - Ngành lãi tăng đều → giá: chỉ hơn 0,5 điểm. Ngành giải thích khoảng 22% lên xuống.
 - Chuyện riêng công ty: 57–63% lên xuống. Dồn công đọc vào đây.
+- Lãi chính và lãi báo cùng tăng từ 30% → giá: khớp chắc nhất ở nhóm báo cáo, hơn mặt bằng 3,5–4,4 điểm sau 35 phiên, thắng 38/44 quý. Lãi tăng mà lãi chính giảm thì bỏ. Tin tốt bị che mà chưa ai thấy thì giá không tự chạy: tầng 8 luôn phải đi cùng tầng 7.
 - Người phải mua, điều chưa trả → lời: vẫn là giả thuyết, đợt chấm đầu 02–05/02/2027.
 
 ## Luật suy luận
