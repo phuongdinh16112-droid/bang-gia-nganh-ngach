@@ -303,6 +303,27 @@
 "m": "VCP",
 "q": "báo cáo quý 4 hoặc báo cáo năm kiểm toán ghi 696,5 tỷ \"tài sản ngắn hạn khác\" (quý 3/2026) là tiền trả trước, đặt cọc để mua công ty hoặc góp vốn",
 "p": 60
+},
+{
+"d": "2026-12-30",
+"h": "2027-06-30",
+"m": "MSR",
+"q": "công ty mẹ bán xong một đợt thoả thuận nữa với giá từ 58.758đ (chưa trừ cổ tức)",
+"p": 30
+},
+{
+"d": "2026-12-30",
+"h": "2027-04-05",
+"m": "VCP",
+"q": "quan điểm mới sau khi đọc DCM: 696,5 tỷ là tiền trả trước, đặt cọc để mua công ty hoặc góp vốn",
+"p": 45
+},
+{
+"d": "2026-12-30",
+"h": "2027-04-05",
+"m": "VCP",
+"q": "696,5 tỷ là tiền gửi bị phong toả hoặc làm bảo đảm vay",
+"p": 35
 }
 ]
 }

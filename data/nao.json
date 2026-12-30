@@ -113,47 +113,54 @@
   {
    "s": "NT2",
    "q": "Q3/2026",
-   "v": "Xét lại quanh 20",
+   "v": "Chưa mua, không thấy điều gì giá chưa trả",
    "ly": [
-    "Rẻ nhưng lãi tăng một phần nhờ hết khấu hao",
-    "Tiền nhiều mà chia ít"
+    "Từ đầu năm 83% phần lãi tăng là nhờ hết khấu hao, sang năm hết phần này",
+    "Quý 4 so với nền cao của năm trước",
+    "Không có ngày nào buộc ai phải mua"
    ],
    "d": "2026-12-28",
-   "p": 22.75
+   "p": 22.75,
+   "sua": "30/12/2026, rà theo não mới, trước đó: Xét lại quanh 20"
   },
   {
    "s": "HPG",
    "q": "Q3/2026",
-   "v": "Xét lại quanh 16",
+   "v": "Chưa mua, lãi đang ở đỉnh chu kỳ",
    "ly": [
-    "Bán thép kỷ lục, tiền về đủ",
+    "Bán thép kỷ lục, tiền về đủ, nhưng ai cũng đã thấy",
     "Giá than kéo biên lãi quý 4 xuống",
-    "Thép là ngành theo chu kỳ, giá gấp ít lần lãi chưa chắc rẻ"
+    "Mã theo giá hàng: xét khi lãi đã xấu và giá thép thôi giảm"
    ],
    "d": "2026-12-28",
-   "p": 17.8
+   "p": 17.8,
+   "sua": "30/12/2026, rà theo não mới, trước đó: Xét lại quanh 16"
   },
   {
    "s": "MSR",
    "q": "Q3/2026",
-   "v": "Xét lại quanh 40",
+   "v": "Đợi báo cáo quý 4",
    "ly": [
-    "Lãi nhờ giá vonfram gấp 6 lần",
-    "Chia tiền nhiều hơn tiền làm ra, phải vay thêm"
+    "Lãi nhờ giá vonfram gấp 6 lần, biên gộp quý 3 đã tụt từ 25,3 xuống 18,9%",
+    "Công ty mẹ còn muốn bán thêm, cam kết không dưới giá đã bán đợt đầu, khoảng 58.758đ",
+    "Sắp phát hành thêm khoảng 5% cổ phiếu, muốn nộp hồ sơ lên HOSE trong năm 2027"
    ],
    "d": "2026-12-28",
-   "p": 47.8
+   "p": 47.8,
+   "sua": "30/12/2026, rà theo não mới, trước đó: Xét lại quanh 40"
   },
   {
    "s": "BWE",
    "q": "Q3/2026",
-   "v": "Xét lại quanh 37",
+   "v": "Chưa mua, không có ngày nào để chờ",
    "ly": [
     "Công ty chắc, giá không rẻ",
-    "Lãi quý 3 tăng chủ yếu từ công ty liên kết"
+    "31% lãi quý 3 đến từ công ty liên kết và tài chính",
+    "Mỗi phiên khớp ở giữa chưa tới 2 tỷ"
    ],
    "d": "2026-12-28",
-   "p": 41
+   "p": 41,
+   "sua": "30/12/2026, rà theo não mới, trước đó: Xét lại quanh 37"
   },
   {
    "s": "AMS",
@@ -190,15 +197,15 @@
   {
    "s": "DGW",
    "q": "Q3/2026",
-   "v": "Xét lại quanh 29",
+   "v": "Chưa mua, việc làm ăn đang xấu đi",
    "ly": [
-    "Giá gấp 8 lần lãi, còn chia 2.000đ nửa đầu 2027",
     "Biên lãi gộp quý 3 tụt từ 13% xuống 8,4%",
-    "9 tháng tiền kinh doanh âm 1.104 tỷ, vay thêm 967 tỷ",
+    "Tiền kinh doanh 4 quý chỉ bằng 8% lãi, vay thêm 967 tỷ",
     "Bán hàng tháng 10 và 11 giảm khoảng 5% so với cùng kỳ"
    ],
    "d": "2026-12-28",
-   "p": 33.1
+   "p": 33.1,
+   "sua": "30/12/2026, rà theo não mới, trước đó: Xét lại quanh 29"
   },
   {
    "s": "MZG",
@@ -319,15 +326,51 @@
   {
    "s": "DHA",
    "q": "Q3/2026",
-   "v": "Xét lại quanh 52",
+   "v": "Chưa mua, phần lãi vọt chỉ có một lần",
    "ly": [
-    "Hơn 40% lãi quý 3 là 42,8 tỷ tiền khai thác nộp thừa, chỉ có một lần",
-    "Bỏ khoản đó, lãi quý 3 vẫn tăng khoảng 33%",
-    "Mỏ Núi Gió chưa gia hạn được đất thuê vì vướng quy hoạch quốc phòng",
+    "Hơn 40% lãi quý 3 là tiền khai thác nộp thừa được trả lại",
+    "Mỏ Núi Gió chưa gia hạn được đất thuê",
     "Mỗi phiên khớp chưa tới 1 tỷ"
    ],
    "d": "2026-12-30",
-   "p": 57.1
+   "p": 57.1,
+   "sua": "30/12/2026, rà theo não mới, trước đó: Xét lại quanh 52"
+  },
+  {
+   "s": "VGC",
+   "q": "Q3/2026",
+   "v": "Chưa mua, không thấy điều gì giá chưa trả",
+   "ly": [
+    "Từ đầu năm 74% phần lãi tăng là nhờ bớt khấu hao",
+    "Lãi chính quý 3 thấp hơn quý 2",
+    "Hai cổ đông lớn giữ 88,8%, sát mép điều kiện công ty đại chúng"
+   ],
+   "d": "2026-12-30",
+   "p": 38.8
+  },
+  {
+   "s": "NKG",
+   "q": "Q3/2026",
+   "v": "Chưa mua, giá không rẻ",
+   "ly": [
+    "Giá gấp 21 lần lãi 4 quý",
+    "37% lãi quý 3 đến từ tài chính và khoản khác",
+    "Mã theo giá thép, chưa thấy quý 4 tốt lên"
+   ],
+   "d": "2026-12-30",
+   "p": 10.6
+  },
+  {
+   "s": "TNC",
+   "q": "Q3/2026",
+   "v": "Chưa mua, đã tăng 56% trong 60 phiên",
+   "ly": [
+    "Lãi quý 3 giảm so với quý 2",
+    "Giá gấp 13 lần lãi, chưa rõ ai đang mua",
+    "Mỗi phiên khớp ở giữa chưa tới 2 tỷ"
+   ],
+   "d": "2026-12-30",
+   "p": 41.5
   }
  ]
 }

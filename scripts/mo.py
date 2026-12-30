@@ -100,7 +100,7 @@ def mo(s):
         if von > 0:   # câu phải hỏi, chưa phải cờ: tiền nằm ở khoản không rõ là gì (VCP quý 3/2026: 696 tỷ "tài sản ngắn hạn khác" không có lời giải thích)
             KH = {"1010306": "phải thu ngắn hạn khác", "1020105": "phải thu dài hạn khác", "1010505": "tài sản ngắn hạn khác", "1010305": "cho vay ngắn hạn", "1020104": "cho vay dài hạn"}
             m_ = lambda i, x: (b(i).get(x) or 0) / 1e9; Z = prev(P, 1); tg = sum(m_(i, P) for i in KH); hoi = []
-            if tg >= .2 * von: hoi.append(f"{vn(tg)} tỷ, bằng {vn(tg / von * 100)}% vốn chủ, nằm ở " + ", ".join(f"{x} {vn(m_(i, P))}" for i, x in KH.items() if m_(i, P) >= .02 * von) + ": mở thuyết minh xem của ai, để làm gì")
+            if tg >= .2 * von: hoi.append(f"{vn(tg)} tỷ, bằng {vn(tg / von * 100)}% vốn chủ, nằm ở " + ", ".join(f"{x} {vn(m_(i, P))}" for i, x in KH.items() if m_(i, P) >= .02 * von) + ": mở thuyết minh xem của ai, để làm gì" + (" (mẫu báo cáo 2026 để tiền gửi bị ngân hàng phong toả vào tài sản ngắn hạn khác, DCM là vậy: đi vay thì xem khoản này trước)" if m_("1010505", P) >= .02 * von else ""))
             hoi += [f"{x} nhảy từ {vn(m_(i, Z))} lên {vn(m_(i, P))} tỷ trong một quý" for i, x in KH.items() if m_(i, P) - m_(i, Z) >= .1 * von]
             hoi += [f"{x} giảm từ {vn(m_(i, Z))} còn {vn(m_(i, P))} tỷ trong một quý: phần thu lại này có thể làm đẹp tiền kinh doanh, trừ ra rồi mới khen" for i, x in KH.items() if "phải thu" in x and m_(i, Z) - m_(i, P) >= .1 * von]
             g_ = m_("10207", P) - m_("10207", prev(P, 4))
@@ -152,9 +152,9 @@ def thieu():   # check.py gọi: mã Não đang canh phải có hồ sơ đủ b
         if not r: o.append(f"{x['s']} trong Canh mua mà chưa chạy mo.py"); continue
         o += [f"{x['s']} chưa kiểm bước {b}" for b in r["thieu"] if b not in (r.get("tay") or {})]
         o += [f"{x['s']} dính cờ chặn {b}: {r['co'][b][:70]}" for b in CHAN if b in r["co"] and b not in (r.get("tay") or {})]
-    for x in D_:   # Danh sách chờ: mã đang bị Sở cảnh báo, mất điều kiện đại chúng hay kiểm toán ngoại trừ thì phải ghi "Bỏ"
+    for x in D_:   # Danh sách chờ: mã đang bị Sở cảnh báo, mất điều kiện đại chúng hay kiểm toán ngoại trừ thì phải ghi "Bỏ"; "Bỏ" và "Chưa mua" đều không hiện trên trang
         r = M.get(x["s"])
-        if r and not (x.get("v") or "").startswith("Bỏ"): o += [f"{x['s']} ở Danh sách chờ mà dính {b}: {r['co'][b][:70]}" for b in ("huy", "so_huu") if b in r["co"] and b not in (r.get("tay") or {})] + ([f"{x['s']} ở Danh sách chờ mà kiểm toán có ý kiến"] if "kiểm toán có ý kiến" in r["co"].get("doi_soat", "") and "doi_soat" not in (r.get("tay") or {}) else [])
+        if r and not re.match("Bỏ|Chưa mua", x.get("v") or ""): o += [f"{x['s']} ở Danh sách chờ mà dính {b}: {r['co'][b][:70]}" for b in ("huy", "so_huu") if b in r["co"] and b not in (r.get("tay") or {})] + ([f"{x['s']} ở Danh sách chờ mà kiểm toán có ý kiến"] if "kiểm toán có ý kiến" in r["co"].get("doi_soat", "") and "doi_soat" not in (r.get("tay") or {}) else [])
     return o
 def ghi(s, r):   # đọc lại ngay trước khi ghi, để hai lượt chạy cùng lúc không xoá hồ sơ của nhau
     try: M = json.load(open(F))
