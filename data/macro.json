@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T00:52:30Z",
+ "at": "2026-12-30T01:23:08Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 87.13,
-  "c20": -14.4,
+  "px": 86.52,
+  "c20": -15.0,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "TP.HCM đặt mục tiêu tăng trưởng đến 11% trong năm 2027",
+   "u": "https://cafef.vn/tphcm-dat-muc-tieu-tang-truong-den-11-trong-nam-2027-188261230002858669.chn"
+  },
   {
    "t": "Hà Nội đặt mục tiêu công nghiệp tăng trưởng 9,52% năm 2027",
    "u": "https://cafef.vn/ha-noi-dat-muc-tieu-cong-nghiep-tang-truong-952-nam-2027-188261230003143778.chn"
@@ -350,8 +354,12 @@
    "u": "https://cafef.vn/bo-xay-dung-noi-gi-ve-viec-dia-phuong-de-xuat-xay-san-bay-188261227133331969.chn"
   },
   {
-   "t": "4,4 triệu người có thể được hỗ trợ đóng BHYT theo tiêu chí mới từ năm 2027",
-   "u": "https://cafef.vn/44-trieu-nguoi-co-the-duoc-ho-tro-dong-bhyt-theo-tieu-chi-moi-tu-nam-2027-188261227133618098.chn"
+   "t": "Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức",
+   "u": "https://cafef.vn/cuu-thu-tuong-israel-netanyahu-chua-roi-nha-cong-vu-du-da-mat-chuc-188261230072239079.chn"
+  },
+  {
+   "t": "Ý ngừng cung cấp vũ khí cho Ukraine",
+   "u": "https://cafef.vn/y-ngung-cung-cap-vu-khi-cho-ukraine-188261230070743011.chn"
   },
   {
    "t": "Đang chuyển đồ trong phòng ngủ, vợ chồng phát hiện giếng sâu 7m dưới sàn nhà",
@@ -464,21 +472,13 @@
   {
    "t": "Nhà sáng lập công ty AI đầu tư thua lỗ hơn 330 tỷ, rơi từ tầng 11 khách sạn, tử vong thương tâm",
    "u": "https://cafef.vn/nha-sang-lap-cong-ty-ai-dau-tu-thua-lo-hon-330-ty-roi-tu-tang-11-khach-san-tu-vong-thuong-tam-188261229125044794.chn"
-  },
-  {
-   "t": "Người đàn ông chung sống với 7 bạn gái, 7 cô con gái và 1 cậu con trai sắp chào đời",
-   "u": "https://cafef.vn/nguoi-dan-ong-chung-song-voi-7-ban-gai-7-co-con-gai-va-1-cau-con-trai-sap-chao-doi-188261229125358475.chn"
-  },
-  {
-   "t": "Nghị sĩ Mỹ kêu gọi luận tội Tổng thống Trump sau cuộc tấn công Cuba",
-   "u": "https://cafef.vn/nghi-si-my-keu-goi-luan-toi-tong-thong-trump-sau-cuoc-tan-cong-cuba-188261229135821343.chn"
   }
  ],
  "hh": {
-  "brent": -14.4,
-  "brent_px": 87.13,
-  "gas": -9.7,
-  "gas_px": 2.798,
+  "brent": -15.0,
+  "brent_px": 86.52,
+  "gas": -10.1,
+  "gas_px": 2.788,
   "act": [
    "Nhựa"
   ],
@@ -492,11 +492,11 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (12 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Hội đồng Bảo an LHQ họp khẩn: Nga - Trung Quốc lên án Mỹ tấn công Cuba”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (6 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -14,4%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -15,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
@@ -514,9 +514,9 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 5,
-   "ex": "Hội đồng Bảo an LHQ họp khẩn: Nga - Trung Quốc lên án Mỹ tấn công Cuba",
-   "u": "https://cafef.vn/hoi-dong-bao-an-lhq-hop-khan-nga-trung-quoc-len-an-my-tan-cong-cuba-188261230070457545.chn",
+   "n": 6,
+   "ex": "Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức",
+   "u": "https://cafef.vn/cuu-thu-tuong-israel-netanyahu-chua-roi-nha-cong-vu-du-da-mat-chuc-188261230072239079.chn",
    "plus": [
     "Dầu khí",
     "Vận tải biển",
