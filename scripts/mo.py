@@ -96,6 +96,8 @@ def mo(s):
             w.append(f"LÃI GIẢM LẦN ĐẦU: quý này {vn(z_[0] / 1e9)} so cùng kỳ {vn(z_[1] / 1e9)} tỷ, quý trước còn tăng" + (f"; hoạt động chính {f_(g_)} tỷ, liên doanh và khoản khác {f_(d_('8') + d_('14'))} tỷ" if g_ is not None else "") + ". Giá 60 phiên còn hơn mặt bằng thì mua vì lãi tăng là hết lý do; giảm từ hoạt động chính thì bán, giảm vì năm trước có khoản bất thường thì có thể giữ")
         kh4 = sum((i("14").get(x) or 0) + (i("6").get(x) or 0) for x in k4); pt4 = sum(pt.get(x) or 0 for x in k4)   # một quý cũ có lãi mua rẻ, đánh giá lại thì giá trên lãi 4 quý vô nghĩa (AGG quý 2/2026: 205 trong 281 tỷ)
         if pt4 > 0 and kh4 >= .4 * pt4 and "15" in I[0]: t["lai"] += f"\n      phải đọc: bốn quý qua tài chính và khoản khác bằng {vn(kh4 / pt4 * 100)}% lãi trước thuế: tách ra rồi mới nói giá gấp mấy lần lãi"
+        ck = ((i("7").get(P) or 0) - (i("701").get(P) or 0)) / 1e9   # VHM quý 3/2026: 19.866 tỷ là lãi chia cho đối tác hợp tác kinh doanh
+        if i("701").get(P) is not None and pt[P] > 0 and ck >= .2 * pt[P] / 1e9: t["lai"] += f"\n      phải đọc: chi phí tài chính ngoài lãi vay {vn(ck)} tỷ, bằng {vn(ck * 1e11 / pt[P])}% lãi trước thuế quý: chia lãi cho đối tác, lỗ tỷ giá hay trích lập đầu tư"
         l4 = sum(i("8").get(x) or 0 for x in k4)   # MVC quý 3/2026: cổ tức 10,6 tỷ của công ty liên kết vừa nằm trong doanh thu tài chính, vừa đã có trong lãi liên kết
         if pt4 > 0 and l4 >= .15 * pt4: t["lai"] += f"\n      phải đọc: lãi từ công ty liên kết bằng {vn(l4 / pt4 * 100)}% lãi trước thuế bốn quý: mở thuyết minh doanh thu tài chính xem cổ tức của chính công ty đó có bị cộng thêm lần nữa không, và công ty đó đang tốt lên hay xấu đi"
         B9 = lambda j: i("9").get(prev(P, j)); m9 = [B9(j) for j in (4, 5, 6)]   # DP3: quý 4 ba năm liền hoàn chi phí bán hàng đã trích trước, lãi dồn về quý 4
@@ -129,6 +131,8 @@ def mo(s):
             KH = {"1010306": "phải thu ngắn hạn khác", "1020105": "phải thu dài hạn khác", "1010505": "tài sản ngắn hạn khác", "1010305": "cho vay ngắn hạn", "1020104": "cho vay dài hạn"}
             m_ = lambda i, x: (b(i).get(x) or 0) / 1e9; Z = prev(P, 1); tg = sum(m_(i, P) for i in KH); hoi = []
             if tg >= .2 * von: hoi.append(f"{vn(tg)} tỷ, bằng {vn(tg / von * 100)}% vốn chủ, nằm ở " + ", ".join(f"{x} {vn(m_(i, P))}" for i, x in KH.items() if m_(i, P) >= .02 * von) + ": mở thuyết minh xem của ai, để làm gì" + (" (mẫu báo cáo 2026 để tiền gửi bị ngân hàng phong toả vào tài sản ngắn hạn khác, DCM là vậy: đi vay thì xem khoản này trước)" if m_("1010505", P) >= .02 * von else ""))
+            pk = lambda x: m_("3010111", x) + m_("3010205", x); tk_ = pk(P) - pk(prev(P, 4))   # VHM: đối tác góp vốn hợp tác 54.201 → 315.018 tỷ
+            if tk_ >= .2 * von: hoi.append(f"phải trả khác tăng {vn(tk_)} tỷ một năm, bằng {vn(tk_ / von * 100)}% vốn chủ: mở thuyết minh xem ai góp, khi nào phải trả; khoản này có thể làm tiền kinh doanh đẹp hơn thật")
             gk = m_("10102", P) - ckd
             if gk >= .1 * von and no >= .5 * von: hoi.append(f"{vn(gk)} tỷ đang tính là tiền gửi trong khi nợ vay {vn(no)} tỷ: mở thuyết minh xem có phải tiền đem cho vay không (KBC quý 3/2026: 5.117 tỷ thì 5.010 tỷ là cho vay)")
             hoi += [f"{x} nhảy từ {vn(m_(i, Z))} lên {vn(m_(i, P))} tỷ trong một quý" for i, x in KH.items() if m_(i, P) - m_(i, Z) >= .1 * von]
