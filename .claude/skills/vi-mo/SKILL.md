@@ -19,6 +19,7 @@ Vĩ mô không trả lời "VN-Index lên hay xuống", mà trả lời "lãi c�
 - `python3 scripts/tien.py`: dấu hiệu tiền quay lại, chỉ để đọc.
 - `python3 scripts/vay.py`: mỗi quý xem người mua cổ phiếu đang vay nhiều tới đâu, chỉ để đọc.
 - Thứ tự: thị trường chung → ngành (`python3 scripts/nganh.py`) → mã (`mo-ma`). Nói rõ số nào khớp, số nào ngược nhau.
+- Dầu Brent lần đầu từ 100 USD: 7/9 lần VN-Index giảm sau 120 phiên, ít lần nên chỉ là lời nhắc đọc lại thị trường và mã vay nhiều.
 - `python3 scripts/pha.py`: chu kỳ đang ở pha nào. Tên pha không đoán được hướng VN-Index (đo 51 quý).
 
 ## Tự chấm (30/12/2026)
