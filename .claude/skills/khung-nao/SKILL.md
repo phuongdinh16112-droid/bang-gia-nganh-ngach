@@ -39,7 +39,7 @@ Tầng 1 tới 5 chỉ đặt câu hỏi, KHÔNG được ra lệnh mua, bán ha
 3. Hai tầng cãi nhau thì nói ra và tìm con số phân xử, không lấy trung bình, không đếm phiếu.
 4. Đứt ở tầng nào dừng ở tầng đó. Đứt ở 7 hoặc 8 thì chỉ theo dõi.
 5. Tin tốt mà giá không lên, tin xấu mà giá không xuống: hỏi ai đang bán, ai đang mua trước khi nói giá sai.
-6. Cùng một nguyên nhân thì các mã là MỘT lần đặt. Riêng nhóm lãi thật tăng mạnh: 10% số mã làm ra toàn bộ phần hơn mà không đoán trước được mã nào, nên mua cả rổ 5–8 mã với tiền nhỏ mỗi mã, đừng dồn vào một mã.
+6. Cùng một nguyên nhân thì các mã là MỘT lần đặt. Riêng nhóm lãi thật tăng mạnh: 10% số mã làm ra toàn bộ phần hơn mà không đoán trước được mã nào, nên mua cả rổ 5–8 mã với tiền nhỏ mỗi mã, đừng dồn vào một mã. Không chốt lời chỉ vì đã lãi 20%: đo ra kém ở cả hai giai đoạn, vì cắt đúng vài mã đó.
 7. Luôn viết câu ngược lại và ngày biết mình sai.
 
 ## Viết ra theo mẫu
