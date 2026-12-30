@@ -36,6 +36,8 @@ Không xếp được vào kiểu nào thì không mua. Một mã có thể đ�
 
 **Đối chứng trước khi tin mình:** (a) nếu tôi sai thì sai ở mắt nào; (b) ai đang bán cho tôi và họ biết gì; (c) mã giống thế mà không chạy thì vì sao; (d) điều này đã đo cả sàn chưa hay mới thấy một ví dụ; (e) biết điều này rồi thì tôi đổi hành động gì, không đổi gì thì không cần biết.
 
+**Chỗ chưa chứng minh của tư duy này (30/12/2026):** "đếm dấu tốt không lời" đã đo; "tìm điều giá chưa trả thì lời" thì CHƯA. Khi nói với chủ trang phải nói rõ đây là giả thuyết. Cũng đã đo: giá về đáy cũ rồi giữ được 5–10 phiên mới mua, từ 2022 không hơn mua ngay (499 lần chạm, sau 20 phiên −0,6 và −0,3 so với −0,9 điểm, so với mặt bằng); trước 2022 đỡ hơn nhưng vẫn thua mặt bằng. "Về vùng" chỉ là chỗ bắt đầu nhìn.
+
 **Áp vào mã đang canh (30/12/2026), mắt yếu nhất của từng mã:** VCP, công ty: chưa rõ biên ngoài điện có lặp lại. MWG, thị trường yếu và phần bán hàng tăng đã được trả. NNC, kiểu chu kỳ ở đỉnh lãi. CST, giá: phần chưa trả còn nhỏ. Không mã nào đủ cả sáu mắt nên vẫn chờ, đúng như kết luận cũ. Hồ sơ mỗi mã ở `data/khuyen.json` từ nay bắt buộc có `loai` (kiểu) và `chua` (điều chưa trả, mắt yếu nhất); thiếu thì máy không gửi tin canh mua.
 
 ## Sau mỗi lần kiểm định hoặc đổi luật: rà lại toàn bộ lỗ hổng, còn lỗi thì sửa và rà lại từ đầu, sạch mới báo kết quả
@@ -279,6 +281,7 @@ Không xếp được vào kiểu nào thì không mua. Một mã có thể đ�
     - **Lệnh và báo.** Báo mua mà thiếu giá và thời điểm; lệnh lỗ quá mức cắt vẫn nằm trong nhật ký; phần vốn quá nhỏ; chữ trên trang khác tin điện thoại → chạy `soat.py`, rồi thử cả ngày mai và ngày phải bán, không chỉ hôm nay.
     - **Thao tác.** Sửa thẳng index.html nên bị dựng đè; mở `nao.json` để ghi trước khi đọc nên trắng tệp (đã khôi phục); lấy VN-Index lúc chưa chốt giá → sửa ở `page.html`, đọc xong mới mở ghi, chờ giá chốt.
     - **Đổi luật mà quên lệnh cũ (30/12/2026, VPL).** Đã duyệt "mã dẫn chỉ mua khi VN-Index trên MA50" nhưng lệnh VPL báo 29/12 lúc yếu vẫn nằm trên trang, chủ trang phải chỉ. Chủ trang chưa mua và bảo bỏ: ghi "huỷ" trong sổ, không xoá dòng (giá đóng cửa 29/12 là 93,4). Chặn: đổi luật xong phải rà mọi lệnh đang mở theo luật mới; `check.py` tự báo lệnh mở trái luật, và mã đã huỷ mà trang còn ghi đang giữ.
+    - **Nhìn trước khi chọn "đỉnh" (30/12/2026).** Bài thử vùng giá lấy đỉnh cao nhất trong 120 phiên, mà đỉnh chỉ biết là đỉnh sau khi giá đã xuống. Chặn: mốc nào dùng để vào lệnh phải là "ngày đầu tiên đạt điều kiện", không được dùng cao nhất, thấp nhất của đoạn chưa xảy ra. Sửa xong mới dùng số.
     - **Làm việc.** Hỏi tới đâu mới sửa tới đó; quên điều đã dặn; đẩy lỗi cho lý do; báo "sạch" khi máy kiểm chưa hề soi chỗ đó → tự rà cả bảng, máy báo sạch vẫn phải nhìn trang thật, chỗ nào chưa kiểm thì nói rõ.
 
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
