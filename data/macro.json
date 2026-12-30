@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T05:30:41Z",
+ "at": "2026-12-30T05:57:47Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 86.51,
-  "c20": -15.0,
+  "px": 86.37,
+  "c20": -15.2,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,14 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Thuế VAT sắp quay lại 10%, người tiêu dùng tranh thủ mua hàng giá rẻ",
+   "u": "https://cafef.vn/thue-vat-sap-quay-lai-10-nguoi-tieu-dung-tranh-thu-mua-hang-gia-re-18826123011243198.chn"
+  },
+  {
+   "t": "Khẩn trương hoàn thiện đề án vị trí việc làm; sắp xếp, tinh giản, thực hiện “giảm kép” biên chế",
+   "u": "https://cafef.vn/khan-truong-hoan-thien-de-an-vi-tri-viec-lam-sap-xep-tinh-gian-thuc-hien-giam-kep-bien-che-188261230123253558.chn"
+  },
   {
    "t": "Khoan 498 lỗ sâu tổng 46.000m, Việt Nam phát hiện 40 mỏ vàng và 70 loại kho báu mới, công nghệ cao vào cuộc, tạo tiền đề cho loạt phát hiện mới",
    "u": "https://cafef.vn/khoan-498-lo-sau-tong-46000m-viet-nam-phat-hien-40-mo-vang-va-70-loai-kho-bau-moi-cong-nghe-cao-vao-cuoc-tao-tien-de-cho-loat-phat-hien-moi-188261230104138476.chn"
@@ -346,12 +354,8 @@
    "u": "https://cafef.vn/thong-xe-17km-duong-vanh-dai-3-tphcm-xe-nao-duoc-phep-luu-thong-188261228132937972.chn"
   },
   {
-   "t": "Đúng 10 giờ 20 phút ngày 1/1/2027, sân bay Điện Biên sẽ ghi nhận một máy bay đặc biệt hạ cánh",
-   "u": "https://cafef.vn/dung-10-gio-20-phut-ngay-1-1-2027-san-bay-dien-bien-se-ghi-nhan-mot-may-bay-dac-biet-ha-canh-188261228113805015.chn"
-  },
-  {
-   "t": "Ngay trong tuần này, loạt chính sách mới về thuế, tiền lương, BHXH... sẽ chính thức có hiệu lực, người lao động lưu ý!",
-   "u": "https://cafef.vn/ngay-trong-tuan-nay-loat-chinh-sach-moi-ve-thue-tien-luong-bhxh-se-chinh-thuc-co-hieu-luc-nguoi-lao-dong-luu-y-18826122811460165.chn"
+   "t": "Chiếc máy bay Nga bay suốt 2 năm mà “không 1 bóng người”: Mỗi chuyến tốn 70 tấn dầu, nóng đến mức \"tự dài ra 10cm\"",
+   "u": "https://cafef.vn/chiec-may-bay-nga-bay-suot-2-nam-ma-khong-1-bong-nguoi-moi-chuyen-ton-70-tan-dau-nong-den-muc-tu-dai-ra-10cm-188261230112925893.chn"
   },
   {
    "t": "8 biểu đồ phác họa năm 2026 đầy biến động của kinh tế thế giới: Dầu có lúc nhân đôi giá, vàng rơi 30% từ đỉnh, chứng khoán châu Á tăng rực rỡ 30%",
@@ -468,17 +472,13 @@
   {
    "t": "Bên trong công xưởng livestream nông sản ở Trung Quốc: 3,7 triệu đồng dựng vườn giả, khóa học bán hàng giá 55 triệu đồng",
    "u": "https://cafef.vn/ben-trong-cong-xuong-livestream-nong-san-o-trung-quoc-37-trieu-dong-dung-vuon-gia-khoa-hoc-ban-hang-gia-55-trieu-dong-188261229190409744.chn"
-  },
-  {
-   "t": "Tin chọn nhà thầu Trung Quốc, tuyến đường sắt cao tốc có vốn đầu tư 75.000 tỷ đồng chính thức được vận hành vào đầu tháng 1/2027",
-   "u": "https://cafef.vn/tin-chon-nha-thau-trung-quoc-tuyen-duong-sat-cao-toc-co-von-dau-tu-75000-ty-dong-chinh-thuc-duoc-van-hanh-vao-dau-thang-1-2027-188261229161818951.chn"
   }
  ],
  "hh": {
-  "brent": -15.0,
-  "brent_px": 86.51,
-  "gas": -10.1,
-  "gas_px": 2.787,
+  "brent": -15.2,
+  "brent_px": 86.37,
+  "gas": -11.0,
+  "gas_px": 2.758,
   "act": [
    "Nhựa"
   ],
@@ -491,17 +491,17 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Ba dự án đoạn tuyến Vành đai 2,5 nỗ lực “về đích””) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (12 bài, vd: “Ba dự án đoạn tuyến Vành đai 2,5 nỗ lực “về đích””) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -15,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -15,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 13,
+   "n": 12,
    "ex": "Ba dự án đoạn tuyến Vành đai 2,5 nỗ lực “về đích”",
    "u": "https://cafef.vn/ba-du-an-doan-tuyen-vanh-dai-25-no-luc-ve-dich-188261230105515411.chn",
    "plus": [
