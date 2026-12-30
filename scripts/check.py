@@ -18,6 +18,7 @@ MAXN = {"LN": 8, "CQ": 3, "S6": 4, "DD": 1, "SAP": 5, "PP1": 4}
 def run(now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7); today = now.date().isoformat(); hm = now.hour * 100 + now.minute; o = []
     T, SW, E, Q, S6, Z = rj("live.json").get("t") or {}, rj("sent.json"), rj("earn.json"), rj("qend.json"), rj("six.json"), rj("crash.json")
+    o += [f"own.json lộ trường riêng của chủ trang: {k}" for z in rj("own.json").get("t") or [] for k in z if k not in ("s", "b", "p", "e", "x")]   # kho công khai: không ghi giá định bán, số lượng
     R = []   # (nhóm, mã, mua, bán, % vốn)
     for k, v in T.items():
         if v[8] not in ("chờ", "khớp"): continue
