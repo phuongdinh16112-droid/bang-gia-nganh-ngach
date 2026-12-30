@@ -109,6 +109,12 @@ def run(now=None):
         H_ = os.path.dirname(os.path.abspath(__file__)); xau = 'title="([^' + '"]*)"'
         o += [f"{f} đọc tiêu đề kiểu cũ, sẽ bị cắt ở dấu ngoặc kép" for f in sorted(os.listdir(H_)) if f.endswith(".py") and xau in open(os.path.join(H_, f)).read()]
     except Exception as e: o.append(f"bộ soát cách đọc tiêu đề lỗi {e}")
+    try:   # VN-Index ở nhật ký lãi đột biến phải bằng tích các đợt giữ lệnh trong năm (30/12/2026: hai số VN-Index cùng năm, khác nghĩa, chung một nhãn)
+        B_ = rj("earn_bt.json"); tich = {}
+        for w in B_.get("w") or []: tich[w[0][:4]] = tich.get(w[0][:4], 1) * (1 + w[3] / 100)
+        o += [f"lãi đột biến {y}: VN-Index ghi {v}%, cộng các đợt ra {(tich[y] - 1) * 100:.1f}%" for y, v in (B_.get("vy") or {}).items() if y in tich and abs((tich[y] - 1) * 100 - v) > 0.6]
+        if "VN-Index cùng đợt" not in open("scripts/page.html").read(): o.append("nhật ký lãi đột biến thiếu chữ 'cùng đợt', dễ nhầm với VN-Index cả năm")
+    except Exception as e: o.append(f"bộ soát VN-Index theo đợt lỗi {e}")
     try:
         import khoa; o += khoa.loi()
     except Exception as e: o.append(f"bộ khoá luật lỗi {e}")
