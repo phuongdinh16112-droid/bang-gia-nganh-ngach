@@ -6,7 +6,7 @@ description: Dùng khi nhờ phân tích, mổ xẻ, đọc báo cáo tài chín
 # Mổ doanh nghiệp
 
 ## Làm theo thứ tự
-1. Tra kết luận cũ: `grep -n "MÃ" so-tay/*.md`, rồi `python3 scripts/mo.py MÃ`.
+1. Tra kết luận cũ: `grep -noE ".{0,150}MÃ.{0,300}" so-tay/*.md`, rồi `python3 scripts/mo.py MÃ`.
 2. Năm phút tìm cái giết mã: kiểm toán, lãi một lần, tiền không về, nợ đến hạn, ai đang phải bán. Chết ở đây thì dừng.
 3. Dòng "không khớp", "phải đọc" thì mở PDF công ty nộp.
 4. Xếp kiểu theo bảng trong CLAUDE.md. Không xếp được thì không mua.

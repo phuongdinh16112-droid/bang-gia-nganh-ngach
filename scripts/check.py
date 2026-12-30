@@ -119,6 +119,12 @@ def run(now=None):
         o += [f"lãi đột biến {y}: VN-Index ghi {v}%, cộng các đợt ra {(tich[y] - 1) * 100:.1f}%" for y, v in (B_.get("vy") or {}).items() if y in tich and abs((tich[y] - 1) * 100 - v) > 0.6]
         if "VN-Index cùng đợt" not in open("scripts/page.html").read(): o.append("nhật ký lãi đột biến thiếu chữ 'cùng đợt', dễ nhầm với VN-Index cả năm")
     except Exception as e: o.append(f"bộ soát VN-Index theo đợt lỗi {e}")
+    try:   # sổ luật rút gọn 30/12/2026: không phình lại, còn đủ 32 luật, còn bản đầy đủ
+        M_ = open("CLAUDE.md").read()
+        if len(M_) > 35000: o.append(f"CLAUDE.md {len(M_)} ký tự, quá 35.000: chuyển chuyện kể sang so-tay")
+        o += [f"CLAUDE.md thiếu luật {i}" for i in range(1, 33) if not re.search(rf"^{i}\. ", M_, re.M)]
+        if not os.path.exists("so-tay/luat-goc.md"): o.append("thiếu so-tay/luat-goc.md")
+    except Exception as e: o.append(f"bộ soát sổ luật lỗi {e}")
     try:   # tám kỹ năng (30/12/2026) phải còn đủ và chỉ trỏ vào tệp có thật
         import re as r_; K8 = ("vi-mo", "san-tin", "mo-ma", "von-rui-ro", "kiem-dinh", "khuyen-nghi", "cham-minh", "ra-soat")
         for k_ in K8:
