@@ -126,7 +126,7 @@ def run(now=None):
         if not os.path.exists("so-tay/luat-goc.md"): o.append("thiếu so-tay/luat-goc.md")
     except Exception as e: o.append(f"bộ soát sổ luật lỗi {e}")
     try:   # tám kỹ năng (30/12/2026) phải còn đủ và chỉ trỏ vào tệp có thật
-        import re as r_; K8 = ("vi-mo", "san-tin", "mo-ma", "von-rui-ro", "kiem-dinh", "khuyen-nghi", "cham-minh", "ra-soat")
+        import re as r_; K8 = ("khung-nao", "vi-mo", "san-tin", "mo-ma", "von-rui-ro", "kiem-dinh", "khuyen-nghi", "cham-minh", "ra-soat")
         for k_ in K8:
             p_ = f".claude/skills/{k_}/SKILL.md"
             if not os.path.exists(p_): o.append(f"thiếu kỹ năng {k_}"); continue
