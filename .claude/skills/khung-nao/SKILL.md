@@ -27,7 +27,7 @@ Tầng 1 tới 5 chỉ đặt câu hỏi, KHÔNG được ra lệnh mua, bán ha
 ## Khớp nào chắc, khớp nào lỏng (đã đo, số ở `so-tay/da-thu.md`)
 - Dầu → VN-Index: lỏng. Chỉ mốc 100 USD đáng để ý, 7/9 lần giảm, còn ít.
 - Lãi suất, tên pha → VN-Index: không đoán được (51 quý). Theo tiền thì đỡ sụt nhưng mất lãi.
-- Thị trường rẻ → tăng: chưa kết luận.
+- Thị trường rẻ → tăng: không đạt khi tính bằng lãi chính. Tách lãi chính khỏi lãi báo, và tính riêng khi bỏ VIC, VHM vì hai mã này làm lệch cả thị trường.
 - Ngành lãi tăng đều → giá: chỉ hơn 0,5 điểm. Ngành giải thích khoảng 22% lên xuống.
 - Chuyện riêng công ty: 57–63% lên xuống. Dồn công đọc vào đây.
 - Người phải mua, điều chưa trả → lời: vẫn là giả thuyết, đợt chấm đầu 02–05/02/2027.
