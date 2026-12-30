@@ -90,6 +90,10 @@ def mo(s):
         if g1 is not None and g2 and g1 < .8 * g2: w.append(f"biên gộp tụt từ {vn(g2, 1)} xuống {vn(g1, 1)}%")
         ngoai = sum(i(n).get(P) or 0 for n in ("6", "8", "14"))
         if pt[P] > 0 and ngoai >= .3 * pt[P]: w.append(f"tài chính, liên kết, khoản khác bằng {vn(ngoai / pt[P] * 100)}% lãi quý: tách từng nguồn")
+        z_ = [me.get(prev(P, j)) for j in (0, 4, 1, 5)]   # lãi quý giảm lần đầu: đo 30/12/2026, giá còn khoẻ thì 60 phiên sau kém mặt bằng 3,6–4,6 điểm
+        if None not in z_ and z_[1] > 0 and z_[3] > 0 and z_[0] < z_[1] and z_[2] > z_[3]:
+            f_ = lambda v: "+" * (v >= 0) + vn(v / 1e9); d_ = lambda n: (i(n).get(P) or 0) - (i(n).get(prev(P, 4)) or 0); g_ = d_("5") - d_("9") - d_("10") if i("5") and i("9") else None
+            w.append(f"LÃI GIẢM LẦN ĐẦU: quý này {vn(z_[0] / 1e9)} so cùng kỳ {vn(z_[1] / 1e9)} tỷ, quý trước còn tăng" + (f"; hoạt động chính {f_(g_)} tỷ, liên doanh và khoản khác {f_(d_('8') + d_('14'))} tỷ" if g_ is not None else "") + ". Giá 60 phiên còn hơn mặt bằng thì mua vì lãi tăng là hết lý do; giảm từ hoạt động chính thì bán, giảm vì năm trước có khoản bất thường thì có thể giữ")
         c["lai"] = "; ".join(w) or None
         if C:
             cf, ts, kh, ct = l("kd"), l("ts"), l("kh"), l("ct"); t["tien"] = f"tiền kinh doanh {J(cf)}, 4 quý {vn(S(cf))} trên lãi trước thuế {vn(S(pt))} · mua sắm, xây dựng 4 quý {vn(S(ts))}, cả mua công ty và gửi tiền {vn(S(l("dt")))} · khấu hao {J(kh)} · cổ tức trả 4 quý {vn(S(ct))}"
