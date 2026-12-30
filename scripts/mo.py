@@ -35,9 +35,14 @@ def dai_chung(s):   # công bố "không đáp ứng điều kiện công ty đ�
         if not z or min(x[0] for x in z) < "2025-01-01": break
     o = sorted(((d, x) for d, x in o if re.search(r"(?i)đại chúng", x) and re.search(r"(?i)không|chưa|đáp ứng|điều kiện", x) and re.match(s + ":", x)), reverse=True)
     return o[0] if o and re.search(r"(?i)không|chưa", o[0][1]) else None
-def tin(s):
-    t = web(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=60&Type=1"); lo = (T() - datetime.timedelta(days=150)).isoformat()
-    return [(d, x) for d, x in (("-".join(reversed(a.split("/"))), html.unescape(b).strip()) for a, b in re.findall(r'timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?title="(.*?)">', t, re.S)) if d >= lo and (KEY.search(x) or KIN.search(x))]
+def tin(s):   # văn bản đã mở đọc (data/tin_tay.json, khoá là đường dẫn) thì thay tiêu đề bằng nội dung thật
+    t = web(f"https://cafef.vn/du-lieu/Ajax/Events_RelatedNews_New.aspx?symbol={s}&floorID=0&configID=0&PageIndex=1&PageSize=60&Type=1"); lo = (T() - datetime.timedelta(days=150)).isoformat(); o = []
+    try: DOC = {k.split("cafef.vn")[-1].split("?")[0]: v for k, v in json.load(open(os.path.join(os.path.dirname(F), "tin_tay.json"))).items()}
+    except Exception: DOC = {}
+    for a, u, b in re.findall(r"""timeTitle">(\d\d/\d\d/\d{4})[^<]*</span>.*?href=['"](.*?)['"][^>]*title="(.*?)">""", t, re.S):
+        d, x, r = "-".join(reversed(a.split("/"))), html.unescape(b).strip(), DOC.get(u.split("cafef.vn")[-1].split("?")[0])
+        if d >= lo and (KEY.search(x) or KIN.search(x)): o.append((d, f"{s}: đã đọc, {r[1]}" if r else x))
+    return o
 def an(s):
     lo, L = (T() - datetime.timedelta(days=365)).isoformat(), []
     for p in (1, 2, 3):
@@ -75,7 +80,7 @@ def mo(s):
         i, b, l = (lambda x: I[0].get(x) or {}), (lambda x: B[0].get(x) or {}), (lambda x: ((C[0].get(LC[ty][x]) if C and x in LC[ty] else None) or {}))
         pt = i("15"); P = max(pt); ks = [prev(P, j) for j in range(7)][::-1]; k4 = ks[-4:]
         J = lambda v: " ".join(vn(v[x] / 1e9) if v.get(x) is not None else "–" for x in ks); S = lambda v: sum(v.get(x) or 0 for x in k4) / 1e9
-        dt, lg, me = i("3"), i("5"), i("21") or i("19"); bg = {x: lg[x] / dt[x] * 100 for x in ks if dt.get(x) and lg.get(x) is not None}
+        dt, lg, me = i("3") or i("thu"), i("5"), i("21") or i("19"); bg = {x: lg[x] / dt[x] * 100 for x in ks if dt.get(x) and lg.get(x) is not None}
         t["lai"] = f"7 quý tới Q{P[1]}/{P[0]} (tỷ) · doanh thu {J(dt)} · lãi gộp {J(lg)} · biên gộp " + " ".join(vn(v, 1) for v in bg.values()) + f" · lãi công ty mẹ {J(me)}"
         w = []; g1, g2 = bg.get(P), bg.get(prev(P))
         if g1 is not None and g2 and g1 < .8 * g2: w.append(f"biên gộp tụt từ {vn(g2, 1)} xuống {vn(g1, 1)}%")
@@ -93,9 +98,11 @@ def mo(s):
             q_, v_ = b("1010201"), (b("302").get(P) or 0) / 1e9; ck = ((q_.get(P) or 0) - (q_.get(prev(P, 4)) or 0)) / 1e9   # mua chứng khoán, trái phiếu để bán bị tính vào tiền kinh doanh (SIP quý 3/2026: âm 462 tỷ vì mua 1.821 tỷ)
             if v_ > 0 and ck >= .1 * v_: t["tien"] += f" · một năm mua thêm {vn(ck)} tỷ chứng khoán, trái phiếu"; w.append(f"mua thêm {vn(ck)} tỷ chứng khoán, trái phiếu bằng {vn(ck / v_ * 100)}% vốn chủ: mở thuyết minh xem của công ty nào, và cộng lại trước khi chê tiền kinh doanh")
             c["tien"] = "; ".join(w) or None
+        if "thu" in I[0]: t["tien"] = "ngân hàng, chứng khoán: dòng tiền kinh doanh không nói lên lãi thật; thay bằng nợ xấu, nợ nhóm 2, dự phòng, lãi dự thu hoặc tự doanh trong báo cáo gốc"
         no, von, tien_ = no_vay(B, P) / 1e9, (b("302").get(P) or 0) / 1e9, ((b("10101").get(P) or 0) + (b("10102").get(P) or 0)) / 1e9
         ckd = ((b("1010201").get(P) or 0) + (b("1010202").get(P) or 0)) / 1e9; tien_ -= ckd   # chứng khoán kinh doanh không phải tiền (DHA quý 3/2026: "352 tỷ tiền" thật ra 151 tỷ tiền và 201 tỷ cổ phiếu VLB)
         t["no"] = f"nợ vay {vn(no)} tỷ, tiền và tiền gửi {vn(tien_)} tỷ{f", thêm {vn(ckd)} tỷ chứng khoán nắm để bán" if ckd >= 1 else ""}, vốn chủ {vn(von)} tỷ · phải thu {J(b('10103'))} · tồn kho {J(b('10104'))}"
+        if "thu" in I[0]: t["no"] = f"tổng tài sản {vn((b('2').get(P) or 0) / 1e9)} tỷ, vốn chủ {vn(von)} tỷ, gấp {vn((b('2').get(P) or 0) / 1e9 / von, 1) if von > 0 else '?'} lần: soi nợ xấu, tiền gửi khách hàng trong báo cáo gốc"
         c["no"] = f"nợ vay trừ tiền gấp {vn((no - tien_) / von, 1)} lần vốn" if von > 0 and no - tien_ > von else "vốn chủ âm" if von <= 0 else None
         if von > 0:   # câu phải hỏi, chưa phải cờ: tiền nằm ở khoản không rõ là gì (VCP quý 3/2026: 696 tỷ "tài sản ngắn hạn khác" không có lời giải thích)
             KH = {"1010306": "phải thu ngắn hạn khác", "1020105": "phải thu dài hạn khác", "1010505": "tài sản ngắn hạn khác", "1010305": "cho vay ngắn hạn", "1020104": "cho vay dài hạn"}

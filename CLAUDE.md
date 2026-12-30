@@ -289,6 +289,10 @@ Không xếp được vào kiểu nào thì không mua. Một mã có thể đ�
     - **Trộn tháng yếu với tháng khoẻ khi so hai nhóm mã (30/12/2026).** Kết luận "mã ít dấu tốt lại hơn" sai cho 2018–21 vì hai nhóm rơi vào các tháng khác nhau. Chặn: so hai nhóm mã thì phải so trong cùng ngày mua, rồi đếm số kỳ thắng; chỉ hơn VN-Index là chưa đủ.
     - **Nhìn trước khi chọn "đỉnh" (30/12/2026).** Bài thử vùng giá lấy đỉnh cao nhất trong 120 phiên, mà đỉnh chỉ biết là đỉnh sau khi giá đã xuống. Chặn: mốc nào dùng để vào lệnh phải là "ngày đầu tiên đạt điều kiện", không được dùng cao nhất, thấp nhất của đoạn chưa xảy ra. Sửa xong mới dùng số.
     - **Làm việc.** Hỏi tới đâu mới sửa tới đó; quên điều đã dặn; đẩy lỗi cho lý do; báo "sạch" khi máy kiểm chưa hề soi chỗ đó → tự rà cả bảng, máy báo sạch vẫn phải nhìn trang thật, chỗ nào chưa kiểm thì nói rõ.
+    - **Đoán khoản lạ mà chưa xem công ty khác dùng dòng đó để ghi gì** (VCP 696,5 tỷ, 30/12/2026: đoán ngay 60% là tiền mua công ty, sau mới thấy DCM ghi tiền gửi bị phong toả ở đúng dòng ấy). Chặn: mo.py nhắc thẳng ở câu "phải đọc".
+    - **Đọc báo cáo ngân hàng, công ty chứng khoán bằng khuôn công ty thường** (MBB, VIB báo cả chục dòng "sai" giả, SSI báo không có báo cáo; 30/12/2026). Bộ lọc mua không dính vì có chốt riêng. Chặn: `chuan()` trong doi_soat.py đổi ba mẫu về một. Bảo hiểm (BVH) chưa đổi được: thấy cờ thì mở báo cáo gốc.
+    - **Tóm tắt văn bản quét từ chữ máy đọc rồi tự điền phần thiếu** (LIX, SSI 30/12/2026: suýt ghi "vượt kế hoạch cùng kỳ" và "người lao động nghỉ việc" trong khi bản gốc không nói vậy). Có bảng số thì nhìn ảnh gốc. Văn bản đã đọc ghi vào `data/tin_tay.json` theo đường dẫn, mo.py tự nhận và thôi nhắc.
+    - **Kế hoạch quý 4 công ty đặt thấp không phải dự báo** (LIX: quý 4/2025 đặt 37 tỷ, làm ra 80; quý 4/2026 đặt 10 tỷ). Xem năm trước đặt bao nhiêu, làm ra bao nhiêu rồi mới dùng.
 
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
 

@@ -390,9 +390,7 @@
   "thieu": []
  },
  "LCG": {
-  "co": {
-   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-12-28 LCG: Nghị quyết HĐQT số 12 ngày 25/12/2026"
-  },
+  "co": {},
   "d": "2026-12-30",
   "q": "Q3/2026",
   "thieu": []
@@ -411,28 +409,19 @@
  },
  "MBB": {
   "co": {
-   "doi_soat": "Q3/2025 nợ + vốn chủ = nguồn vốn: 177.480,7 so với 1.328.560,3 tỷ; Q3/2025 doanh thu − giá vốn = lãi gộp: 252,2 so với -527,5 tỷ; Q3/2025 lãi gộp tới lãi trước thuế: -10.908,1 so với 5.571 tỷ; Q3/2025 ba dòng tiền cộng lại = tiền đổi trong kỳ: 9.393,8 so với 11.700,7 tỷ; Q4/2025 nợ + vốn chủ = nguồn vốn: 295.492,3 so với 1.615.763,9 tỷ; Q4/2025 doanh thu − giá vốn = lãi gộp: 180,1 so với 822,4 tỷ; Q4/2025 lãi gộp tới lãi trước thuế: -14.956,7 so với 8.762,6 tỷ; Q4/2025 ba dòng tiền cộng lại = tiền đổi trong kỳ: 11.578,7 so với 123.704,8 tỷ; Q1/2026 nợ + vốn chủ = nguồn vốn: 285.238 so với 1.611.222,8 tỷ; Q1/2026 doanh thu − giá vốn = lãi gộp: -112,5 so với -331,3 tỷ; Q1/2026 lãi gộp tới lãi trước thuế: -13.029 so với 7.515,5 tỷ; Q1/2026 ba dòng tiền cộng lại = tiền đổi trong kỳ: 7.697,9 so với -69.274,1 tỷ; Q2/2026 nợ + vốn chủ = nguồn vốn: 308.182,8 so với 1.733.012,7 tỷ; Q2/2026 doanh thu − giá vốn = lãi gộp: -31,5 so với 334,9 tỷ; Q2/2026 lãi gộp tới lãi trước thuế: -14.590,5 so với 8.229,1 tỷ; Q2/2026 ba dòng tiền cộng lại = tiền đổi trong kỳ: 15.566,6 so với 17.364,3 tỷ; Q3/2026 nợ + vốn chủ = nguồn vốn: 303.703,7 so với 1.837.857,5 tỷ; Q3/2026 doanh thu − giá vốn = lãi gộp: 81,5 so với 8,1 tỷ; Q3/2026 lãi gộp tới lãi trước thuế: -14.703,2 so với 8.039,5 tỷ; Q3/2026 ba dòng tiền cộng lại = tiền đổi trong kỳ: 17.060 so với -7.805,1 tỷ; Q3/2026 tổng lợi nhuận trước thuế, hai nguồn khác nhau: 8.039,5 so với 10.330,1 tỷ; không thấy trong bản gốc: vốn chủ 265.848 tỷ, lãi gộp 8,1 tỷ",
-   "lai": "biên gộp tụt từ 244 xuống 2,3%",
-   "loang": "đang hoặc sắp bán thêm cổ phiếu: MBB: Thông báo công văn của UBCKNN về tài liệu báo cáo kết quả đợt chào bán cổ phiếu riêng lẻ của MBB",
-   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-12-29 MBB: Nghị quyết HĐQT số 102 ngày 28/12/2026 · 2026-12-29 MBB: Nghị quyết HĐQT số 103 ngày 28/12/2026"
+   "loang": "vốn góp tăng 25% trong một năm"
   },
   "d": "2026-12-30",
   "q": "Q3/2026",
   "thieu": []
  },
  "MBS": {
-  "co": {},
+  "co": {
+   "loang": "vốn góp tăng 68% trong một năm"
+  },
   "d": "2026-12-30",
-  "q": null,
-  "thieu": [
-   "doi_soat",
-   "lai",
-   "tien",
-   "no",
-   "loang",
-   "gia",
-   "khop"
-  ]
+  "q": "Q3/2026",
+  "thieu": []
  },
  "MDC": {
   "co": {
@@ -720,19 +709,11 @@
  },
  "SSI": {
   "co": {
-   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-10-19 SSI: Các Nghị quyết HĐQT số 32 và 33 ngày 16/10/2026"
+   "loang": "vốn góp tăng 33% trong một năm"
   },
   "d": "2026-12-30",
-  "q": null,
-  "thieu": [
-   "doi_soat",
-   "lai",
-   "tien",
-   "no",
-   "loang",
-   "gia",
-   "khop"
-  ]
+  "q": "Q3/2026",
+  "thieu": []
  },
  "SZC": {
   "co": {
@@ -975,7 +956,6 @@
  },
  "VIB": {
   "co": {
-   "doi_soat": "Q3/2025 nợ + vốn chủ = nguồn vốn: 151.679,5 so với 543.559,7 tỷ; Q3/2025 doanh thu − giá vốn = lãi gộp: -98,6 so với 5,9 tỷ; Q3/2025 lãi gộp tới lãi trước thuế: -3.415,1 so với 1.624,5 tỷ; Q3/2025 ba dòng tiền cộng lại = tiền đổi trong kỳ: 3.353,7 so với 988,6 tỷ; Q4/2025 nợ + vốn chủ = nguồn vốn: 168.489,8 so với 556.098,4 tỷ; Q4/2025 doanh thu − giá vốn = lãi gộp: -278,2 so với -76,6 tỷ; Q4/2025 lãi gộp tới lãi trước thuế: -3.516,3 so với 1.648 tỷ; Q4/2025 ba dòng tiền cộng lại = tiền đổi trong kỳ: 2.181,2 so với 22.321,3 tỷ; Q1/2026 nợ + vốn chủ = nguồn vốn: 155.406,2 so với 564.145,9 tỷ; Q1/2026 doanh thu − giá vốn = lãi gộp: -355,7 so với -130,5 tỷ; Q1/2026 lãi gộp tới lãi trước thuế: -4.467,4 so với 2.241,2 tỷ; Q1/2026 ba dòng tiền cộng lại = tiền đổi trong kỳ: 3.527,5 so với 127,6 tỷ; Q2/2026 nợ + vốn chủ = nguồn vốn: 167.264,6 so với 580.998 tỷ; Q2/2026 doanh thu − giá vốn = lãi gộp: -423,1 so với -48,6 tỷ; Q2/2026 lãi gộp tới lãi trước thuế: -3.739,3 so với 1.905,4 tỷ; Q2/2026 ba dòng tiền cộng lại = tiền đổi trong kỳ: 4.636,1 so với -2.901,4 tỷ; Q3/2026 nợ + vốn chủ = nguồn vốn: 167.408,1 so với 599.583,8 tỷ; Q3/2026 lãi gộp tới lãi trước thuế: -3.532,4 so với 1.924,9 tỷ; Q3/2026 ba dòng tiền cộng lại = tiền đổi trong kỳ: 3.692,8 so với -10.203,6 tỷ; Q3/2026 tổng lợi nhuận trước thuế, hai nguồn khác nhau: 1.924,9 so với 2.405,8 tỷ",
    "loang": "đang hoặc sắp bán thêm cổ phiếu: VIB: Nghị quyết HĐQT phê duyệt việc tăng Vốn điều lệ ông ty TNHH MTV Quản lý nợ và Khai thác tài sản Ngân hàng"
   },
   "d": "2026-12-30",
@@ -1040,9 +1020,9 @@
    "lai": "biên gộp tụt từ 35 xuống 23,6%; tài chính, liên kết, khoản khác bằng 108% lãi quý: tách từng nguồn",
    "loang": "đang hoặc sắp bán thêm cổ phiếu: VPL: Báo cáo tiến độ sử dụng số tiền thu được từ đợt chào bán",
    "tien": "tiền kinh doanh chỉ bằng -116% lãi",
-   "tin": "tiêu đề không nói nội dung, phải mở đọc: 2026-12-28 VPL: CBTT nội dung các Nghị quyết HĐQT số 15, 16, 17 ngày 28/12/2026"
+   "tin": "đem tài sản hoặc tiền giúp công ty khác: 2026-12-28 VPL: đã đọc, Đem tài sản bảo đảm cho 5.595 tỷ trái phiếu của Vinhomes"
   },
-  "d": "2026-12-29",
+  "d": "2026-12-30",
   "q": "Q3/2026",
   "thieu": []
  },

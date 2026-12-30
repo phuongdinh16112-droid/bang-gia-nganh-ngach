@@ -13,9 +13,22 @@ def web(u):
     raise e
 LC = {4: {"kd": "104", "dt": "212", "tc": "311", "ts": "201", "ct": "308", "vay": "303", "tra": "304", "kh": "10201", "tk": "10302", "ln": "101"},
       3: {"kd": "109", "dt": "208", "tc": "309", "ts": "201", "ct": "307", "vay": "303", "tra": "304"}}
+def chuan(I, B=None):   # ngân hàng, công ty chứng khoán dùng mẫu khác: đổi về số dòng của công ty thường, dòng nào không tương ứng thì bỏ (MBB 30/12/2026: dòng 5 là lãi mua bán chứng khoán đầu tư mà bị đọc thành lãi gộp)
+    ten = (I or ({}, {}))[1]; tt = next((i for i in ("15", "11", "9") if "trước thuế" in ten.get(i, "").lower()), None)
+    if tt in ("15", None): return I, B, None
+    nh = tt == "11"; v, u = I[0], (B or ({}, {}))[0]; g = {"15": tt, "19": "13" if nh else "11", **({"21": "15"} if nh else {})}
+    J = {x: v[y] for x, y in g.items() if y in v}; J["thu"] = {q: sum((v.get(x) or {}).get(q) or 0 for x in ("1", "2", "3", "4", "5", "6", "7")) for q in v.get("1") or {}} if nh else v.get("112") or {}
+    if B:
+        vc, ng = (u.get("308"), u.get("4")) if nh else (u.get("4"), u.get("5")); vc, ng = vc or {}, ng or {}
+        gop = next((y for i, y in u.items() if re.search(r"(?i)vốn điều lệ|vốn góp của (chủ|cổ)|vốn đầu tư của chủ", B[1][i]) and any(y.values())), {})
+        B = ({"2": u.get("2") or {}, "4": ng, "302": vc, "301": {q: ng[q] - (vc.get(q) or 0) for q in ng}, "3020101": gop}, {"2": "tổng tài sản", "4": "tổng nguồn vốn", "302": "vốn chủ", "301": "nợ phải trả", "3020101": "vốn góp"})
+    return (J, {x: ten.get(y, "") for x, y in g.items()} | {"thu": "tổng thu nhập"}), B, "ngân hàng" if nh else "công ty chứng khoán"
 def bang(s, k, n=9):   # B cân đối, I kết quả, C lưu chuyển tiền (kèm kiểu 3 trực tiếp / 4 gián tiếp)
     with ThreadPoolExecutor(4) as ex: a = list(ex.map(lambda t: rows(s, t, k, n), (1, 2, 3, 4)))
     B, I = a[0], a[1]; ty = next((t for t, r in ((4, a[3]), (3, a[2])) if r and any((r[0].get(LC[t]["kd"]) or {}).values())), None)
+    if I and B:
+        I, B, loai = chuan(I, B)
+        if loai: return B, I, None, None
     return B, I, (a[ty - 1] if ty else None), ty
 def no_vay(B, p): return sum(v.get(p) or 0 for i, v in B[0].items() if i.startswith("30") and re.search(r"(?i)vay và nợ|trái phiếu chuyển đổi", B[1][i]))
 def ocr(u, a, b, lai=False):   # chữ của trang a..b; PDF có sẵn chữ thì lấy thẳng. lai: đọc lại nét hơn và tự xoay trang nằm ngang
@@ -58,7 +71,7 @@ def doi_soat(s, k):
         if C:
             so(f"{ten(p)} ba dòng tiền cộng lại = tiền đổi trong kỳ", z(c("kd", p)) + z(c("dt", p)) + z(c("tc", p)) if c("kd", p) is not None else None, (C[0].get("4") or {}).get(p))
             so(f"{ten(p)} tiền cuối kỳ = tiền trên cân đối", (C[0].get("7") or {}).get(p), b("10101", p)); so(f"{ten(p)} lãi trước thuế ở hai bảng", c("ln", p), i("15", p), .01)
-    if not C: r["xem"].append("nguồn không có lưu chuyển tiền, phải mở báo cáo gốc")
+    if not C: r["xem"].append("ngân hàng, chứng khoán: máy chỉ so được tổng tài sản, vốn chủ và lãi; nợ xấu, dự phòng, tự doanh phải mở báo cáo gốc" if "thu" in I[0] else "nguồn không có lưu chuyển tiền, phải mở báo cáo gốc")
     if C and any(z(c("kh", p)) < 0 for p in Q): r["xem"].append("khấu hao theo quý ra số âm: công ty sửa số luỹ kế, chỉ được dùng số từ đầu năm")
     a0, a1 = Q[0], Q[-1]; Y = Q[1:]; S = lambda f, x: sum(z(f(x, p)) for p in Y)
     nv = {p: no_vay(B, p) for p in Q}
@@ -89,7 +102,7 @@ def doi_soat(s, k):
         if not n: r["xem"].append("không có nguồn thứ hai để so")
     except Exception as e: r["xem"].append(f"nguồn thứ hai lỗi {e!r}"[:80])
     y = P[0] - 1   # lớp 4a: năm đã kiểm toán so với bốn quý tự lập
-    N = rows(s, 2, (y, 0), 1); L4 = rows(s, 2, (y, 4), 4); f = lambda x: ((N or [{}])[0].get(x) or {}).get((y, 0))
+    N = rows(s, 2, (y, 0), 1); L4 = rows(s, 2, (y, 4), 4); N, L4 = (chuan(x)[0] if x else x for x in (N, L4)); f = lambda x: ((N or [{}])[0].get(x) or {}).get((y, 0))
     if f("15") and L4:
         for x, n in (("3", "doanh thu"), ("15", "lãi trước thuế"), ("21", "lãi công ty mẹ")):
             v = (L4[0].get(x) or {})
