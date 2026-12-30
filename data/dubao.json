@@ -647,6 +647,20 @@
 "m": "MSR",
 "q": "lãi công ty mẹ quý 4/2026 từ 2.500 tỷ (đủ mức thấp nhất công ty dự kiến cả năm)",
 "p": 25
+},
+{
+"d": "2026-12-30",
+"h": "2027-01-15",
+"m": "VĨ MÔ",
+"q": "lãi suất liên ngân hàng VND kỳ hạn 1 tháng ngày 15/01/2027 (hoặc phiên gần nhất trước đó) vẫn từ 6%/năm, vì khoản vay 1 tháng lúc đó vắt qua Tết",
+"p": 65
+},
+{
+"d": "2026-12-30",
+"h": "2027-03-05",
+"m": "VĨ MÔ",
+"q": "lãi suất liên ngân hàng VND kỳ hạn 1 tháng xuống dưới 6%/năm vào một phiên bất kỳ từ 15/02 tới 05/03/2027: căng cuối năm chủ yếu là mùa vụ",
+"p": 60
 }
 ]
 }

@@ -48,6 +48,15 @@ Không xếp được vào kiểu nào thì không mua. Một mã có thể đ�
 
 **Chỗ chưa chứng minh của tư duy này (30/12/2026):** "đếm dấu tốt không lời" đã đo; "tìm điều giá chưa trả thì lời" thì CHƯA. Khi nói với chủ trang phải nói rõ đây là giả thuyết. Đã thử một cách và không đạt: lãi quý tăng từ 30% mà giá đứng yên tới 35 ngày sau quý thì 60 phiên sau chỉ hơn mặt bằng 0,1 và 0,3 điểm (34 quý). Lãi tốt mà giá không chạy **không phải món hời**: thường người ta đã thấy điều con số lãi không nói. Gặp mã như vậy thì việc đầu tiên là tìm vì sao họ chê (tiền không về, lãi một lần, sắp phát hành, chủ rút tiền), tìm không ra thì coi như thị trường đúng. Cũng đã đo: giá về đáy cũ rồi giữ được 5–10 phiên mới mua, từ 2022 không hơn mua ngay (499 lần chạm, sau 20 phiên −0,6 và −0,3 so với −0,9 điểm, so với mặt bằng); trước 2022 đỡ hơn nhưng vẫn thua mặt bằng. "Về vùng" chỉ là chỗ bắt đầu nhìn.
 
+**Vĩ mô và vi mô, nối thành một đường (chủ trang yêu cầu 30/12/2026).** Vĩ mô không trả lời "VN-Index lên hay xuống". Vĩ mô trả lời "giá bán, giá mua, lãi vay, đơn hàng của công ty này đổi bao nhiêu". Đi đủ năm bước, đứt ở bước nào thì dừng ở đó:
+1. *Tiền rẻ hay đắt, ở kỳ hạn nào?* Không nhìn mỗi lãi suất qua đêm. 18/12/2026 qua đêm 1,5% mà hai tuần 8,1%, một tháng 8,4%: tiền dễ hôm nay, khó qua năm mới. Nhìn kèm tín dụng so với huy động, tỷ giá, giá xăng.
+2. *Do mùa vụ hay do thiếu thật?* Căng trước Tết là thường. Sau Tết vẫn căng mới là thiếu.
+3. *Chạm vào dòng nào của báo cáo?* `mo.py` in dòng NHẠY. Giá bán giảm 1% mà chi phí đứng yên: CST mất 78% lãi trước thuế, MWG 13,5%, NNC 2,1%. Lãi vay thêm 1 điểm: VCP mất 5%, POW 4,4%, HPG 3,3%; MWG mất 2% nhưng tiền gửi bù lại. Cùng một tin, mỗi công ty một số khác.
+4. *Khi nào vào sổ?* Quý nào, hàng tồn giá cũ còn bao lâu, nợ đến hạn tính lại lãi ngày nào.
+5. *Giá đã trả chưa?* So với dòng GIÁ ĐANG TIN.
+- Chuyện đã đo, đừng lặp lại: đoán đỉnh vì chỉ số tăng nhờ vài mã, đoán ngành theo pha kinh tế, mua hàng hoá vì lãi đang ở đáy đều không đạt. Kinh tế đẹp không phải lý do mua: GDP quý 3/2026 ước +9,95% mà VN-Index từ tháng 5 mất khoảng 18%.
+- Vĩ mô chỉ được dùng cho ba việc: hỏi mã đang giữ có chung một rủi ro không, chọn dòng báo cáo phải soi trước, ghi lời đoán có hạn. Muốn dùng để tăng giảm tiền thì phải kiểm định và qua cổng duyệt. Phép NHẠY là cộng trừ, chưa trừ phần công ty tăng giá bán hay giảm chi phí theo.
+
 **Áp vào mã đang canh (30/12/2026), mắt yếu nhất của từng mã:** VCP, công ty: chưa rõ biên ngoài điện có lặp lại. MWG, thị trường yếu và phần bán hàng tăng đã được trả. NNC, kiểu chu kỳ ở đỉnh lãi. CST, giá: phần chưa trả còn nhỏ. Không mã nào đủ cả sáu mắt nên vẫn chờ, đúng như kết luận cũ. Hồ sơ mỗi mã ở `data/khuyen.json` từ nay bắt buộc có `loai` (kiểu) và `chua` (điều chưa trả, mắt yếu nhất); thiếu thì máy không gửi tin canh mua.
 
 **Rà toàn bộ lệnh và bộ máy theo tư duy này (30/12/2026, chủ trang yêu cầu).** Mổ lại 55 mã: đang cầm, danh sách chờ, bảng cổ tức, đợt 01/02.
