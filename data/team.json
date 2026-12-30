@@ -1,5 +1,5 @@
 {
-"at": "2026-12-30T13:55:42Z",
+"at": "2026-12-30T14:47:55Z",
 "s": {
 "gia": {
 "at": "2026-12-30T08:04:48Z",
@@ -10,19 +10,19 @@
 "n": "111 mã"
 },
 "tin": {
-"at": "2026-12-30T13:54:11Z",
+"at": "2026-12-30T14:47:02Z",
 "n": "20 tin 24 giờ · 30 mã có tin đáng chú ý"
 },
 "san": {
-"at": "2026-12-30T10:54:36Z",
-"n": "1699 mã · 141 văn bản ĐHCĐ/HĐQT 10 ngày · 8 mã có cổ tức/thưởng lớn bất thường · 30 giao dịch tổ chức/nội bộ"
+"at": "2026-12-30T14:05:34Z",
+"n": "1699 mã · 146 văn bản ĐHCĐ/HĐQT 10 ngày · 8 mã có cổ tức/thưởng lớn bất thường · 1 tài liệu cần đọc tay: DAD · 30 giao dịch tổ chức/nội bộ"
 },
 "pt": {
-"at": "2026-12-30T10:55:00Z",
-"n": "mổ xẻ 166 báo cáo · 5 mã đạt 6/6: NT2, MSN, MWG, BWE, FRT"
+"at": "2026-12-30T14:05:55Z",
+"n": "mổ xẻ 165 báo cáo · 5 mã đạt 6/6: NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-30T13:55:42Z",
+"at": "2026-12-30T14:47:55Z",
 "n": "Phòng Tin, 2 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -30,21 +30,21 @@
 "n": "590 mã đã soát, 418 mã có cờ"
 },
 "sig": {
-"at": "2026-12-30T13:54:54Z",
+"at": "2026-12-30T14:47:13Z",
 "n": "31 mã sắp GDKHQ đang theo dõi"
 },
 "vm": {
-"at": "2026-12-30T13:54:54Z",
-"n": "Brent 85.25 USD · VN-Index dưới MA50"
+"at": "2026-12-30T14:47:13Z",
+"n": "Brent 84.99 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-30T13:55:42Z",
+"at": "2026-12-30T14:47:55Z",
 "n": "2 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-30T13:55:42Z",
+"at": "2026-12-30T14:47:55Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
@@ -57,6 +57,7 @@
 "Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
 ],
 "sot": [
+"https://cafef.vn/du-lieu/DAD-3053973/dad-nghi-quyet-hdqt-ve-ngay-dang-ky-cuoi-cung-thong-qua-phuong-an-tam-ung-co-tuc-nam-2026-bang-tien-mat.chn",
 "https://cafef.vn/du-lieu/PMC-3051736/pmc-nghi-quyet-hoi-dong-quan-tri-thuc-hien-chi-tra-co-tuc-bang-tien-mat.chn",
 "https://cafef.vn/du-lieu/IDV-3047145/idv-tai-lieu-hop-dai-hoi-dong-co-dong.chn",
 "https://cafef.vn/du-lieu/TVD-3049791/tvd-nghi-quyet-dai-hoi-dong-co-dong-bat-thuong-nam-2026-lan-3.chn",

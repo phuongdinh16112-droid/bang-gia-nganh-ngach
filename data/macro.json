@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T13:54:54Z",
+ "at": "2026-12-30T14:47:13Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 85.25,
-  "c20": -16.3,
+  "px": 84.99,
+  "c20": -16.5,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,18 @@
    "u": "https://cafef.vn/tong-bi-thu-chu-tich-nuoc-chu-tri-buoi-lam-viec-ve-xay-dung-de-an-chien-luoc-tu-chu-quoc-gia-188261228191620796.chn"
   },
   {
+   "t": "Quốc hội Mỹ dự kiến bỏ phiếu đình chỉ hành động quân sự ở Cuba",
+   "u": "https://cafef.vn/quoc-hoi-my-du-kien-bo-phieu-dinh-chi-hanh-dong-quan-su-o-cuba-188261230213222097.chn"
+  },
+  {
+   "t": "Chỉ cung cấp vũ khí cho Ukraine là không đủ",
+   "u": "https://cafef.vn/chi-cung-cap-vu-khi-cho-ukraine-la-khong-du-188261230192256929.chn"
+  },
+  {
+   "t": "Nga cảnh báo Ukraine và Moldova về Transnistria",
+   "u": "https://cafef.vn/nga-canh-bao-ukraine-va-moldova-ve-transnistria-188261230192035332.chn"
+  },
+  {
    "t": "UAE đưa phi công phụ của flydubai ra xét xử với cáo buộc khủng bố",
    "u": "https://cafef.vn/uae-dua-phi-cong-phu-cua-flydubai-ra-xet-xu-voi-cao-buoc-khung-bo-188261230191649177.chn"
   },
@@ -460,25 +472,13 @@
   {
    "t": "Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức",
    "u": "https://cafef.vn/cuu-thu-tuong-israel-netanyahu-chua-roi-nha-cong-vu-du-da-mat-chuc-188261230072239079.chn"
-  },
-  {
-   "t": "Ý ngừng cung cấp vũ khí cho Ukraine",
-   "u": "https://cafef.vn/y-ngung-cung-cap-vu-khi-cho-ukraine-188261230070743011.chn"
-  },
-  {
-   "t": "Trung Quốc: Ô tô lao thẳng vào dòng người đang sang đường, tài xế 25 tuổi bị bắt",
-   "u": "https://cafef.vn/trung-quoc-o-to-lao-thang-vao-dong-nguoi-dang-sang-duong-tai-xe-25-tuoi-bi-bat-188261230071815958.chn"
-  },
-  {
-   "t": "Đang chuyển đồ trong phòng ngủ, vợ chồng phát hiện giếng sâu 7m dưới sàn nhà",
-   "u": "https://cafef.vn/dang-chuyen-do-trong-phong-ngu-vo-chong-phat-hien-gieng-sau-7m-duoi-san-nha-18826123007095385.chn"
   }
  ],
  "hh": {
-  "brent": -16.3,
-  "brent_px": 85.23,
-  "gas": -11.8,
-  "gas_px": 2.734,
+  "brent": -16.5,
+  "brent_px": 84.99,
+  "gas": -11.0,
+  "gas_px": 2.758,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (2 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (2 bài, vd: “Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Brent -16,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -16,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
