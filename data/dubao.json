@@ -394,6 +394,27 @@
 "m": "HHS",
 "q": "bán xong đợt 258,8 triệu cổ giá 10.000đ",
 "p": 15
+},
+{
+"d": "2026-12-30",
+"h": "2027-02-02",
+"m": "MWG",
+"q": "lãi cổ đông quý 4 dưới 2.700 tỷ (bản sửa theo thước đo mới: nền cùng kỳ và mức nhảy của lãi; bản cũ vẫn giữ để chấm)",
+"p": 40
+},
+{
+"d": "2026-12-30",
+"h": "2027-02-02",
+"m": "MWG",
+"q": "lãi cổ đông quý 4 trên 3.300 tỷ (bản sửa theo thước đo mới: nền cùng kỳ và mức nhảy của lãi; bản cũ vẫn giữ để chấm)",
+"p": 18
+},
+{
+"d": "2026-12-30",
+"h": "2027-02-02",
+"m": "HPG",
+"q": "lãi quý 4 dưới 5.500 tỷ (bản sửa theo thước đo mới: nền cùng kỳ và mức nhảy của lãi; bản cũ vẫn giữ để chấm)",
+"p": 21
 }
 ]
 }

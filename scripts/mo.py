@@ -96,6 +96,10 @@ def mo(s):
             w.append(f"LÃI GIẢM LẦN ĐẦU: quý này {vn(z_[0] / 1e9)} so cùng kỳ {vn(z_[1] / 1e9)} tỷ, quý trước còn tăng" + (f"; hoạt động chính {f_(g_)} tỷ, liên doanh và khoản khác {f_(d_('8') + d_('14'))} tỷ" if g_ is not None else "") + ". Giá 60 phiên còn hơn mặt bằng thì mua vì lãi tăng là hết lý do; giảm từ hoạt động chính thì bán, giảm vì năm trước có khoản bất thường thì có thể giữ")
         kh4 = sum((i("14").get(x) or 0) + (i("6").get(x) or 0) for x in k4); pt4 = sum(pt.get(x) or 0 for x in k4)   # một quý cũ có lãi mua rẻ, đánh giá lại thì giá trên lãi 4 quý vô nghĩa (AGG quý 2/2026: 205 trong 281 tỷ)
         if pt4 > 0 and kh4 >= .4 * pt4 and "15" in I[0]: t["lai"] += f"\n      phải đọc: bốn quý qua tài chính và khoản khác bằng {vn(kh4 / pt4 * 100)}% lãi trước thuế: tách ra rồi mới nói giá gấp mấy lần lãi"
+        lm = i("21"); L_ = lambda j: lm.get(prev(P, j)) or 0   # sổ kiểm định 30/12/2026: lãi tăng vọt có bền sang quý sau không, chỉ nói về lãi, không nói về giá
+        if L_(4) > 0 and L_(3) > 0 and L_(0) > 1.5 * L_(4) and sum(L_(j) for j in (4, 5, 6)) > 0 and sum(L_(j) for j in (1, 2, 3, 4)) > 0:
+            de, bac, q3 = L_(3) < sum(L_(j) for j in (4, 5, 6)) / 3, L_(0) >= 1.3 * sum(L_(j) for j in (1, 2, 3, 4)) / 4, P[1] == 3
+            t["lai"] += f"\n      lãi quý sau: nền cùng kỳ {vn(L_(3) / 1e9)} tỷ là nền {'THẤP' if de else 'CAO'}, trước nay {('67–68' if de else '34–37') if q3 else ('63–68' if de else '42–46')}% số lần còn tăng trên 20%; quý này {'nhảy hẳn khỏi' if bac else 'chưa vượt'} mức thường, {('54–55' if bac else '29–30') if q3 else ('58–61' if bac else '44–46')}%"
         c["lai"] = "; ".join(w) or None
         if C:
             cf, ts, kh, ct = l("kd"), l("ts"), l("kh"), l("ct"); t["tien"] = f"tiền kinh doanh {J(cf)}, 4 quý {vn(S(cf))} trên lãi trước thuế {vn(S(pt))} · mua sắm, xây dựng 4 quý {vn(S(ts))}, cả mua công ty và gửi tiền {vn(S(l("dt")))} · khấu hao {J(kh)} · cổ tức trả 4 quý {vn(S(ct))}"
