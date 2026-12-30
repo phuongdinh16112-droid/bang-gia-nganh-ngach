@@ -32,5 +32,8 @@ if __name__ == "__main__":
         print("Lệnh đang lỗ từ 10%: " + ("; ".join(z) or "không có"))
     except Exception as e: print("Lệnh đang lỗ từ 10%: CHƯA KIỂM ĐƯỢC, phải tự xem", type(e).__name__)
     try:
+        import tien; print(tien.dong())   # tiền có quay lại khi thị trường đang giảm chưa
+    except Exception as e: print("Tiền quay lại: CHƯA ĐO ĐƯỢC", type(e).__name__)
+    try:
         import dubao; dubao.main()   # sổ dự báo của Não: tự chấm câu tới hạn
     except Exception as e: print("Sổ dự báo: CHƯA CHẤM ĐƯỢC", type(e).__name__)
