@@ -185,6 +185,11 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=jr]) 
 @media(max-width:700px){#fd .dt{display:none}#fd .fr>.sub:first-child{white-space:nowrap;font-size:12px;letter-spacing:-.2px}#fd .fr{grid-template-columns:92px 44px minmax(0,1fr) auto!important;gap:8px!important;padding:8px 4px!important;align-items:baseline}#fd .fr>*{grid-row:1!important;grid-column:auto!important}#fd .fr .p{display:none!important}#fd .fr .w{font-size:13px;order:0!important}#fd .fh{display:none}
 #perf .yr{grid-template-columns:44px minmax(0,1fr) auto;gap:9px 10px}#perf .yr span{grid-column:auto;margin:0;font-size:13px;display:grid;grid-template-columns:62px 100px;text-align:right}#perf .yr span i{display:none}#perf .bar{height:10px}}
 @media(max-width:560px){#today .sum .h{margin:0}#today .vn{font-size:12.5px;letter-spacing:-.1px}}@media(max-width:380px){#today .sum{gap:6px}#today .sum .h{font-size:14px}#today .vn{font-size:12px;letter-spacing:-.3px}.ob{padding:8px 10px}.o1>.ok{font-size:14px}.o1>b{font-size:16px}.o1>span{font-size:14px}#big .nt,#big .nt .sub{font-size:12px;letter-spacing:-.35px}#big tr{column-gap:6px!important}}#cho:empty{display:none}
+body:not([data-t=jr]) #jq{display:none!important}#jq{margin-bottom:12px;scroll-margin-top:120px}body:has(#jr.jf) #perf{display:none}#jq input{width:100%;max-width:260px;background:var(--bg);border:1px solid var(--line);color:inherit;border-radius:10px;padding:9px 12px;font:inherit;font-size:16px}#jr.jf #fd,#jr.jf #jr2{display:none}#jq .jl{max-width:760px}
+#jq .jc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#jq .jc button{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--pan);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+#jq .jh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:12px 0 4px;padding:8px 10px;background:var(--line);border-radius:8px;font-size:14px}#jq .jh b{font-size:18px}#jq .fm{margin:10px 0 2px;font-weight:700;color:var(--mut);font-size:13px}#jq .up{color:var(--up)}#jq .dn{color:var(--dn)}#jq .dt{font-style:normal}
+#jq .fr{display:grid;grid-template-columns:112px minmax(0,1fr) auto 64px;gap:8px 12px;align-items:baseline;padding:7px 4px;border-bottom:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}#jq .fr>span:last-child{text-align:right}#fd .fr>b,#jr2 .c i{cursor:pointer}
+@media(max-width:700px){#jq input{max-width:none}#jq .fr{grid-template-columns:92px minmax(0,1fr) auto;gap:2px 8px}#jq .fr>.sub:first-child{font-size:12px;letter-spacing:-.2px}#jq .fr .p{grid-column:2;grid-row:2;font-size:12.5px}#jq .fr>span:last-child{grid-column:3;grid-row:1}}
 </style>
 </head>
 <body>
@@ -208,6 +213,7 @@ body:not([data-t=sig]) #dip,body:not([data-t=sig]) #macro,body:not([data-t=jr]) 
   </div>
   <section id="dip" class="card" aria-label="UPCoM lệnh chờ" hidden></section>
   <section id="big" aria-label="Cổ tức khủng" hidden></section>
+  <section id="jq" aria-label="Tìm mã trong nhật ký" hidden><input type="search" placeholder="Tìm mã, ví dụ VGR" aria-label="Tìm mã trong nhật ký" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="jl"></div></section>
   <section id="perf" class="card" hidden></section>
   <section id="jr" class="card" aria-label="Nhật ký lệnh" hidden></section>
   <section id="team" aria-label="Bộ máy"></section>
@@ -1127,7 +1133,18 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
   const K = j.k || {}, today = vnToday();
   // mỗi lệnh một dòng: ngày mua → ngày bán, mã, lý do, giá mua → giá bán, lãi/lỗ
   const T = j.t.filter((x) => (x[9] || 'PP1') !== 'LN').sort((a, b) => b[0].localeCompare(a[0]));
-  const why = (x) => x[9] === 'HH' ? 'Hàng hóa · dầu/khí biến động mạnh' : x[9] === 'CQ' ? 'Cuối quý' : x[9] === 'SAP' ? 'Lúc sập' : x[9] === 'S6' ? 'Mã 6/6' : x[9] === 'DD' ? 'Dẫn chỉ số' : x[5] === 'sớm' ? `Cổ tức<i class="dt"> dự kiến ${fmtN(x[4], 1)}%, chưa công bố</i>` : String(x[5]).startsWith('sớm:') ? `Cổ tức<i class="dt"> ${fmtN(x[4], 1)}% · GDKHQ ${dmy(x[5].slice(4)).slice(0, 5)}</i>` : `Cổ tức<i class="dt"> ${fmtN(x[4], 1)}%${x[5] ? ` · GDKHQ ${dmy(x[5]).slice(0, 5)}` : ''}</i>`;
+  const why = (x) => x[9] === 'LN' ? `Lãi đột biến${x[4] ? `<i class="dt"> · lãi quý ${x[4] > 999 ? 'gấp trên 10 lần' : `+${x[4]}%`}</i>` : ''}` : x[9] === 'HH' ? 'Hàng hóa · dầu/khí biến động mạnh' : x[9] === 'CQ' ? 'Cuối quý' : x[9] === 'SAP' ? 'Lúc sập' : x[9] === 'S6' ? 'Mã 6/6' : x[9] === 'DD' ? 'Dẫn chỉ số' : x[5] === 'sớm' ? `Cổ tức<i class="dt"> dự kiến ${fmtN(x[4], 1)}%, chưa công bố</i>` : String(x[5]).startsWith('sớm:') ? `Cổ tức<i class="dt"> ${fmtN(x[4], 1)}% · GDKHQ ${dmy(x[5].slice(4)).slice(0, 5)}</i>` : `Cổ tức<i class="dt"> ${fmtN(x[4], 1)}%${x[5] ? ` · GDKHQ ${dmy(x[5]).slice(0, 5)}` : ''}</i>`;
+  // tìm mã: mọi lần đánh của một mã, gom cả hai nhật ký, lệnh thật và lệnh tự mua
+  const JK = j.t.map((x) => ({s: x[2], b: x[0], e: x[1], w: why(x), v: x[10], p: x[6], q: x[7], r: x[8], k: x[9] || 'PP1'})), xx = (a) => JK.push(...a);
+  const tim = () => {
+    const q = $('#jq input').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), o = $('#jq .jl'), A = JK.filter((x) => x.s === q);
+    el.classList.toggle('jf', q.length === 3); $('#jq input').value = q;
+    if (!q) { o.innerHTML = ''; return; }
+    if (q.length < 3) { const S = [...new Set(JK.map((x) => x.s))].filter((x) => x.startsWith(q)).sort(); o.innerHTML = `<div class="jc">${S.map((x) => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('') || '<span class="sub">Không có mã nào</span>'}</div>`; return; }
+    if (!A.length) { o.innerHTML = `<div class="jh"><b>${esc(q)}</b><span class="sub">máy chưa đánh mã này lần nào</span></div>`; return; }
+    A.sort((a, b) => b.b.localeCompare(a.b)); const g = A.filter((x) => x.v != null && x.r != null && !x.me && x.e && x.e <= today), G = g.reduce((a, x) => a + x.r * x.v, 0); let yr = '';
+    o.innerHTML = `<div class="jh"><b>${esc(q)}</b><span>${A.length} lần đánh</span>${g.length ? `<span>máy góp ${pc(G)} vào tài khoản</span>` : ''}</div>` + A.map((x) => { const op = !x.e || x.e > today, nn = TIN.px && TIN.px[q], c = x.q || (op && nn ? nn / 1000 : null), rr = x.r != null && !(op && !x.q) ? x.r : c && x.p ? (c / x.p * 0.996 - 1) * 100 : null, y = x.b.slice(0, 4), h = y !== yr ? `<div class="fm">${yr = y}</div>` : ''; return `${h}<div class="fr"><span class="sub">${dn2(x.b, x.e && x.e < '9' ? x.e : '')}</span><span class="w">${x.w}${x.v != null ? ` · <b>${pcV(x.v)}% vốn</b>` : ''}</span><span class="sub p">${x.p ? `${fmtN(x.p, 2)} → ${c ? fmtN(c, 2) : '…'}` : ''}</span><span>${rr == null ? '<span class="sub">đang giữ</span>' : pc(rr)}</span></div>`; }).join('');
+  };
   let n = 0;
   const draw = (m) => { let h = '', yr = n ? T[n - 1][0].slice(0, 4) : '', mo = n ? T[n - 1][0].slice(0, 7) : '';
     for (const x of T.slice(n, n + m)) {
@@ -1138,13 +1155,16 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
     }
     n += m; return h; };
   el.innerHTML = `<details open id="fd"><summary>Nhật ký lệnh <span class="sub" style="font-weight:400;font-size:13px">${T.length} lệnh</span></summary><div class="fh"><span>Mua → bán</span><span>Mã</span><span>Lý do</span><span>Giá mua → bán</span><span>Lãi/lỗ</span></div><div class="fdl">${draw(60)}</div><button type="button" class="more">Xem thêm</button></details><div id="jr2"></div>`;
-  el.hidden = false;
+  el.hidden = $('#jq').hidden = false; $('#jq input').oninput = tim;
+  document.addEventListener('click', (e) => { const b = e.target.closest('#jq [data-q], #fd .fr>b, #jr2 .c i'); if (!b) return; $('#jq input').value = b.dataset.q || b.textContent.trim().slice(0, 3); tim(); if (!b.dataset.q) $('#jq').scrollIntoView({block: 'start'}); });
   try {   // sổ lệnh thật: lệnh cổ tức và lãi đột biến máy đã lập từ ngày chạy, giá đặt mua → giá đóng cửa ngày bán (data/live.json, scripts/live.py)
     if (!TIN.mk) try { TIN.mk = await getJSON('market.json'); } catch (e) {}
     const lv = await getJSON('live.json'), R = Object.values(lv.t || {}).filter((x) => !['không khớp', 'chờ', 'huỷ'].includes(x[8])).sort((a, b) => b[1].localeCompare(a[1]));
     let N_ = []; try { N_ = ((await getJSON('nao.json')).t || []).filter((x) => x.st === 'giữ' || x.st === 'bán'); } catch (e) {}   // mã Não mổ báo cáo gốc (scripts/nao.py): nằm chung danh sách, không cộng vào số máy. Nhật ký chỉ ghi lệnh đã mua; chưa mua thì ở Danh sách chờ
     const nr = (x) => { const n = TIN.px && TIN.px[x.s];
       return `<div class="fr"><span class="sub">${dn2(x.b, x.e || '')}</span><b>${esc(x.s)}</b><span class="w">${esc(x.ly)}</span><span class="sub p">${fmtN(x.p, 2)} → ${x.st === 'bán' ? fmtN(x.x, 2) : n ? fmtN(n / 1000, 2) : '…'}</span><span>${x.st === 'bán' ? pc((x.x / x.p * 0.996 - 1) * 100) : n ? pc((n / 1000 / x.p * 0.996 - 1) * 100) : '<span class="sub">đang giữ</span>'}</span></div>`; };
+    xx(R.map((x) => { const bp = x[10] || x[5], op = !x[7] || x[2] > today; return {s: x[0], b: x[1], e: x[2] > '9' ? '' : x[2], w: `Lệnh thật · ${({CQ: 'Cuối quý', SAP: 'Lúc sập', S6: 'Mã 6/6', DD: 'Dẫn chỉ số', LN: 'Lãi đột biến'})[x[11]] || 'Cổ tức'}`, v: x[6] || null, p: bp / 1000, q: op ? null : x[7] / 1000, r: op ? null : (x[7] / bp * 0.996 - 1) * 100}; }));
+    xx(N_.map((x) => ({s: x.s, b: x.b || x.d, e: x.e || '', w: 'Lệnh thật · Não chọn', p: x.p, q: x.st === 'bán' ? x.x : null, r: x.st === 'bán' ? (x.x / x.p * 0.996 - 1) * 100 : null, me: 1})));
     if (R.length || N_.length) {
       const bp = (x) => x[10] || x[5], done = R.filter((x) => x[7] && x[2] <= today), g = done.reduce((a, x) => a * (1 + (x[7] / bp(x) * 0.996 - 1) * Math.min(x[6] || 0.5, 1)), 1);
       el.querySelector('.fdl').insertAdjacentHTML('afterbegin', `<div class="fy"><b>Lệnh thật</b><span>máy lập từ ${dmy(lv.from).slice(0, 5)} · ${done.length} lệnh đã bán${done.length ? ` · cộng dồn ${pc((g - 1) * 100)}` : ''}</span></div>` +
@@ -1155,16 +1175,18 @@ drawMacro(); setInterval(() => { if (inSession()) drawMacro(); }, 60000);
   } catch (e) {}
   try {   // lệnh chủ trang tự mua (data/own.json): chỉ để xem, không tính vào sổ máy, trần vốn hay số lệnh chấm máy
     const O = (await getJSON('own.json')).t || [];
+    xx(O.map((x) => ({s: x.s, b: x.b, e: x.e, w: 'Bạn tự mua · Cuối quý', p: x.p / 1000, q: x.x ? x.x / 1000 : null, r: x.x ? (x.x / x.p * 0.996 - 1) * 100 : null, me: 1})));
     if (O.length) {
       el.querySelector('.fdl').insertAdjacentHTML('afterbegin', `<div class="fy"><b>Lệnh bạn tự mua</b></div>` + O.map((x) => `<div class="fr own" data-s="${esc(x.s)}" data-p="${x.p}"><span class="sub">${dn2(x.b, x.e)}</span><b>${esc(x.s)}</b><span class="w">Cuối quý<i class="dt"> · mua ${fmtN(x.p / 1000, 2)}</i></span><span class="sub p">${fmtN(x.p / 1000, 2)} → <i style="font-style:normal">${x.x ? fmtN(x.x / 1000, 2) : '…'}</i></span><span class="r">${x.x ? pc((x.x / x.p * 0.996 - 1) * 100) : '<span class="sub">đang giữ</span>'}</span></div>`).join(''));
       const up = () => O.forEach((x, i) => { const n = TIN.px && TIN.px[x.s], q = el.querySelectorAll('.own')[i]; if (x.x || !n || !q) return; q.querySelector('.p i').textContent = fmtN(n / 1000, 2); q.querySelector('.r').innerHTML = pc((n / x.p * 0.996 - 1) * 100); });
-      up(); setInterval(up, 5000);
+      up(); setInterval(() => { up(); if (el.classList.contains('jf')) tim(); }, 5000);
     }
   } catch (e) {}
   const fd = el.querySelector('#fd'), bt = fd.querySelector('.more');
   bt.onclick = () => { fd.querySelector('.fdl').insertAdjacentHTML('beforeend', draw(150)); if (n >= T.length) bt.remove(); };
   try {
-    const k = await getJSON('earn_bt.json'), WY = {};
+    const k = await getJSON('earn_bt.json'), WY = {}, gan = (s, d) => JK.some((x) => x.k === 'LN' && x.s === s && Math.abs(Date.parse(x.b) - Date.parse(d)) < 12 * 864e5);
+    xx(k.w.flatMap((w) => w[4].filter((c) => !gan(c[0], w[0])).map((c) => ({s: c[0], b: w[0], e: w[1], w: 'Lãi đột biến · tính riêng', r: c[1], me: 1})))); if ($('#jq input').value) tim();
     for (const w of [...k.w].reverse()) (WY[w[0].slice(0, 4)] ||= []).push(w);
     const g = Object.values(k.y).reduce((a, v) => a * (1 + v / 100), 1), n = Object.keys(k.y).length, y2 = Object.keys(k.y).filter((y) => y >= '2022'), g2 = y2.reduce((a, y) => a * (1 + k.y[y] / 100), 1);
     const qn = (d) => { const m = +d.slice(5, 7), y = +d.slice(0, 4); return m <= 3 ? `Q4/${y - 1}` : m <= 6 ? `Q1/${y}` : m <= 9 ? `Q2/${y}` : `Q3/${y}`; };
