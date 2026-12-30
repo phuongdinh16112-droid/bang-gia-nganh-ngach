@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T03:14:38Z",
+ "at": "2026-12-30T03:40:56Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 86.61,
-  "c20": -14.9,
+  "px": 86.45,
+  "c20": -15.1,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Nhìn lại nhiều thay đổi lớn về quy định giao thông năm 2026",
+   "u": "https://cafef.vn/nhin-lai-nhieu-thay-doi-lon-ve-quy-dinh-giao-thong-nam-2026-188261230100329705.chn"
+  },
   {
    "t": "Giải ngân vốn đầu tư công đạt 93,9% kế hoạch Thủ tướng Chính phủ giao",
    "u": "https://cafef.vn/giai-ngan-von-dau-tu-cong-dat-939-ke-hoach-thu-tuong-chinh-phu-giao-188261230083138839.chn"
@@ -350,8 +354,8 @@
    "u": "https://cafef.vn/khoi-thong-bon-dong-chay-cho-tang-truong-nam-2027-188261228075033358.chn"
   },
   {
-   "t": "Hình ảnh mới nhất bên trong ga hành khách sân bay Long Thành",
-   "u": "https://cafef.vn/hinh-anh-moi-nhat-ben-trong-ga-hanh-khach-san-bay-long-thanh-188261228075211412.chn"
+   "t": "Hai máy bay va chạm tại một sân bay quốc tế, bốc cháy ngay lập tức",
+   "u": "https://cafef.vn/hai-may-bay-va-cham-tai-mot-san-bay-quoc-te-boc-chay-ngay-lap-tuc-188261230093553111.chn"
   },
   {
    "t": "Hội đồng Bảo an đồng loạt phản đối hành động quân sự của Mỹ tại Cuba",
@@ -468,17 +472,13 @@
   {
    "t": "Phát hiện máy bay không người lái Trung Quốc di chuyển hơn 500 km ở độ cao 3.000 mét, tốc độ 245 km/h, cung cấp dữ liệu đặc biệt",
    "u": "https://cafef.vn/phat-hien-may-bay-khong-nguoi-lai-trung-quoc-di-chuyen-hon-500-km-o-do-cao-3000-met-toc-do-245-km-h-cung-cap-du-lieu-dac-biet-188261229151451324.chn"
-  },
-  {
-   "t": "Mẹ đơn thân chi 142 triệu đồng cho dịch vụ mai mối cao cấp, được ghép đôi với người đàn ông đang nợ 155 tỷ đồng",
-   "u": "https://cafef.vn/me-don-than-chi-142-trieu-dong-cho-dich-vu-mai-moi-cao-cap-duoc-ghep-doi-voi-nguoi-dan-ong-dang-no-155-ty-dong-188261229134908338.chn"
   }
  ],
  "hh": {
-  "brent": -14.9,
-  "brent_px": 86.61,
-  "gas": -9.9,
-  "gas_px": 2.794,
+  "brent": -15.1,
+  "brent_px": 86.45,
+  "gas": -9.7,
+  "gas_px": 2.799,
   "act": [
    "Nhựa"
   ],
@@ -491,17 +491,17 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (13 bài, vd: “Giải ngân vốn đầu tư công đạt 93,9% kế hoạch Thủ tướng Chính phủ giao”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (12 bài, vd: “Giải ngân vốn đầu tư công đạt 93,9% kế hoạch Thủ tướng Chính phủ giao”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -14,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -15,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 13,
+   "n": 12,
    "ex": "Giải ngân vốn đầu tư công đạt 93,9% kế hoạch Thủ tướng Chính phủ giao",
    "u": "https://cafef.vn/giai-ngan-von-dau-tu-cong-dat-939-ke-hoach-thu-tuong-chinh-phu-giao-188261230083138839.chn",
    "plus": [
