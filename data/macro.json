@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T01:49:29Z",
+ "at": "2026-12-30T02:19:52Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 86.56,
-  "c20": -15.0,
+  "px": 86.35,
+  "c20": -15.2,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Xử phạt nhiều hộ kinh doanh du lịch ở Lô Lô Chải",
+   "u": "https://cafef.vn/xu-phat-nhieu-ho-kinh-doanh-du-lich-o-lo-lo-chai-18826123008255943.chn"
+  },
   {
    "t": "Dự án du lịch nghìn tỷ ‘đắp chiếu’",
    "u": "https://cafef.vn/du-an-du-lich-nghin-ty-dap-chieu-188261230082633056.chn"
@@ -350,8 +354,12 @@
    "u": "https://cafef.vn/tp-ho-chi-minh-khanh-thanh-dua-cong-trinh-chong-ngap-phuc-vu-65-trieu-dan-vao-hoat-dong-188261228072008921.chn"
   },
   {
-   "t": "Từ 1/1/2027, nhiều hàng hóa, dịch vụ trở lại thuế VAT 10%",
-   "u": "https://cafef.vn/tu-ngay-01-01-2027-thue-vat-tro-lai-muc-10-188261227153624171.chn"
+   "t": "Nga tuyên bố đang thử nghiệm tiêm kích tàng hình Su-57D thế hệ mới, có thể trở thành sở chỉ huy trên không",
+   "u": "https://cafef.vn/nga-tuyen-bo-dang-thu-nghiem-tiem-kich-tang-hinh-su-57d-the-he-moi-co-the-tro-thanh-so-chi-huy-tren-khong-188261230000514263.chn"
+  },
+  {
+   "t": "Nigeria: Tai nạn xe tải thảm khốc và rơi máy bay trong cùng một ngày, hơn 100 người thương vong",
+   "u": "https://cafef.vn/nigeria-tai-nan-xe-tai-tham-khoc-va-roi-may-bay-trong-cung-mot-ngay-hon-100-nguoi-thuong-vong-188261230072707895.chn"
   },
   {
    "t": "Tổng thống Putin điện đàm với Chủ tịch Cuba, khẳng định tình đoàn kết",
@@ -364,6 +372,10 @@
   {
    "t": "Ý ngừng cung cấp vũ khí cho Ukraine",
    "u": "https://cafef.vn/y-ngung-cung-cap-vu-khi-cho-ukraine-188261230070743011.chn"
+  },
+  {
+   "t": "Trung Quốc: Ô tô lao thẳng vào dòng người đang sang đường, tài xế 25 tuổi bị bắt",
+   "u": "https://cafef.vn/trung-quoc-o-to-lao-thang-vao-dong-nguoi-dang-sang-duong-tai-xe-25-tuoi-bi-bat-188261230071815958.chn"
   },
   {
    "t": "Đang chuyển đồ trong phòng ngủ, vợ chồng phát hiện giếng sâu 7m dưới sàn nhà",
@@ -460,25 +472,13 @@
   {
    "t": "Một khách hàng châu Á muốn xây đường ống dẫn dầu nối thẳng với Nga, công suất 20 triệu tấn, chi phí ước tính 5 tỷ USD",
    "u": "https://cafef.vn/mot-khach-hang-chau-a-muon-xay-duong-ong-dan-dau-noi-thang-voi-nga-cong-suat-20-trieu-tan-chi-phi-uoc-tinh-5-ty-usd-188261229135634059.chn"
-  },
-  {
-   "t": "Phim ảnh không hề phóng đại những góc khuất nhà giàu: Bí ẩn phía sau cái chết của cựu Chủ tịch tập đoàn nghìn tỷ",
-   "u": "https://cafef.vn/phim-anh-khong-he-phong-dai-nhung-goc-khuat-nha-giau-bi-an-phia-sau-cai-chet-cua-cuu-chu-tich-tap-doan-nghin-ty-188261229125150126.chn"
-  },
-  {
-   "t": "KOL triệu view đột tử ở tuổi 36, để lại vợ và 2 con nhỏ",
-   "u": "https://cafef.vn/kol-trieu-view-dot-tu-o-tuoi-36-de-lai-vo-va-2-con-nho-188261229135205071.chn"
-  },
-  {
-   "t": "Hạ giá 11 bất động sản của bà Trương Mỹ Lan xuống 155 tỷ đồng, vẫn lo vắng người mua",
-   "u": "https://cafef.vn/ha-gia-11-bat-dong-san-cua-ba-truong-my-lan-xuong-155-ty-dong-van-lo-vang-nguoi-mua-188261229142041228.chn"
   }
  ],
  "hh": {
-  "brent": -15.0,
-  "brent_px": 86.57,
-  "gas": -10.0,
-  "gas_px": 2.789,
+  "brent": -15.2,
+  "brent_px": 86.35,
+  "gas": -9.8,
+  "gas_px": 2.797,
   "act": [
    "Nhựa"
   ],
@@ -492,11 +492,11 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách.",
   "Tin đầu tư công / hạ tầng (11 bài, vd: “Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (6 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -15,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -15,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
@@ -514,7 +514,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 6,
+   "n": 5,
    "ex": "Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức",
    "u": "https://cafef.vn/cuu-thu-tuong-israel-netanyahu-chua-roi-nha-cong-vu-du-da-mat-chuc-188261230072239079.chn",
    "plus": [
