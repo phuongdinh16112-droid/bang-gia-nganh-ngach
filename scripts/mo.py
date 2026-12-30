@@ -9,7 +9,7 @@ BUOC = ["doi_soat", "so_huu", "huy", "tin", "lai", "tien", "no", "loang", "gia",
 CHAN = ("doi_soat", "huy", "so_huu")   # cờ ở ba bước này là chặn: không được đưa vào Canh mua. Khớp lệnh thấp chỉ cảnh báo (chủ trang cho mã thanh khoản thấp vào Canh mua)
 KEY = re.compile(r"(?i)đại chúng|chào bán|riêng lẻ|phát hành|tăng vốn|thoái vốn|xử phạt|truy thu|vi phạm|khởi tố|thanh tra|kiểm toán|cổ tức|bất thường|đăng ký (mua|bán)|đã (mua|bán)|trúng|dự án|giấy phép|từ nhiệm|miễn nhiệm|chậm|đính chính|bảo đảm|thế chấp|bảo lãnh|cho vay|bên liên quan|người có liên quan|nội dung.{0,12}nghị quyết")
 KIN = re.compile(r"(?i)nội dung.{0,12}nghị quyết|nghị quyết (hđqt|hội đồng quản trị)( số [\w/.,\- ]+)?( ngày [\d./ ]+)?\s*$")   # tiêu đề không nói bên trong có gì (VPL 28/12/2026: ba nghị quyết là đem tài sản bảo đảm 5.595 tỷ trái phiếu của Vinhomes)
-GIUP = re.compile(r"(?i)(bảo đảm|thế chấp|bảo lãnh|cho vay).{0,80}(trái phiếu|nghĩa vụ|khoản vay|công ty)")
+GIUP = re.compile(r"(?i)(bảo đảm|thế chấp|bảo lãnh|cho vay).{0,80}(trái phiếu|nghĩa vụ|khoản vay|công ty)|(thế chấp|bảo lãnh).{0,60}bảo đảm cho ")
 AN = re.compile(r"(?i)khởi tố|tạm giam|bị bắt|từ chối (kiểm toán|đưa ra ý kiến)|không đưa ra ý kiến")   # lãnh đạo vướng vòng lao lý hay kiểm toán từ chối trong một năm: chặn (TV1 29/12/2026: chủ tịch bị bắt, Big4 từ chối kiểm toán mà máy mổ báo "không có tin xấu")
 T = lambda: (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date()
 def web(u): return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read().decode("utf-8", "replace")
