@@ -30,12 +30,12 @@
  },
  "BSR": {
   "co": {
-   "gia": "RẺ LÚC LÃI ĐỈNH: lãi 4 quý 27.933 tỷ so với 2.062 tỷ năm trước mà giá đã mất trên 40%. 166 lần tương tự, sau 60 phiên chỉ 35% có lãi, ở giữa −11%. P/E thấp không phải lý do mua, phải biết lãi quý tới",
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên; RẺ LÚC LÃI ĐỈNH: lãi 4 quý 27.933 tỷ so với 2.062 tỷ năm trước mà giá đã mất trên 40%. 166 lần tương tự, sau 60 phiên chỉ 35% có lãi, ở giữa −11%. P/E thấp không phải lý do mua, phải biết lãi quý tới",
    "huy": "Hai đại gia dầu khí vốn hóa gần 11 tỷ USD còn 3 - 8 tháng để khắc phục điều kiện công ty đại chúng",
    "loang": "vốn góp tăng 61% trong một năm",
-   "so_huu": "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết"
+   "so_huu": "công ty đã công bố thiếu điều kiện công ty đại chúng (2026-03-19: BSR: Công bố không đáp ứng điều kiện công ty đại chúng): mở bản mới nhất xem đã sửa chưa, hạn chót ngày nào, có được miễn theo Khoản 7 Điều 59 Luật 68/2025 không"
   },
-  "d": "2026-12-29",
+  "d": "2026-12-30",
   "q": "Q3/2026",
   "thieu": []
  },
@@ -587,9 +587,9 @@
  "PHP": {
   "co": {
    "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
-   "so_huu": "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết"
+   "so_huu": "một cổ đông nắm trên 90%, không đủ điều kiện công ty đại chúng, có thể bị huỷ niêm yết: mở công bố xem có được miễn theo Khoản 7 Điều 59 Luật 68/2025 không, hạn chót ngày nào"
   },
-  "d": "2026-12-29",
+  "d": "2026-12-30",
   "q": "Q3/2026",
   "thieu": []
  },
@@ -624,12 +624,36 @@
   "q": "Q3/2026",
   "thieu": []
  },
+ "POW": {
+  "co": {
+   "lai": "biên gộp tụt từ 22,6 xuống 13,8%",
+   "loang": "vốn góp tăng 31% trong một năm",
+   "tien": "tiền kinh doanh chỉ bằng -3% lãi; cổ tức trả nhiều hơn tiền dư sau đầu tư"
+  },
+  "d": "2026-12-30",
+  "q": "Q3/2026",
+  "thieu": []
+ },
  "PPC": {
   "co": {
    "doi_soat": "không thấy trong bản gốc: tiền kinh doanh từ đầu năm -123,9 tỷ, tiền đầu tư từ đầu năm 117,4 tỷ",
    "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
    "khop": "mỗi phiên khớp chưa tới 2 tỷ",
    "lai": "biên gộp tụt từ 2,9 xuống 2,1%; tài chính, liên kết, khoản khác bằng 54% lãi quý: tách từng nguồn"
+  },
+  "d": "2026-12-30",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "PSD": {
+  "co": {
+   "gia": "đang rơi, chưa thấy đáy: thấp nhất 60 phiên",
+   "khop": "mỗi phiên khớp chưa tới 2 tỷ",
+   "lai": "tài chính, liên kết, khoản khác bằng 66% lãi quý: tách từng nguồn",
+   "loang": "vốn góp tăng 36% trong một năm",
+   "no": "nợ vay trừ tiền gấp 1,1 lần vốn",
+   "tien": "tiền kinh doanh chỉ bằng -305% lãi",
+   "tin": "đem tài sản hoặc tiền giúp công ty khác: 2026-12-25 PSD: Nghị quyết Hội đồng quản trị  thông qua hợp đồng, giao dịch vay/cho vay giữa Công ty "
   },
   "d": "2026-12-30",
   "q": "Q3/2026",
@@ -1043,6 +1067,16 @@
    "tien": "từ đầu năm khấu hao bớt 45 tỷ, bằng 74% phần lãi tăng: chỉ được một nấc"
   },
   "d": "2026-12-29",
+  "q": "Q3/2026",
+  "thieu": []
+ },
+ "VVS": {
+  "co": {
+   "gia": "RẺ LÚC LÃI ĐỈNH: lãi 4 quý 794 tỷ so với 177 tỷ năm trước mà giá đã mất trên 40%. 166 lần tương tự, sau 60 phiên chỉ 35% có lãi, ở giữa −11%. P/E thấp không phải lý do mua, phải biết lãi quý tới",
+   "lai": "tài chính, liên kết, khoản khác bằng 63% lãi quý: tách từng nguồn",
+   "loang": "vốn góp tăng 100% trong một năm"
+  },
+  "d": "2026-12-30",
   "q": "Q3/2026",
   "thieu": []
  },
