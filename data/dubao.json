@@ -675,6 +675,13 @@
 "m": "VĨ MÔ",
 "q": "quý 4/2026 có từ 8 trên 12 ngân hàng (VCB BID CTG MBB ACB TCB VPB STB SHB HDB TPB VIB) lãi sau thuế tăng so cùng kỳ, theo scripts/nganh.py (quý 3 là 11/12, giá vốn đang tăng)",
 "p": 70
+},
+{
+"d": "2026-12-30",
+"h": "2027-06-30",
+"m": "VĨ MÔ",
+"q": "Ngân hàng Nhà nước không tăng lãi suất tái cấp vốn (đang 4,5%) trước 30/06/2027, dù dầu quanh 93 và lạm phát trên 4%",
+"p": 80
 }
 ]
 }

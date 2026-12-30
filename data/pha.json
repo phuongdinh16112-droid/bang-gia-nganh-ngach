@@ -19,6 +19,16 @@
 "d": "2026-12-20",
 "s": "ít nhất 6 ngân hàng vừa giảm tới 0,5 điểm",
 "n": "cafef dẫn thoibaonganhang"
+},
+"Lạm phát": {
+"d": "2026-11-30",
+"s": "bình quân 11 tháng +4,44% so cùng kỳ (một nguồn, chờ số tháng 12)",
+"n": "báo chí dẫn Cục Thống kê"
+},
+"Dầu Brent": {
+"d": "2026-12-22",
+"s": "93,05 USD/thùng; đỉnh năm quanh 117 hồi tháng 5",
+"n": "datasets/oil-prices"
 }
 },
 "q": {
