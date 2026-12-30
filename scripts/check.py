@@ -119,6 +119,13 @@ def run(now=None):
         o += [f"lãi đột biến {y}: VN-Index ghi {v}%, cộng các đợt ra {(tich[y] - 1) * 100:.1f}%" for y, v in (B_.get("vy") or {}).items() if y in tich and abs((tich[y] - 1) * 100 - v) > 0.6]
         if "VN-Index cùng đợt" not in open("scripts/page.html").read(): o.append("nhật ký lãi đột biến thiếu chữ 'cùng đợt', dễ nhầm với VN-Index cả năm")
     except Exception as e: o.append(f"bộ soát VN-Index theo đợt lỗi {e}")
+    try:   # tám kỹ năng (30/12/2026) phải còn đủ và chỉ trỏ vào tệp có thật
+        import re as r_; K8 = ("vi-mo", "san-tin", "mo-ma", "von-rui-ro", "kiem-dinh", "khuyen-nghi", "cham-minh", "ra-soat")
+        for k_ in K8:
+            p_ = f".claude/skills/{k_}/SKILL.md"
+            if not os.path.exists(p_): o.append(f"thiếu kỹ năng {k_}"); continue
+            o += [f"kỹ năng {k_} trỏ vào tệp không có: {x}" for x in set(r_.findall(r"(?:scripts|data|so-tay)/[\w-]+\.\w+", open(p_).read())) if not os.path.exists(x)]
+    except Exception as e: o.append(f"bộ soát kỹ năng lỗi {e}")
     try:
         import khoa; o += khoa.loi()
     except Exception as e: o.append(f"bộ khoá luật lỗi {e}")

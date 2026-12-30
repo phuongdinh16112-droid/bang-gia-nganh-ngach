@@ -8,6 +8,8 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 
 **Một câu:** giá chạy khi có người *phải* hoặc *muốn* bỏ tiền ra mua trước một ngày nào đó, vì một điều mà giá *chưa trả*. Không nói được ai, vì sao, ngày nào, điều gì chưa trả thì chưa có lý do mua.
 
+**Tám kỹ năng (chủ trang yêu cầu tách 30/12/2026), nằm ở `.claude/skills/`, mỗi việc gọi đúng cái cần:** `vi-mo` và `san-tin` tìm chỗ đáng đọc → `mo-ma` hiểu công ty → `von-rui-ro` tính tiền → `khuyen-nghi` mới được nói mua bán. `kiem-dinh` thử ý mới, `cham-minh` tự chấm, `ra-soat` trước khi nói xong. Đổi luật ở đây thì sửa kỹ năng liên quan cùng lúc.
+
 **Sáu mắt xích, đi theo thứ tự. Mỗi mắt trả lời một việc, không cộng điểm với nhau:**
 1. **Tiền và thị trường → quyết định mua BAO NHIÊU.** 60 phiên mà VN-Index giảm trên 5% thì 31% số mã lỗ từ 20%; đi ngang 5%; tăng 2% (từ 2022). 69% số lần lỗ nặng rơi vào lúc đó. Mã tốt không cứu được. Nhưng nhìn VN-Index dưới MA50 KHÔNG đoán được hướng (20 phiên sau vẫn tăng 58% số lần). **Sửa 30/12/2026:** MA50 cũng KHÔNG báo độ nguy hiểm. Trong 60 phiên sau, VN-Index có lúc sụt từ 10%: 2018–21 ở trên 16%, ở dưới 26% số ngày; từ 2022 ngược lại, 32% và 25%. Vậy cỡ tiền dựa vào mã đó dễ lỗ nặng tới đâu và các mã đang giữ có chung một nguyên nhân không, không dựa vào MA50. Luật MA50 của mã dẫn vẫn chạy vì đo trên chính lệnh của máy.
 2. **Ngành → quyết định có AI ĐI CÙNG.** Giải thích khoảng 22% mức lên xuống; 66–84% mã thắng từ 30% nằm trong ngành cũng tăng trên 10%.
