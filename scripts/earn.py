@@ -133,3 +133,7 @@ if st == "hold":
 out = {"at": today.isoformat(), "q": f"Q{Lq}/{Ly}", "buy": b, "sell": e, "st": st, "n": len([1 for v in F.values() if v and (Ly, Lq) in v[0]]), "picks": picks, "wq": f"Q{Wq}/{Wy}", "wide": sorted(wide, key=lambda x: -x["pg"])[:400]}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False)[:600])
+if OUT == "data/earn.json" and not _os.environ.get("EQ"):   # danh sách phải đọc trước mùa báo cáo: dùng lại số vừa tải; hỏng thì không kéo theo cả bước
+    try:
+        import doc_truoc; doc_truoc.tu_earn(F, (Wy, Wq))
+    except Exception as e: print("doc_truoc lỗi:", type(e).__name__, e)

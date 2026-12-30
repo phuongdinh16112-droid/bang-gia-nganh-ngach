@@ -37,3 +37,6 @@ if __name__ == "__main__":
     try:
         import dubao; dubao.main()   # sổ dự báo của Não: tự chấm câu tới hạn
     except Exception as e: print("Sổ dự báo: CHƯA CHẤM ĐƯỢC", type(e).__name__)
+    try:
+        import doc_truoc; print(doc_truoc.dong())   # mã phải đọc trước mùa báo cáo, không phải danh sách mua
+    except Exception as e: print("Phải đọc trước mùa báo cáo: CHƯA XEM ĐƯỢC", type(e).__name__)
