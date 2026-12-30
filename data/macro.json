@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-29T21:48:44Z",
+ "at": "2026-12-29T23:59:53Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 86.91,
-  "c20": -14.6,
+  "px": 87.13,
+  "c20": -14.4,
   "ma50": false
  },
  "vni": {
@@ -141,7 +141,8 @@
   "hold": [],
   "drop": [],
   "new": [],
-  "since": {}
+  "since": {},
+  "full": 1
  },
  "season": [],
  "long": [
@@ -474,10 +475,10 @@
   }
  ],
  "hh": {
-  "brent": -14.6,
-  "brent_px": 86.91,
-  "gas": -9.8,
-  "gas_px": 2.795,
+  "brent": -14.4,
+  "brent_px": 87.13,
+  "gas": -9.7,
+  "gas_px": 2.8,
   "act": [
    "Nhựa"
   ],
@@ -495,7 +496,7 @@
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin khối ngoại mua ròng (1 bài, vd: “Khối ngoại bất ngờ mua ròng phiên VN-Index giảm 16 điểm, \"gom\" mạnh mộ”) Dòng tiền ngoại hỗ trợ thị trường chung.",
-  "Brent -14,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -14,4%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
