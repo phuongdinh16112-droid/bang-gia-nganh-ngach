@@ -57,6 +57,12 @@ def run(now=None):
         if b[1] >= "2026-12-28" and b[1] < today and k not in T: o.append(f"{b[0]} đã báo mua nhưng chưa vào sổ")
         if b[3] and b[2] >= b[3]: o.append(f"{b[0]} bán sau ngày GDKHQ")
         if k in T and T[k][8] == "khớp" and T[k][7] is None and T[k][2] != b[2] and max(T[k][2], b[2]) >= today: o.append(f"{b[0]} ngày bán lệch giữa hai sổ")
+    WK = rj("market.json").get("h") or {}   # lệnh còn mở mà trái luật đang chạy (30/12/2026: VPL mua lúc VN-Index yếu theo luật cũ, đổi luật xong vẫn nằm trên trang)
+    for k, v in T.items():
+        g = v[11] if len(v) > 11 else "PP1"; tr = max((d for d in WK if d < v[1]), default=None)
+        if g in ("DD", "S6", "PP1") and v[7] is None and v[8] in ("chờ", "khớp") and tr and WK[tr]: o.append(f"{v[0]} báo mua {v[1][8:]}/{v[1][5:7]} lúc VN-Index yếu: trái luật đang chạy, hỏi chủ trang bỏ hay giữ")
+    LP = rj("lead.json").get("pos") or {}; lk = T.get(f"DD:{LP.get('s')}:{LP.get('buy')}")
+    if LP and lk and lk[8] in ("huỷ", "không khớp"): o.append(f"{LP['s']} đã {lk[8]} trong sổ mà trang vẫn ghi đang giữ")
     if add(today, 60)[:4] > max(HOL)[:4]: o.append(f"chưa có lịch nghỉ năm {add(today, 60)[:4]}, cần thêm vào alert.py")
     for g in ("LN", "S6"):   # nhóm mua theo đợt: tới 14:30 ngày mua mà chưa báo mã nào
         J = E if g == "LN" else S6; P_ = [x for x in J.get("picks") or [] if not x.get("no") and (x.get("d") or J.get("buy")) == today]

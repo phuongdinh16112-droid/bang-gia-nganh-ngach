@@ -278,6 +278,7 @@ Không xếp được vào kiểu nào thì không mua. Một mã có thể đ�
     - **Kiểm định.** Dùng thanh khoản theo giá đã điều chỉnh; chỉ lấy ca thắng; đưa số khi chưa chạy hết mẫu; khuyên trước rồi mới kiểm → giá gốc × khối lượng, lấy cả lần hụt, đủ mẫu mới đưa số.
     - **Lệnh và báo.** Báo mua mà thiếu giá và thời điểm; lệnh lỗ quá mức cắt vẫn nằm trong nhật ký; phần vốn quá nhỏ; chữ trên trang khác tin điện thoại → chạy `soat.py`, rồi thử cả ngày mai và ngày phải bán, không chỉ hôm nay.
     - **Thao tác.** Sửa thẳng index.html nên bị dựng đè; mở `nao.json` để ghi trước khi đọc nên trắng tệp (đã khôi phục); lấy VN-Index lúc chưa chốt giá → sửa ở `page.html`, đọc xong mới mở ghi, chờ giá chốt.
+    - **Đổi luật mà quên lệnh cũ (30/12/2026, VPL).** Đã duyệt "mã dẫn chỉ mua khi VN-Index trên MA50" nhưng lệnh VPL báo 29/12 lúc yếu vẫn nằm trên trang, chủ trang phải chỉ. Chủ trang chưa mua và bảo bỏ: ghi "huỷ" trong sổ, không xoá dòng (giá đóng cửa 29/12 là 93,4). Chặn: đổi luật xong phải rà mọi lệnh đang mở theo luật mới; `check.py` tự báo lệnh mở trái luật, và mã đã huỷ mà trang còn ghi đang giữ.
     - **Làm việc.** Hỏi tới đâu mới sửa tới đó; quên điều đã dặn; đẩy lỗi cho lý do; báo "sạch" khi máy kiểm chưa hề soi chỗ đó → tự rà cả bảng, máy báo sạch vẫn phải nhìn trang thật, chỗ nào chưa kiểm thì nói rõ.
 
 ## Trước khi khuyên đổi luật: phải qua `scripts/duyet.py`
