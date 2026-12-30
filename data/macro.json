@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-30",
- "at": "2026-12-30T04:09:36Z",
+ "at": "2026-12-30T04:36:06Z",
  "brent": {
   "d": "2026-12-30",
-  "px": 86.23,
-  "c20": -15.3,
+  "px": 86.05,
+  "c20": -15.5,
   "ma50": false
  },
  "vni": {
@@ -154,12 +154,28 @@
  ],
  "news": [
   {
+   "t": "Từ 1/1/2027, phụ nữ sinh đủ hai con trước 35 tuổi đón tin cực vui",
+   "u": "https://cafef.vn/tu-1-1-2027-phu-nu-sinh-du-hai-con-truoc-35-tuoi-don-tin-cuc-vui-188261230105354087.chn"
+  },
+  {
+   "t": "Đẩy nhanh tiến độ, sớm đưa công trình Đê Hữu Cầu vào trị thủy sông Cầu",
+   "u": "https://cafef.vn/day-nhanh-tien-do-som-dua-cong-trinh-de-huu-cau-vao-tri-thuy-song-cau-188261230105434903.chn"
+  },
+  {
+   "t": "Việt Nam xây cầu dây văng có nhịp chính dài nhất: Cọc khoan nhồi sâu bằng 30 tầng nhà, lồng thép nặng 100 tấn",
+   "u": "https://cafef.vn/viet-nam-xay-cau-day-vang-co-nhip-chinh-dai-nhat-coc-khoan-nhoi-sau-bang-30-tang-nha-long-thep-nang-100-tan-188261230110810373.chn"
+  },
+  {
    "t": "Ba dự án đoạn tuyến Vành đai 2,5 nỗ lực “về đích”",
    "u": "https://cafef.vn/ba-du-an-doan-tuyen-vanh-dai-25-no-luc-ve-dich-188261230105515411.chn"
   },
   {
    "t": "Khoan 498 lỗ sâu tổng 46.000m, Việt Nam phát hiện 40 mỏ vàng và 70 loại kho báu mới, công nghệ cao vào cuộc, tạo tiền đề cho loạt phát hiện mới",
    "u": "https://cafef.vn/khoan-498-lo-sau-tong-46000m-viet-nam-phat-hien-40-mo-vang-va-70-loai-kho-bau-moi-cong-nghe-cao-vao-cuoc-tao-tien-de-cho-loat-phat-hien-moi-188261230104138476.chn"
+  },
+  {
+   "t": "Tin vui từ Xây Tết đến với công nhân ngành in, ngành bưu điện…",
+   "u": "https://cafef.vn/tin-vui-tu-xay-tet-den-voi-cong-nhan-nganh-in-nganh-buu-dien-188261230103422046.chn"
   },
   {
    "t": "Nhìn lại nhiều thay đổi lớn về quy định giao thông năm 2026",
@@ -338,20 +354,8 @@
    "u": "https://cafef.vn/ngay-trong-tuan-nay-loat-chinh-sach-moi-ve-thue-tien-luong-bhxh-se-chinh-thuc-co-hieu-luc-nguoi-lao-dong-luu-y-18826122811460165.chn"
   },
   {
-   "t": "Hà Nội lên kịch bản '6 lớp' chống ngập, thay thế gạch rỗng xốp ở vỉa hè",
-   "u": "https://cafef.vn/ha-noi-len-kich-ban-6-lop-chong-ngap-thay-the-gach-rong-xop-o-via-he-188261228105711027.chn"
-  },
-  {
-   "t": "Xử lý mã số thuế “treo” trên 10 năm",
-   "u": "https://cafef.vn/xu-ly-ma-so-thue-treo-tren-10-nam-188261228094630265.chn"
-  },
-  {
-   "t": "Thuế TP.HCM cảnh báo loạt mốc thời gian quan trọng khi quyết toán thuế 2026: Có khoản được miễn nhưng vẫn phải nộp hồ sơ",
-   "u": "https://cafef.vn/thue-tphcm-canh-bao-loat-moc-thoi-gian-quan-trong-khi-quyet-toan-thue-2026-co-khoan-duoc-mien-nhung-van-phai-nop-ho-so-188261228094748046.chn"
-  },
-  {
-   "t": "5 chính sách BHYT được trông chờ trong năm 2027 giúp người dân giảm chi tiền túi",
-   "u": "https://cafef.vn/5-chinh-sach-bhyt-duoc-trong-cho-trong-nam-2027-giup-nguoi-dan-giam-chi-tien-tui-188261228094211412.chn"
+   "t": "Giục EU giải phóng 284 tỷ USD tài sản Nga bị đóng băng để hỗ trợ Ukraine, một nước châu Âu nhận cảnh báo của Moscow",
+   "u": "https://cafef.vn/nga-canh-bao-anh-ve-hau-qua-khong-the-tranh-khoi-neu-tich-thu-tai-san-188261230095702631.chn"
   },
   {
    "t": "AI định hình Phố Wall trong năm 2026",
@@ -468,17 +472,13 @@
   {
    "t": "Hàn Quốc, Trung Quốc, Mỹ, Pháp cùng ngỏ ý xây nhà máy điện hạt nhân 1.200 MW, một nước muốn gia nhập EU đặc biệt quan tâm đề xuất của Nga",
    "u": "https://cafef.vn/han-quoc-trung-quoc-my-phap-cung-ngo-y-xay-nha-may-dien-hat-nhan-1200-mw-mot-nuoc-muon-gia-nhap-eu-dac-biet-quan-tam-de-xuat-cua-nga-188261229143243917.chn"
-  },
-  {
-   "t": "Hội đồng An ninh Nga họp khẩn với ông Putin lúc 17h31, toàn bộ tư lệnh tề tựu: Điều gì diễn ra sau cánh cửa đóng kín?",
-   "u": "https://cafef.vn/hoi-dong-an-ninh-nga-hop-khan-voi-ong-putin-luc-17h31-toan-bo-tu-lenh-te-tuu-dieu-gi-dien-ra-sau-canh-cua-dong-kin-188261229144700819.chn"
   }
  ],
  "hh": {
-  "brent": -15.3,
-  "brent_px": 86.23,
-  "gas": -9.7,
-  "gas_px": 2.798,
+  "brent": -15.5,
+  "brent_px": 86.05,
+  "gas": -9.8,
+  "gas_px": 2.797,
   "act": [
    "Nhựa"
   ],
@@ -495,7 +495,7 @@
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (1 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (1 bài, vd: “Nắm trong tay tài sản hơn 250 tỷ, tiểu thư 9X nhà “nữ hoàng cá tra” Vi”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Brent -15,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -15,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
