@@ -84,8 +84,8 @@ def run(now=None):
     for d_, v in px.items():
         if max(v.values()) - min(v.values()) > 0.02: o.append(f"VN-Index phiên {d_[8:]}/{d_[5:7]} không thống nhất: {v}")
     try:
-        from soat import soat
-        so = soat("data/")
+        from soat import soat, luat
+        so = soat("data/") + luat()
         if so: o.append(f"nhật ký kiểm định có {len(so)} lỗi: {so[0]}")
     except Exception as e: o.append(f"bộ soát nhật ký lỗi {e}")
     try:

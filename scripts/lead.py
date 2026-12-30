@@ -92,6 +92,9 @@ elif ban and not ban.get("to"):
     z = st(ban["s"])
     if z["m"] and z["c"] < z["m"]: ban["to"] = nxt(last)
 T = [(s, st(s)) for s in big]; OKS = [(z["xs"], s) for s, z in T if z["xs"] is not None and z["xs"] >= XS and z["up"] and z["lq"] >= LQ]
+try:   # nguy cơ huỷ niêm yết thì bỏ, như mọi kiểu lệnh khác (chủ trang dặn 26/12/2026, chỗ này bị sót tới 30/12). 46 lệnh kiểm định: 31 lệnh có đủ tin cũ để soát, không lệnh nào đổi
+    from risk import risk; RK = risk([s for _, s in OKS]); OKS = [x for x in OKS if x[1] not in RK]; print("nguy cơ huỷ niêm yết, bỏ:", RK)
+except Exception as e: print("lọc nguy cơ huỷ lỗi", e)
 KHOE = vc[-1] >= sum(vc[-MA:]) / MA   # VN-Index dưới trung bình 50 phiên thì không tìm mã mới (chủ trang duyệt 30/12/2026); mã đang giữ vẫn bán theo luật cũ
 if not pos and OKS and not ban and KHOE:
     s = max(OKS)[1]; pos = {"s": s, "sig": last, "buy": nxt(last), "xs": round(max(OKS)[0] * 100), "p": round(H[s][last][4] * 1000)}

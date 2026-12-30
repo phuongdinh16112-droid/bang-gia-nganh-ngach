@@ -21,7 +21,7 @@ Chỉ trả về JSON (tiếng Việt, ngắn gọn từng ý):
  "chuoi": [{{"su_kien": "...", "suy_luan": "A → B → C → D", "ky_han": "...", "loi": ["nhóm/mã"], "hai": ["nhóm/mã"]}}],
  "kich_ban": [{{"ten": "...", "xac_suat": "..%", "dau_hieu": "...", "hanh_dong": "..."}}],
  "theo_doi": ["mốc/chỉ báo sắp tới cần canh"],
- "ket_luan": "việc cần làm cho PP1 và PP2"}}
+ "ket_luan": "nhận định, không ra lệnh mua bán; chỉ dựa trên tiêu đề nên phải nói rõ điều gì chưa đọc bản gốc"}}
 Tối đa 5 chuỗi, 3 kịch bản."""
 c = anthropic.Anthropic(timeout=600)
 r = c.messages.create(model="claude-opus-5-6", max_tokens=8000, thinking={"type": "adaptive"},

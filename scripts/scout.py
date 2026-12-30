@@ -151,7 +151,7 @@ def analyse(x):   # phân tích: giá đã chạy bao nhiêu từ ngày văn b�
     w = []
     if x["run"] is not None: w.append(f"giá {'+' if x['run'] > 0 else ''}{x['run']:g}% từ ngày văn bản" + (" · đã chạy nhiều" if x["run"] >= 20 else " · còn sớm" if x["run"] < 5 else ""))
     if x["ex"]: w.append("đã qua ngày chốt quyền")
-    if x["cap"] is not None: w.append(f"mua tối đa ~{x['cap']:,} tr trong 3 phiên".replace(",", "."))
+    if x["cap"] is not None: w.append(f"mỗi 3 phiên khớp được ~{x['cap']:,} tr".replace(",", "."))
     x["an"] = " · ".join(w)
     x["pri"] = 1 if x["dy"] >= DYMIN and not x["ex"] and (x["run"] is None or x["run"] < 20) and (x.get("lq") or 0) >= 0.3 else 0
     return x
@@ -205,7 +205,14 @@ except Exception: CT_ = {}
 sot = [x for x in sot if not (x["s"] in CT_ and x["d"] < CT_[x["s"]].get("xem", ""))]
 sot.sort(key=lambda x: x["d"], reverse=True)
 cu = sum(1 for v in cache.values() if v.get("v") != VER)   # còn bao nhiêu văn bản đọc bằng bản cũ
+try:   # nguy cơ huỷ niêm yết: không đưa vào Canh mua (chủ trang dặn bỏ hẳn; trước 30/12/2026 chỗ này bị sót)
+    from risk import risk; RK_ = risk(list(canh)); print("nguy cơ huỷ niêm yết, bỏ khỏi canh mua:", RK_); canh = {s: x for s, x in canh.items() if s not in RK_}
+except Exception as e: print("lọc nguy cơ huỷ lỗi", e)
+for x in canh.values():   # đã có nghị quyết cổ đông ghi đúng số tiền thì thôi ghi "chờ họp"
+    q_ = [v["d"] for v in cache.values() if v["s"] == x["s"] and v["d"] > x["d"] and (v.get("cash") or 0) >= x["cash"] * .95 and re.search(r"nghị quyết (?:đại hội|đhđcđ|đhcđ)", v["t"], re.I)]
+    if q_: x["cho"] = f"Cổ đông đã duyệt {max(q_)[8:10]}/{max(q_)[5:7]}, chưa có ngày chốt"
 canh = sorted(canh.values(), key=lambda x: -x["dy"])[:8]
+from khuyen import thieu as KH_   # chưa đủ tám bước của luật 29 thì chỉ báo tin, không khuyên mua
 if MERGE and nm < 6: GD = {**{k: v for k, v in (old.get("gd") or {}).items() if k.split(":")[1] >= today.isoformat()}, **GD}   # thiếu phần của máy nào thì giữ lịch GDKHQ lần trước
 topic = os.environ.get("NTFY_TOPIC")
 def day_(ti, bo, u, pr=4):
@@ -226,7 +233,8 @@ for x in canh:   # mỗi mã một tin, một lần; đã chạy ≥25% trong 60
     if x.get("r60") is None or x["r60"] >= 25: continue
     k = f"canh:{x['s']}:{x['cash']:.0f}"
     if k in sent or not (topic or ghnote.on()): continue
-    if day_(f"CANH MUA {x['s']}: chia {x['cash'] * 100:,.0f}đ (~{x['dy']:.0f}% giá)".replace(",", "."), f"Giá {x['px']:,.0f}. Mua tối đa ~{x['cap']:,} tr trong 3 phiên. ".replace(",", ".") + (f"{x['cho']}. " if x.get("cho") else "") + "Chỉ để canh, chưa phải lệnh của máy.", x["u"]): sent.update({k, f"{x['s']}:{x['d']}"})
+    du = not KH_(x["s"])
+    if day_(f"{'CANH MUA' if du else 'CHIA TIỀN LỚN'} {x['s']}: chia {x['cash'] * 100:,.0f}đ (~{x['dy']:.0f}% giá)".replace(",", "."), f"Giá {x['px']:,.0f}. ".replace(",", ".") + (f"Mua tối đa ~{x['cap']:,} tr trong 3 phiên. ".replace(",", ".") if du else "") + (f"{x['cho']}. " if x.get("cho") else "") + ("Chỉ để canh, chưa phải lệnh của máy." if du else "Não chưa đọc bản gốc, chưa khuyên mua."), x["u"]): sent.update({k, f"{x['s']}:{x['d']}"})
 for x in items:
     k = f"{x['s']}:{x['d']}"
     if k in sent or not (topic or ghnote.on()): continue

@@ -6,6 +6,7 @@ import json, os, sys, time, datetime, statistics, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ghnote, review
+from khuyen import thieu
 from groups import UA
 NOW = datetime.datetime.now(datetime.timezone.utc); today = (NOW + datetime.timedelta(hours=7)).date(); T = today.isoformat()
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/analyst.json"
@@ -130,8 +131,9 @@ sent = {k: v for k, v in (old.get("sent") or {}).items() if v >= (today - dateti
 topic = os.environ.get("NTFY_TOPIC"); n = 0
 for z in items:
     if z["v"] != "Đáng mua" or z["s"] in sent or n >= 3 or not (topic or ghnote.on()): continue
-    title = f"Phân tích: {z['s']} đáng mua (đạt 6/6)"
-    body = "; ".join(z["ly"]) + f". Dòng tiền: {z['fl']}. Mua tối đa ~{z['cap']:,} tr trong 3 phiên.".replace(",", ".") + " Nhận định để anh tự quyết, chưa phải lệnh."
+    du = not thieu(z["s"])   # chưa đủ tám bước của luật 29 (scripts/khuyen.py) thì không được nói "đáng mua"
+    title = f"Phân tích: {z['s']} đáng mua (đạt 6/6)" if du else f"Đọc báo cáo: {z['s']} qua đủ 6 câu, Não chưa mổ"
+    body = "; ".join(z["ly"]) + f". Dòng tiền: {z['fl']}." + (f" Mua tối đa ~{z['cap']:,} tr trong 3 phiên.".replace(",", ".") + " Nhận định để anh tự quyết, chưa phải lệnh." if du else " Mới là chấm bằng số, chưa đọc bản gốc: chưa khuyên mua.")
     ok = False
     if topic:
         try:

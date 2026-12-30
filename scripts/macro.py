@@ -163,7 +163,7 @@ ex, focus, avoid = [], [], []
 if (out.get('brent') or {}).get('c20', 0) < -5: avoid += ['Phân bón & hóa chất', 'Cao su tự nhiên']
 vn = lambda v: f'{v:+.1f}%'.replace('.', ',')
 vu = out.get("vni", {}).get("up"); b = out.get("brent") or {}
-ex.append("Thị trường " + ("thuận (VN-Index trên MA50): được cầm thêm mã ngách mạnh + lướt T+0." if vu else "chưa thuận (VN-Index dưới MA50): giữ tỷ trọng thấp, ưu tiên Lướt cổ tức + T+0, không đuổi nhóm ngách."))
+ex.append("Thị trường " + ("thuận (VN-Index trên MA50): nhóm cổ tức, 6/6, mã dẫn chỉ số được mua theo lịch." if vu else "chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch."))
 for h in hits[:5]:
     conf = [g for g in h["plus"] if R10.get(g, -9) > 0 and g not in avoid]; weak = [g for g in h["plus"] if R10.get(g, 0) <= 0 and g in R10]
     s = f"Tin {h['th'].lower()} ({h['n']} bài, vd: “{h['ex'][:70]}”)"
@@ -178,7 +178,7 @@ if b.get("c20", 0) < -5: ex.append(f"Brent {vn(b['c20'])}/20 phiên → tháng t
 focus = [g for g in dict.fromkeys(focus) if g not in avoid]
 top = [g["g"] for g in grp[:3] if g["r10"] > 0 and g["g"] not in avoid]
 if vu: focus = list(dict.fromkeys(focus + top))
-ex.append("Kết luận: " + ("tập trung " + ", ".join(focus[:3]) if focus and vu else "đứng ngoài nhóm ngách, chỉ Lướt cổ tức + T+0" if not vu else "chưa có nhóm nổi bật") + (f"; tránh {', '.join(dict.fromkeys(avoid))}" if avoid else "") + ".")
+ex.append("Kết luận: " + ("tập trung " + ", ".join(focus[:3]) if focus and vu else "chưa mua mới theo nhóm ngành" if not vu else "chưa có nhóm nổi bật") + (f"; tránh {', '.join(dict.fromkeys(avoid))}" if avoid else "") + ".")
 CH = {
  "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu": "nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên",
  "Giá dầu": "giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất",
