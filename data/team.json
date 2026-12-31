@@ -1,5 +1,5 @@
 {
-"at": "2026-12-31T04:37:28Z",
+"at": "2026-12-31T04:50:38Z",
 "s": {
 "gia": {
 "at": "2026-12-31T04:34:30Z",
@@ -14,15 +14,15 @@
 "n": "17 tin 24 giờ · 30 mã có tin đáng chú ý"
 },
 "san": {
-"at": "2026-12-31T03:32:21Z",
-"n": "1700 mã · 147 văn bản ĐHCĐ/HĐQT 10 ngày · 8 mã có cổ tức/thưởng lớn bất thường · 1 tài liệu cần đọc tay: DAD · 30 giao dịch tổ chức/nội bộ"
+"at": "2026-12-31T04:35:28Z",
+"n": "1700 mã · 150 văn bản ĐHCĐ/HĐQT 10 ngày · 8 mã có cổ tức/thưởng lớn bất thường · 3 tài liệu cần đọc tay: HDX, LGL, DAD · 30 giao dịch tổ chức/nội bộ"
 },
 "pt": {
-"at": "2026-12-31T03:32:44Z",
-"n": "mổ xẻ 164 báo cáo · 5 mã đạt 6/6: NT2, MSN, MWG, BWE, FRT"
+"at": "2026-12-31T04:35:39Z",
+"n": "mổ xẻ 164 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-31T04:37:28Z",
+"at": "2026-12-31T04:50:38Z",
 "n": "Phòng Tin, 2 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -38,13 +38,13 @@
 "n": "Brent 87.43 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-31T04:37:28Z",
+"at": "2026-12-31T04:50:38Z",
 "n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-31T04:37:28Z",
+"at": "2026-12-31T04:50:38Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
@@ -57,6 +57,8 @@
 "Sàn HNX không khớp lệnh nào hôm nay (ngừng giao dịch): lệnh mã sàn HNX dời sang phiên sau"
 ],
 "sot": [
+"https://cafef.vn/du-lieu/HDX-3054353/hdx-thong-bao-va-nghi-quyet-hdqt-ve-ngay-dang-ky-cuoi-cung-chot-danh-sach-co-dong-de-lay-y-kien-co-dong-bang-van-ban.chn",
+"https://cafef.vn/du-lieu/LGL-3054357/lgl-nghi-quyet-hdqt-thong-qua-viec-tam-hoan-chi-tra-co-tuc-nam-2025-bang-tien-lan-thu-2.chn",
 "https://cafef.vn/du-lieu/DAD-3053973/dad-nghi-quyet-hdqt-ve-ngay-dang-ky-cuoi-cung-thong-qua-phuong-an-tam-ung-co-tuc-nam-2026-bang-tien-mat.chn",
 "https://cafef.vn/du-lieu/PMC-3051736/pmc-nghi-quyet-hoi-dong-quan-tri-thuc-hien-chi-tra-co-tuc-bang-tien-mat.chn",
 "https://cafef.vn/du-lieu/IDV-3047145/idv-tai-lieu-hop-dai-hoi-dong-co-dong.chn",
