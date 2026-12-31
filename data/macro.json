@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T05:03:06Z",
+ "at": "2026-12-31T05:31:55Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 87.34,
-  "c20": -12.2,
+  "px": 87.11,
+  "c20": -12.5,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
  ],
  "news": [
+  {
+   "t": "Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 triệu tỷ đồng",
+   "u": "https://cafef.vn/ky-luc-2026-von-fdi-cao-nhat-17-nam-thu-ngan-sach-lan-dau-vuot-3-trieu-ty-dong-188261231111540208.chn"
+  },
   {
    "t": "Ngày mai (1/1), tất cả người dân và du khách đến TP.HCM được miễn phí hoàn toàn một dịch vụ",
    "u": "https://cafef.vn/ngay-mai-1-1-tat-ca-nguoi-dan-va-du-khach-den-tphcm-duoc-mien-phi-hoan-toan-mot-dich-vu-188261231103533611.chn"
@@ -350,8 +354,8 @@
    "u": "https://cafef.vn/thay-doi-bat-ngo-tai-du-an-giao-thong-hon-6400-ty-dong-188261229135701509.chn"
   },
   {
-   "t": "5 phường nào của Đà Nẵng được xếp loại đặc biệt?",
-   "u": "https://cafef.vn/5-phuong-nao-cua-da-nang-duoc-xep-loai-dac-biet-188261229134224784.chn"
+   "t": "Muốn mua hàng của Mỹ, thành viên NATO đưa 'Rồng lửa' S-400 trị giá 2,5 tỷ USD của Nga ra khỏi lãnh thổ: Ai có thể tiếp nhận?",
+   "u": "https://cafef.vn/muon-mua-hang-cua-my-thanh-vien-nato-dua-rong-lua-s-400-tri-gia-25-ty-usd-cua-nga-ra-khoi-lanh-tho-ai-co-the-tiep-nhan-188261231110714186.chn"
   },
   {
    "t": "Ngày mai (1/1), một quyết định của EU chính thức có hiệu lực, Nga ước tính thất thu 4 tỷ USD mỗi năm",
@@ -468,17 +472,13 @@
   {
    "t": "Giá dầu Nga đang thấp khó tin",
    "u": "https://cafef.vn/gia-dau-nga-dang-thap-kho-tin-188261230133303877.chn"
-  },
-  {
-   "t": "Báo Thái Lan thừa nhận: Việt Nam đã vượt Thái Lan trong lĩnh vực từng là thế mạnh của Bangkok",
-   "u": "https://cafef.vn/bao-thai-lan-thua-nhan-viet-nam-da-vuot-thai-lan-trong-linh-vuc-tung-la-the-manh-cua-bangkok-18826123013000011.chn"
   }
  ],
  "hh": {
-  "brent": -12.2,
-  "brent_px": 87.34,
-  "gas": -2.5,
-  "gas_px": 2.77,
+  "brent": -12.4,
+  "brent_px": 87.17,
+  "gas": -2.9,
+  "gas_px": 2.757,
   "act": [
    "Nhựa"
   ],
@@ -493,10 +493,10 @@
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
   "Tin đầu tư công / hạ tầng (10 bài, vd: “Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Tin fdi / khu công nghiệp (2 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -12,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -12,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
@@ -529,9 +529,9 @@
   },
   {
    "th": "FDI / khu công nghiệp",
-   "n": 2,
-   "ex": "Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô hơn 384ha, nằm tại tỉnh rộng thứ hai Việt Nam",
-   "u": "https://cafef.vn/chinh-thuc-khoi-cong-du-an-khu-cong-nghiep-hon-4350-ty-dong-quy-mo-hon-384ha-nam-tai-tinh-rong-thu-hai-viet-nam-188261229152413487.chn",
+   "n": 3,
+   "ex": "Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 triệu tỷ đồng",
+   "u": "https://cafef.vn/ky-luc-2026-von-fdi-cao-nhat-17-nam-thu-ngan-sach-lan-dau-vuot-3-trieu-ty-dong-188261231111540208.chn",
    "plus": [
     "Khu công nghiệp"
    ],
