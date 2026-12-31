@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T07:21:47Z",
+ "at": "2026-12-31T07:51:41Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 87.84,
-  "c20": -11.7,
+  "px": 87.72,
+  "c20": -11.9,
   "ma50": false
  },
  "vni": {
@@ -154,6 +154,18 @@
  ],
  "news": [
   {
+   "t": "Chính phủ thông qua hồ sơ Đề án thành lập các phường thuộc 2 tỉnh Cà Mau, Hưng Yên",
+   "u": "https://cafef.vn/chinh-phu-thong-qua-ho-so-de-an-thanh-lap-cac-phuong-thuoc-2-tinh-ca-mau-hung-yen-188261231144507514.chn"
+  },
+  {
+   "t": "Đào đất lấy nước tưới cà phê, người dân Việt Nam phát hiện hiện tượng bất thường, cột khí kèm nước phun cao 15m, chuyên gia lập tức vào cuộc",
+   "u": "https://cafef.vn/dao-dat-lay-nuoc-tuoi-ca-phe-nguoi-dan-viet-nam-phat-hien-hien-tuong-bat-thuong-cot-khi-kem-nuoc-phun-cao-15m-chuyen-gia-lap-tuc-vao-cuoc-188261231111152147.chn"
+  },
+  {
+   "t": "Hướng dẫn khấu trừ thuế khi trả lương cho lao động đã nghỉ việc",
+   "u": "https://cafef.vn/huong-dan-khau-tru-thue-khi-tra-luong-cho-lao-dong-da-nghi-viec-188261231141831329.chn"
+  },
+  {
    "t": "Hà Nội điều chỉnh mức đóng bảo hiểm xã hội từ ngày 1-1-2027",
    "u": "https://cafef.vn/ha-noi-dieu-chinh-muc-dong-bao-hiem-xa-hoi-tu-ngay-1-1-2027-188261231132929541.chn"
   },
@@ -176,10 +188,6 @@
   {
    "t": "Ngày mai (1/1), tất cả người dân và du khách đến TP.HCM được miễn phí hoàn toàn một dịch vụ",
    "u": "https://cafef.vn/ngay-mai-1-1-tat-ca-nguoi-dan-va-du-khach-den-tphcm-duoc-mien-phi-hoan-toan-mot-dich-vu-188261231103533611.chn"
-  },
-  {
-   "t": "Đào đất lấy nước tưới cà phê, người dân Gia Lai phát hiện hiện tượng bất thường, cột khí kèm nước phun cao 15m, chuyên gia lập tức vào cuộc",
-   "u": "https://cafef.vn/dao-dat-lay-nuoc-tuoi-ca-phe-nguoi-dan-gia-lai-phat-hien-hien-tuong-bat-thuong-cot-khi-kem-nuoc-phun-cao-15m-chuyen-gia-lap-tuc-vao-cuoc-188261231111152147.chn"
   },
   {
    "t": "Phát hiện Việt Nam có hầm đặc biệt dài hơn 1.000m nằm sừng sững trên mặt nước, sở hữu nhiều công nghệ hiện đại",
@@ -346,16 +354,16 @@
    "u": "https://cafef.vn/8-ngay-nua-tinh-co-duong-bo-bien-dai-nhat-ca-nuoc-se-khoi-cong-to-hop-nang-luong-cong-nghiep-ca-na-hon-61200-ty-dong-188261229155018063.chn"
   },
   {
-   "t": "Đà Nẵng công bố dự án hơn 9.400 tỷ đồng nối dài đường Nguyễn Sinh Sắc",
-   "u": "https://cafef.vn/da-nang-cong-bo-du-an-hon-9400-ty-dong-noi-dai-duong-nguyen-sinh-sac-18826122915135498.chn"
-  },
-  {
-   "t": "Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô hơn 384ha, nằm tại tỉnh rộng thứ hai Việt Nam",
-   "u": "https://cafef.vn/chinh-thuc-khoi-cong-du-an-khu-cong-nghiep-hon-4350-ty-dong-quy-mo-hon-384ha-nam-tai-tinh-rong-thu-hai-viet-nam-188261229152413487.chn"
+   "t": "Từ con số 0 đến vị trí 13 thế giới: Ukraine khẳng định 'mới là khởi đầu', công bố kế hoạch 2027 đáng chú ý",
+   "u": "https://cafef.vn/tu-con-so-0-den-vi-tri-13-the-gioi-ukraine-khang-dinh-moi-la-khoi-dau-cong-bo-ke-hoach-2027-dang-chu-y-188261231114156447.chn"
   },
   {
    "t": "Trung Quốc chế tạo thành công siêu tuabin điện gió 25 MW, chịu được bão cấp 17, có thể cấp điện cho 30.000 hộ gia đình",
    "u": "https://cafef.vn/trung-quoc-che-tao-thanh-cong-sieu-tuabin-dien-gio-25-mw-chiu-duoc-bao-cap-17-co-the-cap-dien-cho-30000-ho-gia-dinh-188261231140009129.chn"
+  },
+  {
+   "t": "Thủ đoạn lừa đảo \"tương ớt giấu vàng\" lại xuất hiện, tin lời “bạn mạng” có thể mất sạch tiền tiết kiệm cả đời",
+   "u": "https://cafef.vn/thu-doan-lua-dao-tuong-ot-giau-vang-lai-xuat-hien-tin-loi-ban-mang-co-the-mat-sach-tien-tiet-kiem-ca-doi-188261231115927086.chn"
   },
   {
    "t": "\"Ý trời\" 100 năm trước đã cho người đàn ông này sinh ở Nga chứ không phải đâu khác: Kể từ đó, Nga thành siêu cường",
@@ -464,19 +472,11 @@
   {
    "t": "Huy động gần 9.000 tỷ đồng, trồng 10,000 cây rừng \"trong nhà\", láng giềng Việt Nam phá kỷ lục thế giới với quy mô gấp 4 lần kỷ lục cũ",
    "u": "https://cafef.vn/huy-dong-gan-9000-ty-dong-trong-10000-cay-rung-trong-nha-lang-gieng-viet-nam-pha-ky-luc-the-gioi-voi-quy-mo-gap-4-lan-ky-luc-cu-188261230161959219.chn"
-  },
-  {
-   "t": "Nóng: Elon Musk, Mark Zuckerberg, Sam Altman cùng loạt CEO công nghệ đình đám chuẩn bị điều trần trước Quốc hội Mỹ",
-   "u": "https://cafef.vn/nong-elon-musk-mark-zuckerberg-sam-altman-cung-loat-ceo-cong-nghe-dinh-dam-chuan-bi-dieu-tran-truoc-quoc-hoi-my-188261230141140171.chn"
-  },
-  {
-   "t": "Hai lữ đoàn Nga nay chỉ còn một tiểu đoàn: Na Uy phát hiện điều bất thường sát biên giới NATO",
-   "u": "https://cafef.vn/hai-lu-doan-nga-nay-chi-con-mot-tieu-doan-na-uy-phat-hien-dieu-bat-thuong-sat-bien-gioi-nato-188261230142238293.chn"
   }
  ],
  "hh": {
-  "brent": -11.7,
-  "brent_px": 87.84,
+  "brent": -11.8,
+  "brent_px": 87.77,
   "gas": -4.0,
   "gas_px": 2.726,
   "act": [
@@ -492,11 +492,11 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
   "Tin đầu tư công / hạ tầng (11 bài, vd: “Ba Đình, Hát Môn, Mê Linh, Tiến Thắng là những địa phương có tỷ lệ giả”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin fdi / khu công nghiệp (2 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -11,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -11,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
@@ -514,7 +514,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 3,
+   "n": 2,
    "ex": "Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới?",
    "u": "https://cafef.vn/my-iran-nam-2027-doi-dau-keo-dai-hay-nguy-co-bung-phat-xung-dot-moi-188261231095217785.chn",
    "plus": [
@@ -529,7 +529,7 @@
   },
   {
    "th": "FDI / khu công nghiệp",
-   "n": 3,
+   "n": 2,
    "ex": "Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 triệu tỷ đồng",
    "u": "https://cafef.vn/ky-luc-2026-von-fdi-cao-nhat-17-nam-thu-ngan-sach-lan-dau-vuot-3-trieu-ty-dong-188261231111540208.chn",
    "plus": [
