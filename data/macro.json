@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T12:46:12Z",
+ "at": "2026-12-31T13:55:40Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 89.1,
-  "c20": -10.5,
+  "px": 88.89,
+  "c20": -10.7,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,22 @@
    "u": "https://cafef.vn/ba-du-an-doan-tuyen-vanh-dai-25-no-luc-ve-dich-188261230105515411.chn"
   },
   {
+   "t": "Doanh số bán nhà èo uột, 'ông lớn' bất động sản tạm dừng thanh toán nợ nước ngoài hơn 12 tỷ USD",
+   "u": "https://cafef.vn/doanh-so-ban-nha-eo-uot-ong-lon-bat-dong-san-tam-dung-thanh-toan-no-nuoc-ngoai-hon-12-ty-usd-188261231194751618.chn"
+  },
+  {
+   "t": "Xe du lịch lao xuống vực sâu, 23 người tử vong",
+   "u": "https://cafef.vn/xe-du-lich-lao-xuong-vuc-sau-23-nguoi-tu-vong-188261231184649037.chn"
+  },
+  {
+   "t": "Nga củng cố vị thế toàn cầu với vai trò trung tâm của thế giới đa cực",
+   "u": "https://cafef.vn/nga-cung-co-vi-the-toan-cau-voi-vai-tro-trung-tam-cua-the-gioi-da-cuc-188261231184529317.chn"
+  },
+  {
+   "t": "Cô gái lấy cụ ông 71 tuổi khuyết tật trí tuệ, tiêu sạch 8 tỷ của ông trong 2 năm",
+   "u": "https://cafef.vn/co-gai-lay-cu-ong-71-tuoi-khuyet-tat-tri-tue-tieu-sach-8-ty-cua-ong-trong-2-nam-188261231184236006.chn"
+  },
+  {
    "t": "Nơi đầu tiên trên thế giới bước sang năm mới 2027",
    "u": "https://cafef.vn/noi-dau-tien-tren-the-gioi-buoc-sang-nam-moi-2027-188261231183321124.chn"
   },
@@ -456,29 +472,13 @@
   {
    "t": "Phía sau clip nữ nhân viên nghi bị 'phạt đứng' giữa trời 4°C vì 2 lỗi nấu đùi gà: Bài học xử lý khủng hoảng của chuỗi cơm trộn 1.900 cửa hàng",
    "u": "https://cafef.vn/phia-sau-clip-nu-nhan-vien-nghi-bi-phat-dung-giua-troi-4c-vi-2-loi-nau-dui-ga-bai-hoc-xu-ly-khung-hoang-cua-chuoi-com-tron-1900-cua-hang-188261230214041921.chn"
-  },
-  {
-   "t": "Chuẩn bị khai trương sân vận động 70.000 chỗ ngồi giữa năm 2027: Hồi sinh sau nhiều năm trì hoãn nhờ gói vốn 8.900 tỷ đồng",
-   "u": "https://cafef.vn/chuan-bi-khai-truong-san-van-dong-70000-cho-ngoi-giua-nam-2027-hoi-sinh-sau-nhieu-nam-tri-hoan-nho-goi-von-8900-ty-dong-188261230213747349.chn"
-  },
-  {
-   "t": "Nóng: Gần 17.000 hồ sơ xét nghiệm HIV bị rao bán trên mạng đen, tin tặc gửi tối hậu thư đòi tiền chuộc",
-   "u": "https://cafef.vn/nong-gan-17000-ho-so-xet-nghiem-hiv-bi-rao-ban-tren-mang-den-tin-tac-gui-toi-hau-thu-doi-tien-chuoc-188261230213557394.chn"
-  },
-  {
-   "t": "Ấn Độ nói gì trước thông tin muốn bán bớt phi đội Su-30MKI?",
-   "u": "https://cafef.vn/an-do-noi-gi-truoc-thong-tin-muon-ban-bot-phi-doi-su-30mki-188261230192450957.chn"
-  },
-  {
-   "t": "Chủ hãng sữa Enfamil chi 425 triệu USD dàn xếp các vụ kiện tại Mỹ",
-   "u": "https://cafef.vn/chu-hang-sua-enfamil-chi-425-trieu-usd-dan-xep-cac-vu-kien-tai-my-188261230191751416.chn"
   }
  ],
  "hh": {
-  "brent": -10.5,
-  "brent_px": 89.1,
-  "gas": -4.5,
-  "gas_px": 2.713,
+  "brent": -10.7,
+  "brent_px": 88.89,
+  "gas": -6.9,
+  "gas_px": 2.645,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
