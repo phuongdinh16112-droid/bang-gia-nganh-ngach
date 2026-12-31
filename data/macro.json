@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T14:49:45Z",
+ "at": "2026-12-31T15:43:31Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 89.38,
-  "c20": -10.2,
+  "px": 90.0,
+  "c20": -9.6,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/ba-du-an-doan-tuyen-vanh-dai-25-no-luc-ve-dich-188261230105515411.chn"
   },
   {
+   "t": "Video lở tuyết kinh hoàng tại Ấn Độ, hàng chục người nghi thiệt mạng",
+   "u": "https://cafef.vn/video-lo-tuyet-kinh-hoang-tai-an-do-hang-chuc-nguoi-nghi-thiet-mang-188261231205732663.chn"
+  },
+  {
    "t": "Chốt năm 2026, Nga tạo bước nhảy vọt hiếm có trong lịch sử: Nắm công nghệ chỉ 8 nước sở hữu",
    "u": "https://cafef.vn/chot-nam-2026-nga-tao-buoc-nhay-vot-hiem-co-trong-lich-su-nam-cong-nghe-chi-8-nuoc-so-huu-188261231185031403.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Khoan 4 giếng thăm dò, phát hiện mỏ dầu 4 tỷ thùng ở giữa khu đất rộng 8.773 km2",
    "u": "https://cafef.vn/khoan-4-gieng-tham-do-phat-hien-mo-dau-4-ty-thung-o-giua-khu-dat-rong-8773-km2-188261231002801334.chn"
-  },
-  {
-   "t": "Bão cuốn nhà 2 tầng trôi dạt đến sát đường băng sân bay quốc tế ở Mỹ",
-   "u": "https://cafef.vn/bao-cuon-nha-2-tang-troi-dat-den-sat-duong-bang-san-bay-quoc-te-o-my-188261231070627711.chn"
   }
  ],
  "hh": {
-  "brent": -10.2,
-  "brent_px": 89.38,
-  "gas": -6.3,
-  "gas_px": 2.662,
+  "brent": -9.6,
+  "brent_px": 89.97,
+  "gas": -6.0,
+  "gas_px": 2.67,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -10,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -9,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [

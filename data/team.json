@@ -1,5 +1,5 @@
 {
-"at": "2026-12-31T14:50:26Z",
+"at": "2026-12-31T15:44:24Z",
 "s": {
 "gia": {
 "at": "2026-12-31T08:05:07Z",
@@ -10,7 +10,7 @@
 "n": "111 mã"
 },
 "tin": {
-"at": "2026-12-31T14:48:13Z",
+"at": "2026-12-31T15:42:40Z",
 "n": "30 tin 24 giờ · 30 mã có tin đáng chú ý"
 },
 "san": {
@@ -22,7 +22,7 @@
 "n": "mổ xẻ 164 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-31T14:50:26Z",
+"at": "2026-12-31T15:44:24Z",
 "n": "Phòng Tin, 2 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -30,21 +30,21 @@
 "n": "587 mã đã soát, 414 mã có cờ"
 },
 "sig": {
-"at": "2026-12-31T14:49:45Z",
+"at": "2026-12-31T15:43:31Z",
 "n": "32 mã sắp GDKHQ đang theo dõi"
 },
 "vm": {
-"at": "2026-12-31T14:49:45Z",
-"n": "Brent 89.38 USD · VN-Index dưới MA50"
+"at": "2026-12-31T15:43:31Z",
+"n": "Brent 90.0 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-31T14:50:26Z",
+"at": "2026-12-31T15:44:24Z",
 "n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-31T14:50:26Z",
+"at": "2026-12-31T15:44:24Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
