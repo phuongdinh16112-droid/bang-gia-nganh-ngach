@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-30",
- "at": "2026-12-30T15:45:57Z",
+ "asof": "2026-12-31",
+ "at": "2026-12-31T00:00:03Z",
  "brent": {
-  "d": "2026-12-30",
-  "px": 84.97,
-  "c20": -16.5,
+  "d": "2026-12-31",
+  "px": 85.51,
+  "c20": -14.1,
   "ma50": false
  },
  "vni": {
@@ -134,7 +134,7 @@
   }
  ],
  "pp2": {
-  "reb": "2026-12-24",
+  "reb": "2026-12-25",
   "act": false,
   "ok": false,
   "next_in": 2,
@@ -354,6 +354,18 @@
    "u": "https://cafef.vn/tong-bi-thu-chu-tich-nuoc-chu-tri-buoi-lam-viec-ve-xay-dung-de-an-chien-luoc-tu-chu-quoc-gia-188261228191620796.chn"
   },
   {
+   "t": "Phía sau clip nữ nhân viên nghi bị 'phạt đứng' giữa trời 4°C vì 2 lỗi nấu đùi gà: Bài học xử lý khủng hoảng của chuỗi cơm trộn 1.900 cửa hàng",
+   "u": "https://cafef.vn/phia-sau-clip-nu-nhan-vien-nghi-bi-phat-dung-giua-troi-4c-vi-2-loi-nau-dui-ga-bai-hoc-xu-ly-khung-hoang-cua-chuoi-com-tron-1900-cua-hang-188261230214041921.chn"
+  },
+  {
+   "t": "Chuẩn bị khai trương sân vận động 70.000 chỗ ngồi giữa năm 2027: Hồi sinh sau nhiều năm trì hoãn nhờ gói vốn 8.900 tỷ đồng",
+   "u": "https://cafef.vn/chuan-bi-khai-truong-san-van-dong-70000-cho-ngoi-giua-nam-2027-hoi-sinh-sau-nhieu-nam-tri-hoan-nho-goi-von-8900-ty-dong-188261230213747349.chn"
+  },
+  {
+   "t": "Nóng: Gần 17.000 hồ sơ xét nghiệm HIV bị rao bán trên mạng đen, tin tặc gửi tối hậu thư đòi tiền chuộc",
+   "u": "https://cafef.vn/nong-gan-17000-ho-so-xet-nghiem-hiv-bi-rao-ban-tren-mang-den-tin-tac-gui-toi-hau-thu-doi-tien-chuoc-188261230213557394.chn"
+  },
+  {
    "t": "Ấn Độ nói gì trước thông tin muốn bán bớt phi đội Su-30MKI?",
    "u": "https://cafef.vn/an-do-noi-gi-truoc-thong-tin-muon-ban-bot-phi-doi-su-30mki-188261230192450957.chn"
   },
@@ -460,25 +472,13 @@
   {
    "t": "TST: Hàng ngàn binh sĩ áp sát Nga, Litva mở màn – Giấc mơ của ông Zelensky \"bất ngờ thành hiện thực\"",
    "u": "https://cafef.vn/tst-hang-ngan-binh-si-ap-sat-nga-litva-mo-man-giac-mo-cua-ong-zelensky-bat-ngo-thanh-hien-thuc-18826123009405399.chn"
-  },
-  {
-   "t": "138 tài khoản ngân hàng bị \"bốc hơi\" gần 4,6 tỷ đồng, nhà băng phải ngắt dịch vụ khẩn",
-   "u": "https://cafef.vn/138-tai-khoan-ngan-hang-bi-boc-hoi-gan-46-ty-dong-nha-bang-phai-ngat-dich-vu-khan-188261230072845946.chn"
-  },
-  {
-   "t": "Nga tuyên bố đang thử nghiệm tiêm kích tàng hình Su-57D thế hệ mới, có thể trở thành sở chỉ huy trên không",
-   "u": "https://cafef.vn/nga-tuyen-bo-dang-thu-nghiem-tiem-kich-tang-hinh-su-57d-the-he-moi-co-the-tro-thanh-so-chi-huy-tren-khong-188261230000514263.chn"
-  },
-  {
-   "t": "Nigeria: Tai nạn xe tải thảm khốc và rơi máy bay trong cùng một ngày, hơn 100 người thương vong",
-   "u": "https://cafef.vn/nigeria-tai-nan-xe-tai-tham-khoc-va-roi-may-bay-trong-cung-mot-ngay-hon-100-nguoi-thuong-vong-188261230072707895.chn"
   }
  ],
  "hh": {
-  "brent": -16.5,
-  "brent_px": 84.97,
-  "gas": -11.6,
-  "gas_px": 2.741,
+  "brent": -14.1,
+  "brent_px": 85.51,
+  "gas": -2.6,
+  "gas_px": 2.766,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (2 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (2 bài, vd: “Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Brent -16,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -14,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
