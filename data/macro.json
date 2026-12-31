@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T01:48:06Z",
+ "at": "2026-12-31T02:15:12Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 86.64,
+  "px": 86.73,
   "c20": -12.9,
   "ma50": false
  },
@@ -153,6 +153,18 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Cá nhân, hộ kinh doanh nợ thuế dưới 50 triệu được gỡ tạm hoãn xuất cảnh",
+   "u": "https://cafef.vn/ca-nhan-ho-kinh-doanh-no-thue-duoi-50-trieu-duoc-go-tam-hoan-xuat-canh-188261231085909105.chn"
+  },
+  {
+   "t": "Chính thức từ ngày mai (1/1/2027), mức đóng BHXH, BHYT của tất cả người lao động trên cả nước sẽ có thay đổi quan trọng",
+   "u": "https://cafef.vn/chinh-thuc-tu-ngay-mai-1-1-2027-muc-dong-bhxh-bhyt-cua-tat-ca-nguoi-lao-dong-se-co-thay-doi-quan-trong-188261231085558059.chn"
+  },
+  {
+   "t": "Ô tô điện \"made in Vietnam\", nội địa hóa 90% tiếp tục đón tin vui lớn",
+   "u": "https://cafef.vn/o-to-dien-made-in-vietnam-noi-dia-hoa-90-tiep-tuc-don-tin-vui-lon-188261231075719983.chn"
+  },
   {
    "t": "Hộ kinh doanh có doanh thu dưới 10 tỷ đồng: Cách nhận giảm 30% thuế năm 2026",
    "u": "https://cafef.vn/ho-kinh-doanh-co-doanh-thu-duoi-10-ty-dong-cach-nhan-giam-30-thue-nam-2026-188261231072711158.chn"
@@ -342,16 +354,8 @@
    "u": "https://cafef.vn/phat-trien-thanh-pho-can-tho-theo-6-phan-vung-18826122909304681.chn"
   },
   {
-   "t": "Hà Nội thi công mở rộng Quốc lộ 1A xuyên Tết",
-   "u": "https://cafef.vn/ha-noi-thi-cong-mo-rong-quoc-lo-1a-xuyen-tet-188261229090355307.chn"
-  },
-  {
-   "t": "Nghiên cứu thành lập trung tâm trí tuệ nhân tạo của Quốc hội theo mô hình kiềng 3 chân",
-   "u": "https://cafef.vn/nghien-cuu-thanh-lap-trung-tam-tri-tue-nhan-tao-cua-quoc-hoi-theo-mo-hinh-kieng-3-chan-1882612290559176.chn"
-  },
-  {
-   "t": "Công an kiểm tra 2.100 cán bộ, công nhân, người lao động ngay tại nơi làm việc",
-   "u": "https://cafef.vn/cong-an-kiem-tra-2100-can-bo-cong-nhan-nguoi-lao-dong-ngay-tai-noi-lam-viec-188261228161256359.chn"
+   "t": "Khoan 4 giếng thăm dò, phát hiện mỏ dầu 4 tỷ thùng ở giữa khu đất rộng 8.773 km2",
+   "u": "https://cafef.vn/khoan-4-gieng-tham-do-phat-hien-mo-dau-4-ty-thung-o-giua-khu-dat-rong-8773-km2-188261231002801334.chn"
   },
   {
    "t": "Bão cuốn nhà 2 tầng trôi dạt đến sát đường băng sân bay quốc tế ở Mỹ",
@@ -468,15 +472,11 @@
   {
    "t": "Hội đồng Bảo an đồng loạt phản đối hành động quân sự của Mỹ tại Cuba",
    "u": "https://cafef.vn/hoi-dong-bao-an-dong-loat-phan-doi-hanh-dong-quan-su-cua-my-tai-cuba-188261230092019335.chn"
-  },
-  {
-   "t": "Chuyên gia đánh giá tài sản này có cơ hội tăng hơn 20% trong năm 2027",
-   "u": "https://cafef.vn/chuyen-gia-danh-gia-tai-san-nay-co-co-hoi-tang-hon-20-trong-nam-2027-188261230100735701.chn"
   }
  ],
  "hh": {
-  "brent": -13.1,
-  "brent_px": 86.53,
+  "brent": -12.8,
+  "brent_px": 86.76,
   "gas": -2.3,
   "gas_px": 2.774,
   "act": [
@@ -492,7 +492,7 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
   "Tin đầu tư công / hạ tầng (9 bài, vd: “Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì ngư”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (2 bài, vd: “Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
@@ -514,7 +514,7 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 3,
+   "n": 2,
    "ex": "Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức",
    "u": "https://cafef.vn/cuu-thu-tuong-israel-netanyahu-chua-roi-nha-cong-vu-du-da-mat-chuc-188261230072239079.chn",
    "plus": [
