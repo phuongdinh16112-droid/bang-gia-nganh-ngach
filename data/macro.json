@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T05:59:53Z",
+ "at": "2026-12-31T06:26:18Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 87.6,
+  "px": 87.61,
   "c20": -12.0,
   "ma50": false
  },
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/thay-doi-bat-ngo-tai-du-an-giao-thong-hon-6400-ty-dong-188261229135701509.chn"
   },
   {
+   "t": "Nhiều nhà thầu gồm Trung Quốc, Pháp muốn xây đường sắt dài 38 km kết nối với sân bay hơn 12 tỷ USD, rộng gấp gần 6,5 lần Nội Bài",
+   "u": "https://cafef.vn/nhieu-nha-thau-gom-trung-quoc-phap-muon-xay-duong-sat-dai-38-km-ket-noi-voi-san-bay-hon-12-ty-usd-rong-gap-gan-65-lan-noi-bai-188261231121714059.chn"
+  },
+  {
    "t": "Muốn mua hàng của Mỹ, thành viên NATO đưa 'Rồng lửa' S-400 trị giá 2,5 tỷ USD của Nga ra khỏi lãnh thổ: Ai có thể tiếp nhận?",
    "u": "https://cafef.vn/muon-mua-hang-cua-my-thanh-vien-nato-dua-rong-lua-s-400-tri-gia-25-ty-usd-cua-nga-ra-khoi-lanh-tho-ai-co-the-tiep-nhan-188261231110714186.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Máy bay rơi xuống đất rồi bốc cháy, 4 người thiệt mạng",
    "u": "https://cafef.vn/may-bay-roi-xuong-dat-roi-boc-chay-4-nguoi-thiet-mang-188261230140209572.chn"
-  },
-  {
-   "t": "Giá dầu Nga đang thấp khó tin",
-   "u": "https://cafef.vn/gia-dau-nga-dang-thap-kho-tin-188261230133303877.chn"
   }
  ],
  "hh": {
   "brent": -12.0,
-  "brent_px": 87.6,
-  "gas": -3.1,
-  "gas_px": 2.752,
+  "brent_px": 87.61,
+  "gas": -3.5,
+  "gas_px": 2.74,
   "act": [
    "Nhựa"
   ],
@@ -491,7 +491,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (10 bài, vd: “Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (11 bài, vd: “Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
@@ -502,7 +502,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 10,
+   "n": 11,
    "ex": "Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc",
    "u": "https://cafef.vn/vinh-long-duyet-gan-43000-ty-dau-tu-cao-toc-188261231085440941.chn",
    "plus": [
