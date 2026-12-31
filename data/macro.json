@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T06:26:18Z",
+ "at": "2026-12-31T06:53:50Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 87.61,
-  "c20": -12.0,
+  "px": 87.82,
+  "c20": -11.8,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,14 @@
   "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
  ],
  "news": [
+  {
+   "t": "Tăng trưởng GDP Việt Nam lọt nhóm dẫn đầu thế giới trong 2026, chuyên gia dự báo thời điểm quy mô GDP vượt 1.000 tỷ USD, lọt TOP 25 thế giới, vượt Thái Lan, Singapore, Malaysia",
+   "u": "https://cafef.vn/tang-truong-gdp-viet-nam-lot-nhom-dan-dau-the-gioi-trong-2026-chuyen-gia-du-bao-thoi-diem-quy-mo-gdp-vuot-1000-ty-usd-lot-top-25-the-gioi-vuot-thai-lan-singapore-malaysia-188261231133251445.chn"
+  },
+  {
+   "t": "Ba Đình, Hát Môn, Mê Linh, Tiến Thắng là những địa phương có tỷ lệ giải ngân vốn đầu tư công cao nhất",
+   "u": "https://cafef.vn/ba-dinh-hat-mon-me-linh-tien-thang-la-nhung-dia-phuong-co-ty-le-giai-ngan-von-dau-tu-cong-cao-nhat-188261231133040142.chn"
+  },
   {
    "t": "Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 triệu tỷ đồng",
    "u": "https://cafef.vn/ky-luc-2026-von-fdi-cao-nhat-17-nam-thu-ngan-sach-lan-dau-vuot-3-trieu-ty-dong-188261231111540208.chn"
@@ -346,12 +354,8 @@
    "u": "https://cafef.vn/tin-vui-tu-1-1-2027-mot-thanh-pho-truc-thuoc-trung-uong-se-ho-tro-bang-tien-len-den-3-trieu-dong-nguoi-thang-cho-nhung-nguoi-lao-dong-thuoc-truong-hop-sau-188261229154455995.chn"
   },
   {
-   "t": "Thu từ du lịch hơn 36.000 tỷ đồng, một tỉnh có hai sân bay vừa gửi lời mời tới hãng hàng không của Sun Group",
-   "u": "https://cafef.vn/thu-tu-du-lich-hon-36000-ty-dong-mot-tinh-co-hai-san-bay-vua-gui-loi-moi-toi-hang-hang-khong-cua-sun-group-188261229141631455.chn"
-  },
-  {
-   "t": "Thay đổi bất ngờ tại dự án giao thông hơn 6.400 tỷ đồng",
-   "u": "https://cafef.vn/thay-doi-bat-ngo-tai-du-an-giao-thong-hon-6400-ty-dong-188261229135701509.chn"
+   "t": "\"Ý trời\" 100 năm trước đã cho người đàn ông này sinh ở Nga chứ không phải đâu khác: Kể từ đó, Nga thành siêu cường",
+   "u": "https://cafef.vn/y-troi-100-nam-truoc-da-cho-nguoi-dan-ong-nay-sinh-o-nga-chu-khong-phai-dau-khac-ke-tu-do-nga-thanh-sieu-cuong-188261231133025041.chn"
   },
   {
    "t": "Nhiều nhà thầu gồm Trung Quốc, Pháp muốn xây đường sắt dài 38 km kết nối với sân bay hơn 12 tỷ USD, rộng gấp gần 6,5 lần Nội Bài",
@@ -468,17 +472,13 @@
   {
    "t": "Khoảnh khắc người phụ nữ hoảng loạn tháo chạy khi tòa nhà 16 tầng bất ngờ đổ sập",
    "u": "https://cafef.vn/khoanh-khac-nguoi-phu-nu-hoang-loan-thao-chay-khi-toa-nha-16-tang-bat-ngo-do-sap-188261230143052551.chn"
-  },
-  {
-   "t": "Máy bay rơi xuống đất rồi bốc cháy, 4 người thiệt mạng",
-   "u": "https://cafef.vn/may-bay-roi-xuong-dat-roi-boc-chay-4-nguoi-thiet-mang-188261230140209572.chn"
   }
  ],
  "hh": {
-  "brent": -12.0,
-  "brent_px": 87.61,
-  "gas": -3.5,
-  "gas_px": 2.74,
+  "brent": -11.8,
+  "brent_px": 87.82,
+  "gas": -4.4,
+  "gas_px": 2.716,
   "act": [
    "Nhựa"
   ],
@@ -491,20 +491,20 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (11 bài, vd: “Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (11 bài, vd: “Ba Đình, Hát Môn, Mê Linh, Tiến Thắng là những địa phương có tỷ lệ giả”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -12,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -11,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
    "n": 11,
-   "ex": "Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc",
-   "u": "https://cafef.vn/vinh-long-duyet-gan-43000-ty-dau-tu-cao-toc-188261231085440941.chn",
+   "ex": "Ba Đình, Hát Môn, Mê Linh, Tiến Thắng là những địa phương có tỷ lệ giải ngân vốn đầu tư công cao nhất",
+   "u": "https://cafef.vn/ba-dinh-hat-mon-me-linh-tien-thang-la-nhung-dia-phuong-co-ty-le-giai-ngan-von-dau-tu-cong-cao-nhat-188261231133040142.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
