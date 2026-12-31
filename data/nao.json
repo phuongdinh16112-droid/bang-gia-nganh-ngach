@@ -11,7 +11,7 @@
    "ok": false,
    "ly": "Điện lãi mạnh, mảng rác chưa chắc",
    "st": "canh",
-   "last": "2026-12-30",
+   "last": "2026-12-31",
    "sua": "29/12, trước khi khớp: chuyển sang chờ báo cáo quý 4. Xác suất 28% lấy từ cách đếm có lợi; đếm theo lần chỉ 21%. Nửa đầu năm 70% phần lãi gộp tăng thêm là từ điện, không phải rác. 30/12: thêm điều kiện, quý 4 phải nói rõ 696,5 tỷ tài sản ngắn hạn khác là gì, không rõ thì bỏ",
    "p0": 37.8,
    "w": 5,
@@ -22,8 +22,8 @@
    "xn": 22,
    "xl": "Đếm theo lần 21%, thấp hơn mức nền 23%",
    "lc": [
-    "2026-12-30",
-    39.5
+    "2026-12-31",
+    38.9
    ],
    "cho": "chờ lãi quý 4"
   },
@@ -39,7 +39,7 @@
    "cho": "giá về quanh 13,9",
    "ly": "Đã duyệt chia tiền 3.802đ",
    "st": "canh",
-   "last": "2026-12-30",
+   "last": "2026-12-31",
    "p0": 15.3,
    "w": 5,
    "xs": [
@@ -49,8 +49,8 @@
    "xn": 36,
    "xl": "Đại hội duyệt đúng như trình, không có gì mới, giữ mức nền",
    "lc": [
-    "2026-12-30",
-    14.75
+    "2026-12-31",
+    15.05
    ],
    "sua": "29/12, trước khi khớp: đại hội 29/12 thông qua 3.802,24đ tiền mặt, chưa có ngày chốt. Hạ vùng mua từ 14,0–14,2 xuống 13,5–13,9 vì 14,2 phải đúng 41% mới hoà vốn"
   },
@@ -65,7 +65,7 @@
    "ok": false,
    "ly": "Rẻ nhất từ 2020, bán hàng vẫn tăng 27%",
    "st": "canh",
-   "last": "2026-12-30",
+   "last": "2026-12-31",
    "p0": 64,
    "w": 5,
    "xs": [
@@ -77,8 +77,8 @@
    "cho": "chờ lãi quý 4",
    "sua": "29/12, trước khi khớp: phải đúng 40% số lần mới hoà vốn mà chỉ tin 35%, nên chờ báo cáo quý 4",
    "lc": [
-    "2026-12-30",
-    65.3
+    "2026-12-31",
+    65.2
    ]
   },
   {
@@ -92,7 +92,7 @@
    "ok": false,
    "ly": "Bán đá lãi kỷ lục, vừa trúng mỏ mới",
    "st": "canh",
-   "last": "2026-12-30",
+   "last": "2026-12-31",
    "p0": 41,
    "w": 5,
    "xs": [
@@ -104,8 +104,8 @@
    "xn": 22,
    "xl": "Dính kiểu rẻ lúc lãi đỉnh",
    "lc": [
-    "2026-12-30",
-    38.75
+    "2026-12-31",
+    39.7
    ]
   }
  ],

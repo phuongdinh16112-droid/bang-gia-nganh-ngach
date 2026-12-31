@@ -1,34 +1,34 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T07:51:41Z",
+ "at": "2026-12-31T08:39:41Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 87.72,
-  "c20": -11.9,
+  "px": 88.44,
+  "c20": -11.1,
   "ma50": false
  },
  "vni": {
-  "d": "2026-12-30",
-  "px": 1574.46,
-  "c20": -5.7,
-  "ma50": 1682.7,
+  "d": "2026-12-31",
+  "px": 1579.95,
+  "c20": -4.2,
+  "ma50": 1679.5,
   "up": false
  },
  "groups": [
   {
    "g": "Than",
-   "r10": 11.0,
+   "r10": 10.5,
+   "n": 2
+  },
+  {
+   "g": "Đường mía",
+   "r10": 0.5,
    "n": 2
   },
   {
    "g": "Nhựa",
-   "r10": 0.1,
+   "r10": 0.2,
    "n": 6
-  },
-  {
-   "g": "Đường mía",
-   "r10": -0.7,
-   "n": 2
   },
   {
    "g": "Điện tái tạo & thủy điện",
@@ -37,100 +37,100 @@
   },
   {
    "g": "Vận tải biển",
-   "r10": -3.3,
+   "r10": -3.6,
    "n": 4
   },
   {
    "g": "Chăn nuôi",
-   "r10": -5.2,
+   "r10": -4.1,
    "n": 4
   },
   {
    "g": "Khu công nghiệp",
-   "r10": -6.8,
-   "n": 6
-  },
-  {
-   "g": "Đá & VLXD",
-   "r10": -7.3,
+   "r10": -6.3,
    "n": 6
   },
   {
    "g": "Dệt may & sợi",
-   "r10": -8.5,
+   "r10": -6.4,
    "n": 4
   },
   {
    "g": "Cảng biển",
-   "r10": -8.8,
+   "r10": -6.6,
+   "n": 6
+  },
+  {
+   "g": "Đá & VLXD",
+   "r10": -7.2,
    "n": 6
   },
   {
    "g": "Dầu khí",
-   "r10": -9.5,
+   "r10": -9.9,
    "n": 6
   },
   {
    "g": "Dịch vụ hàng không",
-   "r10": -9.8,
+   "r10": -9.9,
    "n": 2
   },
   {
-   "g": "Phân bón & hóa chất",
-   "r10": -10.0,
-   "n": 8
+   "g": "Thủy sản",
+   "r10": -10.7,
+   "n": 3
   },
   {
    "g": "Cao su tự nhiên",
-   "r10": -10.7,
+   "r10": -11.8,
    "n": 6
   },
   {
-   "g": "Thủy sản",
-   "r10": -11.5,
-   "n": 3
+   "g": "Phân bón & hóa chất",
+   "r10": -13.1,
+   "n": 8
   }
  ],
  "top": [
   {
    "s": "VCP",
    "g": "Điện tái tạo & thủy điện",
-   "r20": 36.2,
-   "liq": 7.8,
+   "r20": 36.5,
+   "liq": 7.9,
    "ma20": true,
-   "px": 39500.0
+   "px": 38900.0
   },
   {
    "s": "TMB",
    "g": "Than",
-   "r20": 20.3,
-   "liq": 1.4,
+   "r20": 27.7,
+   "liq": 1.5,
    "ma20": true,
-   "px": 23000.0
+   "px": 23750.0
   },
   {
    "s": "VTZ",
    "g": "Nhựa",
-   "r20": 9.0,
-   "liq": 11.0,
+   "r20": 9.3,
+   "liq": 11.5,
    "ma20": true,
-   "px": 20150.0
+   "px": 20300.0
   },
   {
    "s": "HAH",
    "g": "Vận tải biển",
-   "r20": 7.1,
-   "liq": 13.5,
+   "r20": 8.8,
+   "liq": 14.5,
    "ma20": true,
-   "px": 47800.0
+   "px": 48000.0
   },
   {
-   "s": "QNS",
-   "g": "Đường mía",
-   "r20": 3.3,
-   "liq": 5.3,
+   "s": "NTP",
+   "g": "Nhựa",
+   "r20": 5.3,
+   "liq": 7.7,
    "ma20": true,
-   "px": 49800.0
+   "px": 51100.0
   }
  ],
  "pp2": {
@@ -153,6 +153,18 @@
   "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
  ],
  "news": [
+  {
+   "t": "Làm thế nào để tham gia bảo hiểm hưu trí bổ sung?",
+   "u": "https://cafef.vn/lam-the-nao-de-tham-gia-bao-hiem-huu-tri-bo-sung-188261231152510361.chn"
+  },
+  {
+   "t": "Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027",
+   "u": "https://cafef.vn/hai-san-bay-lon-nhat-nuoc-tang-toc-chuan-bi-don-cao-diem-tet-2027-18826123114071339.chn"
+  },
+  {
+   "t": "Áp dụng lại mức thuế VAT 10%, giá xăng dầu tăng mạnh?",
+   "u": "https://cafef.vn/ap-dung-lai-muc-thue-vat-10-gia-xang-dau-tang-manh-188261231141942159.chn"
+  },
   {
    "t": "Chính phủ thông qua hồ sơ Đề án thành lập các phường thuộc 2 tỉnh Cà Mau, Hưng Yên",
    "u": "https://cafef.vn/chinh-phu-thong-qua-ho-so-de-an-thanh-lap-cac-phuong-thuoc-2-tinh-ca-mau-hung-yen-188261231144507514.chn"
@@ -342,16 +354,12 @@
    "u": "https://cafef.vn/ha-noi-dat-muc-tieu-cong-nghiep-tang-truong-952-nam-2027-188261230003143778.chn"
   },
   {
-   "t": "Phát triển thành phố Cần Thơ theo 2 cực, 6 phân vùng",
-   "u": "https://cafef.vn/phat-trien-thanh-pho-can-tho-theo-2-cuc-6-phan-vung-188261229160126911.chn"
+   "t": "Kỹ sư Nga phát minh cỗ máy miễn nhiễm bẫy \"răng rồng chống tăng\", được cấp luôn bằng sáng chế",
+   "u": "https://cafef.vn/ky-su-nga-phat-minh-co-may-mien-nhiem-bay-rang-rong-chong-tang-duoc-cap-luon-bang-sang-che-188261231142522473.chn"
   },
   {
-   "t": "Đúng ngày 6/1/2027, siêu dự án năng lượng 57.000 tỷ đồng tại miền Trung Việt Nam sẽ chính thức khởi công",
-   "u": "https://cafef.vn/dung-ngay-6-1-2027-sieu-du-an-nang-luong-57000-ty-dong-tai-mien-trung-viet-nam-se-chinh-thuc-khoi-cong-188261229171941513.chn"
-  },
-  {
-   "t": "8 ngày nữa, tỉnh có đường bờ biển dài nhất cả nước sẽ khởi công tổ hợp năng lượng - công nghiệp Cà Ná hơn 61.200 tỷ đồng",
-   "u": "https://cafef.vn/8-ngay-nua-tinh-co-duong-bo-bien-dai-nhat-ca-nuoc-se-khoi-cong-to-hop-nang-luong-cong-nghiep-ca-na-hon-61200-ty-dong-188261229155018063.chn"
+   "t": "Ecuador: Máy bay quân sự trượt khỏi đường băng, đâm vào nhiều tòa nhà",
+   "u": "https://cafef.vn/ecuador-may-bay-quan-su-truot-khoi-duong-bang-dam-vao-nhieu-toa-nha-188261231134948283.chn"
   },
   {
    "t": "Từ con số 0 đến vị trí 13 thế giới: Ukraine khẳng định 'mới là khởi đầu', công bố kế hoạch 2027 đáng chú ý",
@@ -464,21 +472,13 @@
   {
    "t": "Cựu Thứ trưởng Quốc phòng Nga lĩnh thêm án tù vì nhận hối lộ",
    "u": "https://cafef.vn/cuu-thu-truong-quoc-phong-nga-linh-them-an-tu-vi-nhan-hoi-lo-188261230190734279.chn"
-  },
-  {
-   "t": "Làn sóng kiện tụng sau một năm Mỹ liên tiếp can thiệp quân sự",
-   "u": "https://cafef.vn/lan-song-kien-tung-sau-mot-nam-my-lien-tiep-can-thiep-quan-su-188261230190525192.chn"
-  },
-  {
-   "t": "Huy động gần 9.000 tỷ đồng, trồng 10,000 cây rừng \"trong nhà\", láng giềng Việt Nam phá kỷ lục thế giới với quy mô gấp 4 lần kỷ lục cũ",
-   "u": "https://cafef.vn/huy-dong-gan-9000-ty-dong-trong-10000-cay-rung-trong-nha-lang-gieng-viet-nam-pha-ky-luc-the-gioi-voi-quy-mo-gap-4-lan-ky-luc-cu-188261230161959219.chn"
   }
  ],
  "hh": {
-  "brent": -11.8,
-  "brent_px": 87.77,
-  "gas": -4.0,
-  "gas_px": 2.726,
+  "brent": -11.1,
+  "brent_px": 88.44,
+  "gas": -4.5,
+  "gas_px": 2.712,
   "act": [
    "Nhựa"
   ],
@@ -491,20 +491,20 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (11 bài, vd: “Ba Đình, Hát Môn, Mê Linh, Tiến Thắng là những địa phương có tỷ lệ giả”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (12 bài, vd: “Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -11,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -11,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 11,
-   "ex": "Ba Đình, Hát Môn, Mê Linh, Tiến Thắng là những địa phương có tỷ lệ giải ngân vốn đầu tư công cao nhất",
-   "u": "https://cafef.vn/ba-dinh-hat-mon-me-linh-tien-thang-la-nhung-dia-phuong-co-ty-le-giai-ngan-von-dau-tu-cong-cao-nhat-188261231133040142.chn",
+   "n": 12,
+   "ex": "Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027",
+   "u": "https://cafef.vn/hai-san-bay-lon-nhat-nuoc-tang-toc-chuan-bi-don-cao-diem-tet-2027-18826123114071339.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"

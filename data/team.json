@@ -1,5 +1,5 @@
 {
-"at": "2026-12-31T08:05:07Z",
+"at": "2026-12-31T08:43:53Z",
 "s": {
 "gia": {
 "at": "2026-12-31T08:05:07Z",
@@ -10,19 +10,19 @@
 "n": "111 mã"
 },
 "tin": {
-"at": "2026-12-31T07:50:10Z",
-"n": "14 tin 24 giờ · 29 mã có tin đáng chú ý"
+"at": "2026-12-31T08:38:54Z",
+"n": "16 tin 24 giờ · 29 mã có tin đáng chú ý"
 },
 "san": {
-"at": "2026-12-31T05:58:12Z",
+"at": "2026-12-31T08:17:34Z",
 "n": "1700 mã · 150 văn bản ĐHCĐ/HĐQT 10 ngày · 8 mã có cổ tức/thưởng lớn bất thường · 3 tài liệu cần đọc tay: HDX, LGL, DAD · 30 giao dịch tổ chức/nội bộ"
 },
 "pt": {
-"at": "2026-12-31T05:58:29Z",
-"n": "mổ xẻ 164 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
+"at": "2026-12-31T08:17:53Z",
+"n": "mổ xẻ 165 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-31T08:05:07Z",
+"at": "2026-12-31T08:43:53Z",
 "n": "Phòng Tin, 2 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -30,21 +30,21 @@
 "n": "587 mã đã soát, 414 mã có cờ"
 },
 "sig": {
-"at": "2026-12-31T07:51:41Z",
+"at": "2026-12-31T08:39:41Z",
 "n": "32 mã sắp GDKHQ đang theo dõi"
 },
 "vm": {
-"at": "2026-12-31T07:51:41Z",
-"n": "Brent 87.72 USD · VN-Index dưới MA50"
+"at": "2026-12-31T08:39:41Z",
+"n": "Brent 88.44 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-31T08:05:07Z",
+"at": "2026-12-31T08:43:53Z",
 "n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-31T08:05:07Z",
+"at": "2026-12-31T08:43:53Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
