@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T09:48:15Z",
+ "at": "2026-12-31T10:46:25Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 89.07,
-  "c20": -10.5,
+  "px": 89.3,
+  "c20": -10.3,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,18 @@
   "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
  ],
  "news": [
+  {
+   "t": "Tuyến đường dài hơn 74km kết nối hai đô thị, tổng mức đầu tư trên 20.700 tỷ đồng, được xây dựng tại một tỉnh miền Nam vừa có diễn biến quan trọng",
+   "u": "https://cafef.vn/tuyen-duong-dai-hon-74km-ket-noi-hai-do-thi-tong-muc-dau-tu-tren-20700-ty-dong-duoc-xay-dung-tai-mot-tinh-mien-nam-vua-co-dien-bien-quan-trong-188261231164015904.chn"
+  },
+  {
+   "t": "Quy định mới về sáp nhập, chia tách đơn vị hành chính cấp tỉnh, xã từ 1/1/2027",
+   "u": "https://cafef.vn/quy-dinh-moi-ve-sap-nhap-chia-tach-don-vi-hanh-chinh-cap-tinh-xa-tu-1-1-2027-188261231164834728.chn"
+  },
+  {
+   "t": "Việt Nam đang xây nhà ga rộng hơn 50 sân bóng đá: Cần 33.000 tấn thép, 9.500 tấm kính, đã hoàn thiện 90%",
+   "u": "https://cafef.vn/viet-nam-dang-xay-nha-ga-rong-hon-50-san-bong-da-can-33000-tan-thep-9500-tam-kinh-da-hoan-thien-90-188261231161323736.chn"
+  },
   {
    "t": "Chính thức khởi công cụm dự án truyền tải điện gần 4.200 tỷ đồng tại tỉnh hẹp nhất cả nước, kết nối nhập khẩu điện từ Lào",
    "u": "https://cafef.vn/chinh-thuc-khoi-cong-cum-du-an-truyen-tai-dien-gan-4200-ty-dong-tai-tinh-hep-nhat-ca-nuoc-ket-noi-nhap-khau-dien-tu-lao-188261231153536961.chn"
@@ -342,18 +354,6 @@
    "u": "https://cafef.vn/ba-du-an-doan-tuyen-vanh-dai-25-no-luc-ve-dich-188261230105515411.chn"
   },
   {
-   "t": "Tin vui từ Xây Tết đến với công nhân ngành in, ngành bưu điện…",
-   "u": "https://cafef.vn/tin-vui-tu-xay-tet-den-voi-cong-nhan-nganh-in-nganh-buu-dien-188261230103422046.chn"
-  },
-  {
-   "t": "Nhìn lại nhiều thay đổi lớn về quy định giao thông năm 2026",
-   "u": "https://cafef.vn/nhin-lai-nhieu-thay-doi-lon-ve-quy-dinh-giao-thong-nam-2026-188261230100329705.chn"
-  },
-  {
-   "t": "Giải ngân vốn đầu tư công đạt 93,9% kế hoạch Thủ tướng Chính phủ giao",
-   "u": "https://cafef.vn/giai-ngan-von-dau-tu-cong-dat-939-ke-hoach-thu-tuong-chinh-phu-giao-188261230083138839.chn"
-  },
-  {
    "t": "Ông Trump ký ban hành luật cấm bán ô tô Trung Quốc tại Mỹ",
    "u": "https://cafef.vn/ong-trump-ky-ban-hanh-luat-cam-ban-o-to-trung-quoc-tai-my-188261231153608731.chn"
   },
@@ -475,10 +475,10 @@
   }
  ],
  "hh": {
-  "brent": -10.5,
-  "brent_px": 89.07,
-  "gas": -4.9,
-  "gas_px": 2.702,
+  "brent": -10.2,
+  "brent_px": 89.34,
+  "gas": -4.4,
+  "gas_px": 2.714,
   "act": [
    "Nhựa"
   ],
@@ -491,18 +491,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (12 bài, vd: “Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (11 bài, vd: “Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 12,
+   "n": 11,
    "ex": "Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027",
    "u": "https://cafef.vn/hai-san-bay-lon-nhat-nuoc-tang-toc-chuan-bi-don-cao-diem-tet-2027-18826123114071339.chn",
    "plus": [
