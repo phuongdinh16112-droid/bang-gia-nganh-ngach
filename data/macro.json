@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T05:31:55Z",
+ "at": "2026-12-31T05:59:53Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 87.11,
-  "c20": -12.5,
+  "px": 87.6,
+  "c20": -12.0,
   "ma50": false
  },
  "vni": {
@@ -475,10 +475,10 @@
   }
  ],
  "hh": {
-  "brent": -12.4,
-  "brent_px": 87.17,
-  "gas": -2.9,
-  "gas_px": 2.757,
+  "brent": -12.0,
+  "brent_px": 87.6,
+  "gas": -3.1,
+  "gas_px": 2.752,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -12,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -12,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
