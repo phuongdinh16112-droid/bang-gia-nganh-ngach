@@ -1,8 +1,8 @@
 {
-"at": "2026-12-31T06:00:44Z",
+"at": "2026-12-31T06:02:15Z",
 "s": {
 "gia": {
-"at": "2026-12-31T04:34:30Z",
+"at": "2026-12-31T06:02:13Z",
 "n": "112 mã"
 },
 "nen": {
@@ -14,15 +14,15 @@
 "n": "16 tin 24 giờ · 30 mã có tin đáng chú ý"
 },
 "san": {
-"at": "2026-12-31T04:35:28Z",
+"at": "2026-12-31T05:58:12Z",
 "n": "1700 mã · 150 văn bản ĐHCĐ/HĐQT 10 ngày · 8 mã có cổ tức/thưởng lớn bất thường · 3 tài liệu cần đọc tay: HDX, LGL, DAD · 30 giao dịch tổ chức/nội bộ"
 },
 "pt": {
-"at": "2026-12-31T04:35:39Z",
+"at": "2026-12-31T05:58:29Z",
 "n": "mổ xẻ 164 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-31T06:00:44Z",
+"at": "2026-12-31T06:02:15Z",
 "n": "Phòng Tin, 2 bạn chưa thấy lỗi"
 },
 "loc": {
@@ -38,13 +38,13 @@
 "n": "Brent 87.6 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-31T06:00:44Z",
+"at": "2026-12-31T06:02:15Z",
 "n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-31T06:00:44Z",
+"at": "2026-12-31T06:02:15Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
