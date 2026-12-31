@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T02:47:33Z",
+ "at": "2026-12-31T03:14:32Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 86.95,
+  "px": 86.94,
   "c20": -12.6,
   "ma50": false
  },
@@ -153,6 +153,18 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Nghịch lý ngành cà phê Việt: Nắm nguồn cung lớn nhưng chưa nắm quyền định giá",
+   "u": "https://cafef.vn/nghich-ly-nganh-ca-phe-viet-nam-nguon-cung-lon-nhung-chua-nam-quyen-dinh-gia-188261231101249432.chn"
+  },
+  {
+   "t": "Phát hiện Việt Nam có hầm đặc biệt dài hơn 1.000m nằm sừng sững trên mặt nước, sở hữu nhiều công nghệ hiện đại",
+   "u": "https://cafef.vn/phat-hien-viet-nam-co-ham-dac-biet-dai-hon-1000m-nam-sung-sung-tren-mat-nuoc-so-huu-nhieu-cong-nghe-hien-dai-188261231100411005.chn"
+  },
+  {
+   "t": "250.000 trường hợp nợ thuế được Bộ Công an gỡ tạm hoãn xuất cảnh",
+   "u": "https://cafef.vn/250000-truong-hop-no-thue-duoc-bo-cong-an-go-tam-hoan-xuat-canh-188261231083554278.chn"
+  },
   {
    "t": "Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc",
    "u": "https://cafef.vn/vinh-long-duyet-gan-43000-ty-dau-tu-cao-toc-188261231085440941.chn"
@@ -342,16 +354,12 @@
    "u": "https://cafef.vn/lan-dau-tien-vuot-ca-my-trung-quoc-va-toan-bo-chau-au-viet-nam-thanh-cong-vao-top-3-dan-dau-the-gioi-trong-mot-linh-vuc-dac-biet-188261229111612952.chn"
   },
   {
-   "t": "Đúng 31/12, TP trực thuộc Trung ương thứ 8 của VN sẽ chứng kiến 1 sự kiện đặc biệt, thu hút 30.000 người",
-   "u": "https://cafef.vn/dung-31-12-tp-truc-thuoc-trung-uong-thu-8-cua-vn-se-chung-kien-1-su-kien-dac-biet-thu-hut-30000-nguoi-188261229105415246.chn"
+   "t": "Phát hiện Trung Quốc vận hành xe 4 bánh di chuyển không chạm đất, đạt tốc độ tối đa 200 km/h, có thể chở hơn 2 tấn hàng hoá",
+   "u": "https://cafef.vn/phat-hien-trung-quoc-van-hanh-xe-4-banh-di-chuyen-khong-cham-dat-dat-toc-do-toi-da-200-km-h-co-the-cho-hon-2-tan-hang-hoa-188261231001255789.chn"
   },
   {
-   "t": "Tin vui từ từ 1/1/2027, thêm hai trường hợp sẽ được hỗ trợ tối thiểu 2.000.000 đồng/người: Điều kiện là gì?",
-   "u": "https://cafef.vn/tin-vui-tu-tu-1-1-2027-them-hai-truong-hop-se-duoc-ho-tro-toi-thieu-2000000-dong-nguoi-dieu-kien-la-gi-188261229104429205.chn"
-  },
-  {
-   "t": "Chủ động giữ vững mạch nguồn năng lượng quốc gia",
-   "u": "https://cafef.vn/chu-dong-giu-vung-mach-nguon-nang-luong-quoc-gia-188261229110417108.chn"
+   "t": "Hoãn khởi công sân vận động hơn 1.800 tỷ đồng, công trình 8.000 chỗ không rõ ngày hoàn thành",
+   "u": "https://cafef.vn/hoan-khoi-cong-san-van-dong-hon-1800-ty-dong-cong-trinh-8000-cho-khong-ro-ngay-hoan-thanh-188261231094852377.chn"
   },
   {
    "t": "Đánh giá của CIA gây thêm nghi vấn về cuộc tấn công của Mỹ vào Cuba",
@@ -464,21 +472,13 @@
   {
    "t": "Giục EU giải phóng 284 tỷ USD tài sản Nga bị đóng băng để hỗ trợ Ukraine, một nước châu Âu nhận cảnh báo của Moscow",
    "u": "https://cafef.vn/nga-canh-bao-anh-ve-hau-qua-khong-the-tranh-khoi-neu-tich-thu-tai-san-188261230095702631.chn"
-  },
-  {
-   "t": "AI định hình Phố Wall trong năm 2026",
-   "u": "https://cafef.vn/ai-dinh-hinh-pho-wall-trong-nam-2026-18826123009551306.chn"
-  },
-  {
-   "t": "Tịch thu 219 miếng vàng được một công nhân tìm thấy khi đang đào đất, trị giá lên đến 185 tỷ đồng",
-   "u": "https://cafef.vn/tich-thu-219-mieng-vang-duoc-mot-cong-nhan-tim-thay-khi-dang-dao-dat-tri-gia-len-den-185-ty-dong-188261229233941394.chn"
   }
  ],
  "hh": {
   "brent": -12.6,
-  "brent_px": 86.95,
-  "gas": -2.6,
-  "gas_px": 2.766,
+  "brent_px": 86.94,
+  "gas": -2.7,
+  "gas_px": 2.763,
   "act": [
    "Nhựa"
   ],
