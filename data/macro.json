@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T06:53:50Z",
+ "at": "2026-12-31T07:21:47Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 87.82,
-  "c20": -11.8,
+  "px": 87.84,
+  "c20": -11.7,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,14 @@
   "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
  ],
  "news": [
+  {
+   "t": "Hà Nội điều chỉnh mức đóng bảo hiểm xã hội từ ngày 1-1-2027",
+   "u": "https://cafef.vn/ha-noi-dieu-chinh-muc-dong-bao-hiem-xa-hoi-tu-ngay-1-1-2027-188261231132929541.chn"
+  },
+  {
+   "t": "Từ ngày mai, người lao động hưởng lương 5-7 triệu đồng cần đặc biệt lưu ý quy định mới này",
+   "u": "https://cafef.vn/tu-ngay-mai-nguoi-lao-dong-huong-luong-5-7-trieu-dong-can-dac-biet-luu-y-quy-dinh-moi-nay-188261231134923813.chn"
+  },
   {
    "t": "Tăng trưởng GDP Việt Nam lọt nhóm dẫn đầu thế giới trong 2026, chuyên gia dự báo thời điểm quy mô GDP vượt 1.000 tỷ USD, lọt TOP 25 thế giới, vượt Thái Lan, Singapore, Malaysia",
    "u": "https://cafef.vn/tang-truong-gdp-viet-nam-lot-nhom-dan-dau-the-gioi-trong-2026-chuyen-gia-du-bao-thoi-diem-quy-mo-gdp-vuot-1000-ty-usd-lot-top-25-the-gioi-vuot-thai-lan-singapore-malaysia-188261231133251445.chn"
@@ -346,12 +354,8 @@
    "u": "https://cafef.vn/chinh-thuc-khoi-cong-du-an-khu-cong-nghiep-hon-4350-ty-dong-quy-mo-hon-384ha-nam-tai-tinh-rong-thu-hai-viet-nam-188261229152413487.chn"
   },
   {
-   "t": "Tin vui mới nhất về nút giao 3.000 tỷ đồng 'đẳng cấp' quốc tế, do Vingroup xây dựng đầu tiên ở Việt Nam",
-   "u": "https://cafef.vn/tin-vui-moi-nhat-ve-nut-giao-3000-ty-dong-dang-cap-quoc-te-do-vingroup-xay-dung-dau-tien-o-viet-nam-188261229143159792.chn"
-  },
-  {
-   "t": "Tin vui: Từ 1/1/2027, một thành phố trực thuộc Trung ương sẽ hỗ trợ bằng tiền lên đến 3 triệu đồng/người/tháng cho những người lao động thuộc trường hợp sau",
-   "u": "https://cafef.vn/tin-vui-tu-1-1-2027-mot-thanh-pho-truc-thuoc-trung-uong-se-ho-tro-bang-tien-len-den-3-trieu-dong-nguoi-thang-cho-nhung-nguoi-lao-dong-thuoc-truong-hop-sau-188261229154455995.chn"
+   "t": "Trung Quốc chế tạo thành công siêu tuabin điện gió 25 MW, chịu được bão cấp 17, có thể cấp điện cho 30.000 hộ gia đình",
+   "u": "https://cafef.vn/trung-quoc-che-tao-thanh-cong-sieu-tuabin-dien-gio-25-mw-chiu-duoc-bao-cap-17-co-the-cap-dien-cho-30000-ho-gia-dinh-188261231140009129.chn"
   },
   {
    "t": "\"Ý trời\" 100 năm trước đã cho người đàn ông này sinh ở Nga chứ không phải đâu khác: Kể từ đó, Nga thành siêu cường",
@@ -468,17 +472,13 @@
   {
    "t": "Hai lữ đoàn Nga nay chỉ còn một tiểu đoàn: Na Uy phát hiện điều bất thường sát biên giới NATO",
    "u": "https://cafef.vn/hai-lu-doan-nga-nay-chi-con-mot-tieu-doan-na-uy-phat-hien-dieu-bat-thuong-sat-bien-gioi-nato-188261230142238293.chn"
-  },
-  {
-   "t": "Khoảnh khắc người phụ nữ hoảng loạn tháo chạy khi tòa nhà 16 tầng bất ngờ đổ sập",
-   "u": "https://cafef.vn/khoanh-khac-nguoi-phu-nu-hoang-loan-thao-chay-khi-toa-nha-16-tang-bat-ngo-do-sap-188261230143052551.chn"
   }
  ],
  "hh": {
-  "brent": -11.8,
-  "brent_px": 87.82,
-  "gas": -4.4,
-  "gas_px": 2.716,
+  "brent": -11.7,
+  "brent_px": 87.84,
+  "gas": -4.0,
+  "gas_px": 2.726,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -11,8%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -11,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
@@ -562,6 +562,17 @@
     "Khu công nghiệp"
    ],
    "ch": "USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại"
+  },
+  {
+   "th": "Điện / năng lượng",
+   "n": 1,
+   "ex": "Trung Quốc chế tạo thành công siêu tuabin điện gió 25 MW, chịu được bão cấp 17, có thể cấp điện cho 30.000 hộ gia đình",
+   "u": "https://cafef.vn/trung-quoc-che-tao-thanh-cong-sieu-tuabin-dien-gio-25-mw-chiu-duoc-bao-cap-17-co-the-cap-dien-cho-30000-ho-gia-dinh-188261231140009129.chn",
+   "plus": [
+    "Điện tái tạo & thủy điện"
+   ],
+   "minus": [],
+   "ch": "cơ chế giá điện/DPPA → dòng tiền ổn định hơn cho điện tái tạo; thủy văn thuận lợi (La Nina) → thủy điện lãi lớn trong mùa mưa"
   },
   {
    "th": "Thủy sản / cá tra / tôm",
