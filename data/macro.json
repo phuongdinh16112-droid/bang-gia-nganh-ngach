@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T01:22:33Z",
+ "at": "2026-12-31T01:48:06Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 86.73,
+  "px": 86.64,
   "c20": -12.9,
   "ma50": false
  },
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Hộ kinh doanh có doanh thu dưới 10 tỷ đồng: Cách nhận giảm 30% thuế năm 2026",
+   "u": "https://cafef.vn/ho-kinh-doanh-co-doanh-thu-duoi-10-ty-dong-cach-nhan-giam-30-thue-nam-2026-188261231072711158.chn"
+  },
   {
    "t": "Cục Quản lý xuất nhập cảnh giải đáp về thị thực điện tử",
    "u": "https://cafef.vn/cuc-quan-ly-xuat-nhap-canh-giai-dap-ve-thi-thuc-dien-tu-188261231071743062.chn"
@@ -350,8 +354,8 @@
    "u": "https://cafef.vn/cong-an-kiem-tra-2100-can-bo-cong-nhan-nguoi-lao-dong-ngay-tai-noi-lam-viec-188261228161256359.chn"
   },
   {
-   "t": "Hà Nội: Đề án thí điểm “Vùng phát thải thấp” bước đầu đạt hiệu quả tích cực",
-   "u": "https://cafef.vn/ha-noi-de-an-thi-diem-vung-phat-thai-thap-buoc-dau-dat-hieu-qua-tich-cuc-188261229055415069.chn"
+   "t": "Bão cuốn nhà 2 tầng trôi dạt đến sát đường băng sân bay quốc tế ở Mỹ",
+   "u": "https://cafef.vn/bao-cuon-nha-2-tang-troi-dat-den-sat-duong-bang-san-bay-quoc-te-o-my-188261231070627711.chn"
   },
   {
    "t": "\"Đã đến lúc chuẩn bị\": CEO Microsoft AI đưa ra 15 dự đoán chấn động cho năm 2027",
@@ -468,17 +472,13 @@
   {
    "t": "Chuyên gia đánh giá tài sản này có cơ hội tăng hơn 20% trong năm 2027",
    "u": "https://cafef.vn/chuyen-gia-danh-gia-tai-san-nay-co-co-hoi-tang-hon-20-trong-nam-2027-188261230100735701.chn"
-  },
-  {
-   "t": "Dừng xây dựng nhà ga T2 của sân bay quốc tế 180.000 m2 khi chỉ hoàn thành 5,44%, sau 4 năm nhà thầu Nhật Bản nhận hợp đồng 20.000 tỷ",
-   "u": "https://cafef.vn/dung-xay-dung-nha-ga-t2-cua-san-bay-quoc-te-180000-m2-khi-chi-hoan-thanh-544-sau-4-nam-nha-thau-nhat-ban-nhan-hop-dong-20000-ty-188261230100118694.chn"
   }
  ],
  "hh": {
-  "brent": -12.9,
-  "brent_px": 86.73,
-  "gas": -2.1,
-  "gas_px": 2.779,
+  "brent": -13.1,
+  "brent_px": 86.53,
+  "gas": -2.3,
+  "gas_px": 2.774,
   "act": [
    "Nhựa"
   ],
@@ -491,7 +491,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (8 bài, vd: “Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì ngư”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (9 bài, vd: “Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì ngư”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (2 bài, vd: “Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -502,7 +502,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 8,
+   "n": 9,
    "ex": "Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì người tiêu dùng và phát triển bền vững",
    "u": "https://cafef.vn/nganh-do-uong-viet-nam-dau-tu-cong-nghe-nang-chuan-chat-luong-vi-nguoi-tieu-dung-va-phat-trien-ben-vung-188261230140019947.chn",
    "plus": [
