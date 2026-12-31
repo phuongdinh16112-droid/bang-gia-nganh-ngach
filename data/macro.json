@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T11:41:51Z",
+ "at": "2026-12-31T12:46:12Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 89.45,
-  "c20": -10.1,
+  "px": 89.1,
+  "c20": -10.5,
   "ma50": false
  },
  "vni": {
@@ -148,8 +148,8 @@
  "long": [
   "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
-  "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
+  "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
   "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
  ],
  "news": [
@@ -354,6 +354,22 @@
    "u": "https://cafef.vn/ba-du-an-doan-tuyen-vanh-dai-25-no-luc-ve-dich-188261230105515411.chn"
   },
   {
+   "t": "Nơi đầu tiên trên thế giới bước sang năm mới 2027",
+   "u": "https://cafef.vn/noi-dau-tien-tren-the-gioi-buoc-sang-nam-moi-2027-188261231183321124.chn"
+  },
+  {
+   "t": "WHO liên tục khuyến cáo về chất lượng không khí tại Hà Nội",
+   "u": "https://cafef.vn/who-lien-tuc-khuyen-cao-ve-chat-luong-khong-khi-tai-ha-noi-188261231184047385.chn"
+  },
+  {
+   "t": "Mạng lưới AI trên tàu Nga vô hiệu hóa cuộc tấn công của xuồng không người lái cảm tử",
+   "u": "https://cafef.vn/mang-luoi-ai-tren-tau-nga-vo-hieu-hoa-cuoc-tan-cong-cua-xuong-khong-nguoi-lai-cam-tu-188261231183701324.chn"
+  },
+  {
+   "t": "Bom khí tượng càn quét 14 bang và thủ đô nước Mỹ, 60 triệu người bị ảnh hưởng",
+   "u": "https://cafef.vn/bom-khi-tuong-can-quet-14-bang-va-thu-do-nuoc-my-60-trieu-nguoi-bi-anh-huong-188261231183825562.chn"
+  },
+  {
    "t": "Từ ngày mai, một quốc gia châu Âu cấm trẻ dưới 15 tuổi dùng Facebook, TikTok: Nền tảng vi phạm có thể bị phạt 6% doanh thu toàn cầu",
    "u": "https://cafef.vn/tu-ngay-mai-mot-quoc-gia-chau-au-cam-tre-duoi-15-tuoi-dung-facebook-tiktok-nen-tang-vi-pham-co-the-bi-phat-6-doanh-thu-toan-cau-188261231183519943.chn"
   },
@@ -456,29 +472,13 @@
   {
    "t": "Chủ hãng sữa Enfamil chi 425 triệu USD dàn xếp các vụ kiện tại Mỹ",
    "u": "https://cafef.vn/chu-hang-sua-enfamil-chi-425-trieu-usd-dan-xep-cac-vu-kien-tai-my-188261230191751416.chn"
-  },
-  {
-   "t": "Quốc hội Mỹ dự kiến bỏ phiếu đình chỉ hành động quân sự ở Cuba",
-   "u": "https://cafef.vn/quoc-hoi-my-du-kien-bo-phieu-dinh-chi-hanh-dong-quan-su-o-cuba-188261230213222097.chn"
-  },
-  {
-   "t": "Chỉ cung cấp vũ khí cho Ukraine là không đủ",
-   "u": "https://cafef.vn/chi-cung-cap-vu-khi-cho-ukraine-la-khong-du-188261230192256929.chn"
-  },
-  {
-   "t": "Nga cảnh báo Ukraine và Moldova về Transnistria",
-   "u": "https://cafef.vn/nga-canh-bao-ukraine-va-moldova-ve-transnistria-188261230192035332.chn"
-  },
-  {
-   "t": "UAE đưa phi công phụ của flydubai ra xét xử với cáo buộc khủng bố",
-   "u": "https://cafef.vn/uae-dua-phi-cong-phu-cua-flydubai-ra-xet-xu-voi-cao-buoc-khung-bo-188261230191649177.chn"
   }
  ],
  "hh": {
-  "brent": -10.1,
-  "brent_px": 89.45,
-  "gas": -4.3,
-  "gas_px": 2.718,
+  "brent": -10.5,
+  "brent_px": 89.1,
+  "gas": -4.5,
+  "gas_px": 2.713,
   "act": [
    "Nhựa"
   ],
@@ -491,18 +491,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (11 bài, vd: “Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (9 bài, vd: “Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mạng lưới AI trên tàu Nga vô hiệu hóa cuộc tấn công của xuồng không ng”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -10,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,5%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 11,
+   "n": 9,
    "ex": "Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027",
    "u": "https://cafef.vn/hai-san-bay-lon-nhat-nuoc-tang-toc-chuan-bi-don-cao-diem-tet-2027-18826123114071339.chn",
    "plus": [
@@ -511,6 +511,21 @@
    ],
    "minus": [],
    "ch": "giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý"
+  },
+  {
+   "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
+   "n": 3,
+   "ex": "Mạng lưới AI trên tàu Nga vô hiệu hóa cuộc tấn công của xuồng không người lái cảm tử",
+   "u": "https://cafef.vn/mang-luoi-ai-tren-tau-nga-vo-hieu-hoa-cuoc-tan-cong-cua-xuong-khong-nguoi-lai-cam-tu-188261231183701324.chn",
+   "plus": [
+    "Dầu khí",
+    "Vận tải biển",
+    "Phân bón & hóa chất"
+   ],
+   "minus": [
+    "Dịch vụ hàng không"
+   ],
+   "ch": "nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên"
   },
   {
    "th": "FDI / khu công nghiệp",
@@ -522,21 +537,6 @@
    ],
    "minus": [],
    "ch": "vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động"
-  },
-  {
-   "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 2,
-   "ex": "Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới?",
-   "u": "https://cafef.vn/my-iran-nam-2027-doi-dau-keo-dai-hay-nguy-co-bung-phat-xung-dot-moi-188261231095217785.chn",
-   "plus": [
-    "Dầu khí",
-    "Vận tải biển",
-    "Phân bón & hóa chất"
-   ],
-   "minus": [
-    "Dịch vụ hàng không"
-   ],
-   "ch": "nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên"
   },
   {
    "th": "Giá dầu",
