@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T10:46:25Z",
+ "at": "2026-12-31T11:41:51Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 89.3,
-  "c20": -10.3,
+  "px": 89.45,
+  "c20": -10.1,
   "ma50": false
  },
  "vni": {
@@ -148,8 +148,8 @@
  "long": [
   "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
-  "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
+  "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
   "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
  ],
  "news": [
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/ba-du-an-doan-tuyen-vanh-dai-25-no-luc-ve-dich-188261230105515411.chn"
   },
   {
+   "t": "Từ ngày mai, một quốc gia châu Âu cấm trẻ dưới 15 tuổi dùng Facebook, TikTok: Nền tảng vi phạm có thể bị phạt 6% doanh thu toàn cầu",
+   "u": "https://cafef.vn/tu-ngay-mai-mot-quoc-gia-chau-au-cam-tre-duoi-15-tuoi-dung-facebook-tiktok-nen-tang-vi-pham-co-the-bi-phat-6-doanh-thu-toan-cau-188261231183519943.chn"
+  },
+  {
    "t": "Ông Trump ký ban hành luật cấm bán ô tô Trung Quốc tại Mỹ",
    "u": "https://cafef.vn/ong-trump-ky-ban-hanh-luat-cam-ban-o-to-trung-quoc-tai-my-188261231153608731.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "UAE đưa phi công phụ của flydubai ra xét xử với cáo buộc khủng bố",
    "u": "https://cafef.vn/uae-dua-phi-cong-phu-cua-flydubai-ra-xet-xu-voi-cao-buoc-khung-bo-188261230191649177.chn"
-  },
-  {
-   "t": "Vụ nổ bí ẩn làm rung chuyển hàng loạt tỉnh thành Ukraine: Không phải Oreshnik, siêu vũ khí “bị lãng quên” đã tái xuất",
-   "u": "https://cafef.vn/vu-no-bi-an-lam-rung-chuyen-hang-loat-tinh-thanh-ukraine-khong-phai-oreshnik-sieu-vu-khi-bi-lang-quen-da-tai-xuat-18826123019122786.chn"
   }
  ],
  "hh": {
-  "brent": -10.2,
-  "brent_px": 89.34,
-  "gas": -4.4,
-  "gas_px": 2.714,
+  "brent": -10.1,
+  "brent_px": 89.45,
+  "gas": -4.3,
+  "gas_px": 2.718,
   "act": [
    "Nhựa"
   ],
@@ -492,11 +492,11 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
   "Tin đầu tư công / hạ tầng (11 bài, vd: “Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Tin fdi / khu công nghiệp (2 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -10,3%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
@@ -513,6 +513,17 @@
    "ch": "giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý"
   },
   {
+   "th": "FDI / khu công nghiệp",
+   "n": 3,
+   "ex": "Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 triệu tỷ đồng",
+   "u": "https://cafef.vn/ky-luc-2026-von-fdi-cao-nhat-17-nam-thu-ngan-sach-lan-dau-vuot-3-trieu-ty-dong-188261231111540208.chn",
+   "plus": [
+    "Khu công nghiệp"
+   ],
+   "minus": [],
+   "ch": "vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động"
+  },
+  {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
    "n": 2,
    "ex": "Mỹ - Iran năm 2027, đối đầu kéo dài hay nguy cơ bùng phát xung đột mới?",
@@ -526,17 +537,6 @@
     "Dịch vụ hàng không"
    ],
    "ch": "nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên"
-  },
-  {
-   "th": "FDI / khu công nghiệp",
-   "n": 2,
-   "ex": "Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 triệu tỷ đồng",
-   "u": "https://cafef.vn/ky-luc-2026-von-fdi-cao-nhat-17-nam-thu-ngan-sach-lan-dau-vuot-3-trieu-ty-dong-188261231111540208.chn",
-   "plus": [
-    "Khu công nghiệp"
-   ],
-   "minus": [],
-   "ch": "vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động"
   },
   {
    "th": "Giá dầu",
