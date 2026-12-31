@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T02:15:12Z",
+ "at": "2026-12-31T02:47:33Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 86.73,
-  "c20": -12.9,
+  "px": 86.95,
+  "c20": -12.6,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc",
+   "u": "https://cafef.vn/vinh-long-duyet-gan-43000-ty-dau-tu-cao-toc-188261231085440941.chn"
+  },
   {
    "t": "Cá nhân, hộ kinh doanh nợ thuế dưới 50 triệu được gỡ tạm hoãn xuất cảnh",
    "u": "https://cafef.vn/ca-nhan-ho-kinh-doanh-no-thue-duoi-50-trieu-duoc-go-tam-hoan-xuat-canh-188261231085909105.chn"
@@ -350,8 +354,12 @@
    "u": "https://cafef.vn/chu-dong-giu-vung-mach-nguon-nang-luong-quoc-gia-188261229110417108.chn"
   },
   {
-   "t": "Phát triển thành phố Cần Thơ theo 6 phân vùng",
-   "u": "https://cafef.vn/phat-trien-thanh-pho-can-tho-theo-6-phan-vung-18826122909304681.chn"
+   "t": "Đánh giá của CIA gây thêm nghi vấn về cuộc tấn công của Mỹ vào Cuba",
+   "u": "https://cafef.vn/danh-gia-cua-cia-gay-them-nghi-van-ve-cuoc-tan-cong-cua-my-vao-cuba-188261231092656535.chn"
+  },
+  {
+   "t": "Campuchia 'rót' 10 triệu USD cho doanh nghiệp vừa và nhỏ: Một ngành kinh tế lập tức đề nghị 160 triệu USD",
+   "u": "https://cafef.vn/campuchia-rot-10-trieu-usd-cho-doanh-nghiep-vua-va-nho-mot-nganh-kinh-te-lap-tuc-de-nghi-160-trieu-usd-188261231071703809.chn"
   },
   {
    "t": "Khoan 4 giếng thăm dò, phát hiện mỏ dầu 4 tỷ thùng ở giữa khu đất rộng 8.773 km2",
@@ -464,21 +472,13 @@
   {
    "t": "Tịch thu 219 miếng vàng được một công nhân tìm thấy khi đang đào đất, trị giá lên đến 185 tỷ đồng",
    "u": "https://cafef.vn/tich-thu-219-mieng-vang-duoc-mot-cong-nhan-tim-thay-khi-dang-dao-dat-tri-gia-len-den-185-ty-dong-188261229233941394.chn"
-  },
-  {
-   "t": "Hai máy bay va chạm tại một sân bay quốc tế, bốc cháy ngay lập tức",
-   "u": "https://cafef.vn/hai-may-bay-va-cham-tai-mot-san-bay-quoc-te-boc-chay-ngay-lap-tuc-188261230093553111.chn"
-  },
-  {
-   "t": "Hội đồng Bảo an đồng loạt phản đối hành động quân sự của Mỹ tại Cuba",
-   "u": "https://cafef.vn/hoi-dong-bao-an-dong-loat-phan-doi-hanh-dong-quan-su-cua-my-tai-cuba-188261230092019335.chn"
   }
  ],
  "hh": {
-  "brent": -12.8,
-  "brent_px": 86.76,
-  "gas": -2.3,
-  "gas_px": 2.774,
+  "brent": -12.6,
+  "brent_px": 86.95,
+  "gas": -2.6,
+  "gas_px": 2.766,
   "act": [
    "Nhựa"
   ],
@@ -491,20 +491,20 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (9 bài, vd: “Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì ngư”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (2 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin đầu tư công / hạ tầng (9 bài, vd: “Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Đánh giá của CIA gây thêm nghi vấn về cuộc tấn công của Mỹ vào Cuba”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (2 bài, vd: “Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Brent -12,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -12,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
    "n": 9,
-   "ex": "Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì người tiêu dùng và phát triển bền vững",
-   "u": "https://cafef.vn/nganh-do-uong-viet-nam-dau-tu-cong-nghe-nang-chuan-chat-luong-vi-nguoi-tieu-dung-va-phat-trien-ben-vung-188261230140019947.chn",
+   "ex": "Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc",
+   "u": "https://cafef.vn/vinh-long-duyet-gan-43000-ty-dau-tu-cao-toc-188261231085440941.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
@@ -514,9 +514,9 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 2,
-   "ex": "Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức",
-   "u": "https://cafef.vn/cuu-thu-tuong-israel-netanyahu-chua-roi-nha-cong-vu-du-da-mat-chuc-188261230072239079.chn",
+   "n": 3,
+   "ex": "Đánh giá của CIA gây thêm nghi vấn về cuộc tấn công của Mỹ vào Cuba",
+   "u": "https://cafef.vn/danh-gia-cua-cia-gay-them-nghi-van-ve-cuoc-tan-cong-cua-my-vao-cuba-188261231092656535.chn",
    "plus": [
     "Dầu khí",
     "Vận tải biển",
