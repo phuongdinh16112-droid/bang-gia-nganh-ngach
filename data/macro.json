@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T03:14:32Z",
+ "at": "2026-12-31T03:41:37Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 86.94,
-  "c20": -12.6,
+  "px": 87.34,
+  "c20": -12.2,
   "ma50": false
  },
  "vni": {
@@ -150,7 +150,7 @@
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
-  "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
+  "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
  ],
  "news": [
   {
@@ -354,6 +354,10 @@
    "u": "https://cafef.vn/lan-dau-tien-vuot-ca-my-trung-quoc-va-toan-bo-chau-au-viet-nam-thanh-cong-vao-top-3-dan-dau-the-gioi-trong-mot-linh-vuc-dac-biet-188261229111612952.chn"
   },
   {
+   "t": "Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để ngỏ khả năng tăng mạnh 0,5 điểm phần trăm",
+   "u": "https://cafef.vn/fed-phat-tin-hieu-tiep-tuc-tang-lai-suat-nam-2027-mot-so-quan-chuc-de-ngo-kha-nang-tang-manh-05-diem-phan-tram-188261231101003897.chn"
+  },
+  {
    "t": "Phát hiện Trung Quốc vận hành xe 4 bánh di chuyển không chạm đất, đạt tốc độ tối đa 200 km/h, có thể chở hơn 2 tấn hàng hoá",
    "u": "https://cafef.vn/phat-hien-trung-quoc-van-hanh-xe-4-banh-di-chuyen-khong-cham-dat-dat-toc-do-toi-da-200-km-h-co-the-cho-hon-2-tan-hang-hoa-188261231001255789.chn"
   },
@@ -468,17 +472,13 @@
   {
    "t": "Dọn căn nhà của cụ bà 70 tuổi, bất ngờ phát hiện nhiều xô tiền và dây chuyền vàng",
    "u": "https://cafef.vn/don-can-nha-cua-cu-ba-70-tuoi-bat-ngo-phat-hien-nhieu-xo-tien-va-day-chuyen-vang-188261230095838712.chn"
-  },
-  {
-   "t": "Giục EU giải phóng 284 tỷ USD tài sản Nga bị đóng băng để hỗ trợ Ukraine, một nước châu Âu nhận cảnh báo của Moscow",
-   "u": "https://cafef.vn/nga-canh-bao-anh-ve-hau-qua-khong-the-tranh-khoi-neu-tich-thu-tai-san-188261230095702631.chn"
   }
  ],
  "hh": {
-  "brent": -12.6,
-  "brent_px": 86.94,
-  "gas": -2.7,
-  "gas_px": 2.763,
+  "brent": -12.2,
+  "brent_px": 87.34,
+  "gas": -2.5,
+  "gas_px": 2.77,
   "act": [
    "Nhựa"
   ],
@@ -494,10 +494,10 @@
   "Tin đầu tư công / hạ tầng (9 bài, vd: “Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Đánh giá của CIA gây thêm nghi vấn về cuộc tấn công của Mỹ vào Cuba”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin thủy sản / cá tra / tôm (2 bài, vd: “Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Brent -12,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
-  "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
+  "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
+  "Brent -12,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
   {
@@ -539,17 +539,6 @@
    "ch": "vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động"
   },
   {
-   "th": "Thủy sản / cá tra / tôm",
-   "n": 2,
-   "ex": "Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn, dự chi hơn 1.000 tỷ đồng xây nhà máy mới",
-   "u": "https://cafef.vn/hang-mi-hai-con-tom-huyen-thoai-cua-nguoi-viet-chuan-bi-lam-viec-lon-du-chi-hon-1000-ty-dong-xay-nha-may-moi-188261230135927741.chn",
-   "plus": [
-    "Thủy sản"
-   ],
-   "minus": [],
-   "ch": "giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý"
-  },
-  {
    "th": "Giá dầu",
    "n": 1,
    "ex": "Giá dầu Nga đang thấp khó tin",
@@ -562,6 +551,28 @@
     "Dịch vụ hàng không"
    ],
    "ch": "giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất"
+  },
+  {
+   "th": "Fed / lãi suất tăng",
+   "n": 1,
+   "ex": "Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để ngỏ khả năng tăng mạnh 0,5 điểm phần trăm",
+   "u": "https://cafef.vn/fed-phat-tin-hieu-tiep-tuc-tang-lai-suat-nam-2027-mot-so-quan-chuc-de-ngo-kha-nang-tang-manh-05-diem-phan-tram-188261231101003897.chn",
+   "plus": [],
+   "minus": [
+    "Khu công nghiệp"
+   ],
+   "ch": "USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại"
+  },
+  {
+   "th": "Thủy sản / cá tra / tôm",
+   "n": 1,
+   "ex": "Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn, dự chi hơn 1.000 tỷ đồng xây nhà máy mới",
+   "u": "https://cafef.vn/hang-mi-hai-con-tom-huyen-thoai-cua-nguoi-viet-chuan-bi-lam-viec-lon-du-chi-hon-1000-ty-dong-xay-nha-may-moi-188261230135927741.chn",
+   "plus": [
+    "Thủy sản"
+   ],
+   "minus": [],
+   "ch": "giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý"
   }
  ]
 }
