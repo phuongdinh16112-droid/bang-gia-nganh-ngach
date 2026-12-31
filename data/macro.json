@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T04:37:03Z",
+ "at": "2026-12-31T05:03:06Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 87.43,
-  "c20": -12.1,
+  "px": 87.34,
+  "c20": -12.2,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,10 @@
   "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
  ],
  "news": [
+  {
+   "t": "Ngày mai (1/1), tất cả người dân và du khách đến TP.HCM được miễn phí hoàn toàn một dịch vụ",
+   "u": "https://cafef.vn/ngay-mai-1-1-tat-ca-nguoi-dan-va-du-khach-den-tphcm-duoc-mien-phi-hoan-toan-mot-dich-vu-188261231103533611.chn"
+  },
   {
    "t": "Đào đất lấy nước tưới cà phê, người dân Gia Lai phát hiện hiện tượng bất thường, cột khí kèm nước phun cao 15m, chuyên gia lập tức vào cuộc",
    "u": "https://cafef.vn/dao-dat-lay-nuoc-tuoi-ca-phe-nguoi-dan-gia-lai-phat-hien-hien-tuong-bat-thuong-cot-khi-kem-nuoc-phun-cao-15m-chuyen-gia-lap-tuc-vao-cuoc-188261231111152147.chn"
@@ -350,10 +354,6 @@
    "u": "https://cafef.vn/5-phuong-nao-cua-da-nang-duoc-xep-loai-dac-biet-188261229134224784.chn"
   },
   {
-   "t": "Nhộn nhịp công trường xây dựng nút giao Olympic 4 tầng ở cửa ngõ Hà Nội",
-   "u": "https://cafef.vn/nhon-nhip-cong-truong-xay-dung-nut-giao-olympic-4-tang-o-cua-ngo-ha-noi-188261229132728021.chn"
-  },
-  {
    "t": "Ngày mai (1/1), một quyết định của EU chính thức có hiệu lực, Nga ước tính thất thu 4 tỷ USD mỗi năm",
    "u": "https://cafef.vn/ngay-mai-1-1-mot-quyet-dinh-cua-eu-chinh-thuc-co-hieu-luc-nga-uoc-tinh-that-thu-4-ty-usd-moi-nam-188261231102723223.chn"
   },
@@ -475,10 +475,10 @@
   }
  ],
  "hh": {
-  "brent": -12.1,
-  "brent_px": 87.43,
-  "gas": -2.6,
-  "gas_px": 2.765,
+  "brent": -12.2,
+  "brent_px": 87.34,
+  "gas": -2.5,
+  "gas_px": 2.77,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (2 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -12,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -12,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
