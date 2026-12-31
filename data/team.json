@@ -1,50 +1,50 @@
 {
-"at": "2026-12-30T15:47:07Z",
+"at": "2026-12-31T01:22:59Z",
 "s": {
 "gia": {
-"at": "2026-12-30T08:04:48Z",
+"at": "2026-12-31T01:20:11Z",
 "n": "112 mã"
 },
 "nen": {
-"at": "2026-12-30T01:30:00Z",
+"at": "2026-12-31T01:30:00Z",
 "n": "111 mã"
 },
 "tin": {
-"at": "2026-12-30T15:44:25Z",
+"at": "2026-12-31T01:21:06Z",
 "n": "20 tin 24 giờ · 30 mã có tin đáng chú ý"
 },
 "san": {
-"at": "2026-12-30T14:05:34Z",
-"n": "1699 mã · 146 văn bản ĐHCĐ/HĐQT 10 ngày · 8 mã có cổ tức/thưởng lớn bất thường · 1 tài liệu cần đọc tay: DAD · 30 giao dịch tổ chức/nội bộ"
+"at": "2026-12-31T00:59:10Z",
+"n": "1700 mã · 146 văn bản ĐHCĐ/HĐQT 10 ngày · 8 mã có cổ tức/thưởng lớn bất thường · 1 tài liệu cần đọc tay: DAD · 30 giao dịch tổ chức/nội bộ"
 },
 "pt": {
-"at": "2026-12-30T14:05:55Z",
-"n": "mổ xẻ 165 báo cáo · 5 mã đạt 6/6: NT2, MSN, MWG, BWE, FRT"
+"at": "2026-12-31T00:59:32Z",
+"n": "mổ xẻ 166 báo cáo · 5 mã đạt 6/6: NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-30T15:47:07Z",
+"at": "2026-12-31T01:22:59Z",
 "n": "Phòng Tin, 2 bạn chưa thấy lỗi"
 },
 "loc": {
-"at": "2026-12-29T23:56:51Z",
-"n": "590 mã đã soát, 418 mã có cờ"
+"at": "2026-12-30T23:56:50Z",
+"n": "587 mã đã soát, 414 mã có cờ"
 },
 "sig": {
-"at": "2026-12-30T15:45:57Z",
+"at": "2026-12-31T01:22:33Z",
 "n": "31 mã sắp GDKHQ đang theo dõi"
 },
 "vm": {
-"at": "2026-12-30T15:45:57Z",
-"n": "Brent 84.97 USD · VN-Index dưới MA50"
+"at": "2026-12-31T01:22:33Z",
+"n": "Brent 86.73 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-30T15:47:07Z",
-"n": "2 lệnh đã báo hôm nay · đang báo qua app GitHub",
+"at": "2026-12-31T01:22:59Z",
+"n": "0 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-30T15:47:07Z",
+"at": "2026-12-31T01:22:59Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
@@ -120,48 +120,60 @@
 "vm": "o",
 "pt": "o",
 "bao": "o"
+},
+"2026-12-31": {
+"gs": "o",
+"gia": "o",
+"nen": "o",
+"tin": "o",
+"san": "o",
+"loc": "o",
+"sig": "o",
+"vm": "o",
+"pt": "o",
+"bao": "o"
 }
 },
 "score": {
 "gs": [
-3,
-4
+4,
+5
 ],
 "gia": [
-4,
-4
+5,
+5
 ],
 "nen": [
-4,
-4
+5,
+5
 ],
 "tin": [
-4,
-4
+5,
+5
 ],
 "san": [
-3,
-4
+4,
+5
 ],
 "loc": [
-4,
-4
+5,
+5
 ],
 "sig": [
-4,
-4
+5,
+5
 ],
 "vm": [
-4,
-4
+5,
+5
 ],
 "pt": [
-4,
-4
+5,
+5
 ],
 "bao": [
-3,
-4
+4,
+5
 ]
 },
 "nmax": {

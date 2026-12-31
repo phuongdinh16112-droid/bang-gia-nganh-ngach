@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T00:00:03Z",
+ "at": "2026-12-31T01:22:33Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 85.51,
-  "c20": -14.1,
+  "px": 86.73,
+  "c20": -12.9,
   "ma50": false
  },
  "vni": {
@@ -153,6 +153,18 @@
   "Thủy sản / cá tra / tôm: giá xuất khẩu và đơn hàng Mỹ/EU/Trung Quốc → biên lợi nhuận DN thủy sản thay đổi sau 1–2 quý."
  ],
  "news": [
+  {
+   "t": "Cục Quản lý xuất nhập cảnh giải đáp về thị thực điện tử",
+   "u": "https://cafef.vn/cuc-quan-ly-xuat-nhap-canh-giai-dap-ve-thi-thuc-dien-tu-188261231071743062.chn"
+  },
+  {
+   "t": "Từ 1/1/2027, thay đổi quan trọng về thuế VAT tại Việt Nam, người dân cần biết",
+   "u": "https://cafef.vn/tu-1-1-2027-thay-doi-quan-trong-ve-thue-vat-tai-viet-nam-nguoi-dan-can-biet-188261231071350258.chn"
+  },
+  {
+   "t": "Phường rộng gấp 73 lần tiêu chuẩn, nơi tỷ phú Phạm Nhật Vượng xây công trình lớn nhất Đông Nam Á, quy mô dân số hơn 53.000 người",
+   "u": "https://cafef.vn/phuong-rong-gap-73-lan-tieu-chuan-noi-ty-phu-pham-nhat-vuong-xay-cong-trinh-lon-nhat-dong-nam-a-quy-mo-dan-so-hon-53000-nguoi-188261230174530407.chn"
+  },
   {
    "t": "Hà Nội: Diện mạo cầu vượt Phạm Tu nối dài, các tuyến đường nhánh chuẩn bị thảm nhựa",
    "u": "https://cafef.vn/ha-noi-dien-mao-cau-vuot-pham-tu-noi-dai-cac-tuyen-duong-nhanh-chuan-bi-tham-nhua-188261230173600136.chn"
@@ -342,16 +354,8 @@
    "u": "https://cafef.vn/ha-noi-de-an-thi-diem-vung-phat-thai-thap-buoc-dau-dat-hieu-qua-tich-cuc-188261229055415069.chn"
   },
   {
-   "t": "Hải Phòng: Thưởng Tết tăng 11%, mức cao nhất hơn 143 triệu đồng",
-   "u": "https://cafef.vn/hai-phong-thuong-tet-tang-11-muc-cao-nhat-hon-143-trieu-dong-188261229055459834.chn"
-  },
-  {
-   "t": "Việt Nam sắp có sân bay quốc tế tại tỉnh giáp Hà Nội, nơi duy nhất sở hữu di sản kép được UNESCO ghi danh, hướng tới 2 triệu khách/năm vào 2030",
-   "u": "https://cafef.vn/viet-nam-sap-co-san-bay-quoc-te-tai-tinh-giap-ha-noi-noi-duy-nhat-so-huu-di-san-kep-duoc-duoc-unesco-ghi-danh-huong-toi-2-trieu-khach-nam-vao-2030-188261229054540859.chn"
-  },
-  {
-   "t": "Tổng Bí thư, Chủ tịch nước chủ trì buổi làm việc về xây dựng Đề án 'Chiến lược tự chủ quốc gia'",
-   "u": "https://cafef.vn/tong-bi-thu-chu-tich-nuoc-chu-tri-buoi-lam-viec-ve-xay-dung-de-an-chien-luoc-tu-chu-quoc-gia-188261228191620796.chn"
+   "t": "\"Đã đến lúc chuẩn bị\": CEO Microsoft AI đưa ra 15 dự đoán chấn động cho năm 2027",
+   "u": "https://cafef.vn/da-den-luc-chuan-bi-ceo-microsoft-ai-dua-ra-15-du-doan-chan-dong-cho-nam-2027-188261231070139864.chn"
   },
   {
    "t": "Phía sau clip nữ nhân viên nghi bị 'phạt đứng' giữa trời 4°C vì 2 lỗi nấu đùi gà: Bài học xử lý khủng hoảng của chuỗi cơm trộn 1.900 cửa hàng",
@@ -468,17 +472,13 @@
   {
    "t": "Dừng xây dựng nhà ga T2 của sân bay quốc tế 180.000 m2 khi chỉ hoàn thành 5,44%, sau 4 năm nhà thầu Nhật Bản nhận hợp đồng 20.000 tỷ",
    "u": "https://cafef.vn/dung-xay-dung-nha-ga-t2-cua-san-bay-quoc-te-180000-m2-khi-chi-hoan-thanh-544-sau-4-nam-nha-thau-nhat-ban-nhan-hop-dong-20000-ty-188261230100118694.chn"
-  },
-  {
-   "t": "TST: Hàng ngàn binh sĩ áp sát Nga, Litva mở màn – Giấc mơ của ông Zelensky \"bất ngờ thành hiện thực\"",
-   "u": "https://cafef.vn/tst-hang-ngan-binh-si-ap-sat-nga-litva-mo-man-giac-mo-cua-ong-zelensky-bat-ngo-thanh-hien-thuc-18826123009405399.chn"
   }
  ],
  "hh": {
-  "brent": -14.1,
-  "brent_px": 85.51,
-  "gas": -2.6,
-  "gas_px": 2.766,
+  "brent": -12.9,
+  "brent_px": 86.73,
+  "gas": -2.1,
+  "gas_px": 2.779,
   "act": [
    "Nhựa"
   ],
@@ -491,18 +491,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (10 bài, vd: “Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì ngư”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (8 bài, vd: “Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì ngư”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Cựu Thủ tướng Israel Netanyahu chưa rời nhà công vụ dù đã mất chức”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (2 bài, vd: “Chính thức khởi công dự án khu công nghiệp hơn 4.350 tỷ đồng, quy mô h”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin thủy sản / cá tra / tôm (2 bài, vd: “Hãng mì \"hai con tôm\" huyền thoại của người Việt chuẩn bị làm việc lớn”) → Thủy sản chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
-  "Brent -14,1%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -12,9%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 10,
+   "n": 8,
    "ex": "Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì người tiêu dùng và phát triển bền vững",
    "u": "https://cafef.vn/nganh-do-uong-viet-nam-dau-tu-cong-nghe-nang-chuan-chat-luong-vi-nguoi-tieu-dung-va-phat-trien-ben-vung-188261230140019947.chn",
    "plus": [
