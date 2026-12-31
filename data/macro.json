@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-31",
- "at": "2026-12-31T13:55:40Z",
+ "at": "2026-12-31T14:49:45Z",
  "brent": {
   "d": "2026-12-31",
-  "px": 88.89,
-  "c20": -10.7,
+  "px": 89.38,
+  "c20": -10.2,
   "ma50": false
  },
  "vni": {
@@ -354,6 +354,14 @@
    "u": "https://cafef.vn/ba-du-an-doan-tuyen-vanh-dai-25-no-luc-ve-dich-188261230105515411.chn"
   },
   {
+   "t": "Chốt năm 2026, Nga tạo bước nhảy vọt hiếm có trong lịch sử: Nắm công nghệ chỉ 8 nước sở hữu",
+   "u": "https://cafef.vn/chot-nam-2026-nga-tao-buoc-nhay-vot-hiem-co-trong-lich-su-nam-cong-nghe-chi-8-nuoc-so-huu-188261231185031403.chn"
+  },
+  {
+   "t": "Thuê 4 drone nhấc bổng quan tài 450kg lên đỉnh núi: Đám tang 62 triệu đồng gây tranh cãi tại Trung Quốc",
+   "u": "https://cafef.vn/thue-4-drone-nhac-bong-quan-tai-450kg-len-dinh-nui-dam-tang-62-trieu-dong-gay-tranh-cai-tai-trung-quoc-188261231185226255.chn"
+  },
+  {
    "t": "Doanh số bán nhà èo uột, 'ông lớn' bất động sản tạm dừng thanh toán nợ nước ngoài hơn 12 tỷ USD",
    "u": "https://cafef.vn/doanh-so-ban-nha-eo-uot-ong-lon-bat-dong-san-tam-dung-thanh-toan-no-nuoc-ngoai-hon-12-ty-usd-188261231194751618.chn"
   },
@@ -464,21 +472,13 @@
   {
    "t": "Bão cuốn nhà 2 tầng trôi dạt đến sát đường băng sân bay quốc tế ở Mỹ",
    "u": "https://cafef.vn/bao-cuon-nha-2-tang-troi-dat-den-sat-duong-bang-san-bay-quoc-te-o-my-188261231070627711.chn"
-  },
-  {
-   "t": "\"Đã đến lúc chuẩn bị\": CEO Microsoft AI đưa ra 15 dự đoán chấn động cho năm 2027",
-   "u": "https://cafef.vn/da-den-luc-chuan-bi-ceo-microsoft-ai-dua-ra-15-du-doan-chan-dong-cho-nam-2027-188261231070139864.chn"
-  },
-  {
-   "t": "Phía sau clip nữ nhân viên nghi bị 'phạt đứng' giữa trời 4°C vì 2 lỗi nấu đùi gà: Bài học xử lý khủng hoảng của chuỗi cơm trộn 1.900 cửa hàng",
-   "u": "https://cafef.vn/phia-sau-clip-nu-nhan-vien-nghi-bi-phat-dung-giua-troi-4c-vi-2-loi-nau-dui-ga-bai-hoc-xu-ly-khung-hoang-cua-chuoi-com-tron-1900-cua-hang-188261230214041921.chn"
   }
  ],
  "hh": {
-  "brent": -10.7,
-  "brent_px": 88.89,
-  "gas": -6.9,
-  "gas_px": 2.645,
+  "brent": -10.2,
+  "brent_px": 89.38,
+  "gas": -6.3,
+  "gas_px": 2.662,
   "act": [
    "Nhựa"
   ],
@@ -496,7 +496,7 @@
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -10,7%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Brent -10,2%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
