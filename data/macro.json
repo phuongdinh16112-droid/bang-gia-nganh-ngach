@@ -1,6 +1,6 @@
 {
  "asof": "2027-01-01",
- "at": "2027-01-01T02:47:16Z",
+ "at": "2027-01-01T03:14:18Z",
  "brent": {
   "d": "2027-01-01",
   "px": 90.15,
@@ -153,6 +153,18 @@
   "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại."
  ],
  "news": [
+  {
+   "t": "Tập đoàn dầu khí châu Âu bắt tay INDEL đề xuất đầu tư Tổ hợp năng lượng Nam Vân Phong",
+   "u": "https://cafef.vn/tapdoan-dau-khichau-au-bat-tay-indeldexuatdau-tu-to-hop-nang-luong-nam-van-phong-188270101101215262.chn"
+  },
+  {
+   "t": "[Infographic] Những chính sách quan trọng có hiệu lực từ năm 2027",
+   "u": "https://cafef.vn/infographic-nhung-chinh-sach-quan-trong-co-hieu-luc-tu-nam-2027-188270101100216001.chn"
+  },
+  {
+   "t": "Hà Nội: Đưa thêm 37 xe buýt điện vào hoạt động",
+   "u": "https://cafef.vn/ha-noi-dua-them-37-xe-buyt-dien-vao-hoat-dong-188270101073908081.chn"
+  },
   {
    "t": "Người dân có ô tô trên cả nước chú ý quy định mới có hiệu lực từ ngày 1/1/2027",
    "u": "https://cafef.vn/nguoi-dan-co-o-to-tren-ca-nuoc-chu-y-quy-dinh-moi-co-hieu-luc-tu-ngay-1-1-2027-188270101033408818.chn"
@@ -342,18 +354,6 @@
    "u": "https://cafef.vn/viet-nam-cung-apec-kien-tao-tuong-lai-thinh-vuong-chung-188261230133134137.chn"
   },
   {
-   "t": "Ngành đồ uống Việt Nam: Đầu tư công nghệ, nâng chuẩn chất lượng vì người tiêu dùng và phát triển bền vững",
-   "u": "https://cafef.vn/nganh-do-uong-viet-nam-dau-tu-cong-nghe-nang-chuan-chat-luong-vi-nguoi-tieu-dung-va-phat-trien-ben-vung-188261230140019947.chn"
-  },
-  {
-   "t": "Sau kết quả tăng trưởng GRDP cao kỷ lục, thành phố trực thuộc Trung ương trẻ nhất Việt Nam đặt mục tiêu ra sao trong năm 2027 để giữ vững 'ngôi vương'",
-   "u": "https://cafef.vn/sau-ket-qua-tang-truong-grdp-cao-ky-luc-thanh-pho-truc-thuoc-trung-uong-tre-nhat-viet-nam-dat-muc-tieu-ra-sao-trong-nam-2027-de-giu-vung-ngoi-vuong-188261230135503434.chn"
-  },
-  {
-   "t": "Một xã đặc biệt khó khăn hút gần 9.700 tỷ đồng: Tỷ phú Trần Bá Dương và ‘vua heo’ Trung Quốc đã cùng tìm đến",
-   "u": "https://cafef.vn/mot-xa-dac-biet-kho-khan-hut-gan-9700-ty-dong-ty-phu-tran-ba-duong-va-vua-heo-trung-quoc-da-cung-tim-den-188261230134628282.chn"
-  },
-  {
    "t": "Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm ngưỡng 5%",
    "u": "https://cafef.vn/fed-co-the-tang-lai-suat-toi-3-lan-trong-nam-2027-dua-lai-suat-cham-nguong-5-188270101000521636.chn"
   },
@@ -492,7 +492,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (9 bài, vd: “Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (8 bài, vd: “Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mạng lưới AI trên tàu Nga vô hiệu hóa cuộc tấn công của xuồng không ng”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin fed / lãi suất tăng (2 bài, vd: “Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm n”) Bất lợi cho Khu công nghiệp.",
@@ -503,7 +503,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 9,
+   "n": 8,
    "ex": "Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân",
    "u": "https://cafef.vn/dong-nai-phat-trien-khu-kinh-te-san-bay-long-thanh-la-hat-nhan-188270101072913226.chn",
    "plus": [
