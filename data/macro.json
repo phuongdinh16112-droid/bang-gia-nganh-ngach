@@ -1,6 +1,6 @@
 {
  "asof": "2027-01-01",
- "at": "2027-01-01T13:54:17Z",
+ "at": "2027-01-01T14:47:05Z",
  "brent": {
   "d": "2027-01-01",
   "px": 90.15,
@@ -147,8 +147,8 @@
  "season": [],
  "long": [
   "Dầu giảm mạnh: 1–2 kỳ điều hành xăng giảm giá → CPI hạ → NHNN giữ được lãi suất thấp → 3–6 tháng: ngân hàng, BĐS, hàng không, vận tải hưởng lợi; dầu khí thượng nguồn, phân bón, cao su kém.",
-  "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
+  "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
   "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại."
  ],
@@ -354,6 +354,14 @@
    "u": "https://cafef.vn/nghich-ly-nganh-ca-phe-viet-nam-nguon-cung-lon-nhung-chua-nam-quyen-dinh-gia-188261231101249432.chn"
   },
   {
+   "t": "Giám đốc Rostec: 'Chúng ta đã xoay chuyển tình thế thị trường vũ khí toàn cầu'",
+   "u": "https://cafef.vn/giam-doc-rostec-chung-ta-da-xoay-chuyen-tinh-the-thi-truong-vu-khi-toan-cau-188270101213727014.chn"
+  },
+  {
+   "t": "Mỹ phát tiền số thu giữ của Iran cho binh sĩ nhân dịp Năm mới",
+   "u": "https://cafef.vn/my-phat-tien-so-thu-giu-cua-iran-cho-binh-si-nhan-dip-nam-moi-188270101173236117.chn"
+  },
+  {
    "t": "Ông Trump nói 2027 sẽ là 'năm vĩ đại nhất trong lịch sử nước Mỹ'",
    "u": "https://cafef.vn/ong-trump-noi-2027-se-la-nam-vi-dai-nhat-trong-lich-su-nuoc-my-188270101173139958.chn"
   },
@@ -464,14 +472,6 @@
   {
    "t": "Mạng lưới AI trên tàu Nga vô hiệu hóa cuộc tấn công của xuồng không người lái cảm tử",
    "u": "https://cafef.vn/mang-luoi-ai-tren-tau-nga-vo-hieu-hoa-cuoc-tan-cong-cua-xuong-khong-nguoi-lai-cam-tu-188261231183701324.chn"
-  },
-  {
-   "t": "Bom khí tượng càn quét 14 bang và thủ đô nước Mỹ, 60 triệu người bị ảnh hưởng",
-   "u": "https://cafef.vn/bom-khi-tuong-can-quet-14-bang-va-thu-do-nuoc-my-60-trieu-nguoi-bi-anh-huong-188261231183825562.chn"
-  },
-  {
-   "t": "Từ ngày mai, một quốc gia châu Âu cấm trẻ dưới 15 tuổi dùng Facebook, TikTok: Nền tảng vi phạm có thể bị phạt 6% doanh thu toàn cầu",
-   "u": "https://cafef.vn/tu-ngay-mai-mot-quoc-gia-chau-au-cam-tre-duoi-15-tuoi-dung-facebook-tiktok-nen-tang-vi-pham-co-the-bi-phat-6-doanh-thu-toan-cau-188261231183519943.chn"
   }
  ],
  "hh": {
@@ -492,8 +492,8 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (7 bài, vd: “Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (5 bài, vd: “Lực lượng duy nhất dùng cả trực thăng Nga - Mỹ sản xuất trên tàu đổ bộ”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (6 bài, vd: “Mỹ phát tiền số thu giữ của Iran cho binh sĩ nhân dịp Năm mới”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin đầu tư công / hạ tầng (6 bài, vd: “Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin fed / lãi suất tăng (2 bài, vd: “Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm n”) Bất lợi cho Khu công nghiệp.",
   "Tin fed / lãi suất giảm (1 bài, vd: “Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm n”) → Khu công nghiệp, Đá & VLXD chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -502,22 +502,10 @@
  ],
  "themes": [
   {
-   "th": "Đầu tư công / hạ tầng",
-   "n": 7,
-   "ex": "Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân",
-   "u": "https://cafef.vn/dong-nai-phat-trien-khu-kinh-te-san-bay-long-thanh-la-hat-nhan-188270101072913226.chn",
-   "plus": [
-    "Đá & VLXD",
-    "Dịch vụ hàng không"
-   ],
-   "minus": [],
-   "ch": "giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý"
-  },
-  {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 5,
-   "ex": "Lực lượng duy nhất dùng cả trực thăng Nga - Mỹ sản xuất trên tàu đổ bộ tấn công",
-   "u": "https://cafef.vn/luc-luong-duy-nhat-dung-ca-truc-thang-nga-my-san-xuat-tren-tau-do-bo-tan-cong-188270101172832372.chn",
+   "n": 6,
+   "ex": "Mỹ phát tiền số thu giữ của Iran cho binh sĩ nhân dịp Năm mới",
+   "u": "https://cafef.vn/my-phat-tien-so-thu-giu-cua-iran-cho-binh-si-nhan-dip-nam-moi-188270101173236117.chn",
    "plus": [
     "Dầu khí",
     "Vận tải biển",
@@ -527,6 +515,18 @@
     "Dịch vụ hàng không"
    ],
    "ch": "nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên"
+  },
+  {
+   "th": "Đầu tư công / hạ tầng",
+   "n": 6,
+   "ex": "Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân",
+   "u": "https://cafef.vn/dong-nai-phat-trien-khu-kinh-te-san-bay-long-thanh-la-hat-nhan-188270101072913226.chn",
+   "plus": [
+    "Đá & VLXD",
+    "Dịch vụ hàng không"
+   ],
+   "minus": [],
+   "ch": "giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý"
   },
   {
    "th": "FDI / khu công nghiệp",
