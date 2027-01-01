@@ -1,6 +1,6 @@
 {
  "asof": "2027-01-01",
- "at": "2027-01-01T14:47:05Z",
+ "at": "2027-01-01T15:44:10Z",
  "brent": {
   "d": "2027-01-01",
   "px": 90.15,
@@ -153,6 +153,10 @@
   "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại."
  ],
  "news": [
+  {
+   "t": "Việt Nam vừa ghi nhận hai kỷ lục",
+   "u": "https://cafef.vn/viet-nam-vua-ghi-nhan-hai-ky-luc-188270101215711453.chn"
+  },
   {
    "t": "Hà Nội: Thi công cầu Trần Hưng Đạo xuyên Tết Dương lịch, quyết tâm bảo đảm tiến độ",
    "u": "https://cafef.vn/ha-noi-thi-cong-cau-tran-hung-dao-xuyen-tet-duong-lich-quyet-tam-bao-dam-tien-do-188270101155501617.chn"
@@ -350,8 +354,8 @@
    "u": "https://cafef.vn/thue-vat-tro-lai-10-tu-ngay-mai-bo-tai-chinh-noi-gi-188261231100411607.chn"
   },
   {
-   "t": "Nghịch lý ngành cà phê Việt: Nắm nguồn cung lớn nhưng chưa nắm quyền định giá",
-   "u": "https://cafef.vn/nghich-ly-nganh-ca-phe-viet-nam-nguon-cung-lon-nhung-chua-nam-quyen-dinh-gia-188261231101249432.chn"
+   "t": "Nga có động thái mới tại vùng lãnh thổ sát NATO - Tướng Litva nói tình hình 'không theo chiều hướng tốt'",
+   "u": "https://cafef.vn/nga-co-dong-thai-moi-tai-vung-lanh-tho-sat-nato-tuong-litva-noi-tinh-hinh-khong-theo-chieu-huong-tot-188270101213959151.chn"
   },
   {
    "t": "Giám đốc Rostec: 'Chúng ta đã xoay chuyển tình thế thị trường vũ khí toàn cầu'",
@@ -468,10 +472,6 @@
   {
    "t": "WHO liên tục khuyến cáo về chất lượng không khí tại Hà Nội",
    "u": "https://cafef.vn/who-lien-tuc-khuyen-cao-ve-chat-luong-khong-khi-tai-ha-noi-188261231184047385.chn"
-  },
-  {
-   "t": "Mạng lưới AI trên tàu Nga vô hiệu hóa cuộc tấn công của xuồng không người lái cảm tử",
-   "u": "https://cafef.vn/mang-luoi-ai-tren-tau-nga-vo-hieu-hoa-cuoc-tan-cong-cua-xuong-khong-nguoi-lai-cam-tu-188261231183701324.chn"
   }
  ],
  "hh": {
