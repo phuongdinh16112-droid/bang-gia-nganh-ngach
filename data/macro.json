@@ -1,6 +1,6 @@
 {
  "asof": "2027-01-01",
- "at": "2027-01-01T08:42:23Z",
+ "at": "2027-01-01T09:46:00Z",
  "brent": {
   "d": "2027-01-01",
   "px": 90.15,
@@ -153,6 +153,14 @@
   "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại."
  ],
  "news": [
+  {
+   "t": "Việt Nam đang xây cầu dây văng có trụ cao ngang toà nhà 40 tầng, cần tới 7.000 tấn thép từ Nhật Bản",
+   "u": "https://cafef.vn/viet-nam-dang-xay-cau-day-vang-co-tru-cao-ngang-toa-nha-40-tang-can-toi-7000-tan-thep-tu-nhat-ban-188261231102609214.chn"
+  },
+  {
+   "t": "TP.HCM dự kiến khởi công 12 công trình gần 38.700 tỷ đồng chào năm mới 2027",
+   "u": "https://cafef.vn/tphcm-du-kien-khoi-cong-12-cong-trinh-gan-38700-ty-dong-chao-nam-moi-2027-188270101133921154.chn"
+  },
   {
    "t": "Được gỡ tạm hoãn xuất cảnh theo Nghị quyết 51: Người dân cần làm ngay điều này để tránh bị áp dụng trở lại",
    "u": "https://cafef.vn/duoc-go-tam-hoan-xuat-canh-theo-nghi-quyet-51-nguoi-dan-can-lam-ngay-dieu-nay-de-tranh-bi-ap-dung-tro-lai-188270101143105889.chn"
@@ -346,14 +354,6 @@
    "u": "https://cafef.vn/250000-truong-hop-no-thue-duoc-bo-cong-an-go-tam-hoan-xuat-canh-188261231083554278.chn"
   },
   {
-   "t": "Vĩnh Long duyệt gần 43.000 tỷ đầu tư cao tốc",
-   "u": "https://cafef.vn/vinh-long-duyet-gan-43000-ty-dau-tu-cao-toc-188261231085440941.chn"
-  },
-  {
-   "t": "Cá nhân, hộ kinh doanh nợ thuế dưới 50 triệu được gỡ tạm hoãn xuất cảnh",
-   "u": "https://cafef.vn/ca-nhan-ho-kinh-doanh-no-thue-duoi-50-trieu-duoc-go-tam-hoan-xuat-canh-188261231085909105.chn"
-  },
-  {
    "t": "Đang nạo vét mương, nông dân bất ngờ phát hiện hơn 20 kg vàng dưới lòng đất, chính quyền lập tức tịch thu toàn bộ",
    "u": "https://cafef.vn/dang-nao-vet-muong-nong-dan-bat-ngo-phat-hien-hon-20-kg-vang-duoi-long-dat-chinh-quyen-lap-tuc-tich-thu-toan-bo-188270101000654442.chn"
   },
@@ -492,7 +492,7 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (8 bài, vd: “Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (7 bài, vd: “Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mạng lưới AI trên tàu Nga vô hiệu hóa cuộc tấn công của xuồng không ng”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin fed / lãi suất tăng (2 bài, vd: “Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm n”) Bất lợi cho Khu công nghiệp.",
@@ -503,7 +503,7 @@
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 8,
+   "n": 7,
    "ex": "Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân",
    "u": "https://cafef.vn/dong-nai-phat-trien-khu-kinh-te-san-bay-long-thanh-la-hat-nhan-188270101072913226.chn",
    "plus": [
