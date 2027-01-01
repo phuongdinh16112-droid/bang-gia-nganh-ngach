@@ -1,50 +1,50 @@
 {
-"at": "2026-12-31T15:44:24Z",
+"at": "2027-01-01T01:26:28Z",
 "s": {
 "gia": {
 "at": "2026-12-31T08:05:07Z",
 "n": "112 mã"
 },
 "nen": {
-"at": "2026-12-31T01:30:00Z",
+"at": "2027-01-01T01:30:00Z",
 "n": "111 mã"
 },
 "tin": {
-"at": "2026-12-31T15:42:40Z",
-"n": "30 tin 24 giờ · 30 mã có tin đáng chú ý"
+"at": "2027-01-01T01:25:51Z",
+"n": "30 tin 24 giờ · 29 mã có tin đáng chú ý"
 },
 "san": {
-"at": "2026-12-31T14:05:42Z",
-"n": "1700 mã · 164 văn bản ĐHCĐ/HĐQT 10 ngày · 9 mã có cổ tức/thưởng lớn bất thường · 2 tài liệu cần đọc tay: LGL, DAD · 30 giao dịch tổ chức/nội bộ"
+"at": "2027-01-01T01:06:12Z",
+"n": "1700 mã · 147 văn bản ĐHCĐ/HĐQT 10 ngày · 9 mã có cổ tức/thưởng lớn bất thường · 2 tài liệu cần đọc tay: LGL, DAD · 30 giao dịch tổ chức/nội bộ"
 },
 "pt": {
-"at": "2026-12-31T14:05:56Z",
+"at": "2027-01-01T01:06:24Z",
 "n": "mổ xẻ 164 báo cáo · 6 mã đạt 6/6: VCP, NT2, MSN, MWG, BWE, FRT"
 },
 "tp": {
-"at": "2026-12-31T15:44:24Z",
+"at": "2027-01-01T01:26:28Z",
 "n": "Phòng Tin, 2 bạn chưa thấy lỗi"
 },
 "loc": {
-"at": "2026-12-30T23:56:50Z",
-"n": "587 mã đã soát, 414 mã có cờ"
+"at": "2026-12-31T23:56:16Z",
+"n": "588 mã đã soát, 416 mã có cờ"
 },
 "sig": {
-"at": "2026-12-31T15:43:31Z",
-"n": "32 mã sắp GDKHQ đang theo dõi"
+"at": "2027-01-01T01:26:01Z",
+"n": "29 mã sắp GDKHQ đang theo dõi"
 },
 "vm": {
-"at": "2026-12-31T15:43:31Z",
-"n": "Brent 90.0 USD · VN-Index dưới MA50"
+"at": "2027-01-01T01:26:01Z",
+"n": "Brent 90.15 USD · VN-Index dưới MA50"
 },
 "bao": {
-"at": "2026-12-31T15:44:24Z",
-"n": "1 lệnh đã báo hôm nay · đang báo qua app GitHub",
+"at": "2027-01-01T01:26:28Z",
+"n": "0 lệnh đã báo hôm nay · đang báo qua app GitHub",
 "key": false,
 "gh": true
 },
 "gs": {
-"at": "2026-12-31T15:44:24Z",
+"at": "2027-01-01T01:26:28Z",
 "n": "Không có tin ngừng giao dịch, chuyển sàn",
 "ev": []
 }
