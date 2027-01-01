@@ -1,6 +1,6 @@
 {
  "asof": "2027-01-01",
- "at": "2027-01-01T01:26:01Z",
+ "at": "2027-01-01T01:52:50Z",
  "brent": {
   "d": "2027-01-01",
   "px": 90.15,
@@ -153,6 +153,10 @@
   "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại."
  ],
  "news": [
+  {
+   "t": "Cần 11.000 nhân lực làm dự án APEC, có vé máy bay và chỗ ở Phú Quốc",
+   "u": "https://cafef.vn/can-11000-nhan-luc-lam-du-an-apec-co-ve-may-bay-va-cho-o-phu-quoc-188270101072408536.chn"
+  },
   {
    "t": "Chỉ đạo, điều hành của Chính phủ, Thủ tướng Chính phủ nổi bật tháng 12/2026",
    "u": "https://cafef.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-noi-bat-thang-12-2026-188270101071813102.chn"
@@ -350,8 +354,8 @@
    "u": "https://cafef.vn/khan-truong-hoan-thien-de-an-vi-tri-viec-lam-sap-xep-tinh-gian-thuc-hien-giam-kep-bien-che-188261230123253558.chn"
   },
   {
-   "t": "Khoan 498 lỗ sâu tổng 46.000m, Việt Nam phát hiện 40 mỏ vàng và 70 loại kho báu mới, công nghệ cao vào cuộc, tạo tiền đề cho loạt phát hiện mới",
-   "u": "https://cafef.vn/khoan-498-lo-sau-tong-46000m-viet-nam-phat-hien-40-mo-vang-va-70-loai-kho-bau-moi-cong-nghe-cao-vao-cuoc-tao-tien-de-cho-loat-phat-hien-moi-188261230104138476.chn"
+   "t": "Có 1 nơi đón giao thừa 5-6 lần trong một ngày",
+   "u": "https://cafef.vn/co-1-noi-don-giao-thua-5-6-lan-trong-mot-ngay-188270101075857399.chn"
   },
   {
    "t": "Sau một năm 2026 đầy cực đoan, năm 2027 sẽ mang đến \"cú sốc nhiệt\" nào?",
@@ -468,10 +472,6 @@
   {
    "t": "Ngày mai (1/1), một quyết định của EU chính thức có hiệu lực, Nga ước tính thất thu 4 tỷ USD mỗi năm",
    "u": "https://cafef.vn/ngay-mai-1-1-mot-quyet-dinh-cua-eu-chinh-thuc-co-hieu-luc-nga-uoc-tinh-that-thu-4-ty-usd-moi-nam-188261231102723223.chn"
-  },
-  {
-   "t": "Quốc gia nhỏ bé ở châu Á cấp phép cho doanh nghiệp Trung Quốc làm điều chưa từng có trên thế giới",
-   "u": "https://cafef.vn/quoc-gia-nho-be-o-chau-a-cap-phep-cho-doanh-nghiep-trung-quoc-lam-dieu-chua-tung-co-tren-the-gioi-188261231103209146.chn"
   }
  ],
  "hh": {
