@@ -1,6 +1,6 @@
 {
  "asof": "2027-01-01",
- "at": "2027-01-01T09:46:00Z",
+ "at": "2027-01-01T10:43:57Z",
  "brent": {
   "d": "2027-01-01",
   "px": 90.15,
@@ -153,6 +153,10 @@
   "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại."
  ],
  "news": [
+  {
+   "t": "Hà Nội: Thi công cầu Trần Hưng Đạo xuyên Tết Dương lịch, quyết tâm bảo đảm tiến độ",
+   "u": "https://cafef.vn/ha-noi-thi-cong-cau-tran-hung-dao-xuyen-tet-duong-lich-quyet-tam-bao-dam-tien-do-188270101155501617.chn"
+  },
   {
    "t": "Việt Nam đang xây cầu dây văng có trụ cao ngang toà nhà 40 tầng, cần tới 7.000 tấn thép từ Nhật Bản",
    "u": "https://cafef.vn/viet-nam-dang-xay-cau-day-vang-co-tru-cao-ngang-toa-nha-40-tang-can-toi-7000-tan-thep-tu-nhat-ban-188261231102609214.chn"
@@ -350,8 +354,8 @@
    "u": "https://cafef.vn/nghich-ly-nganh-ca-phe-viet-nam-nguon-cung-lon-nhung-chua-nam-quyen-dinh-gia-188261231101249432.chn"
   },
   {
-   "t": "250.000 trường hợp nợ thuế được Bộ Công an gỡ tạm hoãn xuất cảnh",
-   "u": "https://cafef.vn/250000-truong-hop-no-thue-duoc-bo-cong-an-go-tam-hoan-xuat-canh-188261231083554278.chn"
+   "t": "Khả năng Mỹ nối lại các cuộc tấn công, Iran tuyên bố 'sẵn sàng hơn bao giờ hết'",
+   "u": "https://cafef.vn/kha-nang-my-noi-lai-cac-cuoc-tan-cong-iran-tuyen-bo-san-sang-hon-bao-gio-het-188270101171948883.chn"
   },
   {
    "t": "Đang nạo vét mương, nông dân bất ngờ phát hiện hơn 20 kg vàng dưới lòng đất, chính quyền lập tức tịch thu toàn bộ",
@@ -468,10 +472,6 @@
   {
    "t": "\"Ý trời\" 100 năm trước đã cho người đàn ông này sinh ở Nga chứ không phải đâu khác: Kể từ đó, Nga thành siêu cường",
    "u": "https://cafef.vn/y-troi-100-nam-truoc-da-cho-nguoi-dan-ong-nay-sinh-o-nga-chu-khong-phai-dau-khac-ke-tu-do-nga-thanh-sieu-cuong-188261231133025041.chn"
-  },
-  {
-   "t": "Nhiều nhà thầu gồm Trung Quốc, Pháp muốn xây đường sắt dài 38 km kết nối với sân bay hơn 12 tỷ USD, rộng gấp gần 6,5 lần Nội Bài",
-   "u": "https://cafef.vn/nhieu-nha-thau-gom-trung-quoc-phap-muon-xay-duong-sat-dai-38-km-ket-noi-voi-san-bay-hon-12-ty-usd-rong-gap-gan-65-lan-noi-bai-188261231121714059.chn"
   }
  ],
  "hh": {
@@ -493,7 +493,7 @@
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
   "Tin đầu tư công / hạ tầng (7 bài, vd: “Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mạng lưới AI trên tàu Nga vô hiệu hóa cuộc tấn công của xuồng không ng”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
+  "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (4 bài, vd: “Khả năng Mỹ nối lại các cuộc tấn công, Iran tuyên bố 'sẵn sàng hơn bao”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin fed / lãi suất tăng (2 bài, vd: “Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm n”) Bất lợi cho Khu công nghiệp.",
   "Tin fed / lãi suất giảm (1 bài, vd: “Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm n”) → Khu công nghiệp, Đá & VLXD chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
@@ -515,9 +515,9 @@
   },
   {
    "th": "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu",
-   "n": 3,
-   "ex": "Mạng lưới AI trên tàu Nga vô hiệu hóa cuộc tấn công của xuồng không người lái cảm tử",
-   "u": "https://cafef.vn/mang-luoi-ai-tren-tau-nga-vo-hieu-hoa-cuoc-tan-cong-cua-xuong-khong-nguoi-lai-cam-tu-188261231183701324.chn",
+   "n": 4,
+   "ex": "Khả năng Mỹ nối lại các cuộc tấn công, Iran tuyên bố 'sẵn sàng hơn bao giờ hết'",
+   "u": "https://cafef.vn/kha-nang-my-noi-lai-cac-cuoc-tan-cong-iran-tuyen-bo-san-sang-hon-bao-gio-het-188270101171948883.chn",
    "plus": [
     "Dầu khí",
     "Vận tải biển",
