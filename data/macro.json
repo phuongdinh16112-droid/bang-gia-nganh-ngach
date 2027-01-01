@@ -1,6 +1,6 @@
 {
  "asof": "2027-01-01",
- "at": "2027-01-01T01:52:50Z",
+ "at": "2027-01-01T02:20:27Z",
  "brent": {
   "d": "2027-01-01",
   "px": 90.15,
@@ -153,6 +153,10 @@
   "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại."
  ],
  "news": [
+  {
+   "t": "Thu ngân sách kỷ lục chưa từng có, TPHCM đặt mục tiêu 1,1 triệu tỷ đồng năm 2027",
+   "u": "https://cafef.vn/thu-ngan-sach-ky-luc-chua-tung-co-tphcm-dat-muc-tieu-11-trieu-ty-dong-nam-2027-188270101072716967.chn"
+  },
   {
    "t": "Cần 11.000 nhân lực làm dự án APEC, có vé máy bay và chỗ ở Phú Quốc",
    "u": "https://cafef.vn/can-11000-nhan-luc-lam-du-an-apec-co-ve-may-bay-va-cho-o-phu-quoc-188270101072408536.chn"
@@ -348,10 +352,6 @@
   {
    "t": "Thuế VAT sắp quay lại 10%, người tiêu dùng tranh thủ mua hàng giá rẻ",
    "u": "https://cafef.vn/thue-vat-sap-quay-lai-10-nguoi-tieu-dung-tranh-thu-mua-hang-gia-re-18826123011243198.chn"
-  },
-  {
-   "t": "Khẩn trương hoàn thiện đề án vị trí việc làm; sắp xếp, tinh giản, thực hiện “giảm kép” biên chế",
-   "u": "https://cafef.vn/khan-truong-hoan-thien-de-an-vi-tri-viec-lam-sap-xep-tinh-gian-thuc-hien-giam-kep-bien-che-188261230123253558.chn"
   },
   {
    "t": "Có 1 nơi đón giao thừa 5-6 lần trong một ngày",
