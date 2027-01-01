@@ -1,6 +1,6 @@
 {
  "asof": "2027-01-01",
- "at": "2027-01-01T02:20:27Z",
+ "at": "2027-01-01T02:47:16Z",
  "brent": {
   "d": "2027-01-01",
   "px": 90.15,
@@ -153,6 +153,14 @@
   "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại."
  ],
  "news": [
+  {
+   "t": "Người dân có ô tô trên cả nước chú ý quy định mới có hiệu lực từ ngày 1/1/2027",
+   "u": "https://cafef.vn/nguoi-dan-co-o-to-tren-ca-nuoc-chu-y-quy-dinh-moi-co-hieu-luc-tu-ngay-1-1-2027-188270101033408818.chn"
+  },
+  {
+   "t": "Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân",
+   "u": "https://cafef.vn/dong-nai-phat-trien-khu-kinh-te-san-bay-long-thanh-la-hat-nhan-188270101072913226.chn"
+  },
   {
    "t": "Thu ngân sách kỷ lục chưa từng có, TPHCM đặt mục tiêu 1,1 triệu tỷ đồng năm 2027",
    "u": "https://cafef.vn/thu-ngan-sach-ky-luc-chua-tung-co-tphcm-dat-muc-tieu-11-trieu-ty-dong-nam-2027-188270101072716967.chn"
@@ -346,12 +354,8 @@
    "u": "https://cafef.vn/mot-xa-dac-biet-kho-khan-hut-gan-9700-ty-dong-ty-phu-tran-ba-duong-va-vua-heo-trung-quoc-da-cung-tim-den-188261230134628282.chn"
   },
   {
-   "t": "Năm 2026, ngành Xây dựng Thủ đô đạt tốc độ tăng trưởng mạnh mẽ",
-   "u": "https://cafef.vn/nam-2026-nganh-xay-dung-thu-do-dat-toc-do-tang-truong-manh-me-188261230131548303.chn"
-  },
-  {
-   "t": "Thuế VAT sắp quay lại 10%, người tiêu dùng tranh thủ mua hàng giá rẻ",
-   "u": "https://cafef.vn/thue-vat-sap-quay-lai-10-nguoi-tieu-dung-tranh-thu-mua-hang-gia-re-18826123011243198.chn"
+   "t": "Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm ngưỡng 5%",
+   "u": "https://cafef.vn/fed-co-the-tang-lai-suat-toi-3-lan-trong-nam-2027-dua-lai-suat-cham-nguong-5-188270101000521636.chn"
   },
   {
    "t": "Có 1 nơi đón giao thừa 5-6 lần trong một ngày",
@@ -468,10 +472,6 @@
   {
    "t": "Muốn mua hàng của Mỹ, thành viên NATO đưa 'Rồng lửa' S-400 trị giá 2,5 tỷ USD của Nga ra khỏi lãnh thổ: Ai có thể tiếp nhận?",
    "u": "https://cafef.vn/muon-mua-hang-cua-my-thanh-vien-nato-dua-rong-lua-s-400-tri-gia-25-ty-usd-cua-nga-ra-khoi-lanh-tho-ai-co-the-tiep-nhan-188261231110714186.chn"
-  },
-  {
-   "t": "Ngày mai (1/1), một quyết định của EU chính thức có hiệu lực, Nga ước tính thất thu 4 tỷ USD mỗi năm",
-   "u": "https://cafef.vn/ngay-mai-1-1-mot-quyet-dinh-cua-eu-chinh-thuc-co-hieu-luc-nga-uoc-tinh-that-thu-4-ty-usd-moi-nam-188261231102723223.chn"
   }
  ],
  "hh": {
@@ -492,20 +492,20 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (8 bài, vd: “Cận cảnh tuyến cao tốc huyết mạch chỉ đạt 42% doanh thu”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (9 bài, vd: “Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mạng lưới AI trên tàu Nga vô hiệu hóa cuộc tấn công của xuồng không ng”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Tin điện / năng lượng (1 bài, vd: “Trung Quốc chế tạo thành công siêu tuabin điện gió 25 MW, chịu được bã”) → Điện tái tạo & thủy điện chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin fed / lãi suất tăng (2 bài, vd: “Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm n”) Bất lợi cho Khu công nghiệp.",
+  "Tin fed / lãi suất giảm (1 bài, vd: “Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm n”) → Khu công nghiệp, Đá & VLXD chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Brent -7,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 8,
-   "ex": "Cận cảnh tuyến cao tốc huyết mạch chỉ đạt 42% doanh thu",
-   "u": "https://cafef.vn/can-canh-tuyen-cao-toc-huyet-mach-chi-dat-42-doanh-thu-18826123116502233.chn",
+   "n": 9,
+   "ex": "Đồng Nai phát triển khu kinh tế, sân bay Long Thành là hạt nhân",
+   "u": "https://cafef.vn/dong-nai-phat-trien-khu-kinh-te-san-bay-long-thanh-la-hat-nhan-188270101072913226.chn",
    "plus": [
     "Đá & VLXD",
     "Dịch vụ hàng không"
@@ -541,14 +541,26 @@
   },
   {
    "th": "Fed / lãi suất tăng",
-   "n": 1,
-   "ex": "Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để ngỏ khả năng tăng mạnh 0,5 điểm phần trăm",
-   "u": "https://cafef.vn/fed-phat-tin-hieu-tiep-tuc-tang-lai-suat-nam-2027-mot-so-quan-chuc-de-ngo-kha-nang-tang-manh-05-diem-phan-tram-188261231101003897.chn",
+   "n": 2,
+   "ex": "Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm ngưỡng 5%",
+   "u": "https://cafef.vn/fed-co-the-tang-lai-suat-toi-3-lan-trong-nam-2027-dua-lai-suat-cham-nguong-5-188270101000521636.chn",
    "plus": [],
    "minus": [
     "Khu công nghiệp"
    ],
    "ch": "USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại"
+  },
+  {
+   "th": "Fed / lãi suất giảm",
+   "n": 1,
+   "ex": "Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm ngưỡng 5%",
+   "u": "https://cafef.vn/fed-co-the-tang-lai-suat-toi-3-lan-trong-nam-2027-dua-lai-suat-cham-nguong-5-188270101000521636.chn",
+   "plus": [
+    "Khu công nghiệp",
+    "Đá & VLXD"
+   ],
+   "minus": [],
+   "ch": "lãi suất thế giới giảm → USD yếu → áp lực tỷ giá giảm → NHNN có dư địa nới lỏng → 3–6 tháng: tín dụng tăng, chi phí vốn giảm → BĐS, KCN, VLXD, chứng khoán hưởng lợi rõ nhất"
   },
   {
    "th": "Điện / năng lượng",
