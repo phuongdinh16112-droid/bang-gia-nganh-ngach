@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-31",
- "at": "2026-12-31T15:43:31Z",
+ "asof": "2027-01-01",
+ "at": "2026-12-31T23:59:47Z",
  "brent": {
-  "d": "2026-12-31",
-  "px": 90.0,
-  "c20": -9.6,
+  "d": "2027-01-01",
+  "px": 90.15,
+  "c20": -7.0,
   "ma50": false
  },
  "vni": {
@@ -134,7 +134,7 @@
   }
  ],
  "pp2": {
-  "reb": "2026-12-25",
+  "reb": "2026-12-28",
   "act": false,
   "ok": false,
   "next_in": 2,
@@ -150,9 +150,13 @@
   "Đầu tư công / hạ tầng: giải ngân dự án → 3–12 tháng: sản lượng đá, nhựa đường, thép, xi măng tăng → doanh thu nhà thầu, đá xây dựng ghi nhận dần theo quý; giá thường chạy trước KQKD 1 quý.",
   "Xung đột Trung Đông / chiến tranh → rủi ro giá dầu: nguồn cung dầu bị đe dọa → Brent tăng → 1–3 tháng: giá xăng, cước vận tải, CPI tăng → NHNN khó hạ lãi suất → có lợi dầu khí thượng nguồn, vận tải biển; bất lợi hàng không (nhiên liệu ~35% chi phí), nhựa, ngân hàng/BĐS nếu lãi suất nhích lên.",
   "FDI / khu công nghiệp: vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động.",
-  "Giá dầu: giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất."
+  "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại."
  ],
  "news": [
+  {
+   "t": "Tin cực vui: Chính thức từ hôm nay (1/1/2027), thành phố giàu nhất cả nước sẽ hỗ trợ lên đến 35 triệu đồng cho các hộ gia đình thuộc trường hợp sau",
+   "u": "https://cafef.vn/tin-cuc-vui-chinh-thuc-tu-hom-nay-1-1-2027-thanh-pho-giau-nhat-ca-nuoc-se-ho-tro-len-den-35-trieu-dong-cho-cac-ho-gia-dinh-thuoc-truong-hop-sau-188270101011504625.chn"
+  },
   {
    "t": "Tuyến đường dài hơn 74km kết nối hai đô thị, tổng mức đầu tư trên 20.700 tỷ đồng, được xây dựng tại một tỉnh miền Nam vừa có diễn biến quan trọng",
    "u": "https://cafef.vn/tuyen-duong-dai-hon-74km-ket-noi-hai-do-thi-tong-muc-dau-tu-tren-20700-ty-dong-duoc-xay-dung-tai-mot-tinh-mien-nam-vua-co-dien-bien-quan-trong-188261231164015904.chn"
@@ -350,8 +354,12 @@
    "u": "https://cafef.vn/viet-nam-xay-cau-day-vang-co-nhip-chinh-dai-nhat-coc-khoan-nhoi-sau-bang-30-tang-nha-long-thep-nang-100-tan-188261230110810373.chn"
   },
   {
-   "t": "Ba dự án đoạn tuyến Vành đai 2,5 nỗ lực “về đích”",
-   "u": "https://cafef.vn/ba-du-an-doan-tuyen-vanh-dai-25-no-luc-ve-dich-188261230105515411.chn"
+   "t": "Một năm \"sóng gió\" đã qua, đây là 6 dự báo đáng chú ý về chứng khoán, AI và startup trong năm 2027 từ góc nhìn của \"lục địa già\"",
+   "u": "https://cafef.vn/mot-nam-song-gio-da-qua-day-la-6-du-bao-dang-chu-y-ve-chung-khoan-ai-va-startup-trong-nam-2027-tu-goc-nhin-cua-luc-dia-gia-188261231212708261.chn"
+  },
+  {
+   "t": "Khách khắp Hàn Quốc đồng loạt đặt gà rán nhưng nhắn “Xin đừng giao” và không nhận hàng, vợ chồng chủ quán đọc tin mà bật khóc",
+   "u": "https://cafef.vn/khach-khap-han-quoc-dong-loat-dat-ga-ran-nhung-nhan-xin-dung-giao-va-khong-nhan-hang-vo-chong-chu-quan-doc-tin-ma-bat-khoc-188261231210641518.chn"
   },
   {
    "t": "Video lở tuyết kinh hoàng tại Ấn Độ, hàng chục người nghi thiệt mạng",
@@ -464,22 +472,15 @@
   {
    "t": "Đánh giá của CIA gây thêm nghi vấn về cuộc tấn công của Mỹ vào Cuba",
    "u": "https://cafef.vn/danh-gia-cua-cia-gay-them-nghi-van-ve-cuoc-tan-cong-cua-my-vao-cuba-188261231092656535.chn"
-  },
-  {
-   "t": "Campuchia 'rót' 10 triệu USD cho doanh nghiệp vừa và nhỏ: Một ngành kinh tế lập tức đề nghị 160 triệu USD",
-   "u": "https://cafef.vn/campuchia-rot-10-trieu-usd-cho-doanh-nghiep-vua-va-nho-mot-nganh-kinh-te-lap-tuc-de-nghi-160-trieu-usd-188261231071703809.chn"
-  },
-  {
-   "t": "Khoan 4 giếng thăm dò, phát hiện mỏ dầu 4 tỷ thùng ở giữa khu đất rộng 8.773 km2",
-   "u": "https://cafef.vn/khoan-4-gieng-tham-do-phat-hien-mo-dau-4-ty-thung-o-giua-khu-dat-rong-8773-km2-188261231002801334.chn"
   }
  ],
  "hh": {
-  "brent": -9.6,
-  "brent_px": 89.97,
-  "gas": -6.0,
-  "gas_px": 2.67,
+  "brent": -7.0,
+  "brent_px": 90.15,
+  "gas": 6.3,
+  "gas_px": 2.7,
   "act": [
+   "Phân bón & hóa chất",
    "Nhựa"
   ],
   "v10": false,
@@ -491,18 +492,18 @@
  },
  "expert": [
   "Thị trường chưa thuận (VN-Index dưới MA50): không mua mới nhóm cổ tức, 6/6, mã dẫn chỉ số; lãi đột biến vẫn mua theo lịch.",
-  "Tin đầu tư công / hạ tầng (9 bài, vd: “Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Tin đầu tư công / hạ tầng (7 bài, vd: “Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027”) → Đá & VLXD, Dịch vụ hàng không chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
   "Tin xung đột trung đông / chiến tranh → rủi ro giá dầu (3 bài, vd: “Mạng lưới AI trên tàu Nga vô hiệu hóa cuộc tấn công của xuồng không ng”) → Dầu khí, Vận tải biển, Phân bón & hóa chất chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fdi / khu công nghiệp (3 bài, vd: “Kỷ lục 2026: Vốn FDI cao nhất 17 năm, thu ngân sách lần đầu vượt 3 tri”) → Khu công nghiệp chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
-  "Tin giá dầu (1 bài, vd: “Giá dầu Nga đang thấp khó tin”) → Dầu khí, Vận tải biển chưa tăng theo: chỉ theo dõi, chờ giá xác nhận. Bất lợi cho Dịch vụ hàng không.",
   "Tin fed / lãi suất tăng (1 bài, vd: “Fed phát tín hiệu tiếp tục tăng lãi suất năm 2027, một số quan chức để”) Bất lợi cho Khu công nghiệp.",
-  "Brent -9,6%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
+  "Tin điện / năng lượng (1 bài, vd: “Trung Quốc chế tạo thành công siêu tuabin điện gió 25 MW, chịu được bã”) → Điện tái tạo & thủy điện chưa tăng theo: chỉ theo dõi, chờ giá xác nhận.",
+  "Brent -7,0%/20 phiên → tháng tới tránh dồn Phân bón, Cao su.",
   "Kết luận: chưa mua mới theo nhóm ngành; tránh Phân bón & hóa chất, Cao su tự nhiên, Dịch vụ hàng không, Khu công nghiệp."
  ],
  "themes": [
   {
    "th": "Đầu tư công / hạ tầng",
-   "n": 9,
+   "n": 7,
    "ex": "Hai sân bay lớn nhất nước tăng tốc chuẩn bị đón cao điểm Tết 2027",
    "u": "https://cafef.vn/hai-san-bay-lon-nhat-nuoc-tang-toc-chuan-bi-don-cao-diem-tet-2027-18826123114071339.chn",
    "plus": [
@@ -537,20 +538,6 @@
    ],
    "minus": [],
    "ch": "vốn FDI đăng ký → 6–18 tháng: thuê đất KCN tăng, sau đó điện, cảng, logistics ăn theo khi nhà máy đi vào hoạt động"
-  },
-  {
-   "th": "Giá dầu",
-   "n": 1,
-   "ex": "Giá dầu Nga đang thấp khó tin",
-   "u": "https://cafef.vn/gia-dau-nga-dang-thap-kho-tin-188261230133303877.chn",
-   "plus": [
-    "Dầu khí",
-    "Vận tải biển"
-   ],
-   "minus": [
-    "Dịch vụ hàng không"
-   ],
-   "ch": "giá dầu là đầu vào của cả nền kinh tế → dầu tăng: lạm phát, chi phí logistics tăng, lợi nhuận ngành dùng nhiều nhiên liệu co lại sau 1 quý; dầu giảm: ngược lại, mở dư địa giảm lãi suất"
   },
   {
    "th": "Fed / lãi suất tăng",
