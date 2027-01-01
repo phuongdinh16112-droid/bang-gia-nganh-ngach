@@ -1,6 +1,6 @@
 {
  "asof": "2027-01-01",
- "at": "2027-01-01T05:59:08Z",
+ "at": "2027-01-01T06:44:34Z",
  "brent": {
   "d": "2027-01-01",
   "px": 90.15,
@@ -153,6 +153,14 @@
   "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại."
  ],
  "news": [
+  {
+   "t": "Hơn 1.000 người dân Phú Thọ chính thức thành công dân Thủ đô",
+   "u": "https://cafef.vn/hon-1000-nguoi-dan-phu-tho-chinh-thuc-thanh-cong-dan-thu-do-188270101131909299.chn"
+  },
+  {
+   "t": "Hơn 25.000kg vàng của Việt Nam đang nằm ở đâu?",
+   "u": "https://cafef.vn/hon-25000kg-vang-cua-viet-nam-dang-nam-o-dau-188270101130917463.chn"
+  },
   {
    "t": "Việt Nam phát hiện hơn 2.600 báu vật trên mảnh ruộng của người dân, chuyên gia cùng công nghệ cao lập tức vào cuộc",
    "u": "https://cafef.vn/viet-nam-phat-hien-hon-2600-bau-vat-tren-manh-ruong-cua-nguoi-dan-chuyen-gia-cung-cong-nghe-cao-lap-tuc-vao-cuoc-188270101104941743.chn"
@@ -344,14 +352,6 @@
   {
    "t": "Hà Nội: Diện mạo cầu vượt Phạm Tu nối dài, các tuyến đường nhánh chuẩn bị thảm nhựa",
    "u": "https://cafef.vn/ha-noi-dien-mao-cau-vuot-pham-tu-noi-dai-cac-tuyen-duong-nhanh-chuan-bi-tham-nhua-188261230173600136.chn"
-  },
-  {
-   "t": "Ngoài xuất khẩu, Việt Nam ghi nhận thêm một chỉ tiêu kinh tế lập kỷ lục chưa từng có trong lịch sử, lần đầu vượt mốc 3 triệu tỷ đồng",
-   "u": "https://cafef.vn/ngoai-xuat-khau-viet-nam-ghi-nhan-them-mot-chi-tieu-kinh-te-lap-ky-luc-chua-tung-co-trong-lich-su-lan-dau-vuot-moc-3-trieu-ty-dong-188261229224141528.chn"
-  },
-  {
-   "t": "Sắp hết thời hạn đăng ký người phụ thuộc, người nộp thuế cần lưu ý gì?",
-   "u": "https://cafef.vn/sap-het-thoi-han-dang-ky-nguoi-phu-thuoc-nguoi-nop-thue-can-luu-y-gi-188261230154334014.chn"
   },
   {
    "t": "Đang nạo vét mương, nông dân bất ngờ phát hiện hơn 20 kg vàng dưới lòng đất, chính quyền lập tức tịch thu toàn bộ",
