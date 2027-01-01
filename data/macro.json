@@ -1,6 +1,6 @@
 {
  "asof": "2027-01-01",
- "at": "2027-01-01T04:06:54Z",
+ "at": "2027-01-01T04:34:49Z",
  "brent": {
   "d": "2027-01-01",
   "px": 90.15,
@@ -153,6 +153,14 @@
   "Fed / lãi suất tăng: USD mạnh → tỷ giá chịu áp lực → NHNN hút tiền, lãi suất liên ngân hàng tăng → 1–3 tháng: khối ngoại bán, nhóm vay nợ nhiều (BĐS, KCN) bị định giá lại."
  ],
  "news": [
+  {
+   "t": "Chính phủ thông qua đề án thành lập các phường tại Đồng Nai, Hưng Yên và Cà Mau",
+   "u": "https://cafef.vn/chinh-phu-thong-qua-de-an-thanh-lap-cac-phuong-tai-dong-nai-hung-yen-va-ca-mau-188270101110246477.chn"
+  },
+  {
+   "t": "Quảng Ninh lần đầu thu ngân sách vượt 100.000 tỷ đồng",
+   "u": "https://cafef.vn/quang-ninh-lan-dau-thu-ngan-sach-vuot-100000-ty-dong-188270101110402112.chn"
+  },
   {
    "t": "Việt Nam phát hiện hơn 2.600 báu vật trên mảnh ruộng của người dân, chuyên gia cùng công nghệ cao lập tức vào cuộc",
    "u": "https://cafef.vn/viet-nam-phat-hien-hon-2600-bau-vat-tren-manh-ruong-cua-nguoi-dan-chuyen-gia-cung-cong-nghe-cao-lap-tuc-vao-cuoc-188270101104941743.chn"
@@ -344,14 +352,6 @@
   {
    "t": "Sắp hết thời hạn đăng ký người phụ thuộc, người nộp thuế cần lưu ý gì?",
    "u": "https://cafef.vn/sap-het-thoi-han-dang-ky-nguoi-phu-thuoc-nguoi-nop-thue-can-luu-y-gi-188261230154334014.chn"
-  },
-  {
-   "t": "Thiếu tướng Công an thông tin việc gỡ lệnh tạm hoãn xuất cảnh",
-   "u": "https://cafef.vn/thieu-tuong-cong-an-thong-tin-viec-go-lenh-tam-hoan-xuat-canh-188261230135741671.chn"
-  },
-  {
-   "t": "Tập đoàn Tân Á Đại Thành đề xuất nghiên cứu dự án lấn biển 700 ha, vốn hơn 105.000 tỷ đồng tại Phú Quốc",
-   "u": "https://cafef.vn/tap-doan-tan-a-dai-thanh-de-xuat-nghien-cuu-du-an-lan-bien-700-ha-von-hon-105000-ty-dong-tai-phu-quoc-188261230134244655.chn"
   },
   {
    "t": "Fed có thể tăng lãi suất tới 3 lần trong năm 2027, đưa lãi suất chạm ngưỡng 5%",
