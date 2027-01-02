@@ -13,8 +13,9 @@ def truot(): return {k: v for k, v in (rj("live.json").get("t") or {}).items() i
 def cham(miss, tre=(), doi=0, qua=None):   # miss {khoá lệnh: % giá sau 5 phiên so với giá đặt}; tre: lệnh quá 5 phiên mà chưa có giá; doi: số lần đã ghi nhận đổi luật
     T = rj("live.json").get("t") or {}; n, ok = len(T), sum(du(v) for v in T.values()); o = []
     o.append(["Lệnh ghi đủ trước", "100%", f"{ok}/{n}" if n else "chưa có lệnh", "ok" if n and ok == n else "bad" if n else "run"])
-    L = rj("khop.json"); c = [abs(x) for x in L.get("lech") or []]
-    if c: o.append(["Lệch giá khớp thật", "TB ≤ 0,5%", f"{sum(c) / len(c):.2f}% ({len(c)} lần)".replace(".", ","), "ok" if sum(c) / len(c) <= .5 and not L.get("thieu") else "bad"])
+    L = rj("khop.json"); Z = [x if isinstance(x, list) else ["", x] for x in L.get("lech") or []]; c = [abs(x[1]) for x in Z]   # mỗi dòng là % lệch, hoặc [nhóm, % lệch]
+    ct = [abs(x[1]) for x in Z if x[0] == "PP1"]; qua_ct = bool(ct) and sum(ct) / len(ct) > 0.25   # cổ tức chịu lệch kém nhất: 0,5% mỗi chiều là hết lãi
+    if c: o.append(["Lệch giá khớp thật", "TB ≤ 0,5%, cổ tức ≤ 0,25%", f"{sum(c) / len(c):.2f}% ({len(c)} lần)".replace(".", ",") + (f", cổ tức {sum(ct) / len(ct):.2f}%".replace(".", ",") if ct else ""), "ok" if sum(c) / len(c) <= .5 and not qua_ct and not L.get("thieu") else "bad"])
     else: o.append(["Lệch giá khớp thật", "TB ≤ 0,5%", "chờ bạn báo giá khớp", "run"])
     if qua is None:
         import check; qua = [x for x in check.run() if any(k in x for k in TRAN) or (x.startswith("nhóm ") and " có " in x)]

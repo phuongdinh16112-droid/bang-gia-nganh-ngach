@@ -88,3 +88,9 @@ VN-Index 2007–2026, mỗi lần chỉ dùng số trước ngày đoán; ngành
   - Nâng kế hoạch lãi: dưới 20 lần mỗi giai đoạn, chưa kết luận. Nội bộ, cổ đông đăng ký mua: +0,2 / +1,1 và +0,2 / +0,3, trung vị âm.
   - Mua nhóm lãi đột biến ngay khi báo cáo ra, sớm trung bình 6 phiên: 11,7% so 11,7% và 1,2% so 1,6%, không hơn. Không đổi ngày mua.
   - **Thiên nga đen:** 10 đợt VN-Index rơi 12–31% từ 2018, tài khoản mẫu từ +3,6% tới −7,6%. Chịu được sốc là nhờ phần lớn thời gian cầm tiền và chia nhỏ lệnh, không phải nhờ đoán trước (số kiểm định, chưa phải lệnh thật).
+- **Dùng tiền hiệu quả hơn (chủ trang giao 02/01/2027, 471 lệnh nhật ký, bản chuẩn của bộ tính 33,3%/năm, sụt −18,6%): chưa cách nào đạt cổng.** Số là lãi mỗi năm / sụt sâu nhất.
+  - Mã dẫn chỉ số 5 → 10%: 34,8 / −20,5. Lãi đột biến 15 → 20%: 34,9 / −23,9. Lãi thêm đổi bằng sụt sâu thêm.
+  - Mua lúc sập 6 → 10% mỗi mã: 34,2 / −18,6, nhưng bỏ đợt 18/11/2022 (+79%) thì từ 2022 còn kém luật cũ 0,9 điểm; mới có 7 đợt.
+  - Tiền rảnh mua quỹ E1VFVN30 khi VN-Index trên trung bình 50 phiên: 37,5 / −26,5 (dùng nửa tiền rảnh 35,9 / −24,1). Từ 2022 sụt không thêm, nhưng 2018–2020 sụt sâu hẳn.
+  - Bỏ nhóm cổ tức: 31,3 / −19,0, kém hơn.
+  - **Chỗ mất tiền lớn nhất là khớp giá:** tệ thêm 0,25% mỗi chiều còn 29,9%/năm, 0,5% còn 26,5%; lỡ 15% số lệnh còn 29,0%; mua trễ một phiên còn 30,0%. Mức lệch mỗi chiều làm hết lãi một lệnh: cổ tức 0,5%, mã 6/6 2,7%, cuối quý 3%, mã dẫn 5,2%, lãi đột biến 5,7%, mua lúc sập 7,3%.

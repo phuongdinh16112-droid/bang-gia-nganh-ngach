@@ -179,7 +179,7 @@ Không xếp được vào kiểu nào thì không mua. Đổi kiểu giữa đ�
 ## Luật chung
 
 - Thước đo duy nhất là lãi của cả tài khoản và mức sụt sâu nhất. Không khuyên gì khi chưa có số kiểm định.
-- **Chấm việc làm, không đặt đích lãi tháng.** `python3 scripts/cham.py`: lệnh ghi đủ trước 100%; lệch giá khớp thật TB ≤ 0,5%; vượt trần vốn 0; lệnh không khớp có giá 5 phiên sau; đổi luật khi khoá 0. Mỗi tối báo một dòng, mục hỏng nêu trước. Chủ trang báo giá khớp thì chỉ ghi % lệch vào `data/khop.json`.
+- **Chấm việc làm, không đặt đích lãi tháng.** `python3 scripts/cham.py`: lệnh ghi đủ trước 100%; lệch giá khớp thật TB ≤ 0,5%; vượt trần vốn 0; lệnh không khớp có giá 5 phiên sau; đổi luật khi khoá 0. Mỗi tối báo một dòng, mục hỏng nêu trước. Chủ trang báo giá khớp thì chỉ ghi % lệch vào `data/khop.json`. Khớp giá quan trọng hơn chỉnh cỡ tiền: tệ thêm 0,5% mỗi chiều mất gần 7 điểm lãi mỗi năm, nhóm cổ tức lệch 0,5% là hết lãi nên không nâng giá đuổi; ghi kèm nhóm `["PP1", 0.2]`. Thử cỡ tiền bằng `cong-cu/tk.py`.
 - Trang không hiện giao ban, KPI, bảng hiệu quả backtest; `daily.py` vẫn ghi ngầm. Trang không có chú thích dài. Trả lời ngắn, tiếng Việt, đơn giản.
 - Lệnh thật chỉ ghi từ lúc đã báo, không điền lùi, không xoá lệnh lỗ.
 - **Chia luồng:** có tin nhắn mới thì việc cũ vẫn chạy tới xong và báo kết quả; cuối tin liệt kê việc xong, việc còn.

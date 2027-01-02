@@ -7,3 +7,4 @@ Bản sao công cụ đo và backtest, cất ngày 30/12/2026. Chép cả thư m
 - Đo sự kiện so với rổ cùng ngày mua: theo khung của `hoi589.py`, `chay606.py`.
 - `cd428.py`: hàm `G(url)` tải trang CafeF. `gui510.py MÃ`: tải và đọc ảnh báo cáo quý 3.
 - Soi trang: `ngay360.js`, `bu429.js`, `mai500.js <giờ ISO> <png> <rộng>` (cần máy chủ cổng 8341), `mua501.js <png> <rộng>`, `tab483.js`, `chup496.js <url> <png> <rộng>`.
+- **Dùng cái này trước (02/01/2027):** `tk_tai.py` rồi `tk.py`, tính cả tài khoản từ nhật ký trong vài giây, 33,3%/năm và −18,6% (bản chuẩn 33,1 và −17,9), tương quan 0,99. Chỉ thử được cỡ tiền, trượt giá, lỡ lệnh, tiền rảnh; không thử được cách chọn mã mới. `eng539.py` không chạy lại được vì bản cất thiếu thư mục `bn1/` (đầu vào nhóm cổ tức).
