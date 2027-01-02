@@ -303,9 +303,12 @@ function cls(r) {
 // Lọc bảng giá: bỏ mã Sở cảnh báo và mã khớp dưới 1 tỷ; chỉ nêu mã đổi từ 2% hoặc tiền từ 1,5 lần trung bình 20 phiên. Mã bị bỏ vẫn xem được ở "Tất cả"
 const warned = (s) => !!(B.rk && B.rk[s]);
 const muaDuoc = (s) => !warned(s) && Math.max(S.rows[s].val || 0, B.base[s][1] || 0) >= 1;
-const dangChay = (r) => muaDuoc(r.sym) && r.vol > 0 && (Math.abs(r.chg) >= 2 || (B.base[r.sym][1] > 0 && r.val / B.base[r.sym][1] >= 1.5));
+// Mã khớp dưới 1 tỷ mà chạy từ 5% vẫn phải hiện, kèm chữ "khớp ít" (CLM 31/12/2026 trần mà mất khỏi nhóm Than)
+const itMa = (s) => { const r = S.rows[s]; return !warned(s) && !muaDuoc(s) && r.vol > 0 && r.val >= 0.1 && Math.abs(r.chg) >= 5; };
+const dangChay = (r) => itMa(r.sym) || muaDuoc(r.sym) && r.vol > 0 && (Math.abs(r.chg) >= 2 || (B.base[r.sym][1] > 0 && r.val / B.base[r.sym][1] >= 1.5));
 function sectors(all) {
-  return Object.entries(B.groups).map(([name, full]) => [name, all ? full : full.filter(muaDuoc)]).filter(([, list]) => list.length).map(([name, list]) => {
+  return Object.entries(B.groups).map(([name, full]) => [name, all ? full : full.filter(muaDuoc), all ? [] : full.filter(itMa)]).filter(([, list, it]) => list.length + it.length).map(([name, list, it]) => {
+    if (!list.length) { list = it; it = []; }
     const rs = list.map((s) => S.rows[s]);
     const avg = rs.reduce((a, r) => a + r.chg, 0) / rs.length;
     const val = rs.reduce((a, r) => a + r.val, 0), a20 = list.reduce((a, s) => a + B.base[s][1], 0);
@@ -317,7 +320,7 @@ function sectors(all) {
     const ds = list.map((s) => DF(s).s).filter((x) => x != null);
     const def = ds.length ? ds.reduce((a, x) => a + x, 0) / ds.length : null;
     const hold = S.vni != null && S.vni <= -0.5 && avg - S.vni >= 1 && avg > -0.5;
-    return {name, rs, avg, val, a20, ratio: a20 ? val / a20 : null, P, fu, fn: F.length, signal, def, hold,
+    return {name, rs, it: it.map((s) => S.rows[s]), avg, val, a20, ratio: a20 ? val / a20 : null, P, fu, fn: F.length, signal, def, hold,
       up: rs.filter((r) => r.chg > 0).length, dn: rs.filter((r) => r.chg < 0).length};
   });
 }
@@ -363,7 +366,7 @@ const COLS = [
   {k: 'hh', h: 'Giữ qua', v: 'vr', o: 1, f: (r) => { const t = DF(r.sym).dt; return [t ? (t.h > 0 ? 'up' : 'dn') : '', t ? pc1(t.h) : '—']; }},
 ];function draw() {
   const run = Object.values(S.rows).filter(dangChay), all = S.all || !run.length;   // chưa vào phiên thì hiện hết
-  const L = sectors(all).filter((g) => all || g.rs.some(dangChay)).sort((a, b) => b.avg - a.avg);   // ngành tăng mạnh nhất tự lên đầu
+  const L = sectors(all).filter((g) => all || (g.it.length || g.rs.some(dangChay))).sort((a, b) => b.avg - a.avg);   // ngành tăng mạnh nhất tự lên đầu
   $('#loc').hidden = !run.length;
   for (const b of document.querySelectorAll('#loc button')) { b.textContent = b.dataset.v === '1' ? `Tất cả ${syms.length} mã` : `Đang chạy (${run.length})`; b.setAttribute('aria-pressed', String((b.dataset.v === '1') === all)); }
   if (!S.picked || !L.some((g) => g.name === S.sec)) S.sec = L[0].name;
@@ -371,9 +374,9 @@ const COLS = [
     <h3><span>${esc(g.name)}</span>${g.signal ? `<span class="bd ${g.signal === 'Lan tỏa' ? 'lt' : 'dl'}">${g.signal}</span>` : g.hold ? '<span class="bd cc">Chống chịu</span>' : ''}</h3>
     <div class="big ${g.avg > 0.001 ? 'up' : g.avg < -0.001 ? 'dn' : 'ref'}">${sgn(g.avg)}</div>
     <div class="sub">${S.vni != null ? 'so VNI ' + sgn(g.avg - S.vni) + ' · ' : ''}${g.ratio == null ? '—' : fmtN(g.ratio, 2) + '× TB20'} · ${g.up}↑ ${g.dn}↓</div>
-    <div class="chips">${g.rs.filter((r) => all || dangChay(r)).sort((a, b) => b.chg - a.chg).map((r) => `<i class="${cls(r)}">${esc(r.sym)} <u>${fmtP(r.px)}</u> ${sgn(r.chg).replace('%', '')}</i>`).join('')}</div>
+    <div class="chips">${[...g.rs.filter((r) => all || dangChay(r)), ...g.it].sort((a, b) => b.chg - a.chg).map((r) => `<i class="${cls(r)}">${esc(r.sym)} <u>${fmtP(r.px)}</u> ${sgn(r.chg).replace('%', '')}${itMa(r.sym) ? ' <span class="sub">khớp ít</span>' : ''}</i>`).join('')}</div>
   </button>`).join('');
-  { const A = Object.values(S.rows).filter((r) => r.chg != null), R = A.filter((r) => r.vol > 0 && (all || muaDuoc(r.sym)));
+  { const A = Object.values(S.rows).filter((r) => r.chg != null), R = A.filter((r) => r.vol > 0 && (all || muaDuoc(r.sym) || itMa(r.sym)));
     const nu = A.filter((r) => r.chg > 0.001).length, nd = A.filter((r) => r.chg < -0.001).length, nr = A.length - nu - nd;
     const ups = R.filter((r) => r.chg > 0.001).sort((a, b) => b.chg - a.chg).slice(0, 6), dns = R.filter((r) => r.chg < -0.001).sort((a, b) => a.chg - b.chg).slice(0, 6);
     const w = (v, m) => Math.max(4, Math.min(100, Math.abs(v) / m * 100)).toFixed(0);
@@ -389,7 +392,7 @@ const COLS = [
   const val = (r, k) => ({sym: r.sym, px: r.px, chg: r.chg, val: r.val, ratio: B.base[r.sym][1] ? r.val / B.base[r.sym][1] : null, ab: r.ab, nn: r.nn,
     rel: S.vni == null ? null : r.chg - S.vni, beta: DF(r.sym).b, dc: DF(r.sym).dc, upd: DF(r.sym).up, dy: DF(r.sym).dy, sc: DF(r.sym).s,
     nx: nextEx(r.sym)?.ex || '9999', p10: DF(r.sym).dt?.p10, hh: DF(r.sym).dt?.h})[k];
-  const rows = g.rs.slice().sort((a, b) => {
+  const rows = [...g.rs, ...g.it].sort((a, b) => {
     const x = val(a, S.k), y = val(b, S.k);
     if (typeof x === 'string') return S.dir * x.localeCompare(y, 'vi');
     return S.dir * ((x ?? -1e15) - (y ?? -1e15));
