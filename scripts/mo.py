@@ -50,6 +50,16 @@ def an(s):
         L += z
         if not z or min(x[0] for x in z) < lo: break
     return [(d, x) for d, x in L if d >= lo and AN.search(x)]
+def cau_truc(H, L, C, D):   # đỉnh, đáy đáng kể (cao, thấp nhất 10 phiên trước và 10 phiên sau, biết sau 10 phiên). Chỉ tả giá: bốn cách mua bán theo nó đã đo và không đạt (so-tay/da-thu.md, 02/01/2027)
+    n = len(C); ng = lambda i: f"{D[i][8:10]}/{D[i][5:7]}"
+    if n < 60: return None
+    dinh = [i for i in range(10, n - 10) if H[i] == max(H[i - 10:i + 11]) and H[i] > max(H[i - 10:i])][-2:]
+    day = [i for i in range(10, n - 10) if L[i] == min(L[i - 10:i + 11]) and L[i] < min(L[i - 10:i])][-2:]
+    if len(dinh) < 2 or len(day) < 2: return None
+    a, b = H[dinh[1]] > H[dinh[0]], L[day[1]] > L[day[0]]; x = L[day[1]]; m = sum(C[-50:]) / 50; p = C[-1]
+    return (f"{'đỉnh và đáy cao dần' if a and b else 'đỉnh và đáy thấp dần' if not a and not b else 'đi ngang, chưa rõ hướng'} · đỉnh gần nhất {vn(H[dinh[1]] / 1000, 2)} ({ng(dinh[1])}) · "
+            + (f"đáy gần nhất {vn(x / 1000, 2)} ({ng(day[1])}), còn cách {vn((1 - x / p) * 100)}%" if p >= x else f"ĐÃ THỦNG đáy gần nhất {vn(x / 1000, 2)} ({ng(day[1])}): ai từng đỡ giá mà nay thôi đỡ, vì sao?")
+            + f" · {'trên' if p >= m else 'dưới'} trung bình 50 phiên {vn(m / 1000, 2)}")
 def mo(s):
     k, t, c = last(T()), {}, {}   # t: chữ từng bước · c: cờ đỏ từng bước
     with ThreadPoolExecutor(8) as ex:
@@ -165,6 +175,9 @@ def mo(s):
             q1_, q0_ = (me.get(P) or 0) / 1e9, (me.get(prev(P, 4)) or 0) / 1e9; t["gia"] += f"\n      GIÁ ĐANG TIN: nếu đòi lãi 13%/năm và công ty không lớn thêm thì cần {vn(mc * .13 / 4)} tỷ lãi mỗi quý, quý vừa rồi {vn(q1_)}, cùng quý năm trước {vn(q0_)}. Mình tin khác giá ở con số nào, vì sao? (cách tính, chưa kiểm định, không phải lý do mua)"
             dt4, lt4 = (sum((i(z).get(x) or 0) for x in k4) / 1e9 if B and I and "thu" not in I[0] else 0 for z in ("3", "15"))   # vĩ mô chạm vào công ty qua giá bán và lãi vay: phép cộng trừ, chưa phải dự báo
             if dt4 > 0 and lt4 > 0: t["gia"] += f"\n      NHẠY: giá bán giảm 1% mà chi phí giữ nguyên thì lãi trước thuế mất {vn(dt4 / lt4, 1)}% · lãi suất tăng 1 điểm thì vay mất {vn(no / lt4, 1)}%, tiền gửi được thêm tối đa {vn(tien_ / lt4, 1)}%"
+            try: ct_ = cau_truc([x["High"] for x in q], [x["Low"] for x in q], [x["Close"] for x in q], [x["Date"] for x in q])
+            except Exception as e: ct_ = None; print("lỗi cấu trúc giá", s, repr(e)[:60])
+            if ct_: t["gia"] += f"\n      CẤU TRÚC GIÁ (chỉ tả, không phải lý do mua bán): {ct_}"
             c["gia"] = "đang rơi, chưa thấy đáy: thấp nhất 60 phiên" if A[-1] <= min(A[-60:]) * 1.01 else None
             n_ = T(); cq = n_.month in (3, 6, 9, 12) and n_.day >= 18 or n_.month in (1, 4, 7, 10) and n_.day <= 12; g8 = A[-1] / A[-9] - 1; tm = sorted(x["Volume"] * x["Close"] / 1e9 for x in q[-68:-8])[len(q[-68:-8]) // 2]   # mã mỏng vọt sát cuối quý: đo 30/12/2026
             if cq and g8 >= .15 and tm < 2: c["gia"] = f"MỎNG MÀ VỌT CUỐI QUÝ: 8 phiên +{vn(g8 * 100)}%, trước đó khớp {vn(tm, 2)} tỷ mỗi phiên. Từ 2022 có 229 lần như vậy, 8 phiên sau 73% giảm, kém các mã mỏng khác 4 điểm. Không mua đuổi; đang cầm thì bán trước khi hết quý. Hỏi: ai ghi sổ theo giá này, tới ngày nào"

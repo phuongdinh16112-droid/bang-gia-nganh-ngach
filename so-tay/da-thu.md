@@ -60,3 +60,13 @@ Cắt −10%, chốt ở 1,5 / 2 / 3 / 4 lần, tối đa 60 phiên, trừ 1% ph
 - Chốt càng xa càng khó chạm: từ 2022 mọi mã, tỷ lệ chạm chốt 40% ở mức 1,5 lần, còn 16% ở mức 3 lần; trong khi cần khoảng 27% mới hoà vốn.
 - Vì sao: đặt giá chốt xa hơn không tự làm khoản mua tốt hơn, chỉ đổi lời lớn lấy xác suất nhỏ. Năm thị trường khoẻ thì chốt xa có lợi, năm yếu thì không. Vẫn dùng mức hoà vốn: xác suất tin phải cao hơn mức cần.
 - Chưa ghép cả tài khoản vì bước đầu đã không đạt.
+
+## 02/01/2027: cấu trúc giá (phá đỉnh, phá giả, chạm vùng, thủng đáy) — cả bốn KHÔNG ĐẠT
+
+Nguồn ý: một kênh video dạy đọc đồ thị, không đưa thống kê nào. Đo mọi mã khớp từ 1 tỷ, kể cả mã đã huỷ niêm yết, 5.655 lần vượt đỉnh 60 phiên, đã trừ 0,7% phí và trừ trung bình mọi mã cùng ngày. Số ghi 2016–21 / từ 2022.
+- **Đóng cửa trên đỉnh không hơn chỉ ghé qua.** Giữ 35 phiên: +0,2 / −0,8 so với +0,4 / +0,1. Lượt ở giữa kém mặt bằng khoảng 3 điểm. Giữ 60 phiên cũng vậy.
+- **Đợi 3 phiên giữ trên mốc rồi mua:** đỡ hơn mua ngay 0,4–0,8 / 0,2–0,6 điểm, hơn ở 51–56% số tháng, dưới mức đặt trước. Riêng lần đã giữ được, mua vào từ 2022 vẫn −0,2 / −0,5 (35 / 60 phiên): đỡ thua chứ không thành lãi.
+- **Vượt rồi rơi lại trong 3 phiên** (42–46% số lần): mua ngay thua 3,1–3,9 điểm, nhưng tính từ phiên thứ 4 chỉ còn −0,5 tới +0,6. Thiệt hại xảy ra xong rồi mới biết, nên không dùng làm tín hiệu bán.
+- **Vùng đáy chạm nhiều lần không yếu hơn, ngược lại.** Thủng trong 20 phiên: chạm lần 1–2 là 46% / 54%, từ lần 4 là 41% / 47%. Một phần vì vùng yếu đã thủng và bị loại từ trước.
+- **Bán khi thủng đáy lần hai, so với gãy trung bình 50 phiên:** lãi 15,4 so 7,7 (2016–21) nhưng −3,3 so −1,3 (từ 2022); sụt từ đỉnh sâu gần gấp đôi (26% so 12–15%) ở cả hai giai đoạn, vốn bị giữ lâu gần ba lần.
+- **Dùng thế nào:** `mo.py` in một dòng tả hướng, đỉnh, đáy gần nhất để hỏi "ai từng đỡ giá mà nay thôi đỡ". Không dùng để chọn mã, không dùng làm lệnh.

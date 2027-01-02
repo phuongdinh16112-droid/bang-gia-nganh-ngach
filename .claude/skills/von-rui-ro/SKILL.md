@@ -21,3 +21,5 @@ description: Dùng khi hỏi mua bao nhiêu tiền, chia vốn, cắt lỗ ở �
 7/10. Phần này đo nhiều nhất: 30.489 lần vào lệnh.
 
 Luật gốc ở CLAUDE.md; khác nhau thì theo CLAUDE.md.
+
+**Đồ thị chỉ để biết đang đứng đâu** (đo 02/01/2027, 5.655 lần): phá đỉnh, đợi 3 phiên xác nhận, chạm vùng nhiều lần, thủng đáy lần hai đều không thành lợi thế. `mo.py` in dòng CẤU TRÚC GIÁ. Giá cắt nằm trên đáy gần nhất thì dễ bị quét: mua ít lại hoặc bỏ, không kéo giá cắt lại gần cho vừa tiền (đây là lý lẽ, chưa đo).
