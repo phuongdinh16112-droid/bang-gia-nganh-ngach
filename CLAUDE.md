@@ -156,6 +156,7 @@ Không xếp được vào kiểu nào thì không mua. Đổi kiểu giữa đ�
     - **Quên kết luận cũ của mã** (PHP, BSR). → `mo.py` in kết luận cũ; `check.py` bắt ghi `ketluan.json`.
     - **Sang quý mới, chương trình hỏi báo cáo chưa ai nộp** (`nganh.py` ra 0/165 mã từ 01/01/2027 mà im lặng). → Dùng `vay.quy_bc`; thiếu mẫu thì từ chối in, không in bảng rỗng.
     - **Hai máy ghi kho cùng lúc thì mất lượt lưu** (`scout.yml` 30/12 và 01/01). → Dọn tệp thừa trước khi kéo về, thử lại 5 lần.
+    - **Kho có số mới mà trang đứng yên** (từ tối 01/01/2027: chỉ `update.yml` đăng trang, cuối tuần nó nghỉ). → `scout.yml` tự đăng ngoài giờ; `doclap.py` nói rõ "trang chưa được đăng".
     - **Thao tác:** mở tệp để ghi trước khi đọc nên trắng tệp; lấy VN-Index lúc chưa chốt. → Đọc xong mới mở ghi; chờ giá chốt.
     - **Làm việc:** hỏi tới đâu sửa tới đó, quên điều đã dặn, đẩy lỗi cho lý do, báo "sạch" khi máy chưa soi chỗ đó. → Tự rà cả bảng, nhìn trang thật.
     - **Đang giữ mã khoẻ mà quý này lãi giảm lần đầu thì soi lại ngay:** giảm từ hoạt động chính thì bán, vì năm trước có khoản bất thường thì có thể giữ. Não chấm 6–7/10, là cách đọc, KHÔNG phải luật máy. Ngày 01/02/2027 ghi danh sách, chấm sau 60 phiên.

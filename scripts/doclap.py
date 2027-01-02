@@ -28,6 +28,10 @@ def tai(f):
     except Exception as e: bad.append(f"trang không mở được {f}.json ({type(e).__name__})")
 def nen(res, ngay): return sorted({dt.datetime.fromtimestamp(t, VN).date().isoformat() for t in get(f"https://services.entrade.com.vn/chart-api/v2/ohlcs/index?resolution={res}&symbol=VNINDEX&from={int(NOW.timestamp()) - ngay * 86400}&to={int(NOW.timestamp())}")["t"]})
 def phien_cuoi(): return sorted({*nen("1D", 20), *nen("1", 1)})   # nến phút để biết hôm nay có giao dịch không (nến ngày của hôm nay ra muộn)
+def chua_dang(at):   # kho đã có bản mới hơn trang: máy săn tin vẫn chạy, hỏng ở bước đưa lên trang (02/01/2027)
+    try: k = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../data/scout.json")))["at"]
+    except Exception: return ""
+    return f"; kho đã có bản {tuoi(k)[1]:%H:%M %d/%m}, trang chưa được đăng" if k > at else ""
 @viec("giờ chạy")
 def gio():
     L = phien_cuoi(); mo = NOW.weekday() < 5 and (L[-1] == NGAY or M < 9 * 60 + 20)
@@ -41,7 +45,7 @@ def gio():
         (ok if F["base"]["asof"][:10] >= c else bad).append(f"mức tham khảo tính tới phiên {F['base']['asof'][:10]}" + ("" if F["base"]["asof"][:10] >= c else f", đáng ra {c}"))
     if "scout" in F:
         a, t = tuoi(F["scout"]["at"]); s = F["scout"]
-        if a > (16 if NOW.weekday() < 6 else 40) * 60: bad.append(f"Săn tin chạy lần cuối {t:%H:%M %d/%m}")
+        if a > (16 if NOW.weekday() < 6 else 40) * 60: bad.append(f"Săn tin chạy lần cuối {t:%H:%M %d/%m}" + chua_dang(s["at"]))
         else: ok.append(f"Săn tin {t:%H:%M %d/%m}")
         if s.get("m", 6) < 6: bad.append(f"Săn tin chỉ {s['m']}/6 máy chạy")
         if s.get("cu"): bad.append(f"{s['cu']} văn bản còn đọc bằng bản cũ")

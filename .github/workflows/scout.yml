@@ -16,6 +16,8 @@ on:
 permissions:
   contents: write
   issues: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: scout
@@ -51,6 +53,8 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      dang: ${{ steps.gio.outputs.dang }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,3 +86,34 @@ jobs:
             git checkout -q -- .
             for i in 1 2 3 4 5; do git push && break; git pull --rebase -X ours || git rebase --abort; sleep $((i * 3)); [ $i = 5 ] && echo "::error::Không lưu được kết quả săn tin"; done; true
           fi
+      - id: gio   # update.yml nghỉ cuối tuần và từ 22:30 tới sáng: không ai đưa kết quả lên trang thì tự đưa
+        if: always()
+        run: |
+          D=$(TZ=Asia/Ho_Chi_Minh date +%u); H=$(TZ=Asia/Ho_Chi_Minh date +%-H)
+          if [ "$D" -ge 6 ] || [ "$H" -ge 23 ] || [ "$H" -lt 7 ]; then echo "dang=1" >> "$GITHUB_OUTPUT"; fi
+
+  dang:
+    needs: gop
+    if: ${{ !cancelled() && needs.gop.outputs.dang == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: update
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: mkdir -p _site && cp -r index.html data _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: trang-tin
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: trang-tin
