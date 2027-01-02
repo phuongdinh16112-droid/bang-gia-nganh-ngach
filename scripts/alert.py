@@ -362,6 +362,8 @@ if not gate and 915 <= hm:   # chỉ báo để anh tự quyết, không phải 
         if not p_ or x_.get("dc"): continue   # dc: giá vừa điều chỉnh, vùng mua cũ không còn đúng
         if x_["st"] == "canh" and x_.get("ok") and x_["d"] < today <= x_["han"] and not (x_.get("ex") and today >= x_["ex"]) and x_["sl"] < p_ <= x_["hi"] and not KH_(x_["s"]):
             msgs.append((f"nao-vung:{x_['s']}:{x_['d']}", f"CANH MUA {x_['s']}: giá đã về vùng", f"Giá {k_(p_)} · vùng {k_(x_['lo'])}–{k_(x_['hi'])} · tối đa {x_.get('w', 5)}% vốn · chốt {k_(x_['tp'])} · cắt {k_(x_['sl'])} · {x_['ly']}. Nhận định riêng, không phải lệnh máy"))
+        elif x_["st"] == "canh" and today <= x_["han"] and not (x_.get("ex") and today >= x_["ex"]) and not KH_(x_["s"]) and x_["sl"] < p_ <= x_["hi"] * 1.03 and not x_.get("ok"):   # báo sớm, trước khi giá tới (chủ trang dặn 02/01/2027); mỗi mã một lần, chưa phải canh mua
+            msgs.append((f"nao-gan:{x_['s']}:{x_['d']}", f"{x_['s']} sắp tới giá" if p_ > x_["hi"] else f"{x_['s']} đã tới giá, còn chờ điều kiện", f"Giá {k_(p_)} · chỉ mua dưới {k_(x_['hi'])} · và phải có: {x_.get('dk') or x_.get('cho') or ''}. Chưa mua"))
         elif x_["st"] == "giữ" and sess(x_["b"], today) >= 3 and (p_ >= x_["tp"] or p_ <= x_["sl"]):
             t_ = "CHỐT" if p_ >= x_["tp"] else "CẮT"
             msgs.append((f"nao-ban:{x_['s']}:{x_['b']}", f"{t_} {x_['s']}", f"Giá {k_(p_)} chạm mức {'chốt ' + k_(x_['tp']) if t_ == 'CHỐT' else 'cắt ' + k_(x_['sl'])} · mua {k_(x_['p'])}. Nếu anh có mua theo thì bán"))

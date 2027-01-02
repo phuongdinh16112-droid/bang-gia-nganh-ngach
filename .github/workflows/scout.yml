@@ -65,6 +65,12 @@ jobs:
           pattern: scout-part-*
           path: parts
           merge-multiple: true
+      - name: Trang có đứng yên không
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 scripts/trang.py
       - name: Gộp, phân tích, báo
         env:
           MERGE: parts

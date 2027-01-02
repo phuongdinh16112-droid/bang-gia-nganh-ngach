@@ -25,7 +25,8 @@
     "2026-12-31",
     38.9
    ],
-   "cho": "chờ lãi quý 4"
+   "cho": "chờ lãi quý 4",
+   "dk": "lãi quý 4 trên 240 tỷ"
   },
   {
    "s": "CST",
@@ -52,7 +53,8 @@
     "2026-12-31",
     15.05
    ],
-   "sua": "29/12, trước khi khớp: đại hội 29/12 thông qua 3.802,24đ tiền mặt, chưa có ngày chốt. Hạ vùng mua từ 14,0–14,2 xuống 13,5–13,9 vì 14,2 phải đúng 41% mới hoà vốn"
+   "sua": "29/12, trước khi khớp: đại hội 29/12 thông qua 3.802,24đ tiền mặt, chưa có ngày chốt. Hạ vùng mua từ 14,0–14,2 xuống 13,5–13,9 vì 14,2 phải đúng 41% mới hoà vốn",
+   "dk": "giá đó trước ngày chốt tiền"
   },
   {
    "s": "MWG",
@@ -79,7 +81,8 @@
    "lc": [
     "2026-12-31",
     65.2
-   ]
+   ],
+   "dk": "lãi quý 4 trên 3.300 tỷ"
   },
   {
    "s": "NNC",
@@ -106,7 +109,8 @@
    "lc": [
     "2026-12-31",
     39.7
-   ]
+   ],
+   "dk": "lãi quý 4 trên 70 tỷ"
   }
  ],
  "doc": [

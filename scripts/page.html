@@ -101,10 +101,8 @@ body:not([data-t=sig]) #today,body:not([data-t=sig]) #tin,body:not([data-t=sig])
 body:not([data-t=tq]) #tq{display:none!important}
 #tq{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){#tq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#tq .w2{grid-column:1/-1}}
 #tq .bx{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:0}#tq h2{font-size:16px;margin:0 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}#tq h2 span{font-size:13px;font-weight:400;color:var(--mut)}
-#tq table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}#tq th{color:var(--mut);font-weight:400;font-size:12px;text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}#tq td{text-align:right;padding:6px;border-bottom:1px solid var(--line)}#tq tr:last-child td{border-bottom:0}#tq th:first-child,#tq td:first-child{text-align:left;padding-left:0}#tq .l{text-align:left}#tq a{color:inherit}
-#tq .kb{position:relative;height:10px;border-radius:5px;background:var(--line);margin:30px 0 26px}#tq .kb i{position:absolute;top:0;bottom:0;border-radius:5px;background:#3a6ea5}#tq .kb b{position:absolute;top:-4px;width:3px;height:18px;background:var(--ink);border-radius:2px}#tq .kb span{position:absolute;font-size:13px;white-space:nowrap}#tq p{margin:6px 0 0}
-#tq td,#tq th{white-space:normal}#tq td:not(:first-child):not(.l){white-space:nowrap}#tq td:last-child,#tq th:last-child{padding-right:0}
-@media(max-width:600px){#tq .h6{display:none}#tq .bx{padding:12px}#tq table{font-size:13px}#tq td,#tq th{padding-left:3px;padding-right:3px}#tabs{gap:0}#tabs button{padding:8px 2px;font-size:13.5px;white-space:nowrap}}
+#tq p{margin:8px 0 0}#tq .nh{display:inline-block;min-width:84px}#tq .gm{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)}#tq .gm:first-of-type{border-top:0}#tq .gm i{grid-column:2/-1;font-style:normal;color:var(--mut);font-size:13px}
+@media(max-width:600px){#tq .bx{padding:12px}#tabs{gap:0}#tabs button{padding:8px 2px;font-size:13.5px;white-space:nowrap}}
 body:not([data-t=board]) #lay{display:none!important}
 body:not([data-t=team]) #team,body:not([data-t=sig]) #cho{display:none!important}
 #team{max-width:620px;margin-top:14px}#cho{display:grid;gap:12px;margin:0}
@@ -1155,19 +1153,15 @@ function tqNganh() {   // tiền = phần tiền của ngành trong phiên ÷ ph
 function drawTQ() {
   const el = $('#tq'), d = TQ.d; if (!el || !d) return;
   const c = (v) => v > 0.005 ? 'up' : v < -0.005 ? 'dn' : 'ref', pt = (v, n = 1) => `<span class="${c(v)}">${v > 0 ? '+' : ''}${fmtN(v, n)}%</span>`, n0 = (v) => Math.round(v).toLocaleString('vi-VN');
-  const k = d.kh, px = S.vniV || d.px, a = Math.min(k.lo, px) - 20, b = Math.max(k.hi, px) + 20, X = (v) => ((v - a) / (b - a) * 100).toFixed(1);
+  const k = d.kh;
   const Q = Object.values(TQ.q), sl = Q.length, san = Q.filter((x) => x.f && x.p <= x.f).length, giam = sl ? Q.filter((x) => x.p < x.r).length / sl * 100 : 0, vn = S.vni;
   const mu = !sl ? ['Chưa có giá', 'ref'] : (vn <= -3 || san / sl >= .15) ? ['BÁN THÁO', 'dn'] : (vn <= -1.5 || giam >= 75) ? ['BÁN MẠNH', 'dn'] : ['BÌNH THƯỜNG', 'up'];
-  const N = tqNganh(), vm = d.vm, T = Object.entries(d.tin).sort((x, y) => y[1].d - x[1].d), moc = (d.b != null && d.b < 20);
-  el.innerHTML = `<div class="bx"><h2>VN-Index tới ${dmy(d.han)}</h2>
-    <div class="kb"><i style="left:${X(k.lo)}%;right:${(100 - X(k.hi)).toFixed(1)}%"></i><b style="left:${X(px)}%"></b><span style="left:${X(k.lo)}%;top:16px">${n0(k.lo)}</span><span style="right:${(100 - X(k.hi)).toFixed(1)}%;top:16px">${n0(k.hi)}</span><span style="left:${X(px)}%;top:-26px;transform:translateX(-50%)"><b style="position:static;background:none">${n0(px)}</b></span></div>
-    <p>8 trên 10 khả năng nằm trong khoảng này. Hướng: <b class="ref">chưa rõ</b></p></div>
-  <div class="bx"><h2>Cú sốc <span>phiên gần nhất</span></h2><p><b class="${mu[1]}" style="font-size:20px">${mu[0]}</b></p>
-    <p>${sl ? `${san} mã sàn · ${fmtN(giam, 0)}% số mã giảm` : ''}${d.b != null ? ` · ${fmtN(d.b, 0)}% số mã trên trung bình 50 phiên${moc ? ', sát vùng bán tháo' : ''}` : ''}</p>
-    <p>Khả năng rơi quá 7% trong 20 phiên: <b>${d.p7}%</b> (dưới ${n0(d.px * .93)})</p></div>
-  <div class="bx w2"><h2>Tiền đang ở ngành nào <span>${inSession() ? 'trực tiếp' : 'phiên gần nhất'}</span></h2>${N.length ? `<table><thead><tr><th>Ngành</th><th></th><th>Giá</th><th class="h6">5 phiên</th><th>Tiền<span class="h6"> so thường</span></th><th class="h6">Khối ngoại, tỷ</th><th>Mã kéo</th></tr></thead><tbody>${N.map((x) => `<tr><td>${esc(x.g)}</td><td class="l"><b class="${x.vao > 0 ? 'up' : 'dn'}">${x.vao > 0 ? 'VÀO' : x.vao < 0 ? 'RA' : ''}</b></td><td>${pt(x.pc)}</td><td class="h6">${pt(x.p5)}</td><td>${fmtN(x.k, 1)} lần</td><td class="h6 ${c(x.nn)}">${x.nn > 0 ? '+' : ''}${n0(x.nn) === '-0' ? '0' : n0(x.nn)}</td><td>${x.top.map(([s, v]) => `<span class="${c(v)}">${esc(s)}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table>` : '<p>Chưa lấy được giá trực tiếp</p>'}</div>
-  <div class="bx"><h2>Ngành có tin <span>7 ngày</span></h2>${vm ? `<p>${esc(vm.n)}: <span class="up">có lợi ${esc(vm.loi.join(', '))}</span> · <span class="dn">bất lợi ${esc(vm.hai.join(', '))}</span></p>` : ''}<table><tbody>${T.map(([g, x]) => `<tr><td>${esc(g)}</td><td class="l">${x.t.slice(0, 3).map(([s, n, h, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener"><b class="${h > 0 ? 'up' : 'dn'}">${esc(s)}</b> ${esc(n)}</a>`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>
-  <div class="bx"><h2>Giá xuống tiền</h2><table><thead><tr><th>Mã</th><th>Giá</th><th>Chỉ mua dưới</th><th>Phải giảm</th><th class="l">Và phải</th></tr></thead><tbody>${d.gm.map((x) => { const p = (TQ.q[x.s] || {}).p, g = p ? (1 - x.mua / p) * 100 : null; return `<tr><td><b>${esc(x.s)}</b></td><td>${fmtN(p, 2)}</td><td><b>${fmtN(x.mua, 1)}</b></td><td>${g == null ? '—' : g > 0 ? fmtN(g, 1) + '%' : '<span class="up">đã tới</span>'}</td><td class="l">${esc(/giá về/.test(x.cho) ? 'trước ngày chốt' : x.cho)}</td></tr>`; }).join('')}</tbody></table></div>`;
+  const N = tqNganh(), vm = d.vm, da = N.filter((x) => x.vao > 0 && x.p5 >= 5), vao = N.filter((x) => x.vao > 0 && x.p5 < 5), ra = N.filter((x) => x.vao < 0).reverse();
+  const dong = (h, k, L) => L.length ? `<p><b class="${k} nh">${h}</b> ${L.slice(0, 3).map((x) => `${esc(x.g)} ${pt(x.pc)}`).join(' · ')}</p>` : '';
+  const nl = dong('Vào', 'up', vao) + dong('Ra', 'dn', ra) + dong('Đã chạy xa', 'ref', da);
+  el.innerHTML = `<div class="bx"><h2>Giá xuống tiền</h2>${d.gm.map((x) => { const p = (TQ.q[x.s] || {}).p, g = p ? (1 - x.mua / p) * 100 : null; return `<div class="gm"><b>${esc(x.s)}</b><span>mua dưới <b>${fmtN(x.mua, 1)}</b></span><span class="sub">${p ? `giá ${fmtN(p, 2)}${g > 0 ? `, còn ${fmtN(g, 0)}%` : ', <b class="up">đã tới</b>'}` : ''}</span><i>khi có ${esc(x.cho)}</i></div>`; }).join('')}</div>
+  <div class="bx"><h2>Tiền theo ngành <span>${inSession() ? 'trực tiếp' : 'phiên gần nhất'}</span></h2>${!N.length ? '<p>Chưa lấy được giá</p>' : nl || '<p>Không ngành nào nổi bật</p>'}${vm ? `<p><b class="nh">Tin có lợi</b> ${esc(vm.loi.join(', '))} <span class="sub">(${vm.n.includes('−') ? 'dầu giảm' : 'dầu tăng'})</span></p>` : ''}</div>
+  <div class="bx"><h2>VN-Index <b class="${mu[1]}">${mu[0].charAt(0) + mu[0].slice(1).toLowerCase()}</b></h2><p>Tới ${dmy(d.han)}: khoảng <b>${n0(k.lo)}–${n0(k.hi)}</b>, chưa rõ hướng</p><p>Rủi ro rơi quá 7%: <b>${d.p7}%</b></p></div>`;
 }
 setInterval(() => { if (!document.hidden && document.body.dataset.t === 'tq') loadTQ(); }, 10000);
 if (document.body.dataset.t === 'tq') loadTQ();

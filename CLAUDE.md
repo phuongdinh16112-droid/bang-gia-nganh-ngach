@@ -57,7 +57,7 @@ Không xếp được vào kiểu nào thì không mua. Đổi kiểu giữa đ�
 
 **Khung xương, thứ tự bắt buộc** (chủ trang dặn 30/12/2026: đối chiếu số liệu với nhau, đi từ vĩ mô xuống vi mô thành một mạch logic): kỹ năng `khung-nao`, chín tầng: thế giới → tiền trong nước → chu kỳ → giá cả thị trường (`giaca.py`) → ngành (`nganh.py`) → công ty (`mo.py`) → người mua và ngày → điều giá chưa trả → tiền và lối ra → chấm lại. Tầng 1–5 chỉ đặt câu hỏi, không ra lệnh mua bán, không đổi cỡ tiền; lý do mua chỉ sinh ở tầng 6–8 (sáu mắt xích ở trên nằm trong khung này). Đứt ở tầng nào dừng ở đó.
 
-**Tab Toàn cảnh** (chủ trang giao 02/01/2027; `scripts/sieu.py`, `data/sieu.json`): chỉ khoảng VN-Index 20 phiên là đã kiểm định đạt. Hướng, cảnh báo sốc, tiền vào ngành đều không báo trước được: chỉ tả hiện trạng, không khuyên mua theo ngành có chữ VÀO. Muốn có "giá xuống tiền" cho mã nào thì phải mổ mã đó và ghi `data/nao.json` trước.
+**Trang chỉ hiện ý chính** (dặn 02/01/2027: "k cần những thông tin rườm rà"): tab Toàn cảnh đúng ba ô, không thêm cột, bảng, số giải thích. **Tab Toàn cảnh** (chủ trang giao 02/01/2027; `scripts/sieu.py`, `data/sieu.json`): chỉ khoảng VN-Index 20 phiên là đã kiểm định đạt. Hướng, cảnh báo sốc, tiền vào ngành đều không báo trước được: chỉ tả hiện trạng, không khuyên mua theo ngành có chữ VÀO. **Tín hiệu phải báo TRƯỚC khi giá chạy** (chủ trang dặn 02/01/2027: "giá chạy xong rồi mới có tín hiệu thì mình cũng bỏ lỡ điểm vào đẹp"): mã nào canh cũng đặt sẵn giá mua (`hi`), điều kiện có con số (`dk`) và hạn trong `data/nao.json`; còn cách giá 3% thì máy nhắn điện thoại. Không trình một dấu hiệu chỉ hiện ra sau khi giá đã tăng như điểm mua. Muốn có "giá xuống tiền" cho mã nào thì phải mổ mã đó và ghi `data/nao.json` trước.
 
 **Mã đang canh (30/12/2026), chưa mã nào đủ sáu mắt:** VCP (chưa rõ biên ngoài điện có lặp lại), MWG (thị trường yếu, phần bán hàng đã trả), NNC (chu kỳ ở đỉnh lãi), CST (phần chưa trả còn nhỏ). MSR, PHR, DCM chờ quý 4; MZG chờ bán xong cổ phiếu mới. Trước đợt 01/02 phải so lãi quý 4 với cả nền tự báo lẫn nền kiểm toán (NT2 lệch 131 tỷ).
 
@@ -158,7 +158,7 @@ Không xếp được vào kiểu nào thì không mua. Đổi kiểu giữa đ�
     - **Quên kết luận cũ của mã** (PHP, BSR). → `mo.py` in kết luận cũ; `check.py` bắt ghi `ketluan.json`.
     - **Sang quý mới, chương trình hỏi báo cáo chưa ai nộp** (`nganh.py` ra 0/165 mã từ 01/01/2027 mà im lặng). → Dùng `vay.quy_bc`; thiếu mẫu thì từ chối in, không in bảng rỗng.
     - **Hai máy ghi kho cùng lúc thì mất lượt lưu** (`scout.yml` 30/12 và 01/01). → Dọn tệp thừa trước khi kéo về, thử lại 5 lần.
-    - **Kho có số mới mà trang đứng yên** (từ tối 01/01/2027: chỉ `update.yml` đăng trang, cuối tuần nó nghỉ). → `scout.yml` tự đăng ngoài giờ; `doclap.py` nói rõ "trang chưa được đăng".
+    - **Kho có số mới mà trang đứng yên** (từ tối 01/01/2027: chỉ `update.yml` đăng trang, cuối tuần nó nghỉ). → `scout.yml` tự đăng ngoài giờ; `doclap.py` nói rõ "trang chưa được đăng". `trang.py` nhắn điện thoại khi trang đứng yên.
     - **Thao tác:** mở tệp để ghi trước khi đọc nên trắng tệp; lấy VN-Index lúc chưa chốt. → Đọc xong mới mở ghi; chờ giá chốt.
     - **Làm việc:** hỏi tới đâu sửa tới đó, quên điều đã dặn, đẩy lỗi cho lý do, báo "sạch" khi máy chưa soi chỗ đó. → Tự rà cả bảng, nhìn trang thật.
     - **Đang giữ mã khoẻ mà quý này lãi giảm lần đầu thì soi lại ngay:** giảm từ hoạt động chính thì bán, vì năm trước có khoản bất thường thì có thể giữ. Não chấm 6–7/10, là cách đọc, KHÔNG phải luật máy. Ngày 01/02/2027 ghi danh sách, chấm sau 60 phiên.

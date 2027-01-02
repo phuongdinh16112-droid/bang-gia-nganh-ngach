@@ -79,3 +79,6 @@ VN-Index 2007–2026, mỗi lần chỉ dùng số trước ngày đoán; ngành
 - **Dao động cao báo trước cú rơi 7%: KHÔNG ĐẠT.** 24% so 7% rồi 22% so 17%: từ 2022 lúc yên ắng vẫn hay rơi. Mức nền từ 2022: 18% số ngày có phiên thấp hơn 7% trong 20 phiên sau, 10% số ngày là 10%, 3% số ngày là 15%.
 - **Tiền vào ngành mạnh nhất và giá tăng: KHÔNG ĐẠT.** Sau 20 phiên +0,95 / −0,13 điểm, hơn ở 49% / 43% số tuần. Tiền đóng cửa gần giá cao nhất: +0,91 / 0,0. Tiền vào mà giá giảm: −0,56 / −0,22. Dòng tiền chỉ tả hiện trạng, không phải lý do mua.
 - **Giá xuống tiền** = giá cao nhất mà xác suất Não tin vẫn hơn mức hoà vốn 5 điểm. Chỉ có với mã đã mổ.
+- **Tín hiệu sớm "tiền vào mà giá chưa chạy" (đo thêm cùng ngày): KHÔNG ĐẠT.** Mọi mã khớp từ 2 tỷ, giữ 20 / 60 phiên, hơn mặt bằng. Tiền 1,8 lần mà giá đứng yên: −0,7 / +0,6 (2016–21), −0,5 / −0,4 (từ 2022). Biên hẹp rồi khớp gấp đôi, tăng dưới 3%: −0,2 / +0,2 và +0,3 / +0,8, chưa tới mức 1 điểm. Thêm điều kiện lãi tăng thật: −2,6 / −3,6 và +0,4 / +0,3. Theo ngành: +0,27 và +0,04 sau 20 phiên.
+- **Tín hiệu muộn cũng hỏng:** giá đã tăng 15% trong 20 phiên kèm tiền 1,8 lần: +1,7 / +3,0 (2016–21) nhưng −0,1 / −1,5 (từ 2022).
+- **Kết luận:** đồ thị và dòng tiền không cho điểm vào sớm. Báo sớm được là nhờ đặt sẵn giá, con số phải có và hạn chót trước khi sự việc xảy ra.

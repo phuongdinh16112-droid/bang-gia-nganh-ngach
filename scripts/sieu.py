@@ -57,7 +57,7 @@ def main():
         if x[5] is None and x[4] in D: x[5] = 1 if x[2] <= D[x[4]] <= x[3] else 0
     br = ((doc("data/macro.json") or {}).get("hh") or {}).get("brent"); wv = doc("data/wave.json") or {}
     vm = None if br is None or abs(br) < 5 else {"n": f"Dầu Brent {'+' if br > 0 else '−'}{abs(br):.1f}% trong 20 phiên".replace(".", ","), "loi": BRENT[1 if br > 0 else -1][0], "hai": BRENT[1 if br > 0 else -1][1]}
-    gm = [{"s": x["s"], "mua": gia_mua(x), "sl": x["sl"], "tp": x["tp"], "cho": x.get("cho") or ""} for x in (doc("data/nao.json") or {}).get("t", []) if x["st"] == "canh" and gia_mua(x)]
+    gm = [{"s": x["s"], "mua": gia_mua(x), "sl": x["sl"], "tp": x["tp"], "cho": x.get("dk") or x.get("cho") or ""} for x in (doc("data/nao.json") or {}).get("t", []) if x["st"] == "canh" and gia_mua(x)]
     json.dump({"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "day": day, "px": round(K[-1][1], 2), "kh": kh, "han": han, "p7": P7, "b": wv.get("b"), "g": {g: [m for m in L if m in s] for g, L in S.items()}, "s": s,
                "tin": tin_nganh((datetime.date.fromisoformat(day) - datetime.timedelta(days=7)).isoformat()), "vm": vm, "gm": gm, "so": so[-400:]}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
     print("toàn cảnh", day, kh, f"{len(s)}/{len(ma)} mã", [(x["s"], x["mua"]) for x in gm])
