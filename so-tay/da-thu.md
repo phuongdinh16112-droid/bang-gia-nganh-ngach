@@ -70,3 +70,12 @@ Nguồn ý: một kênh video dạy đọc đồ thị, không đưa thống kê
 - **Vùng đáy chạm nhiều lần không yếu hơn, ngược lại.** Thủng trong 20 phiên: chạm lần 1–2 là 46% / 54%, từ lần 4 là 41% / 47%. Một phần vì vùng yếu đã thủng và bị loại từ trước.
 - **Bán khi thủng đáy lần hai, so với gãy trung bình 50 phiên:** lãi 15,4 so 7,7 (2016–21) nhưng −3,3 so −1,3 (từ 2022); sụt từ đỉnh sâu gần gấp đôi (26% so 12–15%) ở cả hai giai đoạn, vốn bị giữ lâu gần ba lần.
 - **Dùng thế nào:** `mo.py` in một dòng tả hướng, đỉnh, đáy gần nhất để hỏi "ai từng đỡ giá mà nay thôi đỡ". Không dùng để chọn mã, không dùng làm lệnh.
+
+## 02/01/2027: tab Toàn cảnh — dự báo VN-Index, dòng tiền ngành, cảnh báo sốc
+
+VN-Index 2007–2026, mỗi lần chỉ dùng số trước ngày đoán; ngành: 18 nhóm trong `wave.py` (mã lớn hiện nay, nên hơi thiên về mã còn sống), ba ngành đầu so trung bình các ngành. Số ghi 2016–21 / từ 2022.
+- **Khoảng 20 phiên theo độ dao động: ĐẠT, đang dùng.** Khoảng 80% trúng 83% / 82%. Hằng số `Z` trong `sieu.py`, tính lại mỗi năm; mỗi phiên tự ghi và tự chấm ở mục `so` của `data/sieu.json`.
+- **Hướng theo trung bình 50 phiên và đà 60 phiên: KHÔNG ĐẠT**, đoán kém hơn mức nền ở cả hai giai đoạn (điểm Brier 0,2476 so 0,2458; 0,2561 so 0,2479). Trang ghi "chưa rõ".
+- **Dao động cao báo trước cú rơi 7%: KHÔNG ĐẠT.** 24% so 7% rồi 22% so 17%: từ 2022 lúc yên ắng vẫn hay rơi. Mức nền từ 2022: 18% số ngày có phiên thấp hơn 7% trong 20 phiên sau, 10% số ngày là 10%, 3% số ngày là 15%.
+- **Tiền vào ngành mạnh nhất và giá tăng: KHÔNG ĐẠT.** Sau 20 phiên +0,95 / −0,13 điểm, hơn ở 49% / 43% số tuần. Tiền đóng cửa gần giá cao nhất: +0,91 / 0,0. Tiền vào mà giá giảm: −0,56 / −0,22. Dòng tiền chỉ tả hiện trạng, không phải lý do mua.
+- **Giá xuống tiền** = giá cao nhất mà xác suất Não tin vẫn hơn mức hoà vốn 5 điểm. Chỉ có với mã đã mổ.

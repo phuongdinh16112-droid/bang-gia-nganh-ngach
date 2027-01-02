@@ -57,6 +57,8 @@ Không xếp được vào kiểu nào thì không mua. Đổi kiểu giữa đ�
 
 **Khung xương, thứ tự bắt buộc** (chủ trang dặn 30/12/2026: đối chiếu số liệu với nhau, đi từ vĩ mô xuống vi mô thành một mạch logic): kỹ năng `khung-nao`, chín tầng: thế giới → tiền trong nước → chu kỳ → giá cả thị trường (`giaca.py`) → ngành (`nganh.py`) → công ty (`mo.py`) → người mua và ngày → điều giá chưa trả → tiền và lối ra → chấm lại. Tầng 1–5 chỉ đặt câu hỏi, không ra lệnh mua bán, không đổi cỡ tiền; lý do mua chỉ sinh ở tầng 6–8 (sáu mắt xích ở trên nằm trong khung này). Đứt ở tầng nào dừng ở đó.
 
+**Tab Toàn cảnh** (chủ trang giao 02/01/2027; `scripts/sieu.py`, `data/sieu.json`): chỉ khoảng VN-Index 20 phiên là đã kiểm định đạt. Hướng, cảnh báo sốc, tiền vào ngành đều không báo trước được: chỉ tả hiện trạng, không khuyên mua theo ngành có chữ VÀO. Muốn có "giá xuống tiền" cho mã nào thì phải mổ mã đó và ghi `data/nao.json` trước.
+
 **Mã đang canh (30/12/2026), chưa mã nào đủ sáu mắt:** VCP (chưa rõ biên ngoài điện có lặp lại), MWG (thị trường yếu, phần bán hàng đã trả), NNC (chu kỳ ở đỉnh lãi), CST (phần chưa trả còn nhỏ). MSR, PHR, DCM chờ quý 4; MZG chờ bán xong cổ phiếu mới. Trước đợt 01/02 phải so lãi quý 4 với cả nền tự báo lẫn nền kiểm toán (NT2 lệch 131 tỷ).
 
 ## Sau mỗi lần kiểm định hoặc đổi luật: rà lại từ đầu, sạch mới báo
