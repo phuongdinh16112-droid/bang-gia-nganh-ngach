@@ -82,3 +82,9 @@ VN-Index 2007–2026, mỗi lần chỉ dùng số trước ngày đoán; ngành
 - **Tín hiệu sớm "tiền vào mà giá chưa chạy" (đo thêm cùng ngày): KHÔNG ĐẠT.** Mọi mã khớp từ 2 tỷ, giữ 20 / 60 phiên, hơn mặt bằng. Tiền 1,8 lần mà giá đứng yên: −0,7 / +0,6 (2016–21), −0,5 / −0,4 (từ 2022). Biên hẹp rồi khớp gấp đôi, tăng dưới 3%: −0,2 / +0,2 và +0,3 / +0,8, chưa tới mức 1 điểm. Thêm điều kiện lãi tăng thật: −2,6 / −3,6 và +0,4 / +0,3. Theo ngành: +0,27 và +0,04 sau 20 phiên.
 - **Tín hiệu muộn cũng hỏng:** giá đã tăng 15% trong 20 phiên kèm tiền 1,8 lần: +1,7 / +3,0 (2016–21) nhưng −0,1 / −1,5 (từ 2022).
 - **Kết luận:** đồ thị và dòng tiền không cho điểm vào sớm. Báo sớm được là nhờ đặt sẵn giá, con số phải có và hạn chót trước khi sự việc xảy ra.
+- **Tìm cách cho ba điểm yếu (chủ trang giao 02/01/2027, 523 mã, 200.460 tin có ngày giờ): chưa cách nào đạt.** Số là phần hơn mặt bằng sau 20 / 60 phiên, đã trừ phí.
+  - Hướng VN-Index bằng mô hình sáu dấu học lại mỗi năm: kém mức nền ở cả hai giai đoạn. Bề rộng dưới 15%: 7/11 lần tăng sau 60 phiên, mức nền 65%.
+  - Công ty tự ước lãi trước báo cáo: 2016–21 −0,6 / −0,5; từ 2022 +2,0 / +4,7. Thử lại trên 273 mã khác từ 2022: +0,7 / +2,1, bỏ ba lần lớn nhất thì −0,5 / −2,5: không xác nhận. Chỉ dùng làm lý do mở mã ra đọc.
+  - Nâng kế hoạch lãi: dưới 20 lần mỗi giai đoạn, chưa kết luận. Nội bộ, cổ đông đăng ký mua: +0,2 / +1,1 và +0,2 / +0,3, trung vị âm.
+  - Mua nhóm lãi đột biến ngay khi báo cáo ra, sớm trung bình 6 phiên: 11,7% so 11,7% và 1,2% so 1,6%, không hơn. Không đổi ngày mua.
+  - **Thiên nga đen:** 10 đợt VN-Index rơi 12–31% từ 2018, tài khoản mẫu từ +3,6% tới −7,6%. Chịu được sốc là nhờ phần lớn thời gian cầm tiền và chia nhỏ lệnh, không phải nhờ đoán trước (số kiểm định, chưa phải lệnh thật).
