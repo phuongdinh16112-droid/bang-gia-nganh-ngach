@@ -26,9 +26,9 @@
 "n": "báo chí dẫn Cục Thống kê"
 },
 "Dầu Brent": {
-"d": "2026-12-22",
-"s": "93,05 USD/thùng; đỉnh năm quanh 117 hồi tháng 5",
-"n": "datasets/oil-prices"
+"d": "2027-01-01",
+"s": "90,15 USD/thùng, 20 phiên -7,0%",
+"n": "máy lấy mỗi ngày"
 }
 },
 "q": {
@@ -38,10 +38,10 @@
 "gv2": 4.17,
 "gui": 15.5,
 "vay": 17.1,
-"d": "2026-12-30",
-"vni": 1574.46,
-"ma200": 1764.0,
-"cach_dinh": -18.3,
+"d": "2026-12-31",
+"vni": 1579.95,
+"ma200": 1763.3,
+"cach_dinh": -18.0,
 "margin": 6.3,
 "pha": 4
 }

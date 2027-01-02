@@ -54,7 +54,7 @@
  "DDV": {
   "d": 700,
   "k": "Dự kiến",
-  "xem": "2026-12-29",
+  "xem": "2027-01-02",
   "nb": "Bỏ: lãi quý 3 giảm 95%",
   "ng": "Đại hội 2026 chỉ giao HĐQT quyết. Tự ước: năm 2025 chia 39% lãi, lãi 9 tháng 2026 là 256 tỷ trên 146 triệu cổ"
  },
@@ -109,9 +109,9 @@
  "PNJ": {
   "d": 1000,
   "k": "Kế hoạch",
-  "xem": "2026-12-29",
+  "xem": "2027-01-02",
   "nb": "Bỏ: đang lỗ, thiếu tiền",
-  "ng": "Đại hội 2026: phần còn lại của 2025 là 10%, kế hoạch 2026 20%, tới nay chưa trả. Quý 3 lỗ 257 tỷ, tổng giám đốc nói thiếu tiền mua lại kim cương, phải vay Chủ tịch 700 tỷ lãi 10%"
+  "ng": "Đại hội 2026: phần còn lại của 2025 là 10%, kế hoạch 2026 20%, tới nay chưa trả. Quý 3 lỗ 257 tỷ, tổng giám đốc nói thiếu tiền mua lại kim cương, phải vay Chủ tịch 700 tỷ lãi 10% Họp bất thường 27/01/2027 chỉ sửa điều lệ và bầu người, không bàn chia tiền hay tăng vốn"
  },
  "PMC": {
   "d": 1500,
@@ -260,7 +260,7 @@
   "lo": "2027-08-28",
   "hi": "2027-09-20",
   "mid": "2027-09-16",
-  "xem": "2026-12-29",
+  "xem": "2027-01-02",
   "nb": "Khớp ít, chờ đại hội tháng 4",
   "ng": "Kế hoạch 2026 chia 20% vốn điều lệ = 2.000đ. Vốn đã tăng 70% từ tháng 9/2026, 9 tháng lãi 133 tỷ, cần khoảng 96 tỷ"
  },
@@ -428,7 +428,7 @@
   "lo": "2027-12-01",
   "hi": "2027-12-01",
   "mid": "2027-12-01",
-  "xem": "2026-12-30",
+  "xem": "2027-01-02",
   "nb": "Bỏ: chia lớn một lần",
   "ng": "6.000đ trả 29/06/2026, trước thưởng 1:1; từ 2018 tới nay chỉ chia tiền năm 2019, 2021, 2022, 2026"
  },
@@ -536,7 +536,7 @@
   "lo": "2027-07-15",
   "hi": "2027-08-21",
   "mid": "2027-08-03",
-  "xem": "2026-12-29",
+  "xem": "2027-01-02",
   "nb": "Lãi quý 3 còn 40 tỷ, chờ quý 4",
   "them": {
    "last": "2026-08-03",
@@ -544,7 +544,7 @@
    "ttm": 1500,
    "val": 31.8
   },
-  "ng": "Nghị quyết đại hội 24/04/2026 điều 4.2: năm 2026 chia 12% tiền mặt. Lãi cổ đông quý 2 906 tỷ, quý 3 40 tỷ"
+  "ng": "Nghị quyết đại hội 24/04/2026 điều 4.2: năm 2026 chia 12% tiền mặt. Lãi cổ đông quý 2 906 tỷ, quý 3 40 tỷ Kế hoạch 2027 (30/12/2026): lãi sau thuế hợp nhất 802 tỷ, công ty mẹ 758 tỷ"
  },
  "ANV": {
   "d": 1000,
@@ -552,7 +552,7 @@
   "lo": "2027-10-11",
   "hi": "2027-11-05",
   "mid": "2027-10-28",
-  "xem": "2026-12-29",
+  "xem": "2027-01-02",
   "nb": "Còn xa, tháng 10/2027",
   "them": {
    "last": "2026-10-29",

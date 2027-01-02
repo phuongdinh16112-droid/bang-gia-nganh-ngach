@@ -33,7 +33,7 @@ Kho này công khai: không ghi tài liệu riêng, mật khẩu, khoá, số t�
 | Bán tháo | người bị ép bán xong, tiền chờ vào | nỗi sợ quá mức | mã rơi sâu nhất, ngắn ngày, chia nhiều phần | nhóm mua lúc sập |
 | Dẫn sóng | tiền lớn đuổi theo chỉ số | sức kéo còn hay hết | chỉ khi thị trường khoẻ; gãy MA50 thì ra | VIC, GEX |
 
-Không xếp được vào kiểu nào thì không mua. Đổi kiểu giữa đường thì làm lại từ đầu, không giữ lý do cũ. Hồ sơ `data/khuyen.json` bắt buộc có `loai` (kiểu) và `chua` (điều chưa trả, mắt yếu nhất).
+Không xếp được vào kiểu nào thì không mua. Đổi kiểu giữa đường thì làm lại từ đầu, không giữ lý do cũ. Hồ sơ `data/khuyen.json` bắt buộc có `loai` (kiểu), `chua` (điều chưa trả, mắt yếu nhất) và `mach` (tầng trên chạm mã này ở dòng nào, tầng nào làm lý do chết, chung nguyên nhân với mã nào).
 
 **Khi hai mắt cãi nhau:** thị trường xấu mà công ty tốt → tiền nhỏ hoặc đợi. Công ty tốt mà ai cũng biết → đợi giá hoặc tin mới. Giá đẹp mà không rõ ai cần → không mua. Có hạn chót mà không có lối ra → không mua.
 
@@ -55,7 +55,7 @@ Không xếp được vào kiểu nào thì không mua. Đổi kiểu giữa đ�
 
 **Đo chu kỳ là việc cố định, mỗi quý** (chủ trang dặn 30/12/2026: "đo để biết chu kỳ chứng khoán đang ở pha nào", không phải nhắc mỗi tối): `python3 scripts/vay.py` rồi `python3 scripts/pha.py` (lãi suất, tiền gửi, tín dụng, giá, dư nợ vay mua cổ phiếu; tiền dân cư, GDP, liên ngân hàng ghi tay trong `data/pha.json`). 30/12/2026: pha 4, giá vốn ngân hàng 5,29%, gần đỉnh 2023 (5,54%). **Đã đo: tên pha KHÔNG đoán được VN-Index** (pha 4: 10 quý, 7 lần tăng sau 120 phiên, bằng mức thường). Chỉ dùng để biết đang đứng đâu và soi mã vay nhiều trước; không nói "đang pha giảm nên bán".
 
-**Khung xương, thứ tự bắt buộc** (chủ trang dặn 30/12/2026: đối chiếu số liệu với nhau, đi từ vĩ mô xuống vi mô thành một mạch logic): kỹ năng `khung-nao`, chín tầng: thế giới → tiền trong nước → chu kỳ → giá cả thị trường → ngành (`nganh.py`) → công ty (`mo.py`) → người mua và ngày → điều giá chưa trả → tiền và lối ra → chấm lại. Tầng 1–5 chỉ đặt câu hỏi, không ra lệnh mua bán, không đổi cỡ tiền; lý do mua chỉ sinh ở tầng 6–8 (sáu mắt xích ở trên nằm trong khung này). Đứt ở tầng nào dừng ở đó.
+**Khung xương, thứ tự bắt buộc** (chủ trang dặn 30/12/2026: đối chiếu số liệu với nhau, đi từ vĩ mô xuống vi mô thành một mạch logic): kỹ năng `khung-nao`, chín tầng: thế giới → tiền trong nước → chu kỳ → giá cả thị trường (`giaca.py`) → ngành (`nganh.py`) → công ty (`mo.py`) → người mua và ngày → điều giá chưa trả → tiền và lối ra → chấm lại. Tầng 1–5 chỉ đặt câu hỏi, không ra lệnh mua bán, không đổi cỡ tiền; lý do mua chỉ sinh ở tầng 6–8 (sáu mắt xích ở trên nằm trong khung này). Đứt ở tầng nào dừng ở đó.
 
 **Mã đang canh (30/12/2026), chưa mã nào đủ sáu mắt:** VCP (chưa rõ biên ngoài điện có lặp lại), MWG (thị trường yếu, phần bán hàng đã trả), NNC (chu kỳ ở đỉnh lãi), CST (phần chưa trả còn nhỏ). MSR, PHR, DCM chờ quý 4; MZG chờ bán xong cổ phiếu mới. Trước đợt 01/02 phải so lãi quý 4 với cả nền tự báo lẫn nền kiểm toán (NT2 lệch 131 tỷ).
 
@@ -154,6 +154,8 @@ Không xếp được vào kiểu nào thì không mua. Đổi kiểu giữa đ�
     - **Đổi xác suất nhiều lần không có tin mới** (MWG). → Ghi tin hoặc thước đo làm đổi; chấm cả bản đầu và cuối; bản cuối MWG khoá 15/01/2027.
     - **Đổi luật mà quên lệnh cũ hoặc quên một bạn trong máy.** → Rà mọi lệnh đang mở và mọi chương trình chọn mã, nhắn tin (`luat()` trong `soat.py`); lệnh huỷ ghi "huỷ", không xoá dòng.
     - **Quên kết luận cũ của mã** (PHP, BSR). → `mo.py` in kết luận cũ; `check.py` bắt ghi `ketluan.json`.
+    - **Sang quý mới, chương trình hỏi báo cáo chưa ai nộp** (`nganh.py` ra 0/165 mã từ 01/01/2027 mà im lặng). → Dùng `vay.quy_bc`; thiếu mẫu thì từ chối in, không in bảng rỗng.
+    - **Hai máy ghi kho cùng lúc thì mất lượt lưu** (`scout.yml` 30/12 và 01/01). → Dọn tệp thừa trước khi kéo về, thử lại 5 lần.
     - **Thao tác:** mở tệp để ghi trước khi đọc nên trắng tệp; lấy VN-Index lúc chưa chốt. → Đọc xong mới mở ghi; chờ giá chốt.
     - **Làm việc:** hỏi tới đâu sửa tới đó, quên điều đã dặn, đẩy lỗi cho lý do, báo "sạch" khi máy chưa soi chỗ đó. → Tự rà cả bảng, nhìn trang thật.
     - **Đang giữ mã khoẻ mà quý này lãi giảm lần đầu thì soi lại ngay:** giảm từ hoạt động chính thì bán, vì năm trước có khoản bất thường thì có thể giữ. Não chấm 6–7/10, là cách đọc, KHÔNG phải luật máy. Ngày 01/02/2027 ghi danh sách, chấm sau 60 phiên.

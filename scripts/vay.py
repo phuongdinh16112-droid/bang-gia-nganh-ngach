@@ -7,6 +7,8 @@ S = "SSI VND HCM VCI VIX SHS MBS FTS BSI CTS AGR BVS VDS TVS ORS APS".split(); F
 vn = lambda x, n=1: f"{x:,.{n}f}".replace(",", "_").replace(".", ",").replace("_", ".")
 def quy(t):   # quý gần nhất đã hết
     return (t.year, (t.month - 1) // 3) if t.month > 3 else (t.year - 1, 4)
+def quy_bc(t):   # quý gần nhất mà cả sàn ĐÃ nộp báo cáo (hết quý từ 32 ngày); 01/01/2027 nganh.py hỏi quý 4 chưa có ai nộp nên ra 0/165 mã
+    return quy((t.replace(day=1) - datetime.timedelta(1)).replace(day=1)) if t.month in (1, 4, 7, 10) else quy(t)
 def lay(s, y, q):
     u = f"https://www.fireant.vn/api/Data/Finance/LastestFinancialReports?symbol={s}&type=1&year={y}&quarter={q}&count=8"
     for _ in range(2):

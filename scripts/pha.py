@@ -38,6 +38,9 @@ if __name__ == "__main__":
     except FileNotFoundError: J = {"tay": {}, "q": {}}
     V = json.load(open(vay.F)).get(k)
     J["q"][k] = {**x, "d": str(datetime.date.fromtimestamp(d["t"][-1])), "vni": c[-1], "ma200": round(m, 1), "cach_dinh": round((c[-1] / dinh - 1) * 100, 1), "margin": V and V["nam"], "pha": p}
+    try:
+        b = json.load(open(os.path.join(os.path.dirname(F), "macro.json")))["brent"]; J["tay"]["Dầu Brent"] = {"d": b["d"], "s": f"{vn(b['px'], 2)} USD/thùng, 20 phiên {vn(b['c20'], 1)}%", "n": "máy lấy mỗi ngày"}
+    except Exception as e: print("lỗi giá dầu", repr(e)[:60])
     json.dump(J, open(F, "w"), ensure_ascii=False, indent=0)
     print(f"PHA {p}: {TEN[p]} · số quý {k}, VN-Index ngày {J['q'][k]['d']}\n1. Lãi suất: giá vốn 12 ngân hàng {vn(x['gv'], 2)}%/năm, hai quý trước {vn(x['gv2'], 2)}% → tiền {'dễ' if de else 'khó'} dần")
     print(f"2. Tiền gửi và cho vay ({n}/12 ngân hàng), so cùng kỳ: gửi +{vn(x['gui'])}%, cho vay +{vn(x['vay'])}%" + (" → thiếu tiền gửi" if x["vay"] - x["gui"] >= 3 else " → gần cân"))

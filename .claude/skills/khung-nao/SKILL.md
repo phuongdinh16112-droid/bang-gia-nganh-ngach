@@ -15,8 +15,8 @@ Kinh tế trong tin là chuyện đã qua; giá trả cho chuyện sắp tới. 
 | 1. Thế giới | Dầu, đô la, lãi suất ngoài đang ép hay đỡ | Brent, tỷ giá, tin gốc | nhắc chỗ soi |
 | 2. Tiền trong nước | Tiền rẻ hay đắt, do mùa hay thiếu thật | `pha.py`, lãi liên ngân hàng | chọn dòng báo cáo soi trước |
 | 3. Chu kỳ | Chứng khoán, tâm lý, kinh tế mỗi thứ đang ở đâu, thứ nào lệch | `pha.py`, `vay.py` | biết đang đứng đâu |
-| 4. Giá cả thị trường | Lãi trên giá có hơn giá vốn tiền không, lãi đó có lặp lại không | lãi bốn quý chia vốn hoá, tính tay | biết đang trả đắt hay rẻ |
-| 5. Ngành | Tiền chạm ngành qua dòng nào; lãi tăng đều hay một mã kéo | `nganh.py` | danh sách để đọc |
+| 4. Giá cả thị trường | Lãi trên giá có hơn giá vốn tiền không, lãi đó có lặp lại không | `giaca.py`: lãi chính và lãi báo, bỏ VIC, VHM | biết đang trả đắt hay rẻ |
+| 5. Ngành | Tiền chạm ngành qua dòng nào; lãi tăng đều hay một mã kéo; bỏ chính mã đang xét ra thì ngành còn khoẻ không | `nganh.py` | danh sách để đọc |
 | 6. Công ty | Lãi thật không, tiền về không, chịu được tiền đắt không | `mo.py`, kỹ năng `mo-ma` | giữ lại hoặc loại |
 | 7. Người mua và ngày | Ai phải mua, vì sao, trước ngày nào; ai đang bán | văn bản gốc, `san-tin` | có hay không có lý do mua |
 | 8. Điều giá chưa trả | Mình tin khác giá ở con số nào, sai nếu gì | dòng GIÁ ĐANG TIN của `mo.py` | đáng mua hay chỉ theo dõi |
@@ -45,7 +45,11 @@ Tầng 1 tới 5 chỉ đặt câu hỏi, KHÔNG được ra lệnh mua, bán ha
 ## Viết ra theo mẫu
 Mỗi tầng một dòng: **số → nghĩa là → vì vậy tầng dưới phải soi gì**. Cuối cùng ba câu: mạch đứt ở đâu; đang tin gì khác giá; sai nếu gì, ngày nào.
 
-## Tự chấm (30/12/2026)
-Khung mới dựng, chưa chạy trọn cho mã nào từ tầng 1 tới 9. Lần đầu chạy đủ thì ghi lại chỗ kẹt.
+## Chạy trọn lần đầu: MWG, 02/01/2027, giá 65,2
+1. Brent 90, 20 phiên giảm 7% → bớt ép lạm phát, sức mua đỡ xấu. 2. Giá vốn ngân hàng 5,29%, đang tăng → soi lãi vay. 3. Pha 4, VN-Index dưới MA200 → cỡ tiền nhỏ do mã, không do pha. 4. Lãi chính 8,5% trên giá, bỏ VIC, VHM 10,3% → rẻ, không phải lý do mua. 5. Bán lẻ +31% nhưng bỏ MWG còn −46% → ngành không đỡ, đây là chuyện riêng của mã. 6. Lãi chính 3.086 so 1.400 tỷ, tiền đắt gần như không đau, nhưng giá bán giảm 1% mất 13,5% lãi và tồn kho tăng mạnh → soi biên quý 4. 7. Không ai BỊ buộc mua; mốc duy nhất là báo cáo quý 4 cuối tháng 1. 8. Giá đòi 3.127 tỷ mỗi quý, quý vừa rồi 3.094 → giá tin lãi đứng yên; khác giá chỉ khi quý 4 vượt hẳn mức đó.
+**Đứt ở tầng 7** → chỉ theo dõi, đọc lại khi có báo cáo quý 4. Sai nếu lãi cổ đông quý 4 dưới 2.700 tỷ.
+
+## Tự chấm (02/01/2027)
+Chạy trọn được, mất khoảng hai phút máy. Chỗ kẹt: tầng 1 còn thiếu đô la và lãi suất ngoài nước, tầng 7 vẫn phải đọc tay. Hồ sơ `khuyen.json` bắt buộc có `mach` (tầng trên chạm mã ở dòng nào, tầng nào làm lý do chết, chung nguyên nhân với mã nào).
 
 Luật gốc ở CLAUDE.md; khác nhau thì theo CLAUDE.md.

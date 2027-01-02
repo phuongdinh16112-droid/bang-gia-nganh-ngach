@@ -98,6 +98,12 @@ def mo(s):
         if pt4 > 0 and kh4 >= .4 * pt4 and "15" in I[0]: t["lai"] += f"\n      phải đọc: bốn quý qua tài chính và khoản khác bằng {vn(kh4 / pt4 * 100)}% lãi trước thuế: tách ra rồi mới nói giá gấp mấy lần lãi"
         ck = ((i("7").get(P) or 0) - (i("701").get(P) or 0)) / 1e9   # VHM quý 3/2026: 19.866 tỷ là lãi chia cho đối tác hợp tác kinh doanh
         if i("701").get(P) is not None and pt[P] > 0 and ck >= .2 * pt[P] / 1e9: t["lai"] += f"\n      phải đọc: chi phí tài chính ngoài lãi vay {vn(ck)} tỷ, bằng {vn(ck * 1e11 / pt[P])}% lãi trước thuế quý: chia lãi cho đối tác, lỗ tỷ giá hay trích lập đầu tư"
+        if i("701") and i("9") and lg:   # đo 535 mã, 44 quý (so-tay/da-thu.md): lãi báo và lãi chính cùng tăng từ 30% thì hơn mặt bằng 38/44 quý; lãi báo tăng mà lãi chính giảm thì 18/44
+            hc = lambda x: lg[x] - abs(i("9").get(x) or 0) - abs(i("10").get(x) or 0) - abs(i("701").get(x) or 0) if lg.get(x) is not None else None
+            a_, b_, m_1, m_0 = hc(P), hc(prev(P, 4)), me.get(P), me.get(prev(P, 4))
+            if None not in (a_, b_, m_1, m_0):
+                t["lai"] += f"\n      LÃI CHÍNH (gộp trừ bán hàng, quản lý, lãi vay): {vn(a_ / 1e9)} so cùng kỳ {vn(b_ / 1e9)} tỷ; lãi công ty mẹ {vn(m_1 / 1e9)} so {vn(m_0 / 1e9)}"
+                if m_0 > 0 and m_1 >= 1.3 * m_0: t["lai"] += " → " + ("lãi tăng TỪ hoạt động chính (chưa nói có lặp lại không)" if b_ > 0 and a_ >= 1.3 * b_ else "lãi báo tăng mà lãi chính GIẢM: tìm khoản khác, đừng mua vì lãi tăng" if a_ < b_ else "lãi chính tăng ít hơn lãi báo, hoặc đi lên từ lỗ: đọc phần chênh")
         l4 = sum(i("8").get(x) or 0 for x in k4)   # MVC quý 3/2026: cổ tức 10,6 tỷ của công ty liên kết vừa nằm trong doanh thu tài chính, vừa đã có trong lãi liên kết
         if pt4 > 0 and l4 >= .15 * pt4: t["lai"] += f"\n      phải đọc: lãi từ công ty liên kết bằng {vn(l4 / pt4 * 100)}% lãi trước thuế bốn quý: mở thuyết minh doanh thu tài chính xem cổ tức của chính công ty đó có bị cộng thêm lần nữa không, và công ty đó đang tốt lên hay xấu đi"
         B9 = lambda j: i("9").get(prev(P, j)); m9 = [B9(j) for j in (4, 5, 6)]   # DP3: quý 4 ba năm liền hoàn chi phí bán hàng đã trích trước, lãi dồn về quý 4

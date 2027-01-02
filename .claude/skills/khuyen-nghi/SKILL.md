@@ -21,4 +21,6 @@ description: Dùng khi chủ trang hỏi có nên mua, bán, giữ một mã c�
 ## Tự chấm (30/12/2026)
 5/10. Quy trình chặt; chưa lời khuyên nào tới hạn chấm nên chưa biết có giá trị không.
 
+Hồ sơ phải có `mach`: nối tầng trên của `khung-nao` với mã này, thiếu thì `khuyen.py` chặn.
+
 Luật gốc ở CLAUDE.md; khác nhau thì theo CLAUDE.md.

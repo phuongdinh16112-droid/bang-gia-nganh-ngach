@@ -2,7 +2,7 @@
 # Thiếu bước, quá 45 ngày, hoặc chưa tự tìm chỗ sai (sai) thì máy không gửi tin "CANH MUA" và check.py báo lỗi. Chạy: python3 scripts/khuyen.py [MÃ]
 import json, os, sys, datetime
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
-B = {"doc": "đọc tin gốc", "trao": "trao đổi với chủ trang", "tich": "phân tích báo cáo", "luan": "suy luận vì sao", "loai": "nhận dạng kiểu động cơ", "chua": "điều giá chưa trả và mắt xích yếu nhất", "moc": "ngày mốc, và sau mốc ai còn mua lại", "ra": "cần mấy phiên để bán hết", "sau": "đào sâu lý do ngược lại", "kiem": "kiểm định nguồn thứ hai", "bt": "backtest", "tk": "thống kê", "sai": "tự tìm chỗ sai, chỗ chưa kiểm"}
+B = {"doc": "đọc tin gốc", "trao": "trao đổi với chủ trang", "tich": "phân tích báo cáo", "luan": "suy luận vì sao", "loai": "nhận dạng kiểu động cơ", "chua": "điều giá chưa trả và mắt xích yếu nhất", "mach": "mạch từ tầng trên: tiền, chu kỳ, ngành chạm mã này ở dòng nào, tầng nào làm lý do chết, chung nguyên nhân với mã nào đang giữ", "moc": "ngày mốc, và sau mốc ai còn mua lại", "ra": "cần mấy phiên để bán hết", "sau": "đào sâu lý do ngược lại", "kiem": "kiểm định nguồn thứ hai", "bt": "backtest", "tk": "thống kê", "sai": "tự tìm chỗ sai, chỗ chưa kiểm"}
 def rj(f):
     try: return json.load(open(os.path.join(D, f)))
     except Exception: return {}

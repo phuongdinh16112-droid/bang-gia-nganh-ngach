@@ -13,7 +13,8 @@
   "loai": "Lãi thật tăng: phần ngoài điện, chưa rõ có lặp lại",
   "chua": "Giá chưa trả: biên ngoài điện 28,9% giữ được. Mắt yếu nhất: công ty, vì chưa biết 696,5 tỷ đi đâu và chưa tách được rác với phế liệu; quý 4 mới biết",
   "moc": "Báo cáo quý 4, hạn 30/01/2027. Sau mốc: còn người mua chỉ khi biên ngoài điện giữ được; không thì hết lý do",
-  "ra": "Khớp giữa 20 phiên 6,4 tỷ. Mỗi 100 triệu cần dưới 1 phiên nếu mình chỉ chiếm một phần mười lượng khớp"
+  "ra": "Khớp giữa 20 phiên 6,4 tỷ. Mỗi 100 triệu cần dưới 1 phiên nếu mình chỉ chiếm một phần mười lượng khớp",
+  "mach": "Tiền đắt chạm thẳng: lãi suất tăng 1 điểm mất 5% lãi trước thuế. Lý do chết ở tầng công ty: biên ngoài điện không lặp lại. Không chung nguyên nhân với MWG, NNC, CST"
  },
  "MWG": {
   "doc": "Báo cáo quý 3/2026 bản PDF, 13/13 con số chính khớp",
@@ -30,7 +31,8 @@
   "loai": "Lãi thật tăng: bán hàng cùng tăng, giá lại rẻ nhất từ 2020",
   "chua": "Ai cũng thấy bán hàng tăng nên phần đó đã trả. Chưa trả: quý 4 biên không tụt. Mắt yếu nhất: thị trường yếu và tiền kẹt ở hàng tồn",
   "moc": "Báo cáo quý 4, hạn 30/01/2027. Sau mốc: quỹ lớn còn mua nếu lãi vượt mức chờ đợi; đúng bằng thì tin đã hết",
-  "ra": "Khớp giữa 20 phiên 148,5 tỷ. Mỗi 100 triệu cần dưới 1 phiên nếu mình chỉ chiếm một phần mười lượng khớp"
+  "ra": "Khớp giữa 20 phiên 148,5 tỷ. Mỗi 100 triệu cần dưới 1 phiên nếu mình chỉ chiếm một phần mười lượng khớp",
+  "mach": "Tiền đắt gần như không đau: vay mất 2%, tiền gửi được tối đa 4,2%. Ngành không đỡ: bỏ MWG thì bán lẻ quý 3 giảm 46%. Lý do chết ở biên bán hàng: giá bán giảm 1% mất 13,5% lãi. Chung rủi ro với mã nào sống nhờ sức mua dân cư"
  },
  "NNC": {
   "doc": "Báo cáo quý 3/2026 bản PDF, 14/14 con số chính khớp",
@@ -47,7 +49,8 @@
   "loai": "Chu kỳ giá đá, lãi đang ở đỉnh",
   "chua": "Rẻ theo lãi quá khứ là đã biết. Chưa trả: giá đá còn tăng. Mắt yếu nhất: mỏ mới hút hết tiền, mỏ cũ hết công suất",
   "moc": "Báo cáo quý 4, hạn 30/01/2027. Sau mốc: chưa thấy ai buộc phải mua, cổ đông mẹ đăng ký mua thêm chỉ tới 26/01",
-  "ra": "Khớp giữa 20 phiên 2,5 tỷ. Mỗi 100 triệu cần dưới 1 phiên nếu mình chỉ chiếm một phần mười lượng khớp"
+  "ra": "Khớp giữa 20 phiên 2,5 tỷ. Mỗi 100 triệu cần dưới 1 phiên nếu mình chỉ chiếm một phần mười lượng khớp",
+  "mach": "Ngành đá 5/6 mã lãi tăng; lãi vay chỉ chạm 0,3% nhưng mỏ mới cần vay tới 500 tỷ. Lý do chết ở tầng chu kỳ: giá đá qua đỉnh. Chung nguyên nhân với mọi mã đá và đầu tư công"
  },
  "BSR": {
   "kl": "KHÔNG MUA lúc này, xét lại khi có lãi quý 4 và giá khởi điểm đấu giá",
@@ -64,7 +67,8 @@
   "loai": "Chu kỳ hàng hoá: biên lọc dầu, lãi đang ở đỉnh",
   "chua": "Rẻ theo lãi quá khứ là đã biết. Chưa trả: giá khởi điểm đấu giá. Mắt yếu nhất: lãi quý tới tụt",
   "moc": "Bán vốn trước 11/03/2027 và báo cáo quý 4. Sau mốc: người mua cả lô vào theo giá đấu, không phải mua trên sàn",
-  "ra": "Khớp giữa 20 phiên 169,1 tỷ. Mỗi 100 triệu cần dưới 1 phiên nếu mình chỉ chiếm một phần mười lượng khớp"
+  "ra": "Khớp giữa 20 phiên 169,1 tỷ. Mỗi 100 triệu cần dưới 1 phiên nếu mình chỉ chiếm một phần mười lượng khớp",
+  "mach": "Giá dầu từ tầng thế giới chạm thẳng biên lọc dầu; Brent 90,15 ngày 01/01/2027, 20 phiên giảm 7%. Lý do chết ở tầng thế giới: biên lọc tụt. Chung nguyên nhân với GAS, PLX, PVD"
  },
  "CST": {
   "kl": "Chưa mua, chỉ xét khi giá về 13,5–13,9",
@@ -81,6 +85,7 @@
   "loai": "Tiền bị buộc chia: tập đoàn mẹ yêu cầu chia hết lãi cũ",
   "chua": "Số tiền và việc duyệt đã biết hết nên phần chưa trả còn nhỏ, chỉ còn ngày chốt quyền. Mắt yếu nhất: giá đã trả trước và khó bán ra",
   "moc": "Ngày chốt quyền, chưa công bố. Sau mốc: người chờ cổ tức hết lý do nên phải bán trước ngày đó, không ôm qua",
-  "ra": "Khớp giữa 20 phiên 1,1 tỷ. Mỗi 100 triệu cần dưới 1 phiên nếu mình chỉ chiếm một phần mười lượng khớp"
+  "ra": "Khớp giữa 20 phiên 1,1 tỷ. Mỗi 100 triệu cần dưới 1 phiên nếu mình chỉ chiếm một phần mười lượng khớp",
+  "mach": "Ngành than lãi giảm 45%, bỏ TMB còn giảm 63%: lãi không đỡ, chỉ có tiền bị buộc chia. Lý do chết ở tầng giá đã trả và tầng lối ra, mỗi phiên khớp khoảng 1 tỷ. Chung nguyên nhân với TMB, CLM và các mã than cùng tập đoàn"
  }
 }

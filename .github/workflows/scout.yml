@@ -79,5 +79,6 @@ jobs:
           for f in data/scout.json data/scout_cache.json data/tin_cat.json data/analyst.json data/gh_issue.json; do [ ! -f $f ] || git add $f; done
           if git diff --cached --quiet; then echo "Không có thay đổi"; else
             git commit -m "Săn tin $(TZ=Asia/Ho_Chi_Minh date '+%d/%m %H:%M')"
-            for i in 1 2 3; do git push && break; git pull --rebase -X ours; done
+            git checkout -q -- .
+            for i in 1 2 3 4 5; do git push && break; git pull --rebase -X ours || git rebase --abort; sleep $((i * 3)); [ $i = 5 ] && echo "::error::Không lưu được kết quả săn tin"; done; true
           fi

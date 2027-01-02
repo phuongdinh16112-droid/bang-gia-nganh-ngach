@@ -17,8 +17,9 @@ def lai(s, y, q):
     v = {z["Period"]: z["Value"] for z in r[0]["Values"]} if r else {}; a, b = v.get(f"Q{q} {y}"), v.get(f"Q{q} {y - 1}")
     return None if a is None or b is None else (a, b)
 if __name__ == "__main__":
-    y, q = map(int, sys.argv[1:3]) if len(sys.argv) > 2 else vay.quy(datetime.date.today()); C = sorted({s for v in A.values() for s in v})
+    y, q = map(int, sys.argv[1:3]) if len(sys.argv) > 2 else vay.quy_bc(datetime.date.today()); C = sorted({s for v in A.values() for s in v})
     with ThreadPoolExecutor(8) as e: L = dict(zip(C, e.map(lambda s: lai(s, y, q), C)))
+    if sum(1 for x in L.values() if x) < .6 * len(C): raise SystemExit(f"Quý {q}/{y} mới có {sum(1 for x in L.values() if x)}/{len(C)} mã, CHƯA ĐO ĐƯỢC")
     R = []
     for g, v in A.items():
         z = {s: L[s] for s in v if L[s]}
